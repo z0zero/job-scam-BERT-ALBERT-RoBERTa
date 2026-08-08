@@ -1,3 +1,4 @@
+import math
 import os
 import subprocess
 import sys
@@ -5,12 +6,36 @@ import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
+
+import torch
 
 from src.models.classifier import ScamClassifier
 
 
 class ScamClassifierTests(unittest.TestCase):
+    def test_classification_uses_selected_fraud_threshold_from_metadata(self):
+        classifier = ScamClassifier()
+        classifier.device = torch.device("cpu")
+        classifier.meta = {"selected_threshold": 0.10}
+        classifier.tokenizer = Mock(
+            return_value={
+                "input_ids": torch.tensor([[101, 102]]),
+                "attention_mask": torch.tensor([[1, 1]]),
+            }
+        )
+        classifier.model = Mock(
+            return_value=SimpleNamespace(
+                logits=torch.tensor([[0.0, math.log(0.25)]])
+            )
+        )
+
+        label, confidence = classifier.classify_text("job posting")
+
+        self.assertEqual(label, "Potential Scam")
+        self.assertAlmostEqual(confidence, 0.20, places=6)
+
     def test_deployment_disables_streamlit_file_watcher(self):
         config_path = (
             Path(__file__).resolve().parents[2]

@@ -122,12 +122,17 @@ class ScamClassifier:
             )
             probabilities = F.softmax(outputs.logits, dim=-1)
 
-        predicted_class = torch.argmax(
-            probabilities,
-            dim=-1,
-        ).item()
+        fraud_probability = probabilities[0][1].item()
+        selected_threshold = float(
+            (self.meta or {}).get("selected_threshold", 0.5)
+        )
+        predicted_class = int(fraud_probability >= selected_threshold)
 
-        confidence = probabilities[0][predicted_class].item()
+        confidence = (
+            fraud_probability
+            if predicted_class == 1
+            else 1.0 - fraud_probability
+        )
 
         label = (
             "Potential Scam"
