@@ -6,7 +6,7 @@ A machine learning project for detecting fraudulent job postings with Transforme
 
 ## Results
 
-The latest executed notebook is `research_pipeline.ipynb`, including the completed Colab run outputs. This README summarizes only the Transformer experiments because the thesis discussion focuses on BERT, ALBERT, and RoBERTa.
+The latest saved notebook output in `research_pipeline.ipynb` is a historical completed Colab run. This README summarizes only the Transformer experiments because the thesis discussion focuses on BERT, ALBERT, and RoBERTa.
 
 Dataset: [EMSCAD](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction), with 17,880 job postings and 866 fraudulent postings (4.84% fraud rate).
 
@@ -78,7 +78,7 @@ The exported deployment model from the executed notebook is BERT seed `2024`, wi
 These notes are retained for reproducibility and should be checked before treating the notebook run as a locked final experiment.
 
 - **Early stopping was configured but not active in the Colab run.** The output contains repeated warnings that `eval_validation_fraud_f1` was not found, so Transformer runs should be treated as 5-epoch runs until this is fixed and rerun.
-- **Transformer checkpoint reload warnings appeared.** The run used `transformers 5.0.0` and emitted missing/unexpected LayerNorm key warnings when loading checkpoints. This should be investigated before using the checkpoint results as final paper evidence.
+- **Historical Transformer checkpoint reload warnings appeared.** The saved run used `transformers 5.0.0` and emitted missing/unexpected LayerNorm key warnings when loading checkpoints. The pinned workflow now tests canonical checkpoint restoration before treating new results as final paper evidence.
 
 ## Project Structure
 
@@ -96,6 +96,7 @@ src/                         # MVC application code
 artifacts/figures/            # Research figures, including confusion matrix visualization
 research_pipeline.ipynb       # Executed Transformer training and evaluation notebook
 requirements.txt              # Python dependencies
+requirements-colab.txt        # Canonical, native-Colab experiment dependency lock
 test_data.txt                 # Manual test samples
 best_model/                   # Exported Transformer artifact, git-ignored
 docs/                         # Design notes and planning docs
@@ -123,6 +124,16 @@ source venv/bin/activate        # Linux/Mac
 venv\Scripts\activate           # Windows
 pip install -r requirements.txt
 ```
+
+The application lock above is intentionally separate from the research lock. For
+the approved Colab comparison, use `requirements-colab.txt`; it pins the
+experiment-critical packages for Transformers `5.16.1` and deliberately does
+not install or replace Colab's native CUDA-enabled PyTorch. The notebook
+verifies Python 3.13.x, PyTorch `2.11.0+cu128`, CUDA `12.8`, and a Tesla T4
+before training, then records the actual runtime values and model revisions.
+Run the notebook from a checkout or upload of the complete repository root,
+not as a notebook-only upload: the bootstrap needs `requirements-colab.txt`
+and the local `src/models/` helpers. It fails fast if those files are missing.
 
 ### 2. Install Tesseract OCR
 

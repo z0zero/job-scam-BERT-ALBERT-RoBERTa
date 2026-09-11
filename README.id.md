@@ -6,7 +6,7 @@ Proyek machine learning untuk mendeteksi lowongan kerja palsu dengan klasifikasi
 
 ## Hasil
 
-Notebook terbaru yang sudah dieksekusi adalah `research_pipeline.ipynb`, termasuk output run Colab yang sudah selesai. README ini merangkum eksperimen Transformer saja karena pembahasan skripsi berfokus pada BERT, ALBERT, dan RoBERTa.
+Output tersimpan terbaru di `research_pipeline.ipynb` adalah hasil run Colab historis yang sudah selesai. README ini merangkum eksperimen Transformer saja karena pembahasan skripsi berfokus pada BERT, ALBERT, dan RoBERTa.
 
 Dataset: [EMSCAD](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction), berisi 17.880 postingan lowongan kerja dengan 866 postingan fraudulent (fraud rate 4,84%).
 
@@ -78,7 +78,7 @@ Model deployment yang diekspor dari notebook adalah BERT seed `2024`, dengan sel
 Catatan ini disimpan untuk menjaga reproducibility dan perlu diperiksa sebelum hasil notebook dianggap sebagai eksperimen final yang terkunci.
 
 - **Early stopping dikonfigurasi tetapi tidak aktif pada run Colab.** Output berisi warning berulang bahwa `eval_validation_fraud_f1` tidak ditemukan, sehingga run Transformer sebaiknya dibaca sebagai run 5 epoch sampai hal ini diperbaiki dan dijalankan ulang.
-- **Ada warning saat reload checkpoint Transformer.** Run memakai `transformers 5.0.0` dan mengeluarkan warning missing/unexpected LayerNorm keys ketika checkpoint dimuat. Hal ini perlu diinvestigasi sebelum hasil checkpoint dipakai sebagai bukti final paper.
+- **Ada warning historis saat reload checkpoint Transformer.** Saved run memakai `transformers 5.0.0` dan mengeluarkan warning missing/unexpected LayerNorm keys ketika checkpoint dimuat. Workflow yang dipin sekarang menguji canonical checkpoint restoration sebelum hasil baru dianggap sebagai bukti final paper.
 
 ## Struktur Proyek
 
@@ -123,6 +123,14 @@ source venv/bin/activate        # Linux/Mac
 venv\Scripts\activate           # Windows
 pip install -r requirements.txt
 ```
+
+Untuk eksperimen Colab yang disetujui, gunakan `requirements-colab.txt` yang
+mem-pin package kritis untuk Transformers `5.16.1` dan tidak mengganti
+PyTorch CUDA bawaan Colab. Notebook memverifikasi Python 3.13.x, PyTorch
+`2.11.0+cu128`, CUDA `12.8`, dan GPU Tesla T4, lalu mencatat runtime dan
+revisi model yang benar-benar digunakan. Jalankan notebook dari checkout atau
+upload seluruh root repository, bukan upload file notebook saja, karena
+bootstrap membutuhkan `requirements-colab.txt` dan helper lokal `src/models/`.
 
 ### 2. Install Tesseract OCR
 

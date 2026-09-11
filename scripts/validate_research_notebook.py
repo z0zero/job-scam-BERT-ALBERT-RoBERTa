@@ -22,7 +22,20 @@ REQUIRED_MARKERS = [
     "TRANSFORMERS_TO_RUN",
     "FORCE_RETRAIN",
     "EVALUATE_TRAIN_EACH_EPOCH",
+    "bootstrap_colab_environment",
+    "requirements-colab.txt",
+    "CANONICAL_TRANSFORMERS_VERSION",
+    "CANONICAL_PYTORCH_VERSION",
+    "CANONICAL_CUDA_VERSION",
+    "CANONICAL_GPU_NAME",
+    "EXPERIMENT_DEPENDENCY_PINS",
+    "MODEL_REVISIONS",
+    "WARMUP_STEPS",
+    "WARMUP_SEMANTICS",
     "get_environment_info",
+    "verify_experiment_environment",
+    "transformer_run_matches_current_environment",
+    "nvidia_driver_version",
     "write_json",
     "load_emscad_dataset",
     "prepare_text_columns",
@@ -43,6 +56,7 @@ REQUIRED_MARKERS = [
     "compute_directory_size_mb",
     "summarize_latency_seconds",
     "WeightedTrainer",
+    "restore_model_from_checkpoint",
     "train_and_evaluate",
     "build_baseline_pipeline",
     "score_baseline_model",
@@ -99,11 +113,20 @@ def main() -> int:
     notebook = load_notebook(NOTEBOOK_PATH)
     cells = notebook.get("cells", [])
     source = "\n".join("".join(cell.get("source", [])) for cell in cells)
+    code_source = "\n".join(
+        "".join(cell.get("source", []))
+        for cell in cells
+        if cell.get("cell_type") == "code"
+    )
 
     missing_markers = [marker for marker in REQUIRED_MARKERS if marker not in source]
     missing_headings = [heading for heading in REQUIRED_HEADINGS if heading not in source]
 
-    if missing_markers or missing_headings:
+    active_api_errors = []
+    if "warmup_ratio" in code_source:
+        active_api_errors.append("warmup_ratio remains in active notebook code")
+
+    if missing_markers or missing_headings or active_api_errors:
         if missing_markers:
             print("Missing required code markers:")
             for marker in missing_markers:
@@ -112,6 +135,10 @@ def main() -> int:
             print("Missing required headings:")
             for heading in missing_headings:
                 print(f"- {heading}")
+        if active_api_errors:
+            print("Invalid active API usage:")
+            for error in active_api_errors:
+                print(f"- {error}")
         return 1
 
     print(f"Notebook validation passed: {NOTEBOOK_PATH} ({len(cells)} cells)")
