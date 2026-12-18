@@ -395,3 +395,19 @@ gives PENDING instead of crashing step 29). The NEXT-NEAREST probe shows that ab
 primary contrast (AP) also appears when equally many of the most TEST-similar rows *below* the 0.8
 threshold are removed instead of the near-duplicates; see the report before using delta_leak_R as an
 effect specific to near-duplicates.
+
+## Simulation-based power and precision for the revised design (task R6)
+
+Full report: `results/power_sim.md` (machine-readable: `results/power_sim.json`). It feeds the design
+document `docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md`.
+
+| Path | Content |
+| --- | --- |
+| `src/40_power_sim.py` | trains nothing and creates no label. Reads the R2 cluster / condition artifacts, the saved M1 TEST scores (FULL, PURGED@0.8, CONTROL-R@0.8 draws 0-4) and `results/replication_independent.json`. (A) chaining of the 0.8 lexical similarity clusters and recall at FPR 1% by training similarity per condition (exploratory, post hoc); (B) C1: global cluster bootstrap of the 30-partition means, NB and cluster-level MDE and equivalence margins, NEXT-NEAREST decomposition, encoder planning; (C) C2: precision of the share of fraud texts without human-observable textual evidence by sample size, sampling design and annotator agreement; (D) operating characteristics of a pilot kappa gate; (E) C3: power on the real partition / item / cluster structure with simulated evidence labels; (F) binomial tables for C4 / C5 -> `results/power_sim.json`, `results/power_sim.md` |
+
+Evidence labels are simulated: nothing in R6 estimates how much EMSCAD fraud carries
+human-observable textual evidence. The script recomputes recall at FPR 1% and AP from the saved
+scores and checks them against the R2 records (210 units, max difference 0), and checks the
+within-partition cluster bootstrap against R2 section 9. Seeded (`numpy.random.default_rng` with
+fixed integer tuples), one thread, no timestamps; two runs give byte-identical output. Runtime: about
+4 minutes on one CPU. Every assumption is listed at the end of `results/power_sim.md`.
