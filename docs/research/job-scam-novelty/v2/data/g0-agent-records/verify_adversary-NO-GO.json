@@ -1,0 +1,145 @@
+{
+ "overall_verdict": "NO-GO",
+ "criteria": [
+  {
+   "id": "G1",
+   "verdict": "FAIL. A bounded revision cannot fix it.",
+   "reasoning": "KEP §3 (C2 row) itself says the construct is already published (P06, P13) and that 'kebaruannya hanya pada objek (lowongan/EMSCAD)'. The prior-art-killer record (panel_prior-art-killer.json, claim_verdicts, C2) says 'the annotation method is pre-empted', and its rationale says 'C2's construct and protocol are pre-empted: P06 ... and P13'. I re-fetched P13 from api.openalex.org (doi:10.1016/j.dib.2026.112890). The abstract reads 'Three independent annotators performed a triple-blind protocol, assigning binary presence labels (0/1)' on 731 phishing and 664 legitimate emails, and OpenAlex types the work as 'data-paper'.\n\nThe object is also already annotated. All 866 EMSCAD frauds were human-typed against text criteria (read_naude.json annotation_process, full text). An 8-flag LLM coding of 8,781 EMSCAD-US postings exists, with a 0-flag outcome and one blind human rater on 50 postings (residual_B.json items[1]). Jobu coded the false negatives (MPA §(c) C2).\n\nThe expected message is already public. Vidros 2017 says the labels came from 'client's suspicious activity ..., false contact or company information, candidate complaints' (hunt_human-evidence.json finds[7]). N29 says 'EMSCAD's fraud label encodes provenance, not text' (hunt_leakage-dedup.json).\n\nThe search coverage behind 'not pre-empted' is weak. Absence of evidence for C2 is rated 'lemah' (MPA Ringkasan), and the four decisive texts are unread (MPA §(d) rows 1-4).\n\nA known protocol, applied to a benchmark that is already annotated, to reach a finding that is already expected, is the case G1 calls 'a combination a typical reviewer ... would dismiss as incremental'.\n\nNo bounded revision can fix this. KEP §2 says 'revisi tidak dapat menciptakan orisinalitas'. RV1 can only lower the status, RV2 only rewords, and RV7(a) concedes there is no methodological novelty.\n\nKEP's counter in §9 is that P13 shows a domain resource can pass at Data in Brief. The analogy does not hold: P13 is a data paper that releases a newly collected corpus, while C2 adds a label layer to a public 2012-2014 benchmark. Whether Data in Brief assesses novelty at all is unverified: ScienceDirect returned a Cloudflare 403.\n\nHonest caveat: a reviewer at a resource venue (LREC or WOAH type) might accept a double-coded EMSCAD evidence layer. That is the only route to a G1 pass, and it is unverified. C1, C3, C4 and C5 fail G1 by KEP §3's own reasoning."
+  },
+  {
+   "id": "G2",
+   "verdict": "PARTIAL and weak, leaning FAIL. A bounded revision cannot fix it.",
+   "reasoning": "If confirmed, C2's realistic headline would be: most EMSCAD fraud has no human-observable evidence, and red-flag cues are weakly specific. That is largely anticipated.\n- The dataset's labels were assigned from signals outside the ad text (Vidros 2017, hunt_human-evidence finds[7]); N29 states the same.\n- Reproduced regex probes: no cue in 68.0-78.8% of the 713 unique fraud texts (RP98, SENSITIVE; RP72, RP77).\n- Strict fee, off-platform or ID/bank cues appear in 6.8% of fraud against 11.3% of legitimate postings (RP74).\n- Western Union / money order / wire transfer: 0 fraud against 80 legitimate (RP73).\n- Sun package: per-flag relative risks 0.86-3.69. From the quoted flag_agreement row (469 zero-flag postings, 15 of them fraud; 556 fraud in 8,781), I compute 0-flag shares of 2.7% for fraud and 5.5% for legitimate postings, so 'any flag' differs by only about 0.028 between the classes.\n- The v1 payload test, reproduced in R1, flips 0 of 200 decisions for fee, messaging and bank inserts (pilot_models.json, payload).\n\nKEP's significance case rests on two things.\n- **The app's heuristics** (src/models/heuristics.py). That conclusion is already derivable from the regex counts above without any annotation, and it is a local change, not a field-level one.\n- **H2.2.** Its proxies predict fraud-minus-legitimate differences of +0.028 (LLM), +0.058 (RP71) and -0.045 (RP74). Against SESOI 0.10 and MDE80 0.077-0.102 before attenuation (PS §F), the likely outcome is 'inconclusive' or 'absent >= 0.10', which would only confirm the existing proxies.\n\nThe significance panel itself rates 'Phase 0 results would change how published EMSCAD models ...' as 'not supported'. A human, kappa-backed measurement would be more authoritative than regex or LLM proxies, so G2 is not zero. But reframing cannot add significance, so a revision cannot fix this."
+  },
+  {
+   "id": "G3",
+   "verdict": "PARTIAL. Passes for C1 (now non-novel), refuted for the C3 interaction, untested for the C2 core.",
+   "reasoning": "C1's premise is verified and the R4 corrections are incorporated:\n- R2 §1: +0.0757 AP, NB 95% [+0.0547, +0.0967];\n- R4 §1: 27 files byte-identical in the clean-room re-run;\n- R4 §2: independent re-implementation +0.0749;\n- REV §0 and §2.7 carry the R4 corrections.\n\nThe C3 interaction premise is refuted by the ceiling: exposed-item recall is 0.991 (PS §A3).\n\nThe Phase 1 study KEP actually authorises is the C2 pilot (KEP §6: 'Lulus G0b hanya mengizinkan pilot G1'). For C2, Phase 0 has no valid evidence:\n- no annotation was done;\n- Naude types are not evidence-presence labels (R5 §7);\n- the proxies conflict: LLM 0-flag 15/556 = 2.7% against regex no-cue 68.0-78.8%, and the PS Assumptions section says they 'only bracket plausible ranges'.\n\nKEP §2 argues its G3 'Lulus' only from C1 and C3 evidence. For the core, the premise is not refuted, so there is no NO-GO trigger, but it is not supported either. REVISE formally requires G3 to pass."
+  },
+  {
+   "id": "G4",
+   "verdict": "PARTIAL. The main risk has no evidence-backed mitigation and cannot be fixed without annotation; infeasibility is not shown.",
+   "reasoning": "Data and compute are feasible: the EMSCAD Kaggle copy is checksummed and everything runs on CPU. The licence gaps (Naude repository has no licence, R5 §8.6; Mafindo has only an uploader MIT tag, RP26) are not needed for the C2 core.\n\nThe binding G4 asks for mitigations 'backed by evidence (e.g. expected agreement)'. KEP §9 admits there is none: 'tidak ada prior yang dipakai sebagai bukti kelayakan'. The available priors:\n- Moyo 2024, the closest human-human prior on job ads: kappa 0.27, then 0.03 (hunt_human-evidence finds[3]);\n- Sun: 0.308-0.922, but one human against GPT-4o on 50 postings;\n- P06: 0.61, from annotators who were also the authors;\n- P10: inter-judge Fleiss kappa 0.11.\n\nPS §D (n = 150), probability that the one-sided lower 95% bound reaches 0.40:\n\n| True kappa | P(pass) |\n|---|---|\n| 0.27 | 0.000 |\n| 0.4 | 0.058-0.061 |\n| 0.5 | 0.408-0.420 |\n| 0.6 | 0.869-0.897 |\n\nThese probabilities come from an independent-error model that PS itself calls optimistic. At kappa 0.27, the pi0 census is biased by about -0.05 with coverage 0.360 (PS §C), and adding items does not help.\n\nThe workload is an assumption, not a measurement: 13-27 h for the pilot, 68-135 h for the main annotation, plus adjudication, with at least two non-researcher annotators (REV §5).\n\nThe pilot gate is a stop rule, not evidence. It also needs annotation, which REVISE excludes. KEP's G0b condition 'G4 lulus setelah RV5, di luar κ nyata' exempts exactly the risk that G4 names."
+  },
+  {
+   "id": "G5",
+   "verdict": "FAIL as specified. Fixable only in part.",
+   "reasoning": "I confirm KEP's own findings:\n- H1.1 is non-diagnostic;\n- H1.3 power is [BELUM];\n- H3.1 MDE80 is 0.172-0.281 against SESOI 0.10;\n- the type-I labels are wrong. I recomputed the two-sided rates from power_sim_old.json E.main at theta = 0 and they match KEP: H3.1 mean 0.0544 (max 0.078), H3.P 0.0781 (0.108), H3.2 0.0915 (0.148), interaction 0.0538 (0.076).\n\nThose C1 and C3 items can be fixed on CPU. The C2 core has two gaps that cannot be fixed without gold-standard data.\n- **H2.1.** Its test against 0.5 is 'conservative' only under symmetric, non-differential error (REV §3.2), and that cannot be checked. The validity panel notes that asymmetric under-calling biases pi0 toward the hypothesis, and that E = 0 mixes invisible fraud, label noise and anonymised spans.\n- **H2.2.** MDE80 is 0.077-0.102 (PS §F), about equal to SESOI before attenuation, and attenuation is [BELUM] (REV §4). By my own arithmetic under PS §C's symmetric-accuracy model with adjudication, kappa 0.45-0.6 inflates the MDE to about 0.08-0.12.\n\nRV3(d) cannot be executed without annotation."
+  },
+  {
+   "id": "G6",
+   "verdict": "PASS, with minor documentation errors.",
+   "reasoning": "- R1: 415 values, 404 exact, 11 within tolerance, 0 mismatch (pilot_reproduction.md Summary).\n- R3: 80 / 9 / 10 after R4's bug fix.\n- R4: clean-room re-run byte-identical.\n- `sha256sum -c` on the MANIFEST, run read-only today: 35 of 35 entries OK.\n\nThe annotation hours in REV §5 are labelled as assumptions. I found no unreproduced number used as decisive evidence.\n\nThe documentation errors are stale MANIFEST statements, a wrong statement about where the panel records are stored, and the use of the label 'G1' for two different things. They are listed under errors."
+  },
+  {
+   "id": "REVISE-rule-compliance",
+   "verdict": "Formally compliant; in substance, partly a deferral of a NO-GO.",
+   "reasoning": "Formally, KEP names the revisions, who performs them and measurable exit criteria. It also has a default NO-GO and hard triggers: an RV1 'preempts' verdict and an RV7(a) 'yes'.\n\nIn substance, no RV item can change the two decisive facts: C2 is incremental (G1), and agreement is unknown (G4).\n- **RV1** can only lower the novelty status. It needs paywalled texts through the user's library. Its fallback (written risk acceptance, G1 capped at 'sebagian') can still meet the G0b condition 'sebagian dengan celah kecil', even though these are the decisive texts.\n- **RV5 and RV7** are user confirmations, not revisions.\n- **RV3(b)**, the L1/L2 experiments, serves C1, which is NO-GO as a contribution, yet G0b requires it.\n- **RV3(d)** cannot be executed without annotation.\n- **G0b** exempts kappa from G4.\n- **No timebox** is set.\n- **RV7(a)** makes the G1 outcome depend on the user's answer, so the gate defers its own G1 judgment instead of making it."
+  }
+ ],
+ "revise_used_to_avoid_nogo": "partly",
+ "strongest_arguments": [
+  "KEP concedes the only surviving core is an existing construct and protocol on a new object (KEP §3: 'kebaruannya hanya pada objek'; prior-art-killer: 'the annotation method is pre-empted'). P13 (abstract fetched from OpenAlex) already applies triple-blind presence labels to both scam and legitimate texts. The object is already human-typed (Naude, all 866 frauds) and LLM-flagged with a human validation (Sun package). That is the incremental 'combination' G1 rules out, and KEP §2 admits no revision can create originality.",
+  "The likely C2 finding is already public or implied: EMSCAD labels come from signals outside the ad text (Vidros 2017); 'label encodes provenance, not text' (N29); regex finds no cue in 68.0-78.8% of unique fraud texts (RP98); strict cues are more frequent in legitimate postings, 6.8% against 11.3% (RP74); Sun's LLM flags have relative risks of 0.86-3.69, and my computation from the package gives 0-flag shares of 2.7% for fraud against 5.5% for legitimate postings. G2 is therefore incremental.",
+  "H2.2, which KEP names as the source of C2's significance, is underpowered against what the proxies predict. The predicted differences are +0.028 to +0.058 (or -0.045 for strict cues), against SESOI 0.10 and MDE80 0.077-0.102 before any attenuation (PS §F). Under RV3's own rule (MDE80 <= SESOI, otherwise descriptive), H2.2 may be demoted to descriptive.",
+  "G4 lacks the evidence-backed mitigation the binding criterion requires. The closest human-human prior on job ads is kappa 0.27, then 0.03 (Moyo). At n = 150, P(pass) is 0.000 at kappa 0.27, 0.06 at 0.4 and 0.41-0.42 at 0.5, under an optimistic simulation (PS §D). KEP §9 admits that no prior counts as feasibility evidence, and G0b exempts kappa from G4.",
+  "The REVISE cannot move the decisive facts. RV1 can only reduce novelty and depends on paywalled texts read through the user's library, with a fallback that can pass G0b despite unread decisive texts. RV7(a) hands the G1 judgment to the user, and RV3(b) spends effort on C1, which is NO-GO as a contribution. This is a deferral, not a fix.",
+  "KEP's G3 'pass' is argued from C1 evidence. The C2 core's premise is untested: Phase 0 did no annotation, Naude types are not evidence labels (R5 §7), and the proxies conflict (2.7% against 68-79%).",
+  "KEP's reason for choosing C2 ('only claim not rated incremental by any panel') is factually wrong: C5 was rated 'narrow-but-original' by both the prior-art-killer and steelman panels. 'Narrow-but-original' is the same status the panels gave a claim they judged of low significance, so it is a weak signal.",
+  "Sunk cost aside, a NO-GO loses nothing reusable. The verified C1 and R2 results can still go into the thesis as non-novel chapters (pivot D, C1 replication) without keeping a novelty-seeking direction alive."
+ ],
+ "errors_found": [
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§3 C2 row ('Hanya klaim ini yang tidak dinilai inkremental oleh panel mana pun'); §9 'Calon inti' row; also laporan-revisi-g0.md §9.3",
+   "problem": "False. Per the panel_*.json claim_verdicts, no panel rated C5 incremental either. The prior-art-killer gave it 'narrow-but-original (low significance)', steelman rated both C5 forms 'narrow-but-original', significance said 'low scientific significance', and validity said 'not significant as a test'. Steelman also rated revised C1 and S* 'narrow-but-original'. The stated reason for choosing C2 as the core is therefore wrong. KEP also drops the prior-art-killer's qualifier '(only as a ... measurement resource; the annotation method is pre-empted)'.",
+   "severity": "major",
+   "suggested_fix": "Correct the sentence. Justify choosing C2 over C5 on significance and validity grounds, and quote the panel's full qualifier."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "Line 3 (header: 'Premis empirisnya terverifikasi dan tereproduksi'); §2 G3 row",
+   "problem": "The verified premise is C1's, and C1 is NO-GO as a contribution. G3 is never assessed for the C2 core, the only thing Phase 1 would start with. Phase 0 has no valid C2 evidence: Naude types are not evidence labels (R5 §7), and the proxies conflict (LLM 0-flag 15/556 = 2.7% against regex no-cue 68.0-78.8%, RP98).",
+   "severity": "major",
+   "suggested_fix": "Assess G3 for C2 explicitly ('not refuted, not supported; proxies only') and qualify the header."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 G0b conditions ('G4 lulus setelah RV5, di luar κ nyata yang memang ditetapkan oleh pilot') versus §9 ('tidak ada prior yang dipakai sebagai bukti kelayakan')",
+   "problem": "The exit criterion relaxes the binding G4, which requires mitigations 'backed by evidence (e.g. expected agreement)'. Under it, G4 can pass at G0b with no agreement evidence at all.",
+   "severity": "major",
+   "suggested_fix": "State that G4 stays partial until a pilot, so G0b cannot certify G4; or require an evidence-based agreement estimate before G0b."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV1 exit criterion (fallback: 'pengguna harus menerima risiko itu secara tertulis ... tidak boleh lebih tinggi dari sebagian') combined with the G0b G1 condition ('lulus atau sebagian dengan celah kecil yang disebut')",
+   "problem": "If texts (a)-(d) stay unreadable, written acceptance plus 'sebagian' could still satisfy G0b, although MPA §(d) ranks these four texts 1-4 as decisive, so they are not a 'small gap'. RV1(a)-(d) also depend on the user's library access and cannot be done by the agent.",
+   "severity": "major",
+   "suggested_fix": "Declare unread (a)-(d) a non-small gap: G0b fails G1, or the decision is NO-GO."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§2 G2 row (C2 + H2.2; src/models/heuristics.py) and §9 'Representativitas EMSCAD'",
+   "problem": "The case for C2's significance overclaims.\n- The app-heuristic conclusion can already be drawn from reproduced regex counts without annotation (RP73: 0 fraud vs 80 legit; RP74), and it is not a field-level change.\n- The key message is already stated by Vidros 2017 (hunt_human-evidence finds[7]) and N29.\n- Sun's package already shows red flags are weakly specific: relative risks 0.86-3.69, and 0-flag 2.7% fraud vs 5.5% legitimate (computed from residual_B items[1]).\n- The H2.2 proxies (+0.028 / +0.058 / -0.045) sit below SESOI 0.10, with MDE80 0.077-0.102 before attenuation (PS §F), so RV3's own rule may demote H2.2.",
+   "severity": "major",
+   "suggested_fix": "Rate C2's G2 as weak. Cite Vidros 2017, N29 and the Sun package. Simulate H2.2 attenuation before claiming significance."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§9 row 'Putusan keseluruhan' (P13 / Data in Brief argument for G1)",
+   "problem": "P13 is a data paper that releases a newly collected 1,395-email corpus (OpenAlex type 'data-paper'; abstract fetched). C2 only adds labels to a public benchmark that is already human-typed (Naude) and LLM-flagged (Sun). The analogy does not show that a typical reviewer would not dismiss C2 as incremental, and it lowers G1 to 'publishable as a data descriptor'. Whether Data in Brief reviews for novelty is unverified (ScienceDirect returned 403).",
+   "severity": "major",
+   "suggested_fix": "Name the realistic target venue and give a precedent of a re-annotation of an existing benchmark accepted there; otherwise rate G1 as failed."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV3(d) ('Hitung π0 dengan sekurang-kurangnya dua lebar codebook ...')",
+   "problem": "pi0 is defined from human annotation (REV §3.2, H2.1), so it cannot be computed in a revision that excludes annotation; only proxies can. RV3's exit criteria do not cover item (d).",
+   "severity": "minor",
+   "suggested_fix": "Rephrase as regex/LLM proxy brackets for pi0 under two codebook widths, with an explicit exit criterion, or drop the item."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 G0b ('G5 lulus setelah RV3') together with RV3(b) (L1/L2)",
+   "problem": "Passing G0b depends on new C1 experiments, although C1 is NO-GO as a contribution and only kept as a non-novel replication. Meanwhile the C2-specific statistical gaps are not exit criteria: H2.1 under asymmetric error and H2.2 attenuation.",
+   "severity": "minor",
+   "suggested_fix": "Tie G5 at G0b to the C2 hypotheses (asymmetric-error sensitivity for H2.1, attenuated MDE for H2.2) and make L1/L2 optional."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "H4 (line 34), §2 G6, §4 item 4. Same statement in laporan-revisi-g0.md lines 85, 94, 214, 461-462; v2/README.md line 86; hasil-reproduksi.md line 48",
+   "problem": "Stale. These places say the MANIFEST has 33 entries and that power_sim.* is not listed; hasil-reproduksi gives the MANIFEST sha as d21fd43e…. The HEAD MANIFEST, regenerated in commit c9b9087 before e6a2666, has 35 entries including power_sim.json and power_sim.md, sha256 3ed79e49…, and `sha256sum -c` passes 35/35. d21fd43e… is the dbe8397 MANIFEST.",
+   "severity": "minor",
+   "suggested_fix": "Update these statements, and regenerate the MANIFEST again after power_sim.* is regenerated with the corrected type-I labels."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§9.1 (line 404) and §11 (line 503)",
+   "problem": "Both say the panel reports are not stored in the repository. panel_*.json were committed in e6a2666 and are listed in data/g0-agent-records/README.md.",
+   "severity": "minor",
+   "suggested_fix": "Correct both statements and cite the panel_*.json records."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§2 G2 row ('G1 kesepakatan'), §6 G0b ('G1 lulus atau sebagian ... setelah RV1' vs 'Lulus G0b hanya mengizinkan pilot G1'); REV §3.2 'Gerbang G1'",
+   "problem": "'G1' names both the originality criterion and the kappa pilot gate, so the exit criteria are ambiguous.",
+   "severity": "minor",
+   "suggested_fix": "Rename the pilot gate, e.g. 'gerbang κ-pilot'."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§3 Pivot B row ('P01 melaporkan efek nol pada spam SMS')",
+   "problem": "Incomplete. The P01 abstract (OpenAlex, fetched) adds 'Regularization sensitivity reveals positive clean advantages at stronger regularization, demonstrating that the estimated overlap effect depends on learner settings'.",
+   "severity": "minor",
+   "suggested_fix": "Add that the null result depends on learner settings."
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§2 G5 row; §6 RV3",
+   "problem": "Omits the validity panel's point (panel_validity-feasibility-statistics.json, C2 revised). H2.1's 'conservative under symmetric error' (REV §3.2) cannot be verified; asymmetric under-calling biases pi0 toward H2.1; and E = 0 conflates invisible fraud, label noise and anonymised spans.",
+   "severity": "minor",
+   "suggested_fix": "Add this to G5 and to the pilot protocol, for example a sensitivity analysis under asymmetric error, or a reference subset."
+  }
+ ],
+ "rationale": "My verdict is NO-GO for the direction as a whole. Read against the binding rules, the evidence shows that G1 fails in a way no bounded revision can fix, and G2 is at best weak.\n\n**G1.** After C1, C3, C4 and C5 fall (KEP §3), the only remaining core is C2. By KEP's own wording, C2 is an existing construct and protocol (P06, and P13, whose abstract I re-fetched) applied to EMSCAD. EMSCAD fraud is already human-typed (Naude) and LLM-flagged with a human validation (Sun package). Its expected message, that labels reflect provenance rather than text, is already stated by the dataset's creators (Vidros 2017) and by N29. Search coverage is rated weak (MPA). KEP concedes that revision cannot create originality. Its only counter is the P13 / Data in Brief analogy, which does not hold: P13 releases a new corpus, while C2 re-labels an old one.\n\n**G2.** The realistic C2 outcome is already signalled by reproduced regex probes (RP72, RP74, RP77, RP98) and by Sun's flag data. H2.2, the stated source of significance, is likely to come out inconclusive or 'absent', which would only confirm those proxies.\n\n**G3 and G4.** G3 is met only for C1. The C2 premise is untested, though not refuted. G4's main risk, annotator agreement, has no evidence-backed mitigation: the closest human-human prior is kappa 0.27 then 0.03, and P(pass) at true kappa 0.5 is only 0.41-0.42. This risk cannot be resolved without annotation, and KEP's G0b exempts it.\n\n**The REVISE.** It is formally well built, with named revisions, performers, exit criteria and a default NO-GO. But none of RV1-RV7 can change G1 or G2: RV1 can only reduce novelty, and RV7(a) hands the G1 judgment to the user. It therefore partly defers a NO-GO.\n\n**Honest counter-case.** A G1 pass is plausible only at a resource venue, and that is unverified. A cheap pilot with a locked stop rule is reasonable risk management. I therefore treat REVISE as defensible but weaker than NO-GO under the stated criteria.\n\n**Recommended pivots (not yet verified against G1-G6).**\n1. Keep the C1/R2 results and pivot D as non-novel thesis chapters. G1 fails by design; G3 and G6 pass.\n2. Assess pivot B, the cross-corpus heterogeneity of sensitivity to near-duplicate removal (large on EMSCAD, null in P01, P02, P15), as the only candidate new direction. G1 is unverified, G2 moderate, G3 is verified on the EMSCAD side only, G4 looks CPU-feasible but licences are unchecked, and G5 is unassessed.\n3. Re-propose C2 only if the user explicitly targets a data or resource venue, with its own gate.\n\n**How I checked.** I read the key files. I fetched the P01 and P13 abstracts from api.openalex.org. I recomputed the type-I rates from power_sim_old.json and ran a read-only `sha256sum -c` on the MANIFEST. Scratch files are in /tmp/claude-0/s/256286909263/scratchpad/verify/nogo-adversary/."
+}

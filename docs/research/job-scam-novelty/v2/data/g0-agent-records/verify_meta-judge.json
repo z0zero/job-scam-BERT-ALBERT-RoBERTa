@@ -1,0 +1,291 @@
+{
+ "decision_stands": true,
+ "final_verdict": "REVISE",
+ "criteria": [
+  {
+   "id": "G1",
+   "verdict": "PARTIAL. This is not a fail that no bounded revision can fix. The remaining gap is search coverage, not pre-emption.",
+   "basis": "C1 is pre-empted at the design level. I re-fetched the P01 abstract from api.openalex.org: matched training substitution, arms with equal sizes and class counts, a fixed test set of 2,064 messages, correction for 18 comparisons. The verifier read the N33 PDF, which contains the full design (fixed test set, purged training, size-matched random control). C1 is therefore NO-GO as a novelty claim. C3 is NO-GO.\n\nC2 survives only as a narrow resource or measurement contribution in the job-posting domain. The method (binary presence coding by several annotators) is published in P06 and P13. The constructs are analogous, not identical. Per the verifier's reading of the P06 PDF, implicit abuse can still be inferred from the text, whereas BTDM = 0 means there is no textual evidence for an externally assigned label. P13 codes persuasion principles, not fraud evidence.\n\nThe NO-GO adversary argued that the P13 venue analogy fails. P06 rebuts that argument directly. The ACL Anthology abstract, which I fetched, says it applies new guidelines 'to OLID/OffensEval' and that 'the outcome is a newly created resource, AbuseEval v1.0' (LREC 2020). That is a re-annotation layer on an existing benchmark, accepted at a realistic venue, which is the same form as C2.\n\nCoverage is weak: MPA §(d) priority texts 1-4 are unread. RV1 is a bounded reading revision that can close this either way.\n\nC4 has the same standing as C2 as a domain transfer. I verified the L094 RFC-Bench abstract via OpenAlex (ACL 2026, paired original-perturbed inputs). However, G2-G4 have not been assessed for C4.\n\nNamed gap: whether a reviewer would accept C2 cannot be judged before results exist."
+  },
+  {
+   "id": "G2",
+   "verdict": "PARTIAL",
+   "basis": "C1 only re-measures inflation that is already reported (L084, L209, L253), which G2 excludes. C3 adds nothing at the ceiling (exposed recall 0.991, PS §A3).\n\nC2: if confirmed with human labels backed by κ, it would change how EMSCAD scores and red-flag explanations are read, including src/models/heuristics.py. Its qualitative message, however, is already stated. Vidros et al. 2017, quoted verbatim in hunt_human-evidence.json finds[7], say labels came from 'client's suspicious activity on the system, false contact or company information, candidate complaints'. The grey card N29 says the label 'encodes provenance, not text'. Reproduced regex probes already indicate weak specificity: strict cues appear in 6.8% of fraud against 11.3% of legitimate postings (RP74, REPRODUCED).\n\nThe added value of C2 is therefore quantification with human-human agreement plus a specificity estimate (H2.2), and H2.2 is underpowered as specified (see G5). Significance is moderate, not absent. No revision can raise it, but RV3 can establish whether H2.2 can be powered. That becomes an exit criterion."
+  },
+  {
+   "id": "G3",
+   "verdict": "PASS, with a named qualification for C2",
+   "basis": "C1 premise: verified and reproduced.\n- R2 primary contrast +0.0757 AP, NB 95% [+0.0547, +0.0967]. The statistics auditor recomputed it exactly from controlled_experiment_long.csv.gz.\n- R4 clean-room re-run: 27 files byte-identical. Independent implementation: +0.0749.\n- The R4 corrections (generic +0.034; specific +0.041 with a combined CI that contains 0) are carried into REV §0 and §2.7 and into KEP.\n\nC3 interaction premise: refuted by the ceiling. C3 is NO-GO, so it is not part of Phase 1.\n\nC2 premise: not refuted, but supported only by reproduced proxies.\n- RP74: 59/866 fraud (6.8%) vs 1,921/17,014 legitimate (11.3%).\n- RP71: cue table.\n- RP72: 78.8% of the 713 unique fraud texts match none of the five regex families. RP77: 68.0% match no cue at all. Both REPRODUCED; the range across reviewer regex sets (RP98) is SENSITIVE.\n- Sun LLM package (residual_B.json items[1]): 469 postings fired 0 flags, 15 of them fraud, out of 556 fraud. That is about 2.7% of fraud and 5.5% of legitimate postings. These shares are my own computation, not source values.\n\nBoth proxies agree on weak specificity. They disagree on π0, so π0 depends on how wide the codebook is. Measuring this with human labels is what the pilot is for. G3 cannot require the Phase 1 measurement to be done in advance. KEP must state this qualification explicitly; at present it argues G3 only from C1."
+  },
+  {
+   "id": "G4",
+   "verdict": "PARTIAL. Not shown to be infeasible.",
+   "basis": "Data and compute are feasible on CPU. Licences are still open but not blocking for the C2 core: the Kaggle CC0 tag comes from the uploader, the Naude repository has no licence file, and Mafindo carries only an uploader tag.\n\nThe main risk is annotator agreement, and no expected-agreement evidence exists. The priors are Moyo κ 0.27 then 0.03; Sun (one human against GPT-4o, 0.31-0.92); and P06 0.61 with annotators who were also the authors.\n\nI verified the κ-gate operating characteristic in power_sim_old.json part D at n = 150. The probability that the lower 95% bound reaches 0.40 is:\n- 0.000 at κ 0.27;\n- 0.058-0.061 at κ 0.4;\n- 0.408-0.420 at κ 0.5;\n- 0.869-0.897 at κ 0.6.\n\nThe mitigation is a locked pilot stop rule. Its operating characteristic is quantified, so the possible loss is bounded, but agreement itself can only be learned by annotation, which needs user approval.\n\nG0b therefore cannot certify G4 as passed; it can at most authorise the pilot. A properly powered H2.2 may also need more annotated legitimate postings, which links G4 to G5."
+  },
+  {
+   "id": "G5",
+   "verdict": "FAIL as specified. Fixable by bounded CPU and paper work.",
+   "basis": "KEP's own G5 findings are confirmed: H1.1 is non-diagnostic, H1.3 power is [BELUM], and H3.1 MDE80 is 0.172-0.281 against a SESOI of 0.10.\n\nAdditional defects, which I verified:\n\n(a) **H2.2 is optimistic.** PS §C census at π0 0.5 gives halfwidth_truth_labels 0.054 (ρ 0.9) and 0.045 (ρ 0.5), so the effective fraud n is 329-474, not 519-713. With 300 legitimate postings:\n- MDE80 is 0.095-0.112 at α 0.05;\n- 0.104-0.123 at the Holm first step (α 0.025);\n- this is before attenuation by symmetric adjudicated error, factor 0.82-0.93 at κ 0.4-0.6.\n\nKEP's 'Yang sudah baik ... MDE80 H2.2 0,077-0,102' is therefore wrong. My script: /tmp/claude-0/s/256286909263/scratchpad/verify/meta-judge/scripts/h22_mde.py.\n\n(b) **Holm is not implemented.** Holm families are declared, but every decision rule uses 95% CIs and every MDE is computed at α 0.05.\n\n(c) **H1.1 power for the specified test is not reported.** Power at SESOI under the combined-SE test is Φ(0.03/0.0318 − 1.96) ≈ 0.155 for AP and ≈ 0.166 for recall (PS se_combined_assumed). REV reports only the NB-only 0.57; it does label it 'NB saja'.\n\n(d) **H1.3 is not blind for τ ≥ 0.6.** Those PURGED/CONTROL-R conditions already exist in R2 (REV §3.7).\n\n(e) **The H4.1 estimand does not test its claim.** flip(+) − flip(h) < 0.20 also 'supports' a detector that flips everything.\n\nThe type-I label error KEP flags is already closed in HEAD: commit c9b9087 includes the 40_power_sim.py fix, and PS §E line 322 now reports both the two-sided and the one-sided rates."
+  },
+  {
+   "id": "G6",
+   "verdict": "PASS. The open issues are minor documentation staleness.",
+   "basis": "Reproduction:\n- R1: 415 values, 404 exact, 11 within tolerance, 0 mismatch.\n- R3: 80/9/10 after R4.\n- R4: clean-room re-run identical.\n\nI ran `sha256sum -c` read-only on results/MANIFEST.sha256: 35/35 OK. The MANIFEST (sha 3ed79e49…) lists power_sim.json (4213ddfe…) and power_sim.md (21ba2f6e…), identical to HEAD.\n\nThe following are stale against HEAD:\n- KEP H4/G6/§4, laporan, README and hasil-reproduksi still say '33 entri' and 'power_sim.* tidak tercantum'.\n- hasil-reproduksi quotes the old hashes 62a869f9…/01fa23c5… and the old MANIFEST sha d21fd43e….\n- laporan §9.1/§11 wrongly say the panel reports are not stored; data/g0-agent-records/panel_*.json are committed in e6a2666.\n\nNo unreproduced number is used as decisive evidence. Numbers derived by the verifiers (for example the adversary's +0.058 macro-F1, or the 2.7%/5.5% Sun shares) must not be imported as evidence without a committed script."
+  },
+  {
+   "id": "REVISE-rule",
+   "verdict": "COMPLIANT in category, but the exit criteria needed tightening",
+   "basis": "No NO-GO trigger is met:\n- G1 and G2 are not unfixably failed (there is no pre-emption of C2, and P06 is a venue precedent);\n- G3 is not refuted;\n- G4 is not shown to be infeasible.\n\nG3 and G6 pass, G5 is fixable, and the G1 coverage gap can be closed. REVISE is therefore the correct category, not an avoided NO-GO.\n\nKEP's exit design nonetheless had loopholes that would let the REVISE drift:\n- the RV1 fallback could pass G0b with all four decisive texts unread;\n- G0b calls G4 'lulus' while exempting κ;\n- there is no H2.2 power exit criterion;\n- C4 is offered to the user (RV7b) with no exit path, while an RV1 pre-emption of C2 would kill C4 too;\n- there is no timebox.\n\nThe required changes close these."
+  }
+ ],
+ "required_changes": [
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "Line 3 (second sentence of the header paragraph)",
+   "change": "Replace 'Premis empirisnya terverifikasi dan tereproduksi, tetapi satu-satunya klaim inti yang mungkin lolos uji orisinalitas adalah C2 dalam bentuk sempit, yang masih bergantung pada empat teks belum terbaca dan pada kesepakatan anotator yang belum terbukti.' with: 'Premis empiris C1 terverifikasi dan tereproduksi. Premis C2 baru didukung proksi regex/LLM yang tereproduksi dan belum diuji dengan label manusia. Klaim inti yang mungkin lolos uji orisinalitas hanyalah kontribusi ranah lowongan yang sempit: C2 (pengukuran BTDM), atau C4 (set kontras) bila pengguna memilihnya di RV7(b). C2 masih bergantung pada empat teks yang belum terbaca, pada kesepakatan anotator yang belum terbukti, dan pada daya H2.2 yang belum memadai.'",
+   "reason": "The header generalises the C1 premise, which belongs to a component that is NO-GO as a contribution, to the whole direction. It also omits C4, which §3 rates equal to C2 in originality.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§2 table, G1 row (line 52): verdict cell and the C1 and C2 sentences in the evidence cell",
+   "change": "1. Verdict cell: replace with '**Sebagian.** Gagal untuk C1, C3 dan C5. C2 dan C4 tidak lolos sebagai kontribusi metode; keduanya hanya mungkin lolos sebagai kontribusi ranah lowongan (C2: pengukuran/sumber daya BTDM; C4: tolok ukur kontrafaktual, transfer domain). G2–G4 untuk C4 belum dinilai (RV8).'\n\n2. C1 evidence: replace 'Preseden grey: N33 dan N34.' with 'Preseden grey: N33 (desain lengkap: test tetap, *purged training*, kontrol acak seukuran pada data latih). N34 hanya test tetap + *purged training*; kontrol acak seukuran dan sekomposisi kelasnya (E10) diterapkan pada test set (`experiments/e9_controls.py`; verifikasi ulang 2026-12-18).'\n\n3. C2 evidence: replace the two sentences on P06 and P13 with 'Metode koding biner kehadiran isyarat oleh beberapa anotator sudah terbit: P06 (bahasa abusif) dan P13 (prinsip persuasi pada surel phishing dan surel sah). Konstruknya analog, bukan identik: abuse implisit di P06 masih dapat disimpulkan dari teks, sedangkan BTDM = 0 berarti teks tidak memuat bukti untuk label yang ditetapkan dari luar teks; P13 mengode prinsip persuasi, bukan bukti penipuan.'",
+   "reason": "Three defects:\n- The G1 standard is applied inconsistently between C2 and C4. §3 itself says C4's originality is 'setara dengan C2', and L094 RFC-Bench (ACL 2026, abstract verified via OpenAlex) is a peer-reviewed domain counterfactual benchmark.\n- N34's size-matched control is on the test side (verified in the verifier's local clone: e9_controls.py builds the random mask over y_test).\n- P06 and P13 publish the method, not the BTDM construct (verifier PDF/abstract reads).",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§3 C2 row reason cell (line 75) and §9 row 'Calon inti', judge column (line 191)",
+   "change": "Replace 'Hanya klaim ini yang tidak dinilai inkremental oleh panel mana pun.' (line 75) and 'Dipilih C2, karena hanya C2 yang tidak dinilai inkremental oleh panel mana pun.' (line 191) with: 'C2 dan C5 sama-sama tidak dinilai inkremental oleh panel mana pun. Panel *prior-art killer* dan *steelman* menilai keduanya *narrow-but-original*; untuk C2, *prior-art killer* menambahkan kualifikasi \"only as a job-posting/EMSCAD measurement resource; the annotation method is pre-empted\". C5 gugur karena alasan validitas (kerangka sampel dipilih menurut hasil) dan signifikansi rendah. C2 dipilih karena panel signifikansi menilainya klaim yang paling berpotensi signifikan.'\n\nIn line 75, also replace 'Konstruknya sudah terbit di domain lain (P06, P13)' with 'Metodenya sudah terbit di domain lain (P06, P13); konstruknya analog'.",
+   "reason": "The stated reason is factually false. I checked panels.json claim_verdicts: prior-art-killer gave C5 'narrow-but-original (low significance)', and steelman-pivots gave both C5 forms 'narrow-but-original'. No panel rated C5 incremental.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§9 row 'Putusan keseluruhan', judge column (line 190)",
+   "change": "Replace 'Kontribusi sumber daya domain dapat memenuhinya di venue yang realistis, sebagaimana P13 terbit di *Data in Brief* (ADD3 P13).' with: 'Kontribusi sumber daya ranah dapat memenuhinya di venue yang realistis. P06 (AbuseEval v1.0, LREC 2020) adalah lapisan anotasi baru atas *benchmark* yang sudah ada (OLID/OffensEval), yaitu bentuk yang sama dengan C2 (abstrak ACL Anthology, diverifikasi 2026-12-18). P13 (*Data in Brief*) hanya analogi lemah, karena makalah itu merilis korpus baru. Apakah *reviewer* menerima C2 tetap belum dapat dinilai sebelum ada hasil.'",
+   "reason": "The NO-GO adversary showed the P13 analogy is weak, since P13 is a data paper releasing a new corpus. P06 is the correct precedent. I verified it from the aclanthology.org/2020.lrec-1.760 abstract: 'apply them to OLID/OffensEval. The outcome is a newly created resource, AbuseEval v1.0'.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§2 table, G2 row (line 53): append to the C2 + H2.2 evidence and replace the gap cell",
+   "change": "Append after the `src/models/heuristics.py` sentence: 'Pesan kualitatifnya sudah dinyatakan: label EMSCAD ditetapkan dari \"client's suspicious activity on the system, false contact or company information, candidate complaints\" (Vidros dkk. 2017; `data/g0-agent-records/hunt_human-evidence.json` finds[7]), dan kartu model grey N29 menyebut label \"encodes provenance, not text\". Karena itu nilai tambah C2 terbatas pada kuantifikasi dengan kesepakatan manusia-manusia dan pada spesifisitas (H2.2). Kesimpulan untuk heuristik aplikasi sebagian sudah dapat ditarik dari hitungan regex (RP73, RP74). H2.2 dalam spesifikasi saat ini kurang daya (lihat G5).'\n\nReplace the gap cell with: 'Signifikansi C2 bergantung pada H2.2 yang berdaya cukup pada skala benar (RV3(e)) dan pada gerbang κ-pilot.'",
+   "reason": "The significance case overclaims. Vidros 2017 (quote verified in the hunt record) and N29 already state the message. Without a powered H2.2, the contribution reduces to a prevalence estimate.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§2 table, G3 row (line 54): verdict cell and evidence cell",
+   "change": "Verdict cell: replace with '**Lulus** untuk premis C1 yang direvisi. Untuk C2, hanya pada tingkat proksi (kualifikasi disebut). Premis v1 untuk interaksi C3 terbantah.'\n\nAppend to the evidence cell: '**C2 (inti yang diusulkan).** Premisnya tidak terbantah, tetapi hanya didukung proksi yang tereproduksi:\n- isyarat ketat (biaya, kontak di luar platform, ID/bank) 6,8% fraud lawan 11,3% sah (R3 RP74);\n- 78,8% dan 68,0% dari 713 teks fraud unik tidak cocok dengan keluarga regex (RP72, RP77); rentang antar-regex berstatus SENSITIVE (RP98);\n- proksi LLM paket Sun memberi arah spesifisitas yang sama, tetapi π0 jauh berbeda: 0 flag pada 15 dari 556 fraud (`residual_B.json` items[1]).\nKarena itu π0 bergantung pada lebar *codebook*. Label manusia belum ada; itulah yang diukur pilot.'",
+   "reason": "The NO-GO adversary correctly noted that KEP argues G3 only from C1, which is NO-GO as a contribution. The C2 premise is assessable from reproduced R3 probes (RP72/RP74/RP77 REPRODUCED, RP98 SENSITIVE; verified in reviewer_probes.md) and from residual_B (verified). It passes at proxy level only, and this must be stated.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV1 row, exit-criteria cell (line 140); §6 G0b first bullet (line 150)",
+   "change": "In RV1, replace 'Bila (a)–(d) tetap tak terjangkau, pengguna harus menerima risiko itu secara tertulis, dan putusan G1 di G0b tidak boleh lebih tinggi dari \"sebagian\".' with: '(a) dan (d) wajib terbaca pada tingkat teks penuh. Dari (b) dan (c), paling banyak satu boleh tetap tak terbaca, dan harus disebut sebagai celah. Bila syarat ini tidak terpenuhi, celah G1 tidak dianggap kecil dan G0b gagal untuk G1; penerimaan risiko tertulis oleh pengguna tidak menggantikan pembacaan. Putusan `preempts` untuk irisan EMSCAD C2 mengakhiri inti C2 (NO-GO untuk C2). Arah keseluruhan menjadi NO-GO, kecuali pengguna memilih C4 di RV7(b) dan RV8 terpenuhi.'\n\nIn the G0b G1 bullet, append: '(\"celah kecil\" sebagaimana dibatasi di RV1)'.",
+   "reason": "MPA §(d) ranks (a)-(d) as the decisive unread texts. (a) the Jobu journal body (FN-review coders and criteria) and (d) the Sun article (human check of LLM flags) bear directly on EMSCAD evidence coding. Under the current fallback, written user acceptance plus 'sebagian' could pass G0b with all four unread, which contradicts 'absence of evidence weighted by search coverage'.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 G0b third bullet (line 152); §2 'Penerapan aturan keputusan', G4 bullet (line 62)",
+   "change": "Replace 'G4 lulus setelah RV5, di luar κ nyata yang memang ditetapkan oleh pilot.' with: 'G4 tetap **sebagian** setelah RV5, dengan satu celah yang disebut: κ nyata. Celah ini hanya dapat ditutup oleh pilot dengan aturan NO-GO terkunci. Karena itu G0b tidak dapat menyatakan G4 lulus, dan lulus G0b hanya mengizinkan pilot itu. RV5 harus menyatakan himpunan tempat κ dihitung (150 teks fraud, sesuai karakteristik operasi PS §D) dan menambahkan prevalensi bukti 0,2 ke tabel karakteristik operasi.'",
+   "reason": "The binding G4 requires mitigations backed by evidence, and KEP §9 itself admits 'tidak ada prior yang dipakai sebagai bukti kelayakan'. Calling G4 'lulus' while exempting κ relaxes the criterion. Also, PS §D was computed at n = 150 fraud texts, while the pilot has 200 texts including 50 legitimate.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV3 row (line 142): revision cell, exit-criteria cell, and G0b second bullet (line 151)",
+   "change": "Add to the revision cell:\n- '(e) H2.2: hitung ulang daya dengan simulasi dalam kerangka PS §C: sensus berbobot teks dengan ρ_E (n fraud efektif ≈ 329–474 menurut PS §C `halfwidth_truth_labels` 0,054/0,045 pada π0 0,5), klaster pada lengan sah, α Holm 0,025, dan atenuasi galat label pada κ 0,4–0,6. Perkiraan awal meta-hakim dengan 300 teks sah: MDE80 0,104–0,123 sebelum atenuasi (faktor 0,82–0,93); angka ini harus dihitung ulang dengan skrip yang di-*commit*.'\n- '(f) Tetapkan untuk setiap keluarga Holm tingkat IK yang disesuaikan (mis. 97,5% untuk langkah pertama dari dua) atau aturan berbasis nilai p, lalu hitung MDE80 pada α itu.'\n- '(g) Laporkan daya H1.1 pada SESOI untuk uji sebagaimana dispesifikasikan (SE gabungan, IUT): ≈ 0,155 AP dan ≈ 0,166 recall (PS `se_combined_assumed`).'\n- '(h) Batasi H1.3 konfirmatori pada kondisi yang belum dijalankan (NEXT-NEAREST(τ) untuk semua τ; PURGED/CONTROL-R untuk τ ∈ {0,3; 0,4; 0,5}), dan hitung margin TOST yang dapat dicapai sebelum membekukan ±0,02.'\n\nReplace item (d) with: '(d) Braket proksi regex/LLM untuk π0 pada dua lebar *codebook*, dengan dan tanpa bukti-karena-ketiadaan. π0 manusia hanya dapat dihitung setelah anotasi.'\n\nAppend to the exit criteria: 'H2.2 punya MDE80 ≤ 0,10 pada skala benar (setelah atenuasi pada κ 0,4–0,6 dan α Holm) dengan n sah yang muat dalam anggaran yang dikonfirmasi di RV5. Bila tidak, H2.2 diberi label deskriptif dan G2 untuk C2 dinilai ulang di G0b.'\n\nIn G0b, replace 'G5 lulus setelah RV3;' with 'G5 lulus setelah RV3 untuk hipotesis inti yang dipilih (C2: H2.1 dengan analisis sensitivitas galat asimetris, H2.2 menurut RV3(e); C4: menurut RV8). L1/L2 (RV3(b)) wajib untuk bab replikasi C1, tetapi bukan syarat G0b untuk inti C2.'",
+   "reason": "Verified statistical defects. PS §C implies an effective fraud n of 329-474 (my recomputation: /tmp/claude-0/s/256286909263/scratchpad/verify/meta-judge/scripts/h22_mde.py). Holm families are declared, but no Holm level is applied. H1.1 power is reported only for the NB-only test. τ ≥ 0.6 conditions already exist in R2 (REV §3.7). π0 is defined from human labels, so the current RV3(d) cannot be executed without annotation.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§2 table, G5 row (line 56)",
+   "change": "1. Replace 'baris NEXT-NEAREST turun sampai kosinus 0,50 (sah) dan 0,24 (fraud)' with 'baris NEXT-NEAREST turun rata-rata sampai kosinus 0,50 (sah) dan 0,24 (fraud)'.\n\n2. Replace the sentence group beginning '**Label galat tipe I keliru.**' with: '**Label galat tipe I** (sudah diperbaiki di commit c9b9087): PS §E kini melaporkan laju dua sisi H3.1 0,032–0,078 (rata-rata 0,054), H3.P 0,078 / 0,108, H3.2 0,092 / 0,148 dan interaksi 0,054 / 0,076. Laju satu sisi ada di kunci `E.upper_tail_rate_alpha05_main_grid`.'\n\n3. In 'Yang sudah baik', delete 'MDE80 H2.2 0,077–0,102 (PS §F), mendekati SESOI 0,10' and add before it: '**H2.2.** MDE80 di PS §F memakai n fraud efektif 519–713, padahal PS §C menyiratkan 329–474. Ditambah Holm (α 0,025) dan atenuasi galat label, MDE80 realistis sekitar 0,10–0,15, lawan SESOI 0,10 (RV3(e)). **H4.1.** Estimand flip(+) − flip(h) < 0,20 juga \"mendukung\" detektor yang berubah keputusan pada semua varian, sehingga tidak menguji klaim \"jarang berubah keputusan\" (RV8). **Multiplisitas.** Keluarga Holm dinyatakan, tetapi aturan keputusan memakai IK 95% (RV3(f)).'",
+   "reason": "Verified points:\n- R4 line 127 says 'on average'.\n- HEAD power_sim.md line 322 and 40_power_sim.py lines 1036-1053 already contain the corrected labels.\n- The H2.2 recomputation is verified (see criteria G5).\n- The REV §3.4 H4.1 decision rule is as quoted.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§3 C4 row (line 78); §6 table (new row RV8 after RV7); §8 bullet 'Memilih C4 ...' (line 181)",
+   "change": "1. Replace the C4 reason cell with: 'Orisinalitasnya transfer domain, setara dengan C2 sebagai kontribusi ranah (MPA §(c) C4). Preseden desain terdekat dengan telaah sejawat: RFC-Bench (L094, ACL 2026, pasangan masukan asli–terperturbasi). Desain kausalnya paling bersih. Hasil TF-IDF untuk 4 kalimat *payload* adalah prior kuat, bukan kepastian (0–1 *flip* dari 200; PM `payload`; satu model, satu *seed*), dan lengan linear tetap baseline wajib. Biaya penulisan 100–150 jam baru berupa asumsi (REV §5). G2–G4 untuk C4 belum dinilai; bila pengguna memilih C4 di RV7(b), berlaku RV8.'\n\n2. Add the row:\n'| **RV8** (hanya bila RV7(b) = C4) | Penilaian G1–G5 untuk C4 tanpa penulisan item. (a) Baca PDF Bharat-Scam-X (L085), teks penuh Gupta (N06) dan RFC-Bench (L094); masukkan L065, L205 dan L094 ke matriks. (b) Perbaiki H4.1: flip(+) dan false-flip(h) menjadi ko-primer per detektor dengan aturan keputusan gabungan, ditambah kontras berpasangan encoder − linear; simulasikan daya untuk ICC 0,1–0,5. (c) Tulis protokol penulisan dan telaah kewajaran di atas kertas, lalu hash. (d) Cek CPU model linear atas false-flip pada materi benign alami (RP21, RP71), dipisah menurut paparan. | Agen (CPU, baca); pengguna untuk teks berbayar | Tabel G1–G6 C4 dengan label verifikasi per sel. Setiap hipotesis konfirmatori H4.x punya MDE80 ≤ SESOI atau diberi label deskriptif. Protokol ber-hash di-*commit*. Bila tidak terpenuhi: NO-GO untuk C4. Lulus hanya mengizinkan pilot penulisan kecil, dengan persetujuan pengguna. |'\n\n3. In §8, replace 'menggantikan C2' with 'sebagai inti alternatif C2 (jalur RV8)'.",
+   "reason": "KEP offers C4 to the user (RV7b, §8) but gives it no G2-G4 assessment and no exit path. An RV1 pre-emption of C2 would currently end the whole direction, including C4, although C4's novelty is independent of C2.\n\nVerified: PM payload shows 0/0/0/1/1 flips of 200, with base median margin −1.04 and easy-money payload alone +0.29. The L094 abstract was verified via OpenAlex.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "Line 34 (H4); §2 G6 row 'Catatan terbuka' (line 57); §4 items 3 and 4 (lines 94-95)",
+   "change": "1. H4: replace with '**(H4) MANIFEST.** Pada HEAD (setelah commit c9b9087), `sha256sum -c results/MANIFEST.sha256` memberi 35 entri, semuanya OK, termasuk `power_sim.json` (4213ddfe…) dan `power_sim.md` (21ba2f6e…); sha256 MANIFEST 3ed79e49…. Pernyataan \"33 entri, `power_sim.*` tidak tercantum\" hanya berlaku sebelum commit itu.'\n\n2. G6: delete 'MANIFEST belum mencakup `power_sim.*` (H4); label galat tipe I (H3);' and add 'MANIFEST dan label tipe I sudah ditutup (c9b9087);'.\n\n3. §4 item 4: rewrite to the same effect.\n\n4. §4 item 3: add that the regenerated PS gives an H3.2 two-sided mean of 0,092.",
+   "reason": "Verified: the HEAD MANIFEST has 35 lines, sha256sum -c gives 35 OK, and the power_sim hashes in HEAD equal the hashes listed in the MANIFEST.",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§3 C1 'sebagai klaim kebaruan' row reason cell (line 73)",
+   "change": "Replace 'Preseden grey: N33 dan N34.' with 'Preseden grey: N33 (desain lengkap); N34 sebagian (test tetap + *purged training*; kontrol seukurannya pada test set).'",
+   "reason": "N34's E10 control is test-side (e9_controls.py lines 7-9 and 39-55; FINDINGS.md §26, read from the verifier's local clone). The C1 NO-GO still stands on P01 and N33.",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§3 Pivot B row reason cell (line 81)",
+   "change": "After '... tanpa efek primer setelah koreksi (H1)' insert: '; nol itu berlaku \"with selected regularization\". P01 sendiri melaporkan keunggulan positif pada regularisasi lebih kuat, sehingga efeknya \"depends on learner settings\" (abstrak OpenAlex). Perbandingan dengan EMSCAD juga beda metrik (macro-F1 lawan AP).' In RV6, allow a macro-F1 recomputation from existing R2 outputs with a committed script (no training).",
+   "reason": "Verified in the P01 abstract re-fetched from api.openalex.org: 'Regularization sensitivity reveals positive clean advantages at stronger regularization, demonstrating that the estimated overlap effect depends on learner settings'.",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§3 C3 row (line 76)",
+   "change": "Replace 'Interaksinya tidak teridentifikasi di plafon 0,991 (PS §A3).' with 'Interaksinya degeneratif di plafon 0,991 (PS §A3): praktis sama dengan H3.1.'",
+   "reason": "The interaction is identified but bounded near H3.1 because the exposed-stratum gap is near zero. REV §1.3(1) already words it correctly. The verdict does not change.",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV7 row (line 146)",
+   "change": "Add '(d) tanggal batas G0b. Bila G0b belum diadakan pada tanggal itu, putusan default NO-GO berlaku.' to the revision cell, and 'tanggal batas tertulis' to the exit criteria.",
+   "reason": "A REVISE without a timebox can drift into an indefinite deferral (NO-GO adversary).",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md and docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "KEP §2 G2/G4 rows, §6 G0b, §7 step 9; REV §3.2 'Gerbang G1' (line 417), §4 row 'G1 (gerbang)', §5 'Pilot G1' (line 717)",
+   "change": "Rename the κ pilot gate from 'G1' to 'gerbang κ-pilot' throughout, so that 'G1' refers only to the originality criterion.",
+   "reason": "'G1' currently names both the originality criterion and the κ gate, which makes the G0b exit criteria ambiguous.",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§3.2 'Daya H2.2' paragraph (line 489) and §4 H2.2 row, MDE column",
+   "change": "Replace the paragraph with: 'Daya H2.2 (pendekatan normal; harus diganti simulasi RV3(e)). n fraud efektif untuk estimand berbobot teks adalah ≈ 329–474 (PS §C, sensus, π0 0,5, `halfwidth_truth_labels` 0,054 pada ρ 0,9 dan 0,045 pada ρ 0,5), bukan 519–713. Dengan 300 teks sah, MDE80 0,095–0,112 pada α 0,05 dan 0,104–0,123 pada α Holm 0,025, sebelum atenuasi galat label (faktor 0,82–0,93 pada κ 0,4–0,6). Margin \"tidak ada\" yang dapat dicapai (TOST 80%) sekitar 0,12, lebih besar dari SESOI 0,10.'\n\nIn the §4 row, replace 'MDE80 ≈ 0,09–0,10 (519–713 fraud, 300 sah)' with 'MDE80 ≈ 0,10–0,12 sebelum atenuasi (n fraud efektif 329–474, 300 sah, α 0,05–0,025); skala benar **[BELUM]** (RV3(e))'.",
+   "reason": "Verified against power_sim_old.json C.table and F.two_proportion_mde80; my arithmetic is in /tmp/claude-0/s/256286909263/scratchpad/verify/meta-judge/scripts/h22_mde.py. The TOST margin is 2.926 × sqrt(0.25 × (1/329 + 1/300)) ≈ 0.117.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§3.3 line 523 ('PS `E.mde`, `E.type1_error_alpha05_main_grid`') and line 534",
+   "change": "Replace line 534 with: '- Galat tipe I dua sisi (nominal 0,05): 0,032–0,078, rata-rata 0,054 (`E.type1_error_alpha05_main_grid`). Laju satu sisi, hanya batas bawah > 0 (nominal 0,025): 0,014–0,046 (`E.upper_tail_rate_alpha05_main_grid`). Uji pendekatan normal sedikit liberal ketika bukti jarang (π1 = 0,2).' Delete 'Label di PS §E belum diperbaiki (RV3(a)).'",
+   "reason": "After the fix in HEAD, the cited key holds the two-sided rates (HEAD 40_power_sim.py lines 1039-1053; power_sim.md line 322). The note saying the label is unfixed is stale.",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§3.1 H1.1 header (line 354), §3.3 H3.1 header, §3.5 H5.1 header, §3.6 family table (lines 648-654), §4 rows H1.1, H3.1, H5.1",
+   "change": "Add the label '[deskriptif menurut KEP §3/RV3 kecuali RV3 menunjukkan MDE80 ≤ SESOI]' to H1.1 (for EMSCAD-linear and for encoders until the cluster component is calibrated), H3.1 and H5.1.\n\nIn §3.1 'Daya H1.1', add: 'Daya pada SESOI untuk uji sebagaimana dispesifikasikan (SE gabungan, IUT dua metrik): ≈ 0,155 AP dan ≈ 0,166 recall; daya gabungan ≤ 0,155.'\n\nIn §3.7 L1, add: 'H1.3 konfirmatori hanya untuk kondisi yang belum ada di R2; kondisi τ ≥ 0,6 untuk PURGED/CONTROL-R bersifat eksploratif.'",
+   "reason": "Verified:\n- H1.1 MDE80: 0.039 (NB) and 0.089 (combined) vs SESOI 0.03; recall 0.062 and 0.142 vs 0.05.\n- H3.1 MDE80 0.172-0.281 vs 0.10.\n- H5.1 one-sample MDE80 2.8016 × 0.5/√n: 0.118 at n = 142 and 0.136 at n = 106, vs 0.10.\nREV still labels all three confirmatory, contrary to the RV3 rule.",
+   "severity": "major"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§3.4 H4.1 table (lines 578-588) and §4 RQ4 row",
+   "change": "Mark the section 'berlaku hanya bila RV7(b) = C4; diperbaiki di RV8'.\n\nReplace the estimand with 'flip(+) dan false-flip(h) per detektor, ko-primer, dengan aturan gabungan: didukung bila batas atas flip(+) < 0,20 **dan** batas atas false-flip(h) < 0,20'.\n\nAdd 'H4.3: kontras berpasangan encoder − linear dalam flip(+) pada false-flip yang dikendalikan, bootstrap klaster benih; daya **[BELUM]**'.",
+   "reason": "The net-flip rule 'didukung bila batas atas < 0,20' cannot distinguish a blind detector from one that flips everything (REV lines 578-588, read).",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§0 butir 1 (line 38, '0,068'); §3.1 TOST table (line 381, '0,071'); §3.1 H1.2 table (line 390, recall 'Ukuran 0,020')",
+   "change": "Cite the 4-decimal PS values to avoid double rounding: 0,0675 (MDE80 gabungan bersih-dari-acak), 0,0705 (margin TOST gabungan bersih-dari-acak) and 0,0195 (recall komponen ukuran).",
+   "reason": "PS B.decomposition_next_nearest stores 0.0675, 0.0705 and 0.0195 (verified). REV rounds these a second time; the auditor's full-precision values are 0.0675 → 0.067, 0.0705 → 0.070 and 0.0195 → 0.019.",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§9.1 first paragraph (line 404) and §11 'Hakim tunggal' bullet (line 503)",
+   "change": "Replace 'laporan itu tidak tersimpan sebagai berkas di repositori' with 'laporan itu tersimpan apa adanya di `data/g0-agent-records/panel_*.json`'. In §11, delete 'Laporan lensa panel tidak tersimpan sebagai berkas repositori (§9.1).'",
+   "reason": "panel_prior-art-killer.json, panel_significance.json, panel_validity-feasibility-statistics.json and panel_steelman-pivots.json are committed in e6a2666 and listed in data/g0-agent-records/README.md (verified).",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§3 table row 'P04 ...; P16 Opitz 2023' (line 133); §9.1 bullet 'Temuan 1-NN sudah terbit sebagai fenomena (P04, P16)' (line 410)",
+   "change": "Remove P16 as support for the 1-NN claim: '(ADD3 P04). P16 tidak mendukung: kutipan \"competitive with BERT\" merujuk ke BowTrain, dan 1-NN (BowDist-1) rata-rata 0,765 lawan BERT 0,881 (Tabel 1).'",
+   "reason": "Verified in P16's extracted text (verifier download): Table 1 gives BowDist-1 mean 0.765, BowTrain 0.878 and train BERT 0.881.",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md; docs/research/job-scam-novelty/v2/README.md; docs/research/job-scam-novelty/v2/hasil-reproduksi.md",
+   "location": "laporan lines 85, 94, 214, 461-462 and 512; README line 86; hasil-reproduksi line 48 and table lines 62-63",
+   "change": "Replace '33 entri' and 'power_sim.* belum/tidak tercantum' with '35 entri, semuanya OK (2026-12-18, HEAD), termasuk power_sim.*'.\n\nIn hasil-reproduksi:\n- MANIFEST sha → `3ed79e498d28eea652fed4e04e2e23e4180f408ac14438fa54323253c2426b84`;\n- power_sim.json → `4213ddfe2ac1f423d8256420bb053a7da17f4b82425cad09602afaa8059dcd8b`;\n- power_sim.md → `21ba2f6e849cc4585f18da3aa4d352e01c7f9dd2e79104b093ce05ff306b3432`;\n- remove '(belum di MANIFEST)'.\n\nIf power_sim.* is regenerated again, quote the hashes from the then-current MANIFEST.",
+   "reason": "G6 integrity. hasil-reproduksi quotes the pre-fix hashes 62a869f9…/01fa23c5… and the old MANIFEST d21fd43e…, which do not match HEAD (verified with sha256sum and git show).",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md; docs/research/job-scam-novelty/v2/daftar-perubahan.md; docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "laporan line 47; daftar-perubahan line 84; KEP §5.1 F3 row (line 114) 'Konstruk \"bukti permukaan\" sudah ada sejak P06'",
+   "change": "Replace 'Konstruknya sudah terbit' / 'Konstruk ... sudah ada sejak P06' with 'Metode koding kehadiran bukti/isyarat sudah terbit (P06, P13). Konstruknya analog: abuse implisit di P06 masih dapat disimpulkan dari teks, dan P13 mengode prinsip persuasi.' In KEP F3, keep the verdict 'Terbantah' for v1 'text-decidability' as a novel construct.",
+   "reason": "Consistent with the verifier's PDF and abstract reads of P06 and P13. This does not change any verdict.",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/matriks-prior-art.md/.csv; inventaris-literatur-v2*.csv/.md; data/inventory-addendum-g0-part1..3.json; revisi-konstruk-dan-statistik.md",
+   "location": "Pending working-tree edits (uncommitted), the N28 group row, and a new 'Rujukan metode' subsection in REV",
+   "change": "1. Commit, after regenerating with tools/build_inventory.py and tools/build_addendum.py --strict, the verifier corrections already present uncommitted in the working tree:\n- N34 and N10 wording, and the L094 entry in MPA;\n- L029 with 36(1), 143-163;\n- N53 with 14(11), and the corrected note that 'JobShield AI' does appear in the metadata;\n- N64 without '[synthetic]';\n- P06 note (0,86 = second round after discussion);\n- P09 'Pérez, J.'; P12 pp. 3660-3667; P13 author forms; P16 note; P20 note P22→P21; P22 author 'Kamal, F.'; P24 working URL.\n\n2. Change N28 from '9 repo' to '8 proyek' and record that 1Mood/jobguard-models derives from BerkeArdaTurk21/jobguard. Mark N28h and N39 'tidak diverifikasi ulang (GitHub tak terjangkau dari sesi verifikasi)'.\n\n3. Add to REV a 'Rujukan metode' list: Nadeau & Bengio 2003 (doi:10.1023/A:1024068626366); Bouckaert & Frank 2004 (doi:10.1007/978-3-540-24775-3_3); Fleiss, Cohen & Everitt 1969 (doi:10.1037/h0028106); Clopper & Pearson 1934 (doi:10.1093/biomet/26.4.404); Wilson 1927 (doi:10.1080/01621459.1927.10502953); Holm 1979 (Scand. J. Stat. 6, 65–70); Gwet 2008 (doi:10.1348/000711006X126600); Byrt, Bishop & Carlin 1993 (doi:10.1016/0895-4356(93)90018-V); Schuirmann 1987 (doi:10.1007/BF01068419); Berger 1982 (doi:10.1080/00401706.1982.10487790).",
+   "reason": "These are verifier findings. I spot-checked Nadeau & Bengio, Gwet and Fleiss-Cohen-Everitt via Crossref, the N34 code, and the P16 table. The working-tree diffs show the corrections already drafted but not committed.",
+   "severity": "minor"
+  },
+  {
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§10 'Cakupan pencarian', third sub-bullet (line 205)",
+   "change": "Append: 'Verifikasi ulang independen 2026-12-18 memeriksa P01–P24, N33, N34 dan sampel 15 karya addendum terhadap Crossref, OpenAlex, arXiv, DataCite dan ACL Anthology. Hasilnya: 0 galat bibliografis berat pada 13 karya non-GitHub yang dapat diperiksa; koreksi isi untuk N34, N10, P06, P13 dan P16 tercantum di §2–§3 dan di matriks. Repositori GitHub tidak dapat diverifikasi ulang dari sesi itu.'",
+   "reason": "The documents should record what the independent verification established and what it could not reach.",
+   "severity": "minor"
+  }
+ ],
+ "rejected_findings": [
+  {
+   "source": "adversary:steelman-NO-GO",
+   "finding": "G1 fails in a way no bounded revision can fix: C2 is an existing protocol applied to an already annotated benchmark, and the P13 / Data in Brief analogy fails, so a typical reviewer would dismiss it as incremental. Overall verdict NO-GO.",
+   "why_rejected": "The P13 critique is correct, and I accept it as a required change. The conclusion does not follow.\n\nP06 itself, AbuseEval v1.0 at LREC 2020, is a new annotation layer applied 'to OLID/OffensEval', an existing benchmark. I verified this in the ACL Anthology abstract. It is the venue precedent the adversary asked for.\n\nThe 'already annotated' objection does not hold either. Naude types are scheme labels and explicitly 'NOT a label of whether a posting contains human-observable textual evidence' (R5 §7, read). Sun's coding is by an LLM with one human rater and no human-human agreement (residual_B, read).\n\nThe prior-art verifier also found that the P06 and P13 constructs are further from BTDM than KEP states.\n\nThe remaining G1 gap is search coverage, which RV1 can close. No pre-emption has been shown. No NO-GO trigger is met."
+  },
+  {
+   "source": "adversary:steelman-NO-GO",
+   "finding": "G3 is only partial (verified for C1, untested for C2), so REVISE is formally unavailable.",
+   "why_rejected": "G3 asks whether Phase 0 supports the premise the Phase 1 study builds on. It cannot require the Phase 1 measurement in advance.\n\nThe C2 premise is weak cue specificity together with an uncertain π0 that depends on the codebook. Reproduced proxies support it, and it is not refuted:\n- RP74 and RP72/RP77 are REPRODUCED;\n- the Sun package flags 97.3% of fraud and 94.5% of legitimate postings (my computation from residual_B).\n\nI accept the documentation gap (required change to the G3 row) but not the verdict change."
+  },
+  {
+   "source": "adversary:steelman-NO-GO",
+   "finding": "RV3(b) L1/L2 work for C1 should not be spent, since C1 is NO-GO.",
+   "why_rejected": "Rejected only in part. L1/L2 are cheap CPU work and support the permitted non-novel C1 replication chapter and pivot D. I accept only that they should not be a G0b blocker for the C2 core (required change to the G0b G5 bullet)."
+  },
+  {
+   "source": "adversary:steelman-against-harshness",
+   "finding": "C4 should be the core (with C1/pivot D as a non-novel chapter and C2 as the alternative), because the thesis centres on BERT/ALBERT/RoBERTa.",
+   "why_rejected": "Choosing the core changes how Phase 1 effort is allocated, and that is the user's decision (RV7(b), §8). C4 also cannot run without human authoring and Transformer or LLM arms, all of which need approval, and its G2-G4 are unassessed.\n\nI accept the structural defect: C4 has no exit path, and RV1 would end it on a C2 pre-emption. I fix it with RV8, but I do not make C4 the judge's recommendation."
+  },
+  {
+   "source": "adversary:steelman-against-harshness",
+   "finding": "Add the derived macro-F1 contrast (≈ +0.058, 0.033-0.092 over 30 partitions) to KEP Pivot B as evidence, and allow a CPU replication on another corpus in RV6.",
+   "why_rejected": "The number comes from a verifier's scratch script and is not in research/phase0/results. Importing it would breach G6 (no unreproduced number as evidence). I allow instead a macro-F1 recomputation in RV6 from existing R2 outputs, with a committed script.\n\nA replication on another corpus is rejected for this gate. Pivot B is a backup, the comparison corpora's licences are unchecked, and RV6 is deliberately a desk assessment."
+  },
+  {
+   "source": "audit:statistics-code",
+   "finding": "H1.1's power at SESOI (0.57) is misreported.",
+   "why_rejected": "Only partly correct. REV line 371 explicitly labels 0.57 as 'NB saja' and states that SESOI-sized effects cannot be detected with 80% power under any affordable design. The fault is an omission, not a misreport. I require the combined-SE IUT power (≈ 0.155/0.166) to be added."
+  },
+  {
+   "source": "audit:statistics-code",
+   "finding": "MDE80 linear interpolation biases upward by up to 0.016; RNG/SeedSequence, thread pinning and SciPy QMC nits; the conditions share only the text latent; the legit arm is resampled by text.",
+   "why_rejected": "No document change is required for this gate. The auditor shows these do not change any conclusion (MDE80 remains far above the SESOI), and two runs gave identical sha256. Accepted as non-blocking code-hygiene items for a later RV3 pass. The legit-arm clustering point is folded into the H2.2 re-simulation required in RV3(e)."
+  },
+  {
+   "source": "verify:eponyms+sample",
+   "finding": "N39 and N28h (GitHub-only items) are unverifiable, which weakens the C1 grey evidence.",
+   "why_rejected": "This is accepted as a labelling issue (they are marked as not re-verified), but it does not affect the decision. The C1 NO-GO rests on P01 (peer-reviewed, abstract re-fetched), N33 (PDF verified) and L084 (peer-reviewed), not on N39 or N28h."
+  }
+ ],
+ "residual_disagreements": [
+  "Whether a typical reviewer at a resource venue would accept C2 as more than 'AbuseEval for EMSCAD'. P06 shows the form is publishable, but acceptance of this instance cannot be judged before results exist. The NO-GO adversary weighs this as a G1 fail; I weigh it as a named G1 gap.",
+  "Whether H2.2 can be powered at a feasible annotation cost. A rough normal-approximation estimate (mine, not in results/) suggests a confirmatory H2.2 at SESOI 0.10 on the true scale may need several hundred to over a thousand annotated legitimate postings. If RV3(e) confirms this and the budget at RV5 cannot cover it, C2's significance case shrinks to a prevalence estimate, and G2 may then fail at G0b.",
+  "Whether G3 for C2 should count as 'pass with qualification' (my view) or 'partial' (NO-GO adversary). The difference matters only for the formal REVISE label, not for what has to be done.",
+  "Whether C4 or C2 should be the Phase 1 core. The steelman adversary argues that thesis fit favours C4; KEP and I leave it to the user under RV7(b), now with a defined RV8 path.",
+  "The NO-GO adversary maintains that this REVISE partly defers a NO-GO. Tightening the exit criteria (RV1 full-text rule, G4 not certifiable, H2.2 power exit, timebox) reduces that risk but does not remove it.",
+  "The κ gate passes with probability only 0.41-0.42 if the true κ is 0.5 (PS §D), and the closest human-human prior on job ads is 0.27 then 0.03. On current evidence the pilot may well end the BTDM line. This is an accepted risk, bounded by the locked stop rule, not a resolved one."
+ ],
+ "summary_id": "Putusan G0 tetap REVISE, dengan koreksi. Arah ini belum boleh masuk Fase 1.\n\nSaya memeriksa sendiri setiap temuan yang dapat mengubah keputusan. Abstrak P01, P06 dan L094 saya unduh ulang. Saya juga membaca rekaman panel, hasil simulasi daya, hasil probe R3, dan MANIFEST.\n\nTidak ada pemicu NO-GO yang terpenuhi:\n- C1 memang sudah didahului (P01, N33), jadi tetap NO-GO sebagai kebaruan.\n- C2 belum terbukti didahului. Celahnya ada pada cakupan bacaan. P06 (AbuseEval, LREC 2020) menunjukkan bahwa lapisan anotasi baru di atas benchmark lama dapat terbit di venue yang realistis.\n- Premis C1 terverifikasi. Premis C2 baru didukung proksi regex/LLM yang tereproduksi.\n- Kesepakatan anotator belum diketahui, tetapi juga tidak terbukti mustahil.\n\nDokumen keputusan tetap perlu diperbaiki:\n- Alasan memilih C2 keliru: C5 juga tidak dinilai inkremental oleh panel mana pun.\n- G0b tidak boleh lulus bila teks penentu (badan jurnal Jobu dan artikel Sun) tetap tak terbaca.\n- G4 tidak boleh disebut \"lulus\" sebelum pilot κ.\n- Daya H2.2 terlalu optimistis. MDE80 yang realistis sekitar 0,10–0,15, sedangkan SESOI 0,10.\n- C4 ditawarkan kepada Anda tanpa jalur keluar. Perlu ditambahkan RV8.\n- Beberapa catatan integritas sudah usang: MANIFEST kini 35/35 OK, dan label galat tipe I sudah diperbaiki.\n- Ada sejumlah koreksi kecil pada prior art: N34, P01, P16.\n\nSemua perbaikan ini dapat dilakukan tanpa anotasi, tanpa pelatihan Transformer, dan tanpa biaya. Anotasi, pelatihan model dan pengeluaran tetap memerlukan persetujuan Anda.",
+ "summary": "The G0 decision stands: REVISE overall. The component calls also stand: C1 NO-GO as a novelty claim, C2 REVISE as the conditional core, C3 NO-GO, C4 deferred, C5 NO-GO as a confirmatory test. Several corrections and tighter exit criteria are required.\n\n**What I checked myself.** Read-only throughout.\n- P01 and L094 abstracts, re-fetched from OpenAlex.\n- P06 abstract on the ACL Anthology.\n- panels.json.\n- power_sim_old.json parts B, C, D and F.\n- The HEAD power_sim script and report.\n- MANIFEST: `sha256sum -c` gives 35/35 OK.\n- R3 probes RP71/72/74/77/98, R4 §3, R5 §7, residual_B, the hunt records, pilot_models payload.\n- The verifier's local N34 clone and P16 text.\n\n**Why it is still REVISE, not NO-GO.** No NO-GO trigger is met.\n- C2's G1 gap is search coverage, not pre-emption. P06 (AbuseEval, a re-annotation of OLID/OffensEval at LREC 2020) answers the NO-GO adversary: re-annotation layers on existing benchmarks do get published at realistic venues.\n- The C1 premise is verified, with the R4 corrections incorporated.\n- The C2 premise is supported only by reproduced proxies (RP72/74/77 and the Sun package). It is not refuted, and it must be stated as a qualification.\n- G4 is uncertain but not shown to be infeasible.\n- G5 is fixable on CPU.\n\n**What must change.** Verified defects:\n1. KEP's reason for choosing C2 is false. Both C2 and C5 escaped an 'incremental' rating from every panel.\n2. The RV1 fallback could pass G0b with all four decisive texts unread.\n3. G0b calls G4 'lulus' while exempting κ.\n4. KEP lists H2.2 power as 'good'. PS §C implies an effective fraud n of 329-474, not 519-713. With Holm and attenuation, the realistic MDE80 is about 0.10-0.15 against a SESOI of 0.10.\n5. C4 is offered to the user with no exit path, and a C2 pre-emption would currently also end C4. A new RV8 is needed.\n6. Holm is not carried into CI levels. H1.3 is not blind for τ ≥ 0.6. The H4.1 estimand cannot detect a detector that flips everything. REV still labels H1.1, H3.1 and H5.1 confirmatory.\n7. Integrity notes are stale against HEAD. HEAD already has the corrected type-I labels and a 35-entry MANIFEST; hasil-reproduksi quotes old hashes; laporan wrongly says the panel reports are not stored.\n8. Prior-art wording:\n   - N34's size control is on the test side.\n   - P01's null result depends on regularisation.\n   - P06/P13 publish the method, not the construct.\n   - P16 does not support the 1-NN claim.\n   - Vidros 2017 and N29 already anticipate C2's qualitative message, which narrows C2's significance to quantification and specificity.\n\nAll fixes are bounded: no annotation, no Transformer training, no spending. Rejected: the adversaries' overall NO-GO and C4-as-core recommendations, and importing verifier-derived numbers as evidence."
+}

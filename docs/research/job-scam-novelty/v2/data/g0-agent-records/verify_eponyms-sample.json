@@ -1,0 +1,404 @@
+{
+ "eponyms": [
+  {
+   "key": "Nadeau & Bengio 2003 (corrected resampled t / NB interval)",
+   "citation": "Nadeau, C., & Bengio, Y. (2003). Inference for the generalization error. Machine Learning, 52(3), 239–281. https://doi.org/10.1023/A:1024068626366",
+   "doi_url": "https://doi.org/10.1023/A:1024068626366",
+   "year": "2003",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1023/A:1024068626366"
+   ],
+   "note": "Crossref: journal-article, Springer, Machine Learning 52(3):239-281, issued 2003-09. Used in REV lines 35-36, 362, 687; laporan-revisi-g0.md line 269; controlled_experiment.md lines 20 and 394; power_sim_old.md line 83. No inventory entry. Usage is consistent with the method: factor 1/30 + 2,682/9,450.4 recomputes to 0.3171, matching the 0.317 in laporan line 269."
+  },
+  {
+   "key": "Bouckaert & Frank 2004 (corrected repeated k-fold CV test)",
+   "citation": "Bouckaert, R. R., & Frank, E. (2004). Evaluating the replicability of significance tests for comparing learning algorithms. In H. Dai, R. Srikant, & C. Zhang (Eds.), Advances in knowledge discovery and data mining (Lecture Notes in Computer Science, pp. 3–12). Springer. https://doi.org/10.1007/978-3-540-24775-3_3",
+   "doi_url": "https://doi.org/10.1007/978-3-540-24775-3_3",
+   "year": "2004",
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1007/978-3-540-24775-3_3",
+    "https://api.crossref.org/works/10.1007/b97861",
+    "https://api.openalex.org/works/doi:10.1007/978-3-540-24775-3_3",
+    "https://link.springer.com/chapter/10.1007/978-3-540-24775-3_3"
+   ],
+   "note": "Crossref: book-chapter, pp. 3-12, Springer Berlin Heidelberg, LNCS (ISSN 0302-9743). The parent book 10.1007/b97861 lists editors Dai, Srikant and Zhang. OpenAlex types it as conference-paper. The LNCS volume number (commonly 3056) and the PAKDD 2004 event name are NOT in either fetched record, and the Springer landing page returned a JS 'Client Challenge', so both are left out as unverified. Used only in power_sim_old.md line 100 (encoder planning). Usage checked in research/phase0/src/40_power_sim.py lines 618-624: runs = 5 and 15 (= k x r) and factor 1/runs + 0.25, df = runs - 1. That is the Bouckaert-Frank form 1/(k*r) + n2/n1, so the attribution is correct."
+  },
+  {
+   "key": "Fleiss, Cohen & Everitt 1969 (large-sample SE of kappa)",
+   "citation": "Fleiss, J. L., Cohen, J., & Everitt, B. S. (1969). Large sample standard errors of kappa and weighted kappa. Psychological Bulletin, 72(5), 323–327. https://doi.org/10.1037/h0028106",
+   "doi_url": "https://doi.org/10.1037/h0028106",
+   "year": "1969",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1037/h0028106"
+   ],
+   "note": "Crossref: APA, Psychological Bulletin 72(5):323-327, 1969-11. Used in REV line 419 (one-sided 95% lower bound of kappa >= 0.40) and power_sim_old.md line 237. No inventory entry."
+  },
+  {
+   "key": "Clopper & Pearson 1934 (exact binomial interval)",
+   "citation": "Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika, 26(4), 404–413. https://doi.org/10.1093/biomet/26.4.404",
+   "doi_url": "https://doi.org/10.1093/biomet/26.4.404",
+   "year": "1934",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1093/biomet/26.4.404"
+   ],
+   "note": "Crossref: OUP, Biometrika 26(4):404-413, 1934. Used in REV lines 598, 604, 698 and power_sim_old.md line 556. The REV value checks out: the 97.5% upper bound for 0 events in 150 recomputes as 1 - 0.025^(1/150) = 0.0243, matching the stated 0.024."
+  },
+  {
+   "key": "Wilson 1927 (score interval)",
+   "citation": "Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. Journal of the American Statistical Association, 22(158), 209–212. https://doi.org/10.1080/01621459.1927.10502953",
+   "doi_url": "https://doi.org/10.1080/01621459.1927.10502953",
+   "year": "1927",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1080/01621459.1927.10502953"
+   ],
+   "note": "Crossref: JASA 22(158):209-212, 1927-06. Used in REV lines 603, 629, 699 and power_sim_old.md line 541. Recomputed half-widths match: p=0.05 gives 0.0292 (n=225) and 0.0224 (n=375), against REV's 0.022-0.029; p=0.5 gives 0.0610 (n=254) and 0.0935 (n=106), against REV's 0.061 and 0.094."
+  },
+  {
+   "key": "Holm 1979 (sequentially rejective multiple test)",
+   "citation": "Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6, 65–70.",
+   "doi_url": "none (no DOI); https://openalex.org/W2121044470",
+   "year": "1979",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.openalex.org/works?search=A%20simple%20sequentially%20rejective%20multiple%20test%20procedure&filter=publication_year:1979&per-page=5",
+    "https://api.openalex.org/works/W2121044470",
+    "https://api.crossref.org/works?query.bibliographic=Holm+1979+A+simple+sequentially+rejective+multiple+test+procedure+Scandinavian+Journal+of+Statistics&rows=5",
+    "https://www.jstor.org/stable/4615733"
+   ],
+   "note": "Confirmed from OpenAlex W2121044470: Sture Holm, Scandinavian Journal of Statistics (ISSN 0303-6898), vol 6, pp. 65-70, 1979. The issue number (commonly cited as 2) is null in OpenAlex, so it is left out as unverified. The JSTOR stable URL returned a JS 'Client Challenge' page, so the JSTOR id 4615733 is also unverified. Crossref has no DOI for this work (the query matched only Holland & Copenhaver 1987). Used in REV lines 406, 491, 567, 609, 645, 656 and table rows 687-697; controlled_experiment.md line 182; replication_report.md."
+  },
+  {
+   "key": "Gwet 2008 (AC1)",
+   "citation": "Gwet, K. L. (2008). Computing inter-rater reliability and its variance in the presence of high agreement. British Journal of Mathematical and Statistical Psychology, 61(1), 29–48. https://doi.org/10.1348/000711006X126600",
+   "doi_url": "https://doi.org/10.1348/000711006X126600",
+   "year": "2008",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1348/000711006X126600"
+   ],
+   "note": "Crossref: Wiley, BJMSP 61(1):29-48, published-print 2008-05 (online 2010-12-24). Used in REV lines 169, 248, 419. No inventory entry."
+  },
+  {
+   "key": "Byrt, Bishop & Carlin 1993 (PABAK)",
+   "citation": "Byrt, T., Bishop, J., & Carlin, J. B. (1993). Bias, prevalence and kappa. Journal of Clinical Epidemiology, 46(5), 423–429. https://doi.org/10.1016/0895-4356(93)90018-V",
+   "doi_url": "https://doi.org/10.1016/0895-4356(93)90018-V",
+   "year": "1993",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1016/0895-4356(93)90018-V"
+   ],
+   "note": "Crossref: Elsevier, J Clin Epidemiol 46(5):423-429, 1993-05. Used in REV lines 169, 248, 419 (PABAK). No inventory entry."
+  },
+  {
+   "key": "Cohen 1960 (Cohen's kappa) [additional]",
+   "citation": "Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46. https://doi.org/10.1177/001316446002000104",
+   "doi_url": "https://doi.org/10.1177/001316446002000104",
+   "year": "1960",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1177/001316446002000104"
+   ],
+   "note": "Crossref: SAGE, EPM 20(1):37-46, 1960-04. Referenced as 'κ Cohen' in REV line 248 and as Cohen's kappa in power_sim_old.md line 594 (used to solve annotator accuracy); also mentioned once in daftar-perubahan.md. No inventory entry."
+  },
+  {
+   "key": "Fleiss 1971 (Fleiss' kappa, many raters) [additional]",
+   "citation": "Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters. Psychological Bulletin, 76(5), 378–382. https://doi.org/10.1037/h0031619",
+   "doi_url": "https://doi.org/10.1037/h0031619",
+   "year": "1971",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1037/h0031619"
+   ],
+   "note": "Crossref: APA, Psychological Bulletin 76(5):378-382, 1971-11. 'Fleiss kappa' appears in keputusan-g0.md line 92 (P06: 0.61 and 0.86) and laporan-revisi-g0.md line 136 (P10: 0.11). Both are statistics reported by other papers, so a methods citation is optional. No inventory entry."
+  },
+  {
+   "key": "Schuirmann 1987 (TOST equivalence test) [additional]",
+   "citation": "Schuirmann, D. J. (1987). A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability. Journal of Pharmacokinetics and Biopharmaceutics, 15(6), 657–680. https://doi.org/10.1007/BF01068419",
+   "doi_url": "https://doi.org/10.1007/BF01068419",
+   "year": "1987",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1007/BF01068419"
+   ],
+   "note": "Crossref: Springer, J Pharmacokinet Biopharm 15(6):657-680, 1987-12. The method is named but not eponymous: TOST appears in REV lines 668 and 689 and in the power_sim_old.md 'TOST margin' columns (line 87), with no reference and no inventory entry."
+  },
+  {
+   "key": "Berger 1982 (intersection-union test) [additional]",
+   "citation": "Berger, R. L. (1982). Multiparameter hypothesis testing and acceptance sampling. Technometrics, 24(4), 295–300. https://doi.org/10.1080/00401706.1982.10487790",
+   "doi_url": "https://doi.org/10.1080/00401706.1982.10487790",
+   "year": "1982",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1080/00401706.1982.10487790"
+   ],
+   "note": "Crossref: Technometrics 24(4):295-300, 1982-11. The method is named but not eponymous: the intersection-union rule (IUT) appears in controlled_experiment.md line 14, laporan-revisi-g0.md line 269 and REV line 687, with no reference and no inventory entry. That this paper is the canonical IUT reference is my attribution; the fetched record confirms only the bibliographic data."
+  },
+  {
+   "key": "Efron 1979 (bootstrap) [additional]",
+   "citation": "Efron, B. (1979). Bootstrap methods: Another look at the jackknife. The Annals of Statistics, 7(1), 1–26. https://doi.org/10.1214/aos/1176344552",
+   "doi_url": "https://doi.org/10.1214/aos/1176344552",
+   "year": "1979",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1214/aos/1176344552"
+   ],
+   "note": "Crossref: IMS, Ann. Statist. 7(1):1-26, 1979. The docs never name Efron. They rely heavily on cluster and seed bootstraps (REV lines 274, 362, 389-398, 442, 483, 517, 586; PS §B), and the only bootstrap 'precedent' cited is P22, a GitHub repository (laporan line 407). Efron 1979 covers the generic bootstrap only; no cluster-bootstrap methods reference was verified here."
+  },
+  {
+   "key": "Jaccard 1912 (Jaccard similarity) [additional]",
+   "citation": "Jaccard, P. (1912). The distribution of the flora in the alpine zone. New Phytologist, 11(2), 37–50. https://doi.org/10.1111/j.1469-8137.1912.tb05611.x",
+   "doi_url": "https://doi.org/10.1111/j.1469-8137.1912.tb05611.x",
+   "year": "1912",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1111/j.1469-8137.1912.tb05611.x"
+   ],
+   "note": "Crossref: Wiley, New Phytologist 11(2):37-50, 1912-02. Jaccard >= 0.5 is used for the R5 EMSCAD-to-Naudé mapping (laporan-revisi-g0.md line 349; naude_types.md, 10 mentions). The earlier 1901 French original has no DOI and was not verified."
+  },
+  {
+   "key": "Spearman 1904 (rank correlation) [additional, low priority]",
+   "citation": "Spearman, C. (1904). The proof and measurement of association between two things. The American Journal of Psychology, 15(1), 72. https://doi.org/10.2307/1412159",
+   "doi_url": "https://doi.org/10.2307/1412159",
+   "year": "1904",
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "verification_sources": [
+    "https://api.crossref.org/works/10.2307/1412159",
+    "https://api.openalex.org/works/doi:10.2307/1412159"
+   ],
+   "note": "Crossref and OpenAlex give only the first page (72); the last page is in neither record, so the page range is incomplete. 'Spearman 0,48' appears only in a list of numbers deliberately NOT used (keputusan-g0.md line 99; laporan-revisi-g0.md line 425), so no citation is needed."
+  }
+ ],
+ "works": [
+  {
+   "id": "N04",
+   "exists": "confirmed",
+   "claim_verdict": "partly_supported",
+   "claim_attributed_in_v2": "matriks-prior-art.md line 252: cited for the general thesis 'teks tidak cukup' (text is not enough).",
+   "evidence": "arXiv API: title, all 5 authors (Loconte, Festor, Fatjanova, Bolkvadze, Kleinberg), v1 2026-10-08, cs.CL and no journal_ref all match the addendum citation. The abstract reports a meta-analysis of 3,653 models in 97 datasets with pooled accuracy 74.4% and a 'ceiling of 70-75%'. It attributes accuracy mainly to methodological quality and says the ceiling is 'unlikely to be lifted by current research conventions'. It supports a ceiling in verbal deception detection in general. Reading it as 'text is insufficient' is an extrapolation, and it says nothing about job postings.",
+   "sources": [
+    "https://export.arxiv.org/api/query?id_list=2610.12118,2608.10239,2610.39351&max_results=5"
+   ],
+   "bibliographic_discrepancies": "none"
+  },
+  {
+   "id": "N10",
+   "exists": "confirmed",
+   "claim_verdict": "partly_supported",
+   "claim_attributed_in_v2": "matriks-prior-art.md lines 306 and 316 (and the C4 partial pre-emption): 'LLM berlebihan menandai interaksi pencarian kerja yang sah ketika isyarat permukaan scam muncul' (LLMs over-flag legitimate job-search interactions when scam surface cues appear).",
+   "evidence": "arXiv metadata matches: 4 authors, v1 2026-08-10, cs.AI, no journal_ref. The abstract describes a 300-case ONLINE-HOUSING corpus. The full text (PDF) adds an auxiliary 100-case job-search transfer probe with 80 scam and 20 legitimate cases (Table 10 note). Table 14, job minus housing turn-by-turn action false positives: Qwen2.5-7B +80.0, Llama3.1-8B +68.3, GPT-4o +50.0, Claude Sonnet 4.6 +83.3, GPT-4.1-mini -1.7 pp. So over-flagging of legitimate job-search cases is supported, though it is preliminary and rests on n=20. The 'when scam surface cues appear' clause is NOT supported for jobs. The authors write that the probe 'does not constitute a complete three-way factorial surface evaluation. We therefore do not make confirmatory claims about within-cell surface effects from this probe.' The surface-sensitivity figure (Llama 17.5% to 32.5%) comes from housing scam-case intervention, not from legitimate-case false positives.",
+   "sources": [
+    "https://export.arxiv.org/api/query?id_list=2610.12118,2608.10239,2610.39351&max_results=5",
+    "https://export.arxiv.org/pdf/2608.10239v1"
+   ],
+   "bibliographic_discrepancies": "none"
+  },
+  {
+   "id": "N15",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "matriks-prior-art.md line 338: 630 Spanish scam-tagged fact-checks; an organisational rebuttal is documented in 52.6%.",
+   "evidence": "Crossref, OpenAlex and the publisher landing page agree: three authors, Revista de Comunicación 25(1), 343-362, published 2026-03-06. The abstract gives 630 fact-checks and '52,6%'. The full-text PDF (publisher galley) supports the scam tag: 'la búsqueda se limitó a las entradas etiquetadas como timo' (Maldita), 'Phishing' and 'Estafa' (Newtral), and 'Estafa' and 'Verifica RTVE Ciberdelitos' (RTVE).",
+   "sources": [
+    "https://api.crossref.org/works/10.26441/rc-2025.1-2026-4171",
+    "https://api.openalex.org/works/doi:10.26441/rc-2025.1-2026-4171",
+    "https://revistadecomunicacion.com/article/view/4171",
+    "https://revistadecomunicacion.com/article/download/4171/3148"
+   ],
+   "bibliographic_discrepancies": "Trivial: Crossref uses an en dash in '(2023–2025)'. matriks-prior-art.md writes 'Rodríguez-Fernández' with a hyphen, while the addendum citation correctly follows Crossref and has none."
+  },
+  {
+   "id": "N20b",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "Only listed (matriks-prior-art.md line 346, 'Perangin-angin & Tarigan (N20)').",
+   "evidence": "The OJS landing page meta tags match: the 2 authors, title, AICCON 2025 vol 1 issue 2, pp. 907-922, 2025-10-30, and a printed DOI of 10.31947/aiccon2025.v1i2.47733. That DOI returns HTTP 404 at doi.org and 'Resource not found' at Crossref today, so citing by URL is correct. OpenAlex W7216184569 matches. The About page says 'a peer-reviewed open-access publication'.",
+   "sources": [
+    "https://journal.unhas.ac.id/index.php/aiccon/article/view/47733",
+    "https://doi.org/10.31947/aiccon2025.v1i2.47733",
+    "https://api.crossref.org/works/10.31947/aiccon2025.v1i2.47733",
+    "https://api.openalex.org/works?search=Movement%20Against%20Hoaxes%20Indonesia%20CekFakta%20Coalition",
+    "https://journal.unhas.ac.id/index.php/aiccon/about"
+   ],
+   "bibliographic_discrepancies": "none"
+  },
+  {
+   "id": "N24",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "matriks-prior-art.md line 252: cited for the general thesis 'text is not enough'.",
+   "evidence": "Crossref: 4 authors, ICWSM 7(1), 409-418, DOI 10.1609/icwsm.v7i1.14389. 'issued' is 2021-08-03 (the OJS re-publication), but journal-issue published-online is 2013-07-10, so year 2013 is correct; OpenAlex also shows 2021. The abstract says that on real Yelp-filtered reviews 'the behavioral features perform very well, but the linguistic features are not as effective', against about 90% on AMT crowdsourced fakes. The ojs.aaai.org page returned a bot check and was not used.",
+   "sources": [
+    "https://api.crossref.org/works/10.1609/icwsm.v7i1.14389",
+    "https://api.openalex.org/works/doi:10.1609/icwsm.v7i1.14389",
+    "https://api.openalex.org/works?search=What%20Yelp%20Fake%20Review%20Filter%20Might%20Be%20Doing&per-page=8"
+   ],
+   "bibliographic_discrepancies": "none"
+  },
+  {
+   "id": "N28b",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "N28 group row (matriks-prior-art.csv row N28; matriks-prior-art.md lines 30 and 209): an EMSCAD project that applies exact dedup or group-aware splits as protocol, without measuring a delta.",
+   "evidence": "HF API matches the addendum: created 2026-11-29T10:16:23Z, modified 2026-11-30T08:01:36Z, sha 4c8e02ed1ee5f83eeff223e56e7c6d210579c1a6, MIT, base distilbert-base-uncased. The card says 'Exact duplicates were removed and near-duplicates plus postings of the same company were kept in one split, so the split is 70/15/15 by group (10,965 / 2,344 / 2,345 postings)'. It reports group-split PR-AUC only, with no random-vs-group comparison.",
+   "sources": [
+    "https://huggingface.co/api/models/1Mood/jobguard-models",
+    "https://huggingface.co/1Mood/jobguard-models/raw/main/README.md"
+   ],
+   "bibliographic_discrepancies": "Not bibliographic: the card says these models are from github.com/BerkeArdaTurk21/jobguard, which is itself another N28 member. The '9 repo' count in N28 therefore counts one project twice."
+  },
+  {
+   "id": "N28h",
+   "exists": "unverifiable",
+   "claim_verdict": "not_checkable",
+   "claim_attributed_in_v2": "N28 group membership: an EMSCAD project applying dedup or group-aware protocol.",
+   "evidence": "github.com returned HTTP 403 from the session proxy (GitHub access is repository-scoped for this session), and no allowed metadata endpoint indexes the repo. Existence, HEAD hash and commit dates could not be re-checked. The addendum's own note says hunt_leakage-dedup.json quoted no protocol line from this repo, so its membership in N28 has no recorded evidence in the agent records either.",
+   "sources": [
+    "https://github.com/janvi2108/JobShield-AI"
+   ],
+   "bibliographic_discrepancies": "unverified"
+  },
+  {
+   "id": "N33",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "keputusan-g0.md line 73 ('Preseden grey: N33' for the C1 design); matriks-prior-art.md line 196 ('test tetap + purged training + kontrol acak seukuran', i.e. fixed test + purged training + size-matched random control).",
+   "evidence": "arXiv metadata matches: Larson & Leach, v1 2026-10-29, cs.CR, no journal_ref. The full text defines 'ctrl a control for training-set size, evaluated on the dedup test set. Its training set has the same size as that of dedup but is drawn at random from all images outside the dedup test set'. It also reports the τ=0 (hash-identical only) drop separately (3.67 points). The domain is malware images, not text.",
+   "sources": [
+    "https://export.arxiv.org/api/query?id_list=2610.12118,2608.10239,2610.39351&max_results=5",
+    "https://export.arxiv.org/pdf/2610.39351v1"
+   ],
+   "bibliographic_discrepancies": "none"
+  },
+  {
+   "id": "N39",
+   "exists": "unverifiable",
+   "claim_verdict": "not_checkable",
+   "claim_attributed_in_v2": "keputusan-g0.md line 73 and laporan-revisi-g0.md lines 139 and 146 (the near-duplicate effect on EMSCAD is already reported). matriks-prior-art.md line 185: linear SVM PR-AUC falls from 0.97 to 0.68 under StratifiedGroupKFold per 'operation' (TF-IDF cos >= 0.9 plus shared profile/contact); 70% of test fraud in a random split has a ring in training.",
+   "evidence": "github.com returned HTTP 403 (session proxy), so the repo could not be checked independently. The figures do match copies saved earlier by the audited agent: /tmp/claude-0/s/256286909263/scratchpad/g0b/wangsun/dl/gh/cuda/results_group_split_summary.json (exp2_test_pr_auc Linear SVM random 0.972, group 0.682; test_fraud_with_ring_in_training random 0.699) and docs_group_split_results.md line 8 (TF-IDF cosine >= 0.9, email or phone). Those copies are not independent evidence. The five student author names were not checked.",
+   "sources": [
+    "https://github.com/cudapuca0/fraud-job-postings-detection"
+   ],
+   "bibliographic_discrepancies": "unverified"
+  },
+  {
+   "id": "N41e",
+   "exists": "confirmed",
+   "claim_verdict": "partly_supported",
+   "claim_attributed_in_v2": "N41 (matriks-prior-art.csv row N41; matriks-prior-art.md line 194): fake_job_postings2 = EMSCAD exact-dedup on 5 columns, 15,907 rows (689 fraud), 12,725/3,182 split, reused by MulTaBench.",
+   "evidence": "HF API matches the addendum: created 2026-10-01T18:12:18Z, modified 2026-10-17T09:16:37Z, sha 5e9b376cdc42b2a54ec7023a8dd70069059c888e, tag arxiv:2605.10616. The card says 'BIN_TEXT_FAKE_JOB_POSTING', 'Part of MulTaBench', 'Rows: 12725' and 'Original source: openml 46655'. The 15,907/689 totals and the 5-column dedup definition cannot be checked from this card.",
+   "sources": [
+    "https://huggingface.co/api/datasets/multabench/core-text-cls-fake-job-posting",
+    "https://huggingface.co/datasets/multabench/core-text-cls-fake-job-posting/raw/main/README.md"
+   ],
+   "bibliographic_discrepancies": "none"
+  },
+  {
+   "id": "N47",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "matriks-prior-art.csv row N47: job postings (no fraud labels); WordLlama fuzzy dedup.",
+   "evidence": "Crossref: posted-content, subtype preprint, MDPI AG, posted 2025-06-13, authors Thivaios, Zervas and Tzimas; OpenAlex agrees. The abstract describes WordLlama fuzzy deduplication of job postings and an LLM comparison, with no fraud labels.",
+   "sources": [
+    "https://api.crossref.org/works/10.20944/preprints202506.1143.v1",
+    "https://api.openalex.org/works/doi:10.20944/preprints202506.1143.v1"
+   ],
+   "bibliographic_discrepancies": "none"
+  },
+  {
+   "id": "N53",
+   "exists": "corrected",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "matriks-prior-art.csv row N53: EMSCAD.",
+   "evidence": "DataCite: title 'AI-Driven Fake Job & Scam Detection System', creators 'C Sandhya' and 'Bharathi GR', publisher IJERT.ORG, JournalArticle, issued 2026-11-20, HasVersion 10.5281/zenodo.25033880, IsIdenticalTo the IJERT URL, CC BY-NC 4.0. The IJERT landing page gives 'Volume 14, Issue 11, CONFLUENCE – 2026', Paper ID IJERTCONV14IS110005, ISSN 2278-0181, first online 20-11-2026. The description says the system was 'Constructed in Python on the EMSCAD dataset', which supports the claim.",
+   "sources": [
+    "https://api.datacite.org/dois/10.5281/zenodo.25033879",
+    "https://www.ijert.org/ai-driven-fake-job-scam-detection-system-ijertconv14is110005"
+   ],
+   "bibliographic_discrepancies": "(1) The citation omits issue 11; it should read 14(11), CONFLUENCE – 2026. (2) The addendum note is factually wrong in saying 'Nama JobShield AI tidak ada di metadata'. The DataCite/Zenodo description says 'This paper presents Job Shield AI, a hybrid system combining machine learning with rule-based checks', and the IJERT abstract says 'JobShield AI' with the keyword 'Random Forest'. The matrix's original label 'JobShield AI (EMSCAD, RF + rules)' was therefore an accurate content description; only the title correction is valid. (3) The license differs by platform: DataCite says CC BY-NC 4.0, IJERT says CC BY 4.0."
+  },
+  {
+   "id": "N59",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "matriks-prior-art.md line 346: 'kajian hukum normatif' (normative legal study).",
+   "evidence": "Crossref and OpenAlex match: title 'Viktimisasi Part-Time Job Scam di Indonesia: Analisis Hukum Pidana dan Space Transition Theory', 5 authors (Devi Triana, Nadia Azzahra, Herli Lyansyah, Muhammad Rosyid Siregar, Asri Vivi Yanti Sinurat), Cendekia 4(4), 2026-10-25, no pages. The abstract says 'metode penelitian yuridis normatif'. The addendum's 'corrected' status relative to the matrix title is justified.",
+   "sources": [
+    "https://api.crossref.org/works/10.70193/cendekia.v4i4.346",
+    "https://api.openalex.org/works/doi:10.70193/cendekia.v4i4.346"
+   ],
+   "bibliographic_discrepancies": "none"
+  },
+  {
+   "id": "N64",
+   "exists": "confirmed",
+   "claim_verdict": "partly_supported",
+   "claim_attributed_in_v2": "matriks-prior-art.csv row N64: '1,000 synthetic adversarial strings with programmatic red_flags'.",
+   "evidence": "HF API matches the addendum: created 2026-05-31T16:46:59Z, sha d4f0514233df24ab804436a4dc83224261706dad, CC BY 4.0, en. The card has 'An adversarial dataset containing 1,000 distinct communication strings' and a red_flags field described as 'A programmatic list string'. The card never says the data are synthetic; it only says they model 'deceptive recruitment loops'.",
+   "sources": [
+    "https://huggingface.co/api/datasets/sohaibdevv/Tech-Job-Scams-and-Predatory-Recruitment",
+    "https://huggingface.co/datasets/sohaibdevv/Tech-Job-Scams-and-Predatory-Recruitment/raw/main/README.md"
+   ],
+   "bibliographic_discrepancies": "The citation bracket '[Data set; synthetic]' presents an unstated inference as a description."
+  },
+  {
+   "id": "N65f",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "N65 group row: EMSCAD copies and fine-tuned models, many with empty cards.",
+   "evidence": "HF API matches the addendum: created 2025-12-12T01:15:31Z, sha 1fbd0899d3c98f95c7ba5fca3fc9dfdbaa0c5a1d, tag arxiv:1910.09700. The files are README plus tokenizer files only, with no weights. The README is the auto-generated template ('[More Information Needed]').",
+   "sources": [
+    "https://huggingface.co/api/models/tmarkspengler/distilbert-job-fraud-detector",
+    "https://huggingface.co/tmarkspengler/distilbert-job-fraud-detector/raw/main/README.md"
+   ],
+   "bibliographic_discrepancies": "none"
+  },
+  {
+   "id": "L029",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "Listed as abstract-only and unread (keputusan-g0.md lines 140 and 203; matriks-prior-art.md lines 270, 285, 376); no content claim. laporan-revisi-g0.md line 191 records it as the single minor discrepancy in the 30-work audit.",
+   "evidence": "Crossref: Production and Operations Management 36(1), 143-163, SAGE, published-online 2026-07-22, published-print 2027-01, authors Wang Tom (Tianteng), Xu David (Jingjun), Siau Keng Leng, Zhang Zhongju (John). OpenAlex gives the same volume, issue and pages. The volume 36(1):143-163 is CORRECT.",
+   "sources": [
+    "https://api.crossref.org/works/10.1177/10591478261457242",
+    "https://api.openalex.org/works/doi:10.1177/10591478261457242"
+   ],
+   "bibliographic_discrepancies": "The v2 files disagree. The citation in inventaris-literatur-v2.csv (row L029, line 30) still ends at 'Production and Operations Management.' without 36(1), 143-163. matriks-prior-art.csv row 6, inventaris-literatur-v2.md line 159, inventory-overrides.json and read_wang.json all have it. APA nuance: the print issue is dated 2027-01, so strict APA 7 would use the issue year once the issue is out. '(2026)' follows Crossref 'issued' and is acceptable for now."
+  }
+ ],
+ "summary": "I did both tasks without changing the repository (git status is clean). Downloads and scripts are in /tmp/claude-0/s/256286909263/scratchpad/verify/eponyms-sample/.\n\n**Task A, eponyms.** All 8 requested methods are confirmed from fetched records, and none of them has an inventory entry: Nadeau & Bengio 2003, Bouckaert & Frank 2004, Fleiss, Cohen & Everitt 1969, Clopper & Pearson 1934, Wilson 1927, Holm 1979, Gwet 2008 and Byrt, Bishop & Carlin 1993.\n- **Holm 1979:** confirmed only through OpenAlex W2121044470 (Scandinavian Journal of Statistics, vol 6, pp. 65-70). It has no DOI, and the JSTOR stable page returned a JavaScript challenge, so the issue number and JSTOR id are unverified.\n- **Bouckaert & Frank 2004:** the LNCS volume number and the PAKDD event name are in neither Crossref nor OpenAlex, and the Springer page was blocked, so both are left out.\n\nThe grep of the listed docs found 7 more uncited methods, all confirmed by Crossref:\n- Cohen 1960 (Cohen's kappa)\n- Fleiss 1971 (Fleiss kappa)\n- Schuirmann 1987 (TOST)\n- Berger 1982 (intersection-union test)\n- Efron 1979 (bootstrap; Efron is never named, but cluster bootstraps are used throughout)\n- Jaccard 1912 (the R5 mapping)\n- Spearman 1904 (it appears only among numbers the docs say they did not use)\n\nNo Benjamini-Hochberg, Dietterich or McNemar references occur. I checked how the methods are used and recomputed the numbers; all are consistent:\n- Nadeau-Bengio factor: 0.3171.\n- Bouckaert-Frank factor: 1/(k·r) + 1/4, with runs = 5 and 15 per `40_power_sim.py` lines 618-624.\n- Clopper-Pearson upper bound for 0 events in 150: 0.0243.\n- Wilson half-widths: 0.0224-0.0292 at p = 0.05, and 0.061 / 0.0935 at p = 0.5.\n- Design effect 1.2-2.0 with effective n of 225-375.\n\n**Task B, sample.** Parts 1 and 2 hold 94 unique ids. With k = floor(94/15) = 6 and indices 3, 9, …, 87, the sample is N04, N10, N15, N20b, N24, N28b, N28h, N33, N39, N41e, N47, N53, N59, N64, N65f.\n- **Existence:** 13 of 15 confirmed from primary records (arXiv, Crossref, OpenAlex, DataCite, Hugging Face, journal and conference landing pages). The 2 GitHub repos, N28h and N39, are unverifiable here because github.com returned HTTP 403 through the session proxy. N39's numbers do match repo files that the audited agent saved earlier, but that is not independent evidence.\n- **Hard bibliographic errors** (wrong title, author, year, venue or identifier): 0 of 13. The Clopper-Pearson one-sided 95% upper bound on that rate is 20.6%.\n- **Minor issues:** 1 of 13 is incomplete: N53 leaves out issue 11 of IJERT vol. 14. N53's note is also factually wrong: it says the name 'JobShield AI' is absent from the metadata, but the DataCite/Zenodo description contains 'Job Shield AI' and the IJERT abstract contains 'JobShield AI'. N64's citation adds a '[synthetic]' label that the dataset card does not state.\n- **Claims checked against sources** (the matrix counts as a v2 doc):\n  - Supported: N15, N24, N28b, N33, N47, N53, N59, N65f.\n  - Partly supported: N04, N41e, N64, and N10. The N10 claim is the most consequential overstatement: the matrix says LLMs over-flag legitimate job-search interactions *when scam surface cues appear*. The paper's 20-case legitimate job probe supports the over-flagging, but the authors explicitly decline to make any surface-cue claims for the job domain.\n  - Not checkable here: N28h, N39. N28h's membership in the N28 group also has no protocol quote in the agent records.\n  - No claim: N20b.\n  - N33, cited as a grey precedent for C1, is supported by the full text: it has a size-matched random-control arm evaluated on the same deduplicated test set.\n- **N28 count:** N28b's card says these models come from BerkeArdaTurk21/jobguard, which is also listed in N28, so the group's '9 repos' counts one project twice.\n- **L029:** Crossref and OpenAlex confirm Production and Operations Management 36(1), 143-163, online 2026-07-22, print issue 2027-01. But the citation in `inventaris-literatur-v2.csv` still lacks volume, issue and pages, while `matriks-prior-art.csv` and the inventory `.md` note have them.\n\n**Verdict:** the addendum can be trusted for the existence and core bibliographic data of non-GitHub works (0 hard errors in 13 checked). Its content descriptions need spot-checking: about 4 of 13 are only partly supported, and one note states something false. Items that exist only on GitHub, which are a substantial share of the N rows, could not be verified independently from this environment."
+}

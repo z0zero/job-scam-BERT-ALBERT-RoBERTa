@@ -1,0 +1,328 @@
+{
+ "works": [
+  {
+   "id": "P01",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "KEP G1, C1 NO-GO, §4.1 and laporan §3: the C1 design is already published with peer review for SMS spam. Per KEP it has one fixed test set of 2,064 messages, two training arms with identical size and class counts, 5,159 deduplicated messages, TF-IDF features and correction for 18 comparisons. KEP Pivot B adds that P01 reports a null effect, an overlap advantage of -0.62 to -0.02 macro-F1 points with no primary effect after correction.",
+   "evidence": "Crossref and OpenAlex agree: Zehao Li (Northeastern University), 'Near-Duplicate Overlap and Text Robustness in SMS Spam Detection', 2026 7th ISPDS (Shanghai), IEEE, October 2026, pp. 195-198. Crossref carries no abstract. The OpenAlex abstract contains every number KEP cites, verbatim: 'matched training substitution on 5,159 deduplicated messages. Both training arms have identical sizes and class counts and share a fixed 2,064-message test set'; word, character and combined TF-IDF features; 'clean overlap advantages range from -0.62 to -0.02 macro-F1 percentage points'; 'Group-paired permutation tests detect no primary effect after correction for 18 comparisons'. The core design matches C1's primary contrast (CONTROL-R vs PURGED: fixed TEST, same-size arms that differ in overlap), so the C1 kill is supported at abstract level. Four caveats: (1) The abstract never defines near-duplicate or 'related training messages'. It also does not say that relatedness is measured against test items; the near-duplicate reading comes from the title. (2) P01 deduplicates before building the arms, so it does not estimate an exact-duplicate share. It also has no NEXT-NEAREST or graded-similarity arm. (3) The null holds only 'with selected regularization'. The abstract also states 'positive clean advantages at stronger regularization, demonstrating that the estimated overlap effect depends on learner settings'. KEP Pivot B calls it a null effect without this caveat, which mildly overstates it. (4) Full text is unreachable: doi.org redirects to IEEE Xplore, which returned HTTP 202 with an empty body. The ADD3 phrase 'spam/scam SMS' extrapolates beyond 'SMS spam'. 'Exact dedup first' is an inference from 'deduplicated'.",
+   "sources": [
+    "https://api.crossref.org/works/10.1109/ISPDS72500.2026.11808894",
+    "https://api.openalex.org/works/doi:10.1109/ISPDS72500.2026.11808894",
+    "https://doi.org/10.1109/ISPDS72500.2026.11808894 (HTTP 202, empty)"
+   ],
+   "bibliographic_discrepancies": "None. Authors, title, venue, year and pages match Crossref."
+  },
+  {
+   "id": "P02",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "KEP RV6 only: the full text is still to be read. It is not used as evidence.",
+   "evidence": "DataCite: Rounak Panda (MAKAUT West Bengal), publisher IJERT.ORG, issued 2026-09-20; the title matches. The IJERT article page shows Volume 15, Issue 09, September 2026, Paper ID IJERTV15IS090399. The ADD3 numbers were verified on the IJERT HTML: exact dedup leaves 5,171 messages, 653 of them spam; 56 template-level near-duplicates among spam; 11.8% of test spam shares a template; recall differs by at most 0.63 points; 'template leakage is not a material bias on this corpus'. The abstract also mentions Holm correction over 35 hypotheses.",
+   "sources": [
+    "https://api.datacite.org/dois/10.5281/zenodo.22854012",
+    "https://www.ijert.org/deployment-oriented-evaluation-of-lightweight-sms-spam-filters-false-alarm-guarantees-adaptive-evasion-and-shortcut-side-effects-ijertv15is090399"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P03",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "Not used in KEP or laporan (ADD3 only).",
+   "evidence": "Crossref and OpenAlex: Craven, Chano and Hayajneh (Fordham, Guttman CC), Future Internet 18(12), 653, 2026-11-26. The MDPI HTML confirms several ADD3 details: 419 test messages (6.81%) also appear in training, and exact normalized dedup uses SHA-256. It also confirms the quote: the procedure 'does not remove all paraphrases, shared templates, or correlated messages from the same campaign'. FPR exceeded the 1% cap in 15 of 16 settings (abstract).",
+   "sources": [
+    "https://api.crossref.org/works/10.3390/fi18120653",
+    "https://api.openalex.org/works/doi:10.3390/fi18120653",
+    "https://www.mdpi.com/1999-5903/18/12/653/htm"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P04",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "KEP G1, Pivot A, Pivot D and laporan: the observation that a 1-NN lookup nearly matches the SVM is a published general phenomenon. Similarity-stratified evaluation is also proposed there.",
+   "evidence": "Crossref, OpenAlex and the ACL bib agree: Kambhatla, Nguyen and Choi, Findings of ACL 2023, pp. 2905-2920. The PDF says 'In nearly every setting, we show that copying labels from the nearest train example alone achieve a competitive baseline'. It reports stronger overlap in naturally collected data. It suggests splitting evaluation data into challenging and easier subsets by nearest-neighbour similarity. The abstract confirms 'eleven classification and extractive QA tasks'. The paper covers no scam or job data.",
+   "sources": [
+    "https://api.crossref.org/works/10.18653/v1/2023.findings-acl.183",
+    "https://api.openalex.org/works/doi:10.18653/v1/2023.findings-acl.183",
+    "https://aclanthology.org/2023.findings-acl.183.bib",
+    "https://aclanthology.org/2023.findings-acl.183.pdf"
+   ],
+   "bibliographic_discrepancies": "None. OpenAlex mis-disambiguates the second author as 'Nguyen Thi Thanh Thuy'; the ACL bib has 'Nguyen, Thuy'."
+  },
+  {
+   "id": "P05",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "KEP G1, C1 NO-GO and laporan: the similarity-matched control (similarity-matched pruning) already has a published precedent, so NEXT-NEAREST is at most a domain transfer.",
+   "evidence": "arXiv 2310.09562v2 lists five authors with the comment 'ICLR 2024 camera-ready version'. OpenAlex gives ICLR 2024, pp. 44153-44187. Abstract: 'we retrain CLIP on pruned LAION splits that replicate ImageNet's train-test similarity'. The PDF goes beyond the ADD3 abstract-only reading. Fig. 3 compares models trained on rand-pruned, near-pruned and far-pruned LAION-200M splits; near-pruning 'drastically decreases' accuracy relative to random pruning. That is a size-matched random-removal control. Fig. 5 and §4.4 describe pruning to replicate a reference similarity gap, a distribution-matched control. Both forms are therefore published. The domain is vision-language images, not text.",
+   "sources": [
+    "https://export.arxiv.org/api/query?id_list=2310.09562",
+    "https://export.arxiv.org/pdf/2310.09562v2",
+    "https://api.openalex.org/works?search=Does%20CLIP%27s%20Generalization%20Performance%20Mainly%20Stem%20from%20High%20Train-Test%20Similarity"
+   ],
+   "bibliographic_discrepancies": "None. The citation omits pages."
+  },
+  {
+   "id": "P06",
+   "exists": "confirmed",
+   "claim_verdict": "partly_supported",
+   "claim_attributed_in_v2": "KEP G1 C2, H2 and §4.2, F3, the C3 row, laporan and REV R-e1. Six claims: the construct 'presence or absence of surface evidence', with multi-annotator annotation, is published for abusive language. Kappa 0.61 is from a first round by author-annotators, and 0.86 is from a second round after discussion. Table 7 is a three-class task. P06 partly cuts the C3 evidence axis. F3: the construct has existed since P06.",
+   "evidence": "The ACL bib matches the citation: LREC 2020, Marseille, ELRA, pp. 6193-6202. The PDF has the definitions verbatim: Explicit abuse 'always has a surface evidence of abuse with respect to a target'; Implicit 'does not have any surface evidence, abuse can only be suggested or inferred'. §4.3 sampled 100 random OffensEval training messages for three annotators. 'After the first round of annotation, we measured a Fleiss' Kappa = 0.61'. Footnote 16 reads 'All of the annotators are authors of this paper'. Then: 'After discussion, the annotators performed a second round of annotation on the same set of tweets, achieving a Fleiss' Kappa = 0.86'. Table 7 is a three-label BERT classification (NOTABU/IMP/EXP); on AbuseEval, IMP recall is .098 and EXP recall .509. The KEP §4 corrections are accurate. ADD3's statement that 0.86 is 'on the AbuseEval layer' is wrong, and KEP already corrected it. The construct claim is overstated in three ways. (a) In P06, implicit messages are still abusive and can be inferred from the text by humans. C2/BTDM E=0 means the text carries no evidence for an externally assigned fraud label, which is analogous but not the same construct. (b) The multi-annotator agreement covers only a 100-message pilot. The paper does not say that the full AbuseEval layer was multiply annotated. (c) The definitions are in §4.1, but agreement is in §4.3. The C2 narrow-novelty verdict in KEP survives this.",
+   "sources": [
+    "https://aclanthology.org/2020.lrec-1.760.bib",
+    "https://aclanthology.org/2020.lrec-1.760.pdf"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P07",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "Not cited in KEP or laporan (ADD3 only).",
+   "evidence": "Crossref, OpenAlex and the ACL bib agree: seven authors, EMNLP 2021, pp. 345-363. The abstract describes a taxonomy of implicit hate speech and a corpus with fine-grained labels for each message and its implication. It does not mention annotation of explicit-cue presence; that part of the ADD3 note is an interpretation.",
+   "sources": [
+    "https://api.crossref.org/works/10.18653/v1/2021.emnlp-main.29",
+    "https://api.openalex.org/works/doi:10.18653/v1/2021.emnlp-main.29",
+    "https://aclanthology.org/2021.emnlp-main.29.bib"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P08",
+   "exists": "confirmed",
+   "claim_verdict": "partly_supported",
+   "claim_attributed_in_v2": "KEP G1 C3, the C3 NO-GO row, §4.2 and laporan: the C3 structure (evidence x artifact x detection) already exists at dataset level in P08. The C3 NO-GO rests on P08 and the ceiling.",
+   "evidence": "Crossref, OpenAlex and the ACL bib agree: NAACL-HLT 2019, Minneapolis, pp. 602-608. The PDF shows a dataset-level structure only, across six datasets. Table 1 gives %explicit (the share of abusive posts containing a lexicon abusive word, which the authors call 'only a lower bound') against sampling type and in-domain FastText F1. Biased-sampling datasets (Warner, Waseem, Kumar) have more implicit abuse. Table 5 shows that cross-domain transfer hurts those datasets most. On Waseem, removing 25 topic words lowers F1 from 80.49 to 74.72 (Table 3), and 'Difficult tweets on that dataset, e.g. instances of implicit abuse, may be classified correctly just because biased words such as football or sport occur in them'. On author bias, 99% of racist tweets come from one author. The abstract says: 'Datasets with a higher proportion of implicit abuse are more affected'. It is an analogue rather than the C3 structure: explicitness comes from a lexicon, not human evidence labels, and the artifact is topic, author or sampling bias, not near-duplicate overlap. It is also confounded with the sampling method, and there is no item-level interaction. KEP hedges correctly with 'pada tingkat dataset', and the C3 NO-GO also rests on the measured ceiling (PS §A3), which I did not re-check.",
+   "sources": [
+    "https://api.crossref.org/works/10.18653/v1/N19-1060",
+    "https://api.openalex.org/works/doi:10.18653/v1/N19-1060",
+    "https://aclanthology.org/N19-1060.bib",
+    "https://aclanthology.org/N19-1060.pdf"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P09",
+   "exists": "corrected",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "KEP §10 only: ACM full text was not read. It is not used as evidence in KEP.",
+   "evidence": "Crossref: title 'Hate Speech Detection is Not as Easy as You May Think', subtitle 'A Closer Look at Model Validation'; authors Aymé Arango, Jorge Pérez and Barbara Poblete (University of Chile); SIGIR '19, Paris, pp. 45-54. The OpenAlex abstract contains 'significantly overestimated' and 'data overfitting and sampling issues'. P15's Related Work describes Arango et al. (2020) as reporting author-level leakage, consistent with ADD3.",
+   "sources": [
+    "https://api.crossref.org/works/10.1145/3331184.3331262",
+    "https://api.openalex.org/works/doi:10.1145/3331184.3331262",
+    "https://aclanthology.org/2026.woah-1.27.pdf"
+   ],
+   "bibliographic_discrepancies": "The second author is 'Pérez, J.' (Crossref byline; P15's reference list also gives 'Jorge Pérez'). 'Pérez Pérez, J. E.' is an OpenAlex author-disambiguation display name and does not appear in the byline."
+  },
+  {
+   "id": "P10",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "KEP G2 threat, F3 and laporan: human judges perform near chance (Fleiss kappa 0.11) while the classifier is nearly 90% accurate. Absence of BTDM therefore does not mean absence of a machine-usable signal.",
+   "evidence": "The ACL bib and arXiv journal_ref both give ACL-HLT 2011, Portland, pp. 309-319. PDF: three human judges on a 160-opinion subset; 'a two-tailed binomial test fails to reject the null hypothesis that JUDGE 2 and JUDGE 3 perform at-chance (p = 0.003, 0.10, 0.48)'. All judges show truth-bias, and Fleiss kappa among the judges is 0.11. The best classifier (LIWC + bigrams SVM) reaches 89.8%. Caveat for interpretation: the deceptive reviews were written by MTurk workers, so the machine signal may partly reflect how the reviews were elicited. That still supports KEP's point.",
+   "sources": [
+    "https://aclanthology.org/P11-1032.bib",
+    "https://aclanthology.org/P11-1032.pdf",
+    "https://export.arxiv.org/api/query?id_list=1107.4557"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P11",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "Not used in KEP or laporan.",
+   "evidence": "Crossref and OpenAlex: Steves, Greene and Theofanos (NIST), Journal of Cybersecurity 6(1), tyaa009, 2020. The abstract matches the ADD3 description: a scale based on 'past research in phishing cues and user context', applied to enterprise phishing-exercise data.",
+   "sources": [
+    "https://api.crossref.org/works/10.1093/cybsec/tyaa009",
+    "https://api.openalex.org/works/doi:10.1093/cybsec/tyaa009"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P12",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "Not used in KEP or laporan.",
+   "evidence": "Crossref: 'Proceedings of the 18th International Conference on Agents and Artificial Intelligence', Marbella, SCITEPRESS, pp. 3660-3667, three authors (Universidad de Concepción). That resolves the '18th' ADD3 left unverified. The OpenAlex abstract confirms that manual application 'exhibits variability across evaluators' and that the evaluation covers ham, hard ham, generic phishing and LLM spear phishing.",
+   "sources": [
+    "https://api.crossref.org/works/10.5220/0014462000004052",
+    "https://api.openalex.org/works/doi:10.5220/0014462000004052"
+   ],
+   "bibliographic_discrepancies": "Minor: the citation omits pp. 3660-3667."
+  },
+  {
+   "id": "P13",
+   "exists": "confirmed",
+   "claim_verdict": "partly_supported",
+   "claim_attributed_in_v2": "KEP G1 C2, the C2 row and laporan: blind-coded cue presence on phishing and legitimate messages is already published, so the C2 construct exists in another domain. In the §8 table, P13's publication in Data in Brief shows a domain-resource contribution can reach a realistic venue.",
+   "evidence": "Crossref: Data in Brief 67, article 112890, Elsevier, issued 2026-08, CC BY-NC 4.0. OpenAlex gives 2026-06-04, type data-paper. Abstract: SpaPhish, 1,395 Spanish emails (731 phishing, 664 legitimate) from the authors' own inboxes. 'Three independent annotators performed a triple-blind protocol, assigning binary presence labels (0/1) for five dimensions (Authority, Social Proof, Liking/Similarity/Deception, Commitment/Integrity/Reciprocation, and Distraction)', following Ferreira's Principles of Persuasion, with justifications and consensus labels. The construct is therefore persuasion-technique presence, not evidence of fraud or BTDM-like categories (payment request, identity data, off-platform contact and so on). There is also no explicit 'no evidence' category. Annotation of the legitimate emails is inferred from 'Each record integrates ... psychological annotations'. The abstract gives no agreement statistics. KEP's literal statement (blind-coded cue presence on phishing and legitimate messages) is supported at abstract level. 'The construct is already published' overstates it: the method is published, but this construct is not. The Data in Brief venue claim is supported. Full text was unreachable: linkinghub returned a stub, and the Elsevier API needs a key.",
+   "sources": [
+    "https://api.crossref.org/works/10.1016/j.dib.2026.112890",
+    "https://api.openalex.org/works/doi:10.1016/j.dib.2026.112890",
+    "https://doi.org/10.1016/j.dib.2026.112890 (redirect stub only)"
+   ],
+   "bibliographic_discrepancies": "Minor name forms. Crossref has 'Llanes-Guilarte, Darián' (cited 'Llanes, D.'), 'Fuentes-Fuentes, Viviana Inés', and given names 'Antonio Carlos' for Cardeña-Matamoros (OpenAlex: 'Carlos Antonio'). The print issue date is 2026-08; online is 2026-06-04."
+  },
+  {
+   "id": "P14",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "Not used in KEP or laporan.",
+   "evidence": "arXiv 2612.13187v1 (2026-12-08): Desolda, Esposito, Greco and Tucci. The abstract confirms 36 emails (18/18), '27 content and presentation cues directly coded during corpus preparation', 23 semantic descriptors with three LLM readings, 541 participants retained and 6,479 observations.",
+   "sources": [
+    "https://export.arxiv.org/api/query?id_list=2612.13187"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P15",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "KEP RV6 only, as text to read for Pivot B. It is not used as evidence.",
+   "evidence": "The ACL bib matches: Patel, WOAH 2026, Budapest, pp. 307-321, DOI 10.18653/2026.woah-1.27. The PDF abstract confirms five benchmarks (109,698 posts) and that 'train/test near-duplicate leakage, though common (up to 9.8% of test items), barely changes macro-F1' for TF-IDF LR and distilBERT on the two official-split corpora. Leaked test items are removed with no retraining, as ADD3 says.",
+   "sources": [
+    "https://aclanthology.org/2026.woah-1.27.bib",
+    "https://aclanthology.org/2026.woah-1.27.pdf"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P16",
+   "exists": "confirmed",
+   "claim_verdict": "partly_supported",
+   "claim_attributed_in_v2": "Laporan §3 (with P04) and §8: the observation that a 1-NN lookup nearly matches classifiers is a published general phenomenon. ADD3: KNN with bag-of-words distance 'can even be competitive with BERT'.",
+   "evidence": "arXiv 2307.15002v5: Opitz, 'Gzip versus bag-of-words for text classification'. In the PDF, the quote 'can even be competitive with BERT' refers to BowTrain, a trained bag-of-words classifier, not to KNN: 'a trained bag-of-word approach (BowTrain) ... can even be competitive with BERT'. Table 1 (realistic tie-breaking) gives mean accuracy 0.765 for BowDist-1 (1-NN) against 0.878 for BowTrain and 0.881 for BERT. 1-NN is close or better only on some datasets (KinNews, KirNews, SwNews). P16 does confirm that the original gzip-KNN scores were optimistic because of tie-breaking, and that DengueFilipino test and training data 'appear identical'. ADD3 misattributes the BERT quote to KNN. P16 does not show in general that 1-NN nearly matches classifiers. The laporan claim stands on P04 alone.",
+   "sources": [
+    "https://export.arxiv.org/api/query?id_list=2307.15002",
+    "https://export.arxiv.org/pdf/2307.15002v5"
+   ],
+   "bibliographic_discrepancies": "None in the citation. The ADD3 note misdescribes the content."
+  },
+  {
+   "id": "P17",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "Not used in KEP or laporan.",
+   "evidence": "arXiv 2612.26974v1 (2026-12-16): Balouchzahi, Sidorov and Batyrshin. The abstract confirms 2.5-10 point accuracy differences on six test sets and a 14-78% gap reduction on five, tested on synthetic, tabular and image data.",
+   "sources": [
+    "https://export.arxiv.org/api/query?id_list=2612.26974"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P18",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "KEP §10 only: the ACM full text was not read.",
+   "evidence": "Crossref: title 'Detection of near-duplicate user generated contents', subtitle 'the SMS spam collection'; Vallés and Rosso (UPV); SMUC workshop at CIKM '11, ACM, pp. 27-34, 2011-10-28. The OpenAlex abstract confirms spam 'can be viewed as near-duplicate texts because mostly created from templates', and that the work uses plagiarism tools and CLUTO.",
+   "sources": [
+    "https://api.crossref.org/works/10.1145/2065023.2065031",
+    "https://api.openalex.org/works/doi:10.1145/2065023.2065031"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P19",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "KEP §10 only: the IEEE full text was not read.",
+   "evidence": "Crossref and OpenAlex: Coskun and Giura (AT&T), IEEE ICC 2012, Ottawa, pp. 999-1004. The abstract confirms 'robust text signatures to identify similar messages that are sent excessively'.",
+   "sources": [
+    "https://api.crossref.org/works/10.1109/ICC.2012.6363989",
+    "https://api.openalex.org/works/doi:10.1109/ICC.2012.6363989"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P20",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "KEP §10 only: the IEEE full text was not read.",
+   "evidence": "Crossref and OpenAlex: Gómez Hidalgo, Almeida and Yamakami, ICMLA 2012, Boca Raton, pp. 240-245. The abstract confirms the duplicate and near-duplicate analysis and the conclusion that the collection procedure 'does not lead to near-duplicates'. The ADD3 note has an internal error: it says 'P02 and the P22 repository later report template-level near-duplicates on the same corpus'. P22 audits Bangla SMS fraud corpora (20,776 rows), not the SMS Spam Collection. The repository that audits the same corpus is P21.",
+   "sources": [
+    "https://api.crossref.org/works/10.1109/ICMLA.2012.211",
+    "https://api.openalex.org/works/doi:10.1109/ICMLA.2012.211"
+   ],
+   "bibliographic_discrepancies": "None in the citation. The note cross-reference should be P21, not P22."
+  },
+  {
+   "id": "P21",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "Not used in KEP or laporan.",
+   "evidence": "git ls-remote shows HEAD 4b0d6119..., matching ADD3's 4b0d611; the last commit is 2026-12-12 by Nischal Bhattarai. The README (read from a shallow no-checkout clone) names Nischal Bhattarai and Sarthak Parajuli, University of South Dakota. It reports 403 exact duplicates; '189 of 1,672 test messages (11.3%) and 26.3% of test spam' appear verbatim; TF-IDF cosine >= 0.85 clusters; StratifiedGroupKFold; a locked test of 1,026. The repository also holds 'Bhattarai_Nischal_finalproject.pdf'. github.com HTML was blocked for this session with a 403 from the proxy.",
+   "sources": [
+    "git ls-remote https://github.com/B-Nischal/sms-smishing-leakage-audit",
+    "git clone --depth 1 --no-checkout (README.md at HEAD)"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "P22",
+   "exists": "corrected",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "Laporan §3 and §8: a cluster bootstrap over near-duplicate groups for CIs of model differences is already practised for fraud text, a precedent for the revised C1 inference.",
+   "evidence": "git ls-remote HEAD 49593147... matches ADD3. The README confirms 20,776 rows, '42.7% of rows' in near-duplicate clusters (union-find over exact, template-key and char 3-5-gram cosine >= 0.8), StratifiedGroupKFold, grouped CV costing '~1 F1 point', and a 'Cluster bootstrap over near-duplicate groups (2,000 resamples)' for delta-F1 CIs.",
+   "sources": [
+    "git ls-remote https://github.com/fardinkamal62/bangla-sms-fraud-reeval",
+    "git clone --depth 1 --no-checkout (README.md, CITATION.cff at HEAD)"
+   ],
+   "bibliographic_discrepancies": "CITATION.cff names the author 'Kamal, Fardin', and the git author is 'Fardin Kamal'. The title is 'An honest re-evaluation of Bangla SMS fraud detection', version 0.1.0, released 2026-10-22. ADD3 cites the account handle and says 'account without a real name'; that is wrong."
+  },
+  {
+   "id": "P23",
+   "exists": "confirmed",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "Not used in KEP or laporan.",
+   "evidence": "git ls-remote HEAD a4d439f1... matches ADD3. The README confirms per-test-document maximum TF-IDF cosine to training with thresholds 0.80/0.90/0.95, applied to 20 Newsgroups.",
+   "sources": [
+    "git ls-remote https://github.com/aminyvri/Textaudit",
+    "git clone --depth 1 --no-checkout (README.md, LICENSE at HEAD)"
+   ],
+   "bibliographic_discrepancies": "Minor: the LICENSE reads 'Copyright (c) 2026 Amin Yavari', so a personal-name author is available instead of the handle."
+  },
+  {
+   "id": "P24",
+   "exists": "corrected",
+   "claim_verdict": "no_claim",
+   "claim_attributed_in_v2": "KEP and README mention it only within P01-P24 ranges. ADD3 uses it to support R-e2 (lexical-similarity clusters are not read as perpetrators).",
+   "evidence": "The CLIN 34 site repository source (abstracts/written-by-one-common-authorship-features-of-fake-job-posts.html) and the live page confirm the title, Behnaz Motavali, Radboud University, EMSCAD description column, authorship-attribution features, six classifiers including KNN, and that the features 'can indeed be used to improve models performance'. The site homepage confirms CLIN 34 at Leiden University on 30 August 2024.",
+   "sources": [
+    "git ls-remote https://github.com/hielkemuizelaar/clin34_site",
+    "https://hielkemuizelaar.github.io/clin34_site/abstracts/written-by-one-common-authorship-features-of-fake-job-posts/",
+    "https://hielkemuizelaar.github.io/clin34_site/abstracts/written-by-one-common-authorship-features-of-fake-job-posts.html (404)",
+    "https://hielkemuizelaar.github.io/clin34_site/"
+   ],
+   "bibliographic_discrepancies": "The cited URL ending in '.html' now returns 404. The working live URL is the directory form ending in '/abstracts/written-by-one-common-authorship-features-of-fake-job-posts/'."
+  },
+  {
+   "id": "N33",
+   "exists": "confirmed",
+   "claim_verdict": "supported",
+   "claim_attributed_in_v2": "KEP C1 NO-GO, G1 and laporan: a grey precedent for the C1 design (fixed test, purged training, size-matched control). The matrix row has fixed_test_set, purged_training and size_matched_control all set to 'yes'.",
+   "evidence": "arXiv 2610.39351v1 (2026-10-29): Larson and Leach, 'Measuring Duplication, Leakage, and Rendering Dependence in Malware-as-Image Benchmarks'. The PDF has the design passages from the hunt record verbatim. 'ctrl a control for training-set size, evaluated on the dedup test set. Its training set has the same size as that of dedup but is drawn at random from all images outside the dedup test set'. 'We therefore fix the dedup test set of each seed, remove from the pool every near-duplicate group with a member in that test set, and draw two kinds of training set ... at 25, 50, 75 and 100% of the size of the dedup training set'. The full C1 design is present, in the image and malware domain; it is a preprint.",
+   "sources": [
+    "https://export.arxiv.org/api/query?id_list=2610.39351",
+    "https://export.arxiv.org/pdf/2610.39351v1"
+   ],
+   "bibliographic_discrepancies": "None."
+  },
+  {
+   "id": "N34",
+   "exists": "confirmed",
+   "claim_verdict": "partly_supported",
+   "claim_attributed_in_v2": "KEP C1 NO-GO, G1 and laporan: a grey precedent for the C1 design. The matrix row sets fixed_test_set, purged_training, size_matched_control and near_dup_stratified_recall to 'yes'. The hunt record says that purged-training retraining and a size- and class-matched random-removal control are implemented.",
+   "evidence": "git ls-remote shows HEAD 0b2ec883... (2026-12-06), and the LICENSE reads 'Copyright (c) 2026 Aaditya Tripathi'. The quoted README lines (E9 97%, E10 -6 / 0.5-0.7 points, H14 '9 of 23 cells') are present, and SMS Spam is among the audited benchmarks. The E10 size- and class-matched control, however, is on the TEST side, not a training control. experiments/e9_controls.py describes it as 'the full model's macro-F1 ... on the test set without a *random* subset of the same size and class mix'. The code builds the random mask over y_test. docs/FINDINGS.md §26 says 'The same models scored on the test set minus a random subset of the same size and class mix'. The training-side intervention (E9/E13: retrain without training copies of leaked test rows, scored on the same split) has no size-matched training control. N34 therefore supports 'fixed split + purged-training retraining', but not C1's training-side size-matched random-removal control. The matrix flag size_matched_control=yes, and the hunt record's 'INFERRED' reading, overstate it. The C1 kill does not depend on N34, because N33 and P01 carry the design.",
+   "sources": [
+    "git ls-remote https://github.com/aaditripi18/leakcheck",
+    "git clone --depth 1 --no-checkout (README.md, docs/FINDINGS.md, experiments/e9_controls.py, LICENSE at HEAD)"
+   ],
+   "bibliographic_discrepancies": "Minor: the author can be given as Tripathi, A. (LICENSE) rather than the handle 'aaditripi18'."
+  }
+ ],
+ "summary": "No decisive prior-art attribution is fabricated, and the C1 NO-GO stands. All 24 P works exist, as do N33 and N34. I re-fetched each one from Crossref, OpenAlex, export.arxiv.org, DataCite or the ACL Anthology bib/PDF; GitHub items via git ls-remote and a no-checkout shallow clone, because github.com HTML returned 403 for this session. Status: 21 confirmed, 3 corrected (P09, P22, P24).\n\n**P01 (the decisive work against C1).** Crossref and OpenAlex confirm the citation: Zehao Li (Northeastern University), ISPDS 2026, IEEE, pp. 195-198. The OpenAlex abstract contains every number KEP uses, verbatim: a fixed 2,064-message test set, two training arms with identical sizes and class counts, 5,159 deduplicated messages, TF-IDF features, correction for 18 comparisons, and overlap advantages of -0.62 to -0.02 macro-F1 points. Its core contrast (fixed test, same-size arms that differ only in overlap) matches C1's CONTROL-R vs PURGED. Four caveats:\n- The abstract never defines near-duplicate or 'related training messages'.\n- It has no exact-duplicate share and no NEXT-NEAREST arm.\n- The full text is unreachable: IEEE Xplore returned HTTP 202 with an empty body.\n- The null result holds only 'with selected regularization'; the abstract reports positive advantages under stronger regularization. KEP's Pivot B row calls it a null effect without this caveat, which mildly overstates it.\n\nThe C1 kill does not rest on P01 alone. N33 (Larson & Leach, arXiv 2610.39351) contains the full fixed-test, purged-training, size-matched-control design, verbatim in its PDF.\n\n**Overstated or misdescribed attributions:**\n- **N34 (leakcheck):** its size- and class-matched random-removal control (E10) is applied to the test set, not the training set. The source code, docs/FINDINGS.md §26 and the README all show this. The matrix flag `size_matched_control=yes` and the hunt record's inference are therefore wrong; N34 only shows fixed-split retraining on purged training data.\n- **P06 (Caselli et al. 2020):** the numbers KEP uses are correct (kappa 0.61 in a first round by three annotators who are the paper's authors; 0.86 on the same set after discussion; Table 7 is a three-class task with IMP recall .098). KEP's corrections of the panel are accurate. But 'the construct already exists since P06' overstates it: implicit abuse is still inferable from the text, whereas BTDM's 'no textual evidence' category is not. Also, agreement was measured only on a 100-message pilot.\n- **P08 (Wiegand et al. 2019):** this is a dataset-level analogue only. Six datasets; explicitness is estimated by a lexicon, not human labels; the bias is topic, author and sampling, not near-duplicate overlap; and it is confounded with sampling method. KEP's 'pada tingkat dataset' wording is properly hedged.\n- **P13 (Data in Brief 2026):** the construct is persuasion principles (Ferreira; five binary dimensions, three annotators, 'triple-blind'), not fraud evidence. It supports the method claim but not 'construct already published'. Agreement statistics are not in the abstract.\n- **P16 (Opitz 2023):** the quote 'competitive with BERT' is about BowTrain, a trained bag-of-words classifier, not 1-NN. The 1-NN mean is 0.765 against 0.881 for BERT. The laporan's 1-NN claim stands on P04 alone, whose quote I verified.\n\n**Supported as attributed:**\n- **P04:** copying the nearest training label gives a competitive baseline in nearly every setting (quote verified in the PDF).\n- **P05:** the PDF goes further than the abstract-only reading. It has random-pruned vs near-pruned splits at matched sizes, and pruning that matches a reference similarity gap.\n- **P10:** binomial p = 0.003, 0.10 and 0.48 for the three judges; truth-bias; Fleiss kappa 0.11; the classifier reaches 89.8%.\n- **P22:** a cluster bootstrap over near-duplicate groups (2,000 resamples).\n- **N33:** as above.\n\n**Citation errors and smaller note errors:**\n- **P09:** the co-author is 'Pérez, J.', not 'Pérez Pérez, J. E.'.\n- **P22:** the author is Fardin Kamal (CITATION.cff), not an anonymous account.\n- **P24:** the cited .html URL now returns 404; the working URL is the directory form.\n- **ADD3 P06:** it put kappa 0.86 on 'the AbuseEval layer'; KEP already corrected this.\n- **ADD3 P20:** it cites P22 where P21 is meant (P22 audits Bangla SMS corpora).\n- **P12:** '18th ICAART' is now verified (pp. 3660-3667).\n- **P13:** some author-name forms differ from Crossref.\n\nP02, P03 and P15 numbers checked against the article pages match ADD3.\n\n**Conclusion.** The NO-GO for C1 as an original method contribution is sound. The C2 narrow-novelty verdict is, if anything, strengthened: the P06 and P13 constructs are farther from BTDM than KEP states. C3's NO-GO rests on the empirical ceiling more than on P08. I did not re-check that ceiling.\n\nScratch evidence (downloads, extracted texts, helper scripts) is under /tmp/claude-0/s/256286909263/scratchpad/verify/priorart/"
+}

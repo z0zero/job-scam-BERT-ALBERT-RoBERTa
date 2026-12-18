@@ -1,0 +1,148 @@
+{
+ "overall_verdict": "REVISE",
+ "criteria": [
+  {
+   "id": "G1",
+   "verdict": "PARTIAL",
+   "reasoning": "Direction as I would formulate it: a counterfactual, similarity-aware evaluation of EMSCAD-trained detectors (linear baselines plus the thesis's BERT/ALBERT/RoBERTa). The core is C4. Legit seeds are stratified by training exposure. Scam insertions (+) are paired with benign look-alikes (h). C1 and pivot D become a supporting chapter that claims no novelty. C2 stays an optional alternative core. Nothing pre-empts this. MPA §(c) C4 records no job-posting contrast set (lines 299-333). My own checks found none either: OpenAlex title_and_abstract search, 65 + 7 hits screened by title; arXiv abs search, 4 hits. Downloads are in /tmp/claude-0/s/256286909263/scratchpad/verify/adversary-harsh/dl_search. The method is borrowed: contrast sets (L065), HateCheck (L205), SITO (L203; I verified its abstract via export.arxiv.org) and Bharat-Scam-X (L085). For L085 I verified the DataCite abstract: 143 minimal-edit pairs, and a char n-gram model flags 50.7% of genuine advisories. Any originality therefore lies in the domain findings, exactly as for C2 (KEP §3 line 78 itself says 'setara dengan C2'). Domain counterfactual benchmarks are accepted at realistic venues. L094 RFC-Bench (ACL 2026 long; abstract verified via OpenAlex) uses paired original-perturbed inputs for financial misinformation. So a reviewer would not dismiss C4 automatically, but might call it 'HateCheck for job ads'. Named gap: the evidence of absence is weak. The PDFs of Bharat-Scam-X and Gupta N06 are unread, and GitHub, Kaggle, Scholar and IEEE are unsearched (MPA C4)."
+  },
+  {
+   "id": "G2",
+   "verdict": "PARTIAL (likely PASS if confirmed)",
+   "reasoning": "If EMSCAD-trained detectors, including encoders, ignore minimal scam edits in copied postings or false-flip on benign look-alikes, then EMSCAD accuracy says little about the copy-and-edit threat. That changes how detectors are evaluated, and how the repo's app, which takes real postings, is deployed. It is a different phenomenon from re-measuring near-duplicate inflation. Threat relevance: 187 of 254 Mafindo job fact-checks use impersonation wording, and 73.6% use impersonation terms (R3 RP55/RP60, REPRODUCED). These are regex heuristics, not human coding. EMSCAD lacks the threat: 10 of 866 fraud rows have a legit neighbour at ≥0.8, and 3 of 234 corporate-identity-theft rows do (R5 §4; RP09/RP10). There is a limiter. Contact or link swaps, the clone edit regulators document, cannot be decided from the text without a reference (v1 02-evaluasi; RP17: a contact-swap rule fires on 5.8% of benign pairs). v1 also cites GPT-4o detecting 178 of 188 job scams (L036). I did not verify that figure; it could shrink the LLM arm's significance, but not the encoder or linear arms."
+  },
+  {
+   "id": "G3",
+   "verdict": "PASS",
+   "reasoning": "The premise holds for linear models and is reproduced. In PM `payload`, 200 legit test postings flip only 0, 0, 0, 1 and 1 times under fee, messaging, bank, easy-money and all-four payloads. Three of the payloads are scored as legit even on their own: fee -0.63, messaging -0.51, bank -0.57. R1 reproduces these exactly. In the other direction, benign text flips detected fraud often. A 20-word company blurb flips 23/56, 19/67 and 38/125 detected fraud postings, and a held-out legit profile flips 45/56, 35/67 and 70/125 (RP65/RP66). Toggling metadata bits cuts recall from 0.58-0.73 to 0.29-0.52 (RP67). Augmentation teaches seen strings (99% flagged; 90-93% flips) but not held-out paraphrases (0.1-0.3%; RP30/RP81). The R4 corrections do not touch these items (R4 §4 changed only RP39). Caveats: one model family, 4 payload sentences and one seed. Encoder behaviour is untested."
+  },
+  {
+   "id": "G4",
+   "verdict": "PARTIAL",
+   "reasoning": "Authoring 600 variants is assumed to take 100-150 h (REV §5 line 737); that figure is not measured. The design can be cut. The (h) arm can draw on reproduced natural benign material: 3,915 non-identical legit-legit pairs and 666 innocent salary or contact hard negatives from 269 employers (RP13/RP21), plus legit postings carrying cue words (RP71: ID/bank 944, off-platform 390, fee 64). The + arm could shrink to about 300 variants; with 0 events in 300, the Clopper-Pearson upper bound is 0.012 (PS §F). There is no κ gate on a fuzzy construct. C2, by contrast, needs at least 2 non-researcher annotators and passes its gate with probability 0.41-0.42 at κ=0.5 (PS §D; KEP RV5). Two approvals are needed: human authoring, and Transformer inference or training, or LLM calls (KEP §8). The thesis checkpoints may exist on the user's machine, but best_model/ is git-ignored and absent from this checkout (unverified). GPU cost is unmeasured."
+  },
+  {
+   "id": "G5",
+   "verdict": "FAIL (fixable by bounded revision)",
+   "reasoning": "REV H4.1 (§3.4 lines 578-588; §4 line 697) uses the net flip, flip(+) - flip(h), as its estimand and counts it 'supported' when the upper bound is below 0.20. A detector that flips 90% of both arms passes. So the estimand does not test the claim that 'detectors rarely flip on scam insertion'. Values from 0.20 to 0.50 are left inconclusive. REV defines no between-detector contrast (encoder vs linear vs LLM), though that is the informative estimand (KEP §3 line 78). ICC and effect sizes are [BELUM]. A CPU-only fix: co-primary per-detector flip(+) and false-flip(h) with a joint rule; a paired encoder-minus-linear contrast with a seed-cluster bootstrap; power simulated over ICC 0.1-0.5, using PS §F's design-effect table as the scaffold."
+  },
+  {
+   "id": "G6",
+   "verdict": "PASS",
+   "reasoning": "Every premise number above is REPRODUCED or bit-exact: R1 has 0 JSON mismatches, and RP09-RP21, RP30, RP55-RP67 and RP81 are REPRODUCED. The v1 C4-specific results are NOT-REPRODUCIBLE because their sentences were lost (RP04-RP07, RP14-RP16). They must not be used, and KEP does not use them. The one number I derived myself is labelled as mine, with the script path given."
+  },
+  {
+   "id": "Q1-P01",
+   "verdict": "Agree with KEP's C1 NO-GO as a novelty claim, but P01 is a design precedent, not a pre-emption",
+   "reasoning": "I fetched P01's abstract myself (OpenAlex; /tmp/claude-0/s/256286909263/scratchpad/verify/adversary-harsh/dl_p01). It uses matched training substitution: equal-size arms with equal class counts and a fixed 2,064-message test set, and finds no primary effect after correction. That is C1's design logic, but on SMS. It does not pre-empt an EMSCAD claim. C1 still fails G1's 'incremental combination' prong and G2. Each component is published: P01; N33/N34 (grey); P05 for similarity-matched pruning; P22 for a cluster bootstrap over near-duplicate groups (grey). The EMSCAD effect is also already reported: L084 (peer-reviewed), L209, L253 and N39. NEXT-NEAREST minus PURGED is predicted by graded similarity dependence (KEP G5; PS §A2), so it is not diagnostic. 'Large where P01 found a null' survives conversion to P01's metric. My derivation from controlled_experiment_long.csv.gz gives delta_leak_R at the default threshold of about +0.058 macro-F1 (0.033-0.092 over 30 partitions), against P01's -0.62 to -0.02 pp. The fraud-class F1 of 0.1128 matches R2 §6.3's +0.113. The script is /tmp/claude-0/s/256286909263/scratchpad/verify/adversary-harsh/scripts/macro_f1.py and assumes 130 TEST fraud per partition. However, P01's abstract itself says the overlap effect 'depends on learner settings', with positive advantages at stronger regularization. So pivot B's heterogeneity is not yet a like-for-like comparison. Pivot B stays unverified and is threatened by P04, P05 and P15."
+  },
+  {
+   "id": "Q2-C4",
+   "verdict": "KEP under-rates C4 structurally; its deferral reason is motivation, not an objection",
+   "reasoning": "The TF-IDF insensitivity (0-1 flips of 200; payloads scored as legit) together with the near-absence of natural pairs (10 of 866) shows what the benchmark cannot measure. That is the case for building C4. KEP frames it as 'hasil TF-IDF hampir pasti' and defers C4 (line 78). Nearest prior art: L085 Bharat-Scam-X (Indian-language messages; constructed minimal pairs), L203 SITO (LLM-written; harmful-to-harmless edits), N10 (housing dialogues plus a job-search probe), L207 (Korean hackathon; 40 LLM-drafted items), N06 (SMS) and L094 RFC-Bench (finance). None pre-empts English job postings with scam insertion, paired benign look-alikes and EMSCAD-trained detectors. C4 cannot run without human authoring (approval needed) or LLM generation (approval and validity problems). The (h) arm could be natural (RP21/RP71). A CPU-only linear check of natural false-flips by exposure is possible now, within a bounded revision."
+  },
+  {
+   "id": "Q3-C3",
+   "verdict": "Agree NO-GO for the C3 interaction as the core",
+   "reasoning": "Three independent grounds. First, the ceiling: exposed FULL recall is 0.991 (PS §A3), so the interaction is degenerate and about equal to H3.1. KEP's 'tidak teridentifikasi' overstates this. Second, power: H3.1 MDE80 is 0.172-0.281 against a SESOI of 0.10, with 281 texts in 270 clusters in the low stratum (PS §A3/§E). Third, C3 depends on C2's κ. Analysing on the margin scale, or using PURGED exposure (recall 0.762), avoids the ceiling. Neither fixes the sample size EMSCAD imposes: H3.P MDE80 is 0.26 to above 0.30. A better reformulation, not yet verified, moves the question into C4. Evidence (payload present or absent) would be manipulated on legit seeds whose templates are or are not in training. The outcome is a flip, far from the ceiling (base median margin -1.04, PM payload). The risk is a floor effect for linear models."
+  },
+  {
+   "id": "Q4-structure",
+   "verdict": "Single core = C2 is mis-aimed for a BERT/ALBERT/RoBERTa thesis",
+   "reasoning": "C2's confirmatory tests, H2.1 and H2.2, involve no detector (REV §3.2). H3.1 is demoted to descriptive, and pivot A is judged incremental (KEP §3). Under KEP, therefore, no original claim involves the thesis models. C4 is the one component where the encoder arms are the informative ones (KEP line 78). KEP rates C4's originality equal to C2's and calls its causal design 'paling bersih'. Yet the G0b gate gives C4 no path: RV1 and RV5 cover C2 only, a pass only permits the C2 pilot, and §8 frames choosing C4 as 'menggantikan C2'. Better: present two alternative cores with symmetric exit criteria. Pick C4 if the thesis must centre on the encoders, and C2 if at least 2 external annotators are available."
+  }
+ ],
+ "revise_used_to_avoid_nogo": "no",
+ "strongest_arguments": [
+  "KEP contradicts itself on C4. The opening (line 3) says only C2 may pass originality, and the G1 row (line 52) fails C4 while keeping C2 'as narrow measurement'. Yet §3 (line 78) rates C4's originality 'setara dengan C2' and its causal design the cleanest. The two cores should be judged by the same standard.",
+  "The G0b gate gives C4 no route. RV1 says a C2 pre-emption leads to NO-GO for the whole direction, which would kill C4 even though its novelty does not depend on C2. RV5 and the G0b pass conditions concern only the C2 pilot. Meanwhile RV7(b) and §8 let the user choose C4. If the user does, no exit criteria exist.",
+  "KEP's reason for deferring C4 is in fact its motivation. Reproduced Phase 0 results show linear EMSCAD detectors are blind to payload insertion: 0-1 flips of 200, and fee, messaging and bank payloads are scored as legit even alone (PM payload). Benign text flips 28-80% of detected fraud (RP65/RP66). Augmentation teaches seen strings only (RP30/RP81).",
+  "KEP's G2, G3 and G4 rows never assess C4. Steelman evidence for C4 is recorded in laporan §9.1 (line 429) but is not carried into the decision.",
+  "Thesis fit: with C2 as the single core, no original claim involves BERT/ALBERT/RoBERTa. C4 is the only component where the Transformer arms are informative.",
+  "The feasibility comparison favours C4 more than KEP acknowledges. C2 needs at least 2 external annotators and a κ gate that passes with probability 0.41-0.42 at κ=0.5 (PS §D). C4's measurement needs no κ on a fuzzy construct, and its (h) arm can use natural EMSCAD material (RP21: 666 pairs from 269 employers; RP71 cue-bearing legit postings).",
+  "REV's H4.1 estimand, net flip below 0.20, cannot tell a blind detector from one that flips everything. It also lacks the between-detector contrast. This is a real G5 error, fixable on CPU.",
+  "L094 RFC-Bench (ACL 2026 long; I verified the abstract) is a peer-reviewed counterfactual detection benchmark with paired original-perturbed inputs. It is missing from the matrix and from every v2 decision document. It is the closest design precedent for C4 and pivot C, and it also shows such work is accepted at a main venue.",
+  "C1: I agree with KEP. P01 is a design precedent, not a pre-emption of EMSCAD claims. C1 still fails as an incremental combination and on G2. The EMSCAD-versus-P01 difference survives conversion to P01's macro-F1 metric (my derivation: about +0.058). But P01's abstract shows its null depends on learner settings, which KEP omits.",
+  "C3: I agree with the NO-GO for the interaction (ceiling 0.991; MDE80 0.172-0.281; κ dependence). Its question can survive only as a manipulated evidence × exposure design inside C4."
+ ],
+ "errors_found": [
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6: RV1 row (line 140), default NO-GO rule, G0b pass conditions (lines 150-154); compared with §3 C4 row (line 78), RV7(b) (line 146) and §8",
+   "problem": "The exit gate is C2-only. If RV1 finds C2 pre-empted, the whole direction becomes NO-GO, C4 included, though C4's novelty is independent of C2. A G0b pass only permits the C2 pilot. No RV covers C4's novelty closure, design fixes or authoring feasibility, so a user who picks C4 under RV7(b) has no defined route. §8 frames C4 as 'menggantikan C2' rather than as an alternative core.",
+   "severity": "major",
+   "suggested_fix": "Make an RV1-C2 failure end the C2 core only. Add an RV for C4: (i) read the Bharat-Scam-X PDF (Zenodo 22867073), Gupta N06 (ACL PDF) and L094 in full, and add L094, L065, L205 and L036 to the matrix; (ii) fix the H4.1 estimands and simulate power for the paired encoder-minus-linear contrast; (iii) write an authoring and plausibility-review protocol, hashed, on paper; (iv) a CPU-only false-flip check of linear models on natural benign material (RP21, RP71), stratified by exposure. Define what a C4 pass permits: a small authoring pilot, subject to user approval."
+  },
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "Opening paragraph (line 3), §2 G1 row (line 52), §3 C4 row (line 78)",
+   "problem": "The originality standard is inconsistent. C4 'fails as a method contribution', while C2, whose construct is already published (P06, P13), survives as a narrow domain measurement. §3 says C4's originality equals C2's. The opening sentence ('satu-satunya klaim inti yang mungkin lolos uji orisinalitas adalah C2') conflicts with this.",
+   "severity": "major",
+   "suggested_fix": "Apply one standard. Rate both C2 and C4 'partial': domain-specific measurement or resource, with the method borrowed. Revise the opening sentence to match."
+  },
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§2 G2, G3 and G4 rows (lines 52-56)",
+   "problem": "C4's significance, premise and feasibility are never assessed. Reproduced premise evidence exists: PM `payload` (0-1/200 flips; payloads scored as legit), RP65-RP67, RP30/RP81, RP09/RP10 and R5 §4. Threat-relevance evidence exists too: RP55/RP60. laporan-revisi §9.1 records the steelman's C4 evidence, but it is unused.",
+   "severity": "major",
+   "suggested_fix": "Add C4 to each row, with the cited evidence and its caveats: one linear model, 4 payload sentences, regex-level Mafindo heuristics."
+  },
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§3.4 H4.1 (lines 578-588); §4 RQ4 row (line 697)",
+   "problem": "The estimand flip(+) - flip(h), 'supported if upper bound < 0.20', does not test the stated claim that detectors rarely flip on scam insertion. A detector flipping 90% of both arms is 'supported'. Values from 0.20 to 0.50 are left inconclusive. There is no between-detector hypothesis, which is the informative one for encoders, and ICC and effect sizes are [BELUM].",
+   "severity": "major",
+   "suggested_fix": "Make flip(+) and false-flip(h) co-primary per detector, with a joint decision rule. Add the confirmatory paired contrast encoder minus linear in flip(+) at controlled false-flip, using a seed-cluster bootstrap. Simulate power over ICC 0.1-0.5, starting from the PS §F design effects."
+  },
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/matriks-prior-art.md",
+   "location": "Status summary row C4 (line 14); §(c) C4 (lines 299-333); matriks-prior-art.csv",
+   "problem": "L094 RFC-Bench (Jiang et al. 2026, ACL long, doi 10.18653/v1/2026.acl-long.492) is in inventaris-literatur-v2.csv but has no matrix row and no mention in KEP, REV or laporan. I verified its abstract via OpenAlex: reference-free counterfactual detection plus comparison-based diagnosis with paired original-perturbed inputs. It is the closest peer-reviewed precedent for C4 and pivot C. L065, L205 and L036 are not matrix rows either.",
+   "severity": "major",
+   "suggested_fix": "Add the rows and reassess C4 and pivot C under G1. L094 is a design precedent, so the method is not new. It is also evidence that domain counterfactual benchmarks are accepted at a realistic venue."
+  },
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§9 'Calon inti' row and §3 C2 row (line 75)",
+   "problem": "The core is chosen by a rule that is not among G1-G6: 'only C2 not judged incremental by any panel'. I did not read the panel reports, so their content is unverified. The rule conflicts with §3's own finding that C4's originality equals C2's. It leaves no original claim involving the thesis's BERT/ALBERT/RoBERTa, because H2.1/H2.2 use no detector, H3.1 is descriptive and pivot A is incremental.",
+   "severity": "major",
+   "suggested_fix": "Present C2 and C4 as alternative cores, each with its own G1-G6 assessment and exit criteria. Recommend C4 when the thesis must centre on the encoders, and C2 when external annotators are available."
+  },
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§3 C4 row (line 78)",
+   "problem": "'hasil TF-IDF hampir pasti: 0-1 flip dari 200' overstates the certainty. It rests on 4 fixed payload sentences, one model and one seed (v1 02-evaluasi, 'Yang mendukung'). The easy-money payload alone scores +0.29 (PM payload), and RP82 shows a generic regex catches 8 of 8 held-out payloads. The insensitivity is presented as a reason to defer, when it is the finding that motivates C4.",
+   "severity": "minor",
+   "suggested_fix": "Reword: 'a strong prior from 4 payload sentences; the linear arm remains a required baseline; this insensitivity motivates C4'."
+  },
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§3 Pivot B row (line 81); H1; §6 RV6 (line 145)",
+   "problem": "P01's null is set against EMSCAD's large effect without the abstract's own caveat that positive overlap advantages appear at stronger regularization ('depends on learner settings'). The metric mismatch (macro-F1 pp vs AP) is not addressed. RV6 forbids experiments, although a CPU-only replication fits the bounded-revision envelope, and RV3 already runs CPU experiments.",
+   "severity": "minor",
+   "suggested_fix": "Cite the learner-setting caveat. Report a matched-metric comparison; my derivation gives delta_leak_R ≈ +0.058 macro-F1 at the default threshold (0.033-0.092 over 30 partitions; /tmp/claude-0/s/256286909263/scratchpad/verify/adversary-harsh/scripts/macro_f1.py). Allow one hashed, pre-specified CPU replication on a licence-checked public corpus at matched learner settings."
+  },
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§3 C3 row (line 76)",
+   "problem": "'Interaksinya tidak teridentifikasi di plafon 0,991' overstates. The interaction is identified, but degenerate: it is about equal to H3.1, because the gap in the exposed stratum is bounded near zero. REV §1.3(1) words this correctly.",
+   "severity": "minor",
+   "suggested_fix": "Use 'degenerate / practically equal to H3.1 at the ceiling'. The verdict does not change."
+  },
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§1.4 F2 (line 195); §0 table (line 71); §5 C4 cost (line 737)",
+   "problem": "F2 reads the scarcity of natural pairs as consistent with deprioritising the idea; it argues for constructing pairs instead. Reproduced natural benign material is omitted: RP11/RP13/RP21 (5,665 legit-legit pairs, 3,915 non-identical, 666 innocent salary or contact hard negatives from 269 employers) and RP71 (legit postings with cue words). This material could supply the (h) arm without authoring, and a linear check of it is testable in Phase 0 style, contrary to 'C4 tidak dapat diuji di Fase 0'. The cost estimate assumes 600 authored variants and offers no reduced design.",
+   "severity": "minor",
+   "suggested_fix": "Add a design with a natural (h) arm and a smaller authored + arm. PS §F gives a Clopper-Pearson upper bound of 0.012 for 0 events in 300. Add the CPU-only linear false-flip check on natural pairs, stratified by exposure."
+  },
+  {
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§1 item 3; §3.3 C4 row (line 149); §9.1 steelman bullet (line 429)",
+   "problem": "The report records reproduced C4 evidence (§9.1) but repeats 'C4 ditunda' with no criteria. It also repeats MPA's count of 5 C4 works, which omits L094.",
+   "severity": "minor",
+   "suggested_fix": "After KEP is revised, mirror the C4 assessment and exit path here, and update the prior-art count."
+  }
+ ],
+ "rationale": "I formed my view from the primary evidence first, then attacked KEP. I did not read the panel, judge or critic files. I agree with KEP's overall verdict, REVISE, and with its C1, C3 and C5 calls. KEP is not too harsh in verdict. It is mis-aimed in structure: it under-rates C4, the user's counterfactual priority, by its own standards.\n\nC1: P01 is real and close. I verified its OpenAlex abstract: matched training substitution, equal-size and equal-class arms, a fixed test set, and a null result. It is a design precedent from another domain, not a pre-emption of the EMSCAD claim. C1 still fails G1 as an incremental combination (P01, N33/N34, P05, P22, and EMSCAD effects already in L084/L209/L253/N39). It also fails G2, which excludes re-measuring EMSCAD inflation. The EMSCAD-versus-SMS difference survives conversion to macro-F1: my derivation gives about +0.058, from /home/user/job-scam-BERT-ALBERT-RoBERTa/research/phase0/results/controlled_experiment_long.csv.gz with /tmp/claude-0/s/256286909263/scratchpad/verify/adversary-harsh/scripts/macro_f1.py. But P01's null depends on learner settings, so pivot B remains unverified. A CPU replication, not a desk review, is the bounded way to test it.\n\nC3: the NO-GO is sound on ceiling, power and κ dependence. Its question survives only as a manipulated evidence × exposure design inside C4. This is unverified.\n\nC4: KEP rates C4's originality equal to C2's and its causal design the cleanest. Yet it gives C4 no G2, G3 or G4 assessment and no exit path, and RV1 ties C4's fate to C2's novelty. The Phase 0 linear results are reproduced and coherent: 0-1 of 200 payload flips, payloads scored as legit, benign insertions flipping 28-80% of detected fraud, augmentation memorising seen strings only. They motivate C4 rather than argue against it.\n\nC4's prior art: L085, L203, N10, L207, N06 and L094 RFC-Bench. L094 is a peer-reviewed counterfactual benchmark at ACL 2026 that is missing from the matrix; I verified its abstract. These make C4 a domain transfer, not pre-empted. Absence evidence remains weak until the Bharat-Scam-X and Gupta full texts are read.\n\nC4 cannot avoid human authoring or LLM generation for its + arm, and both need user approval. The (h) arm can partly use natural EMSCAD pairs (RP21, RP71). REV's H4.1 estimand is flawed (net flip below 0.20 cannot tell a blind detector from one that flips everything), and that is fixable on CPU.\n\nFor a thesis built on BERT/ALBERT/RoBERTa, a C2-only core leaves the thesis models out of every original claim. C2 also faces the harder feasibility gate: at least 2 external annotators, and a κ gate passing with probability 0.41-0.42 at κ=0.5.\n\nMy formulation is C4 as core, C1/pivot D as a chapter that claims no novelty, and C2 as an alternative core. It scores G1 partial, G2 partial (likely pass if confirmed), G3 pass, G4 partial, G5 fail but fixable, G6 pass. That is a genuine REVISE, not an avoided NO-GO, because G3 and G6 pass and the remaining gaps can be closed without annotation, Transformer training or spending. The revision needed is a dual-core G0b with symmetric, C4-specific exit criteria.\n\nMy downloads (all untrusted, read with python3 -I) are in /tmp/claude-0/s/256286909263/scratchpad/verify/adversary-harsh/dl_p01, dl_c4, dl_l094 and dl_search."
+}
