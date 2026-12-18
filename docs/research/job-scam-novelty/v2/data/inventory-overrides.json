@@ -1,0 +1,508 @@
+{
+ "audit_date": "2026-12-17",
+ "discrepancy_cases": [
+  "Baris 82 Lampiran A (Khoiri dkk., 2026, https://doi.org/10.35316/.v11i1.8485). Rekaman sapuan `datasets` menulis judul dengan \"Naïve\". Kunci v1 membuang huruf non-ASCII tanpa melipat diakritik, sehingga \"Naïve\" menjadi `nave` dan kuncinya (`...algoritmanavebayesdantf`) berbeda dari kunci lima rekaman lain yang menulis \"Naive\" (`...algoritmanaivebayesdant`). Daftar hasil deduplikasi karena itu memuat karya ini dua kali, dan keduanya dikirim ke verifikasi. Agen verifikasi mengembalikan kedua entri dengan judul \"Naive\" (rekaman verifikasi indeks 15 dan 164, keduanya `confirmed`, DOI sama). Akibatnya ada dua rekaman verifikasi dengan kunci yang sama, dan baris \"Naïve\" tidak menemukan pasangan.",
+  "Baris 304 Lampiran A (repositori GitHub leocarpio16/fraudulent-job-postings-nlp). Judul rekaman sanggahan memuat \"(course project with a Spanish write-up: ...)\"; agen verifikasi mengembalikan judul yang dipersingkat \"(course project: ...)\" (rekaman verifikasi indeks 57, `confirmed`, URL sama). Kuncinya berubah dari `fraudulentjobpostingsnlpcourseprojectwithaspanishwriteupnlpd` menjadi `fraudulentjobpostingsnlpcourseprojectnlpdetectoroffraudulent`, sehingga rekaman verifikasi itu menjadi yatim dan barisnya tercatat `tidak diperiksa`.",
+  "Hitungannya: 286 rekaman verifikasi `confirmed` = 284 baris yang berpasangan + 1 rekaman ganda (Khoiri dkk.) + 1 rekaman yatim (repositori GitHub). Pencocokan seharusnya memakai DOI/URL, yang pada kedua kasus identik.",
+  "Selain itu, tiga pengenal yang berada di dalam baris yang sudah `confirmed` tidak pernah diperiksa sendiri pada v1 karena satu baris hanya diverifikasi lewat satu pengenal: DOI versi Zenodo 10.5281/zenodo.24492548, arXiv:2310.10830, dan DOI jurnal 10.1145/3786352. Ketiganya diperiksa pada audit ini (lihat butir 3)."
+ ],
+ "merge_groups": [
+  {
+   "ids": [
+    "doi:10.5281/zenodo.24492547",
+    "doi:10.5281/zenodo.24492548"
+   ],
+   "reason": "Zenodo concept DOI and version DOI of one archive: DataCite relates them with HasVersion / IsVersionOf and gives the same title, six creators and issue date 2026-11-24 (checked 2026-12-17). In v1 both sat on one row (same title key) but only the concept DOI was verified."
+  },
+  {
+   "ids": [
+    "doi:10.5281/zenodo.22867073",
+    "doi:10.5281/zenodo.22867074"
+   ],
+   "reason": "Zenodo concept DOI and version DOI of one record: DataCite relates them with HasVersion / IsVersionOf, same title, creators and date 2026-09-21 (checked 2026-12-17)."
+  },
+  {
+   "ids": [
+    "doi:10.1145/3637528.3671977",
+    "arxiv:2310.10830"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field and says 'Accepted to KDD 2024 (Research Track)'; Crossref gives the same title and three authors. In v1 both sat on one row but the arXiv identifier was never verified."
+  },
+  {
+   "ids": [
+    "doi:10.1145/3786352",
+    "arxiv:2306.06342"
+   ],
+   "reason": "Identical title and the same three authors in the arXiv API record and the Crossref record (checked 2026-12-17); arXiv preprint (2023) and ACM Journal of Data Science article (issued 2026-03-19). arXiv itself does not link the DOI. In v1 both sat on one row but the journal DOI was never verified."
+  },
+  {
+   "ids": [
+    "doi:10.1080/01621459.2017.1395341",
+    "arxiv:1609.00451"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and JASA article."
+  },
+  {
+   "ids": [
+    "doi:10.1145/3510003.3510104",
+    "arxiv:2202.13953"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and ICSE 2022 paper."
+  },
+  {
+   "ids": [
+    "doi:10.1017/nlp.2024.54",
+    "arxiv:2303.08032"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and Natural Language Processing (CUP) article."
+  },
+  {
+   "ids": [
+    "doi:10.56726/irjmets35202",
+    "arxiv:2304.02019"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and IRJMETS article (Crossref record has the same title but no author names)."
+  },
+  {
+   "ids": [
+    "doi:10.1145/3627673.3679919",
+    "arxiv:2403.00037"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and CIKM 2024 paper."
+  },
+  {
+   "ids": [
+    "doi:10.36190/2024.27",
+    "arxiv:2406.12469"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and ICWSM 2024 workshop-proceedings version."
+  },
+  {
+   "ids": [
+    "doi:10.1186/s40163-025-00248-8",
+    "arxiv:2409.19022"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and Crime Science article."
+  },
+  {
+   "ids": [
+    "doi:10.1016/j.neucom.2025.130542",
+    "arxiv:2411.04090"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and Neurocomputing article."
+  },
+  {
+   "ids": [
+    "doi:10.24251/hicss.2026.339",
+    "arxiv:2501.18649"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and HICSS 2026 paper; the published title differs ('The Role of Sentiment Shift: ...')."
+  },
+  {
+   "ids": [
+    "doi:10.1016/j.mlwa.2025.100664",
+    "arxiv:2506.21802"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and Machine Learning with Applications article."
+  },
+  {
+   "ids": [
+    "doi:10.1109/snpd65828.2025.11253009",
+    "arxiv:2507.07406"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and IEEE/ACIS SNPD 2025 paper (DOI resolves, same title and four authors)."
+  },
+  {
+   "ids": [
+    "doi:10.18653/v1/2025.findings-emnlp.980",
+    "arxiv:2509.22699"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and Findings of EMNLP 2025 paper."
+  },
+  {
+   "ids": [
+    "doi:10.36190/2026.04",
+    "arxiv:2605.25416"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and ICWSM 2026 workshop-proceedings version. The registry record lists eight authors, the arXiv record nine."
+  },
+  {
+   "ids": [
+    "doi:10.1145/3770855.3818061",
+    "arxiv:2608.15768"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; preprint and KDD 2026 paper."
+  },
+  {
+   "ids": [
+    "doi:10.1109/tps-isa71711.2026.00025",
+    "arxiv:2612.15995"
+   ],
+   "reason": "arXiv API record (checked 2026-12-17) lists this DOI in its arxiv:doi field; but that DOI returned HTTP 404 at doi.org on 2026-12-17, so the published version is declared by the authors and not yet resolvable."
+  },
+  {
+   "ids": [
+    "doi:10.13053/cys-28-4-5306",
+    "arxiv:2406.06257"
+   ],
+   "reason": "identical title and author list in the arXiv API record and the DOI registry record (checked 2026-12-17); preprint and Computacion y Sistemas article."
+  },
+  {
+   "ids": [
+    "doi:10.18653/v1/2025.findings-emnlp.675",
+    "arxiv:2505.15017"
+   ],
+   "reason": "identical title and author list in the arXiv API record and the DOI registry record (checked 2026-12-17); preprint and Findings of EMNLP 2025 paper."
+  },
+  {
+   "ids": [
+    "doi:10.1109/bigdata66926.2025.11401779",
+    "arxiv:2511.01746"
+   ],
+   "reason": "identical title and author list in the arXiv API record and the DOI registry record (checked 2026-12-17); preprint and IEEE BigData 2025 paper."
+  },
+  {
+   "ids": [
+    "doi:10.63317/2nkvn5bc8dou",
+    "arxiv:2603.05262"
+   ],
+   "reason": "identical title and author list in the arXiv API record and the DOI registry record (checked 2026-12-17); preprint and LREC 2026 paper (arXiv journal_ref names LREC 2026)."
+  },
+  {
+   "ids": [
+    "doi:10.52202/087202-0576",
+    "arxiv:2605.12243"
+   ],
+   "reason": "identical title and author list in the arXiv API record and the DOI registry record (checked 2026-12-17); preprint and COLM 2026 proceedings paper (Crossref via doi.org: pp. 17354-17381). v1 treated the COLM venue as unverified."
+  },
+  {
+   "ids": [
+    "doi:10.1016/j.array.2026.101191",
+    "doi:10.2139/ssrn.7157981"
+   ],
+   "reason": "Same title in both Crossref records (checked 2026-12-17 via doi.org); SSRN posted-content version of the Array article. The SSRN record lists the same four people in a different order with garbled name parts."
+  }
+ ],
+ "method_notes": [
+  "Kedalaman baca per karya adalah tingkat terdalam yang diklaim salah satu rekaman v1 untuk karya itu; bila rekaman-rekaman berbeda tingkat, hal itu dicatat di kolom catatan. Klaim di laporan v1 bisa saja berasal dari rekaman yang lebih dangkal.",
+  "Lokakarya diberi `peer-reviewed: yes` karena makalahnya diseleksi panitia, tetapi telaahnya umumnya lebih ringan daripada konferensi utama. Untuk jurnal, `yes` berarti jurnal itu menyatakan menelaah sejawat; mutu telaah tidak dinilai, kecuali venue yang ditandai `unclear`.",
+  "Audit ini hanya memeriksa keberadaan dan metadata bibliografis. Kebenaran isi yang dikutip laporan v1 dari tiap sumber tidak diperiksa di sini."
+ ],
+ "reverification": {
+  "doi:10.1145/3637528.3671977": {
+   "citation": "Wu, J., Guo, J., & Hooi, B. (2024). Fake news in sheep's clothing: Robust fake news detection against LLM-empowered style attacks. In Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '24) (pp. 3367-3378). ACM. https://doi.org/10.1145/3637528.3671977 (pracetak: arXiv:2310.10830)",
+   "date": "2026-12-17",
+   "note": "Crossref: tiga penulis, hlm. 3367-3378, 2024-08-24; rekaman arXiv 2310.10830 (terbit 2023-10-16) mencantumkan DOI yang sama. Pengenal arXiv tidak pernah diverifikasi pada v1.",
+   "source": "Crossref (lewat doi.org), arXiv API",
+   "status": "confirmed"
+  },
+  "doi:10.1145/3786352": {
+   "citation": "Lee, Y., Barber, R. F., & Willett, R. (2026). Distribution-free inference with hierarchical data. ACM Journal of Data Science. https://doi.org/10.1145/3786352 (pracetak 2023: arXiv:2306.06342)",
+   "date": "2026-12-17",
+   "note": "Crossref: Lee, Barber, Willett; ACM Journal of Data Science; terbit daring 2026-03-19; belum ada volume/halaman. arXiv 2306.06342 (2023-06-10) berjudul dan berpenulis sama. Sitasi v1 hanya menyebut pracetak; DOI jurnal tidak pernah diverifikasi pada v1.",
+   "source": "Crossref (lewat doi.org), arXiv API",
+   "status": "confirmed"
+  },
+  "doi:10.35316/.v11i1.8485": {
+   "citation": "Khoiri, S. A., Samad, A., & Adiman, M. F. (2026). Deteksi lowongan kerja fiktif menggunakan algoritma Naïve Bayes dan TF-IDF pada platform rekrutmen kerja online di Indonesia. Jurnal Ilmiah Informatika, 11(1), 11-23. https://doi.org/10.35316/.v11i1.8485",
+   "date": "2026-12-17",
+   "note": "rekaman Crossref cocok: tiga penulis, Jurnal Ilmiah Informatika 11(1), hlm. 11-23, terbit 2026-05-30, penerbit LP2M Universitas Ibrahimy; judul terdaftar memakai 'NAÏVE'. Salah satu dari dua baris `tidak diperiksa` di Lampiran A v1.",
+   "source": "Crossref (lewat doi.org)",
+   "status": "confirmed"
+  },
+  "doi:10.5281/zenodo.24492547": {
+   "citation": "Xiao, W., Zhang, S., Wang, Y., Jiang, Y., Wang, J., & Ye, P. (2026). Source code and data for \"Fraudulent job advertisement detection using domain adapted BERT and TextCNN\" [Software]. Zenodo. https://doi.org/10.5281/zenodo.24492547 (DOI versi: 10.5281/zenodo.24492548)",
+   "date": "2026-12-17",
+   "note": "kedua DOI terdaftar di DataCite dengan judul, enam kreator, jenis 'Software' dan tanggal 2026-11-24 yang sama; DOI konsep HasVersion DOI versi. DOI versi tidak pernah diverifikasi pada v1.",
+   "source": "DataCite",
+   "status": "confirmed"
+  },
+  "url:github.com/leocarpio16/fraudulent-job-postings-nlp": {
+   "citation": "Carpio Ángeles, L. Y. (2026). fraudulent-job-postings-nlp: NLP detector of fraudulent job postings (EMSCAD) [GitHub repository; proyek mata kuliah]. https://github.com/leocarpio16/fraudulent-job-postings-nlp",
+   "date": "2026-12-17",
+   "note": "halaman repositori terbuka; deskripsi 'NLP detector of fraudulent job postings (EMSCAD): 5 linguistic layers, campaign-grouped CV and industry controls.'; README: 'Leo Yahir Carpio Ángeles', 'Semester project for the Natural Language Processing course, November 2026.' Salah satu dari dua baris `tidak diperiksa` di Lampiran A v1. Bukan sumber tertelaah sejawat.",
+   "source": "halaman GitHub (WebFetch)",
+   "status": "confirmed"
+  },
+  "url:github.com/revaljonathan/jobsjis": {
+   "citation": "revaljonathan. (2026). jobsjis: Fake job posting detection & scam early warning system [GitHub repository]. https://github.com/revaljonathan/jobsjis",
+   "date": "2026-12-17",
+   "note": "halaman repositori terbuka; judul README 'Fake Job Posting Detection & Scam Early Warning System'; tanpa nama orang, hanya nama akun; riwayat commit menampilkan 'Commits on Dec 7, 2026' dan 'Commits on Dec 12, 2026'. Pada v1 berstatus not_found hanya karena akses GitHub ditolak. Bukan sumber tertelaah sejawat.",
+   "source": "halaman GitHub dan riwayat commit (WebFetch)",
+   "status": "confirmed"
+  },
+  "url:github.com/sandeep-136/fake-job-detector": {
+   "citation": "Sagar, S. (n.d.). fake-job-detector: Fake job posting detector [GitHub repository]. https://github.com/sandeep-136/fake-job-detector",
+   "date": "2026-12-17",
+   "note": "halaman repositori terbuka; deskripsi 'A classifier that flags fraudulent job postings, built on a public dataset with honest evaluation.'; judul README 'Fake Job Posting Detector'; README memuat 'A project by Sandeep Sagar.'; tidak ada tanggal. Pada v1 berstatus not_found hanya karena akses GitHub ditolak, bukan karena repositori tidak ada. Bukan sumber tertelaah sejawat.",
+   "source": "halaman GitHub (WebFetch)",
+   "status": "confirmed"
+  },
+  "url:github.com/sumantannu/-detection-of-ai-generated-fraudulent-job-postings-in-online-recruitment": {
+   "citation": "Tidak terverifikasi: SumanTannu. (n.d.). Detection of AI-Generated Fraudulent Job Postings in Online Recruitment [GitHub repository].",
+   "date": "2026-12-17",
+   "note": "URL repositori kembali HTTP 404; daftar repositori publik akun SumanTannu memuat 18 repositori dan tidak satu pun bernama demikian (yang terdekat 'FraudFormer' dan 'dissertation', isinya tidak diperiksa). Jangan disitasi.",
+   "source": "halaman GitHub (WebFetch)",
+   "status": "not_found"
+  },
+  "url:repository.unsri.ac.id/189757": {
+   "citation": "Tidak terverifikasi: Rahmi, A. D. (2025). Klasifikasi teks lowongan kerja asli dan palsu menggunakan BERT [Skripsi, Universitas Sriwijaya].",
+   "date": "2026-12-17",
+   "note": "URL repositori kembali HTTP 468 (penolakan bot) lewat curl dan WebFetch; penelusuran web atas judul persis tidak menemukan rekaman itu; penelusuran judul di OpenAlex tidak mengembalikan karya yang cocok. Rekaman mungkin ada, tetapi tidak dapat dikonfirmasi dari lingkungan ini; perlu dicek manual di peramban sebelum disitasi.",
+   "source": "repository.unsri.ac.id, penelusuran web, OpenAlex",
+   "status": "not_found"
+  }
+ },
+ "sample_check": {
+  "n": 30,
+  "remarks": [
+   "Dengan 0 galat substantif dari 30, batas atas selang kepercayaan 95% satu sisi untuk laju galat substantif pada 280 karya `confirmed` adalah sekitar 9,5% (1 - 0,05^(1/30)). Sampel ini tidak membuktikan bahwa seluruh entri bebas galat.",
+   "Pemeriksaan otomatis tambahan (bukan bagian dari sampel): 257 karya yang memiliki DOI atau ID arXiv dibandingkan dengan rekaman OpenAlex (198 dari 204 DOI ditemukan langsung) dan API arXiv (86 dari 86 ID ditemukan) pada judul, nama keluarga penulis pertama dan tahun. Tidak ada judul atau penulis pertama yang tidak cocok. Delapan belas karya berbeda tahun satu sampai dua tahun dengan rekaman pembanding; semuanya terjelaskan oleh tahun pracetak atau terbit daring lawan tahun prosiding atau edisi cetak. Empat puluh empat karya tanpa DOI maupun ID arXiv (laman web, repositori, kartu dataset, tesis, beberapa makalah ACL Anthology/USENIX) tidak tercakup pemeriksaan otomatis ini.",
+   "Enam DOI tidak ditemukan langsung di OpenAlex: 10.36190/2024.27 dan 10.36190/2026.04 (keduanya terdaftar dan dikonfirmasi lewat doi.org; OpenAlex mencatat kedua karya itu di bawah DOI lain), 10.2139/ssrn.7157981 (terdaftar di Crossref sebagai posted-content SSRN), DOI versi Zenodo 10.5281/zenodo.22867074 dan 10.5281/zenodo.24492548 (keduanya terdaftar di DataCite), dan 10.1109/tps-isa71711.2026.00025 (belum terdaftar: 'DOI Not Found')."
+  ],
+  "results": {
+   "arxiv:1807.07838": {
+    "note": "lima penulis cocok; komentar arXiv: versi v4 sama dengan yang terbit di USENIX Security Symposium 2019",
+    "source": "arXiv API",
+    "verdict": "ok"
+   },
+   "arxiv:1911.08731": {
+    "note": "judul dan empat penulis cocok; pracetak 2019-11-20. Venue ICLR 2020 tidak tercantum di rekaman arXiv dan tidak dapat dicek ulang (OpenReview dan DBLP meminta verifikasi peramban)",
+    "source": "arXiv API",
+    "verdict": "ok"
+   },
+   "arxiv:2308.12287": {
+    "note": "lima penulis cocok; 2023-08-23",
+    "source": "arXiv API",
+    "verdict": "ok"
+   },
+   "arxiv:2502.09747": {
+    "note": "enam penulis cocok; 2025-02-13",
+    "source": "arXiv API",
+    "verdict": "ok"
+   },
+   "arxiv:2506.06842": {
+    "note": "lima penulis cocok; komentar arXiv: 'Accepted to ACL 2025 Main Conference'",
+    "source": "arXiv API",
+    "verdict": "ok"
+   },
+   "doi:10.1007/978-3-031-94770-4_36": {
+    "note": "tiga penulis; Lecture Notes in Networks and Systems; hlm. 443-463; daring 2025-07-24",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1007/s13369-020-04998-2": {
+    "note": "Mehboob, Malik; AJSE 46(4), 3067-3078; daring 2020-11-04, cetak April 2021 (tahun sitasi mengikuti edisi cetak)",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1016/j.eswa.2025.127044": {
+    "note": "Opara, Modesti, Golightly; Expert Systems with Applications 276, 127044; 2025-06",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1093/jrsssb/qkaf008": {
+    "note": "Gibbs, Cherian, Candès; JRSS-B 87(4), 1100-1126; daring 2025-03-06",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1109/icaisf70757.2026.11767418": {
+    "note": "Hmeyem, Abdulrazzaq; ICAISF 2026; hlm. 1-9; 2026-07",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1109/icde51399.2021.00101": {
+    "note": "delapan penulis; ICDE 2021; hlm. 1116-1127",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1109/icitisee73069.2026.11804217": {
+    "note": "empat penulis; ICITISEE 2026; hlm. 468-473; 2026-11",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1145/3708821.3736195": {
+    "note": "empat penulis; ASIA CCS '25; hlm. 1550-1566",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1145/3760269.3760321": {
+    "note": "Shi, Bin; ACAIB 2025; hlm. 321-325; 2025-06-06",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1155/2022/4583512": {
+    "note": "lima penulis; Journal of Sensors 2022, hlm. 1-11; 2022-11-08 (penerbit kini tercatat Wiley)",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1177/10591478261457242": {
+    "note": "judul, empat penulis dan tahun daring (2026-07-22) cocok; registri kini mencatat volume 36(1), hlm. 143-163 (edisi cetak Januari 2027), yang belum ada di sitasi v1",
+    "source": "Crossref, OpenAlex",
+    "verdict": "minor"
+   },
+   "doi:10.1177/14614448221099223": {
+    "note": "Ravenelle, Janko, Kowalski; New Media & Society 24(7), 1591-1610; 2022",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.1609/aaai.v35i17.17745": {
+    "note": "enam penulis; AAAI 35(17), 14867-14875; 2021-05-18",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.18653/v1/2023.acl-long.302": {
+    "note": "lima penulis; ACL 2023 (Long Papers); hlm. 5514-5528",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.18653/v1/2024.findings-emnlp.870": {
+    "note": "empat penulis; Findings of EMNLP 2024; hlm. 14809-14824",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.30812/matrik.v23i3.3835": {
+    "note": "tiga penulis; MATRIK 23(3), 663-676; 2024-06-29",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.5281/zenodo.18162370": {
+    "note": "Zainuddin, Mutiara Indria; jenis Dataset; 2026-01-06",
+    "source": "DataCite, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.5281/zenodo.23813532": {
+    "note": "empat kreator; jenis Software; 2026-11-07",
+    "source": "DataCite, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.5281/zenodo.24217614": {
+    "note": "kreator tunggal 'Akanksha, Akanksha'; 2026-11-14; jenis ConferencePaper tanpa nama konferensi",
+    "source": "DataCite, OpenAlex",
+    "verdict": "ok"
+   },
+   "doi:10.63317/2e5tc2xp4j4f": {
+    "note": "Boumber, Qachfar, Verma; LREC-COLING 2024; hlm. 5260-5274; 2024-05",
+    "source": "Crossref, OpenAlex",
+    "verdict": "ok"
+   },
+   "url:aclanthology.org/2026.nlpaics-1.1": {
+    "note": "tiga penulis; Proceedings of the Second International Conference on NLP and AI for Cyber Security; Juni 2026; hlm. 1-10; University of Alicante",
+    "source": "ACL Anthology (berkas .bib)",
+    "verdict": "ok"
+   },
+   "url:github.com/umamaheswari123-tech/job-offer-scam-checker": {
+    "note": "repositori ada; judul README 'Job Offer Scam Checker'; hanya nama akun, tanpa tanggal, sesuai '(n.d.)'",
+    "source": "halaman GitHub",
+    "verdict": "ok"
+   },
+   "url:ic3.gov/psa/2024/psa240604": {
+    "note": "judul cocok; 'Alert Number: I-060424-PSA'; June 4, 2024",
+    "source": "laman IC3",
+    "verdict": "ok"
+   },
+   "url:nbcnews.com/news/us-news/job-scam-ziprecruiter-linkedin-work-postings-fake-listing-rcna238162": {
+    "note": "judul 'They were looking for work — but found a scam instead'; Shannon Pettypiece; Oct. 20, 2025",
+    "source": "laman NBC News",
+    "verdict": "ok"
+   },
+   "url:neurips.cc/virtual/2025/loc/san-diego/125275": {
+    "note": "judul, tiga nama penulis dan nama lokakarya 'Reliable ML from Unreliable Data' ada di laman",
+    "source": "laman neurips.cc",
+    "verdict": "ok"
+   }
+  },
+  "seed": 20261217
+ },
+ "schema_version": 2,
+ "work_overrides": {
+  "arxiv:2506.23661": {
+   "note": "jenis sumber manual: yang terverifikasi hanya pracetak arXiv; komentar arXiv menyatakan 'Accepted for publication in the LNCS proceedings of CLEF 2025 (Best-of-Labs track)', versi terbitnya tidak dicari",
+   "peer_reviewed": "unclear",
+   "source_type": "conference"
+  },
+  "arxiv:2612.15995": {
+   "note": "jenis sumber manual: yang terverifikasi hanya pracetak arXiv (2026-12-10); arXiv mencantumkan journal_ref IEEE TPS-ISA 2026, hlm. 158-172, dan DOI 10.1109/TPS-ISA71711.2026.00025, tetapi DOI itu kembali 'DOI Not Found' (HTTP 404) di doi.org pada 2026-12-17",
+   "peer_reviewed": "unclear",
+   "source_type": "conference"
+  },
+  "doi:10.1016/j.array.2026.101191": {
+   "note": "Crossref: Array, vol. 31, 101191, September 2026; versi SSRN 10.2139/ssrn.7157981 terdaftar sebagai posted-content"
+  },
+  "doi:10.1109/snpd65828.2025.11253009": {
+   "note": "jenis sumber manual: makalah prosiding IEEE/ACIS SNPD 2025 (Crossref)",
+   "peer_reviewed": "yes",
+   "source_type": "conference"
+  },
+  "doi:10.1145/3711016": {
+   "note": "jenis sumber manual: Proceedings of the ACM on Human-Computer Interaction adalah jurnal (Crossref/OpenAlex), edisi CSCW",
+   "peer_reviewed": "yes",
+   "source_type": "journal"
+  },
+  "doi:10.36190/2026.04": {
+   "note": "versi terbit: Workshop Proceedings of the 20th International AAAI Conference on Web and Social Media (rekaman DOI, 2026-05-26, delapan penulis); rekaman arXiv mencantumkan sembilan penulis"
+  },
+  "doi:10.52202/087202-0576": {
+   "note": "versi terbit: Third Annual Conference on Language Modeling (COLM 2026), hlm. 17354-17381 (Crossref); sitasi v1 hanya menyebut arXiv"
+  },
+  "doi:10.5281/zenodo.19440097": {
+   "note": "jenis sumber manual: DataCite mencatat 'JournalArticle' dengan penerbit IJERT.ORG; mutu telaah sejawat IJERT tidak dapat dipastikan",
+   "peer_reviewed": "unclear",
+   "source_type": "journal"
+  },
+  "doi:10.5281/zenodo.23005346": {
+   "note": "jenis sumber manual: arsip kode dan hasil (DataCite: Software); naskahnya dinyatakan masih dikirim ke jurnal",
+   "peer_reviewed": "no",
+   "source_type": "code_repository"
+  },
+  "doi:10.5281/zenodo.23813532": {
+   "note": "jenis sumber manual: arsip kode dan hasil (DataCite: Software); naskahnya dinyatakan masih dikirim ke jurnal",
+   "peer_reviewed": "no",
+   "source_type": "code_repository"
+  },
+  "doi:10.5281/zenodo.24217614": {
+   "note": "jenis sumber manual: unggahan mandiri di Zenodo yang diberi label 'ConferencePaper' (DataCite) tanpa nama konferensi; tidak ada bukti telaah sejawat",
+   "peer_reviewed": "unclear",
+   "source_type": "preprint"
+  },
+  "doi:10.5281/zenodo.24492547": {
+   "note": "jenis sumber manual: arsip kode dan data (DataCite: Software); naskah yang dirujuk judulnya tidak ditemukan",
+   "peer_reviewed": "no",
+   "source_type": "code_repository"
+  },
+  "doi:10.5281/zenodo.24680956": {
+   "note": "jenis sumber manual: unggahan mandiri di Zenodo yang diberi label 'JournalArticle' (DataCite) tanpa nama jurnal; tidak ada bukti telaah sejawat",
+   "peer_reviewed": "unclear",
+   "source_type": "preprint"
+  },
+  "url:crossclassify.com/resources/articles/recruitment/fake-job-posting-detection-how-enterprises-can-stop-recruitment-brand-impersonation": {
+   "note": "jenis sumber manual: artikel web vendor",
+   "peer_reviewed": "no",
+   "source_type": "news_or_blog"
+  },
+  "url:news.linkedin.com/2026/linkedin-job-search-safety-pulse": {
+   "note": "jenis sumber manual: laporan industri di laman LinkedIn Newsroom",
+   "peer_reviewed": "no",
+   "source_type": "agency_or_industry_report"
+  },
+  "url:openalex.org/w7217347514": {
+   "display_urls": [
+    "https://www.idss.iocspublisher.org/index.php/jidss/article/view/324",
+    "https://openalex.org/W7217347514"
+   ],
+   "note": "jenis sumber manual: artikel jurnal; laman jurnal (diambil 2026-12-17) memuat tiga penulis, vol. 8(4), hlm. 218-236, 2025-12-30 dan DOI 10.35335/idss.v8i4.324, tetapi DOI itu belum terdaftar (HTTP 404 di doi.org); rekaman v1 menyebut jurnal ini berperingkat rendah",
+   "peer_reviewed": "unclear",
+   "source_type": "journal"
+  },
+  "url:teamnoname2-0.github.io/csci5541finalprojwebsite": {
+   "note": "jenis sumber manual: laman proyek mata kuliah, tidak ditelaah sejawat",
+   "peer_reviewed": "no",
+   "source_type": "other"
+  },
+  "url:which.co.uk/news/article/job-scams-fraudsters-are-posing-as-employers-and-recruiters-on-indeed-and-linkedin-a7nnv8l84n97": {
+   "note": "jenis sumber manual: artikel berita/investigasi organisasi konsumen Which?",
+   "peer_reviewed": "no",
+   "source_type": "news_or_blog"
+  }
+ }
+}

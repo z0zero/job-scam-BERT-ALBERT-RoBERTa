@@ -1,0 +1,131 @@
+{
+ "work": "ViReCAX - Nguyen et al. 2026, \"Abnormal job postings detection with explanation on Vietnamese job hunter platforms\" (Neural Computing and Applications)",
+ "full_citation": "Nguyen, V.-Q. H., Truong, B.-K. P., Tran, A. H., Pham, D. T., Luu, S. T., & Do, T.-H. (2026). Abnormal job postings detection with explanation on Vietnamese job hunter platforms. Neural Computing and Applications, 38(11), article 445. Published 2026-05-29. All authors: University of Information Technology, VNU-HCM (Crossref, OpenAlex, Unpaywall and the publisher RIS export agree; Crossref lists 41 references and a UIT research-fund funder note).",
+ "doi_or_url": "https://doi.org/10.1007/s00521-026-12153-5 ; code and sample: https://github.com/quocnguyenx43/ViReCAX",
+ "access_level": "code_or_data_archive_only",
+ "sources_fetched": [
+  "Publisher RIS citation export (citation-needed.springer.com/v2/references/10.1007/s00521-026-12153-5): bibliographic fields plus the official abstract. I read the first ~1,100 characters of the AB field (through 'We also propose'); they are identical to the README abstract.",
+  "GitHub repository quocnguyenx43/ViReCAX, cloned over git (22 commits, 2024-11-17 to 2026-10-29), read in full. Local copy: /tmp/claude-0/s/256286909263/scratchpad/g0/virecax/repo/ViReCAX",
+  "Repo README.md (full abstract, access terms, citation) and its git history",
+  "Repo data-sample/train_sample_10.csv (10 annotated training rows, 26 columns)",
+  "Repo ViReCAX_User_Agreement.docx (dataset terms)",
+  "Repo baseline/ code: my_import.py, my_datasets.py, utils.py, functions.py, run_*.py, coms/*.sh",
+  "Repo system/ code and artefacts: README.md, config.yaml, client_handler/preprocess.py, experiments/train_to_mongo.py, notebooks, results/Final_result.xlsx, results/Book1.xlsx, results/system.xlsx, results/task3/prediction/*.csv (model outputs on the test set), models/v1_dev/*.json",
+  "Repo system/baseline/20/results_logs_train_20.log (1,274 lines: confusion matrices and classification reports with gold class supports for dev and test)",
+  "Crossref works API for the DOI (metadata, licence, funder, 41-item reference list; no abstract). Saved: /tmp/claude-0/s/256286909263/scratchpad/g0/virecax/dl/crossref.json",
+  "OpenAlex works API for the DOI (closed access, no abstract, no other locations, 0 citing works). Saved: /tmp/claude-0/s/256286909263/scratchpad/g0/virecax/dl/openalex.json",
+  "Unpaywall v2 (oa_status closed, no repository copy)",
+  "Semantic Scholar graph API (abstract elided by publisher; machine TLDR only; 0 citations; DBLP key journals/nca/NguyenTTPLD26)",
+  "doi.org CSL-JSON content negotiation (metadata only)",
+  "v1 records: v1-search-records.json verification[292] and attack_papers[8].papers[0]; v1-review-records.json free-text mentions; 01-tinjauan-literatur.md, 02-evaluasi-kandidat-novelty.md, 03-rancangan-penelitian.md, README.md in docs/research/job-scam-novelty/"
+ ],
+ "access_attempts_failed": [
+  "Springer article HTML (link.springer.com/article/...): curl with browser UA and cookie jar returned a 3 KB 'Client Challenge' bot page; WebFetch was redirected to idp.springer.com and back with error=cookies_not_supported",
+  "Springer PDF (link.springer.com/content/pdf/...pdf): same challenge page, no PDF",
+  "Springer figure CDN (media.springernature.com Fig1..Fig16): blocked by this session's auto-mode permission classifier as unauthorized access; not retried",
+  "arXiv API (all:ViReCAX OR ti:\"Abnormal job postings\"): 0 results. The README once linked a placeholder https://arxiv.org/ and never a real arXiv ID",
+  "OpenAlex title and 'ViReCAX' search for other versions: only the journal record",
+  "Crossref search for a posted-content/preprint version: none",
+  "Research Square search: nothing relevant returned",
+  "CORE v3 search on the title: totalHits 0",
+  "Europe PMC REST: HTTP 503 twice",
+  "Zenodo API search 'ViReCAX': HTTP 403 (unusual traffic)",
+  "Hugging Face API search 'virecax' (datasets and models): empty lists",
+  "Semantic Scholar web page: 403; search API: 429",
+  "ResearchGate search: 403",
+  "DBLP record page and search API: Anubis bot wall",
+  "BASE search API: access denied for IP",
+  "fatcat / scholar.archive.org: connection reset",
+  "Internet Archive Wayback availability: no snapshot",
+  "GitHub REST API and raw.githubusercontent.com: blocked or 404 (worked around with git clone)",
+  "Web search (4 queries, 2 extended) for a PDF, author-hosted copy or thesis: only the Springer landing page and the GitHub repo"
+ ],
+ "dataset_and_task": "READ (abstract; README; code; sample; logs):\n- It is a job-posting corpus: 12,054 manually annotated Vietnamese job postings from \"Vietnamese job hunter platforms\". It is not EMSCAD and not English.\n- Three tasks. Task 1: posting-level 3-class label CLEAN / WARNING / SEEDING. Task 2: \"aspect-level verification\" on four aspects (title, description, company, other), each POSITIVE / NEGATIVE / NEUTRAL / NOT-MENTIONED. Task 3: explanation generation.\n- Label strings in code (baseline/run_prediction_full.py): 0 'rõ ràng' (clear), 1 'cảnh báo' (warning), 2 'có yếu tố thu hút' (has enticing elements); aspects 0 'trung tính', 1 'tích cực', 2 'tiêu cực', 3 'không đề cập'.\n- Sample columns: recruitment_id, four aspect labels, label, explanation, then title, job_type, body, experience, education, certification, benefit, company_name, location, phone, contact_name, vacancy, contact_type, salary_type, min/max_salary, gender, min/max_age. Personal data is masked (phones '09XXXXXX08', company '<XXX>', initials for contacts).\n- Each posting has a human-side 'explanation' string in Vietnamese. In the 10-row sample, 9 of 10 are four semicolon-separated clauses, one per aspect; the tenth is the single clause \"Đây không phải là một tin tuyển dụng\" (this is not a job posting).\n- Gold class supports from the log: dev n=1,207 (clean 519, warning 381, seeding 307); test n=2,413 (clean 999, warning 801, seeding 613). Non-clean is 58.6% of test.\n- Gold aspect supports on test (log, same index order as the code mapping): title neutral 23 / positive 1,686 / negative 700 / not-mentioned 4; description positive 1,451 / negative 962; company neutral 102 / positive 1,182 / negative 798 / not-mentioned 331; other neutral 3 / positive 2,052 / negative 268 / not-mentioned 90.\n- Access: signed user agreement, non-commercial research only, no redistribution; only the 10-row sample is public. Repo code is MIT-licensed.\n\nINFERRED:\n- Source platform is probably muaban.net: the deployed system crawls https://muaban.net/listing/v1/classifieds/ and the sample columns match that API's fields. The paper says \"platforms\" (plural); I could not confirm the corpus source.\n- Train size is about 8,434 (12,054 minus 1,207 minus 2,413), roughly 70/10/20. The log's 1,688-row \"train\" is a 20% subset used for the online-learning experiments.\n- The label is a posting-quality/abnormality judgement, not verified fraud. Sample evidence: a job-seeker's own advert is labelled WARNING; a posting with all four aspects positive is labelled WARNING for a salary mismatch.\n- Explanations are sentence-level justifications, not evidence spans: the sample has no span or offset columns.\n\nNOT ACCESSED: the paper's definitions of CLEAN/WARNING/SEEDING and of each aspect value, collection period, number of platforms, and any corpus statistics table.",
+ "methodology": "READ (abstract and code):\n- Baselines for Tasks 1 and 2: pretrained encoders (PhoBERT, ViSoBERT, CafeBERT, XLM-RoBERTa, mBERT, DistilmBERT; baseline/README.md) with a plain head, or an LSTM or CNN head, trained with Adam at lr 0.001 for 20 epochs (baseline/coms/*.sh).\n- Input: all structured fields concatenated as \"field name: value [SEP] ...\" in one sequence, max length 256 to 512 (baseline/utils.py create_X).\n- Task 3: ViT5-base and BARTpho (word, syllable) seq2seq. Input is the posting plus the predicted aspect labels and predicted overall label as text ('pre_tasks'), so explanation generation is conditioned on the classifier outputs (run_prediction_full.py). Metrics: BERTScore, BLEU, ROUGE (functions.py).\n- Online streaming learning: three strategies on a Kafka/Spark/MongoDB system with a Chrome extension that scrapes a muaban.net posting, shows predictions and accepts user corrections (system/README.md). It starts from a model trained on 20% of train and streams the remaining 80% in trigger batches (file names '*_20_80_*', config.yaml).\n\nINFERRED: reference items CR39 and CR40 (concept drift; incremental learning) match the streaming part.\n\nNOT ACCESSED: the paper's own description of methods, hyperparameter selection, any human evaluation of generated explanations, error analysis.",
+ "annotation_process": "READ:\n- Abstract: \"12,054 manually annotated job postings\"; agreement \"moderate for the classification tasks (0.6 and 0.59) and high for the text generation task (BLEU-2 score of 0.74 and BERTScore of 0.73)\".\n- Explanation agreement is therefore measured as text overlap between annotators' explanations, which implies at least two annotators wrote explanations for a shared subset.\n- Sample explanations cite both in-text observations and off-text checks. In-text examples: title clear; description too short; salary inconsistent; urgency wording in title; employer asks to keep original documents. Off-text example: \"Đã xác thực được công ty tuyển dụng đúng với địa chỉ đề cập\" (the recruiting company was verified to match the stated address). 5 of the 10 sample explanations contain \"xác thực\" (verified).\n- No \"no evidence\" outcome exists in the label schema I read. NOT-MENTIONED is an aspect value meaning the posting does not mention that aspect (for example, no company name). It is not \"posting is abnormal but shows no textual evidence\".\n\nINFERRED:\n- The 0.6 and 0.59 are probably Cohen's kappa for Task 1 and Task 2: the reference list has Cohen (1960) and Landis & Koch (1977). Not confirmed.\n- Explanations look guideline-templated: clauses recur near-verbatim across sample rows, and model outputs on the 2,412-row test set collapse to 4 to 10 distinct strings per model, built from 20 distinct clauses overall.\n- Sample-level noise: in row 68806456 company_aspect is 'negative' while the explanation says the company name and address are \"clear and verified\"; in row 64664183 company_aspect is 'not_mentioned' while the explanation says they are \"verified\". Ten rows only, so no rate can be claimed.\n\nNOT ACCESSED: number and background of annotators, training rounds, whether all items or only a subset were double-annotated, whether annotation was blind, adjudication, the guideline text, how company verification was done, and which coefficient the 0.6/0.59 are.",
+ "deduplication_and_split": "READ:\n- Fixed train/dev/test files are loaded as given ('./data/preprocessed/train_preprocessed.csv', dev, test; baseline/my_import.py). The only filter in code is dropna on 'explanation'.\n- The public repo has no split script and no deduplication step: a search of all .py/.sh/.ipynb/.md files for duplicate/dedup/drop_duplicates/train_test_split/random_state found nothing beyond DataLoader shuffle flags.\n- Sizes in the log: dev 1,207, test 2,413, 20%-train subset 1,688.\n- Prediction files have 2,412 rows (offline pipeline) or 2,415 rows (online-strategy pipeline) against 2,413 in the log; the repo does not explain the difference.\n- No experiment in the repo removes near-duplicates of test items from training, uses a size-matched control, or reports raw-versus-deduplicated performance.\n\nINFERRED: because several baseline scripts and all result files are public and none handles duplicates, the reported numbers are very likely on the split as distributed. Classified-ad boards such as the one in the system code typically carry reposted ads, so duplicate leakage is plausible but unmeasured here.\n\nNOT ACCESSED: whether the paper describes removing duplicate postings during collection, how the split was drawn (random, stratified, temporal), and the preprocessing script that produced the *_preprocessed.csv files (not in the repo).",
+ "key_results": "READ in repo artefacts. These are not the paper's tables; the paper's headline full-data results were not accessible.\n- Task 1 trained on the 20% subset (results_logs_train_20.log), test n=2,413: DistilmBERT+LSTM accuracy 0.5383, macro-P 0.5726, macro-R 0.4921, macro-F1 0.4850, with per-class recall clean 0.85, warning 0.34, seeding 0.28; ViSoBERT+CNN accuracy 0.56, macro-F1 0.52.\n- Task 1 online learning (Final_result.xlsx sheet 'cls', 12 configurations; the two unlabeled metric blocks are presumably dev and test): accuracy 0.530 to 0.557, macro-F1 0.455 to 0.532.\n- Task 2 online learning (sheet 'acsa', PhoBERT+LSTM): \"Accuracy\" 0.949 to 0.987, macro-F1 0.615 to 0.712. In the 20% log several aspect heads collapse to a single class (for example the company aspect predicted all not-mentioned, accuracy 0.14).\n- Task 3 (Book1.xlsx): offline pipeline BERTScore P/R/F1 0.8413/0.8228/0.8314, BLEU 0.4031, ROUGE-1/2/L 0.7161/0.5150/0.5813; online variants differ in the third decimal.\n- Generated explanations are near-constant: each seq2seq model emits 4 to 10 distinct strings over the whole test set (my count from results/task3/prediction/*.csv).\n- System latency (system.xlsx): mean 0.39 to 12.0 s depending on request count and period.\n- Agreement (abstract): 0.6 and 0.59 on the classification tasks; BLEU-2 0.74 and BERTScore 0.73 on explanations.\n\nINFERRED: three-class macro-F1 near 0.5 with kappa near 0.6 suggests a noisy, subjective label. The high BERTScore on Task 3 with under a dozen distinct outputs suggests the metric rewards templated text. Both are my reading, not the authors'.\n\nNOT ACCESSED: full-train baseline tables, best model per task as reported, any per-class or error analysis in the paper.",
+ "verbatim_quotes": [
+  {
+   "quote": "we introduce the ViReCAX (Vietnamese Recruiment - Abnormal - Explanation) dataset, a novel dataset designed for detecting abnormal job postings on Vietnamese job hunter platforms, with an emphasis on providing explanations for the model's decisions.",
+   "location": "Abstract (publisher RIS export, AB field; identical text in repo README.md, section 'Abstract')"
+  },
+  {
+   "quote": "The dataset comprises 12,054 manually annotated job postings, covering three tasks: job posting classification (CLEAN, WARNING, SEEDING), aspect-level verification (POSITIVE, NEGATIVE, NEUTRAL, NOT-MENTIONED), and explanation generation.",
+   "location": "Abstract (publisher RIS export, AB field; repo README.md)"
+  },
+  {
+   "quote": "Inter-annotator agreement scores were moderate for the classification tasks (0.6 and 0.59) and high for the text generation task (BLEU-2 score of 0.74 and BERTScore of 0.73).",
+   "location": "Abstract (publisher RIS export, AB field; repo README.md)"
+  },
+  {
+   "quote": "We also propose baseline models for detecting abnormal job postings, utilizing BERT-based models with LSTM or CNN for classification tasks and sequence-to-sequence models for the generation task. Finally, we propose three different online streaming learning strategies to improve the model's ability to adapt to streaming data scenarios.",
+   "location": "Abstract as given in repo README.md (the RIS copy I read was cut off after 'We also propose')"
+  },
+  {
+   "quote": "mapping_aspect = {0: 'trung tính', 1: 'tích cực', 2: 'tiêu cực', 3: 'không đề cập'}\nmapping_label = {0: 'rõ ràng', 1: 'cảnh báo', 2: 'có yếu tố thu hút'}",
+   "location": "Repo baseline/run_prediction_full.py, lines 221-222. My translation: neutral / positive / negative / not mentioned; clear / warning / has enticing elements"
+  },
+  {
+   "quote": "Thông tin về tiêu đề rõ ràng; Mô tả quá ngắn gọn, thiếu các thông tin cơ bản của một tin tuyển dụng; Đã xác thực được công ty tuyển dụng đúng với địa chỉ đề cập; Thông tin mức lương không được nêu cụ thể cho người xin việc",
+   "location": "Repo data-sample/train_sample_10.csv, row recruitment_id 68108833, column 'explanation' (label 'warning'). My translation: title information is clear; description too short, lacking the basic information of a job posting; the recruiting company was verified to match the stated address; salary information is not stated specifically for the applicant"
+  },
+  {
+   "quote": "Đây không phải là một tin tuyển dụng",
+   "location": "Repo data-sample/train_sample_10.csv, row 68800917, column 'explanation' (label 'warning'; the body is a job-seeker's own advert). My translation: this is not a job posting"
+  },
+  {
+   "quote": "Giấy tờ cung cấp cho công ty nên là bản sao được công chứng, công ty không có quyền giữ giấy tờ gốc của người lao động",
+   "location": "Repo data-sample/train_sample_10.csv, row 64664183, column 'explanation', second clause. My translation: documents given to the company should be notarised copies; the company has no right to keep the worker's original documents"
+  },
+  {
+   "quote": "train_df = pd.read_csv('./data/preprocessed/train_preprocessed.csv')\ndev_df = pd.read_csv('./data/preprocessed/dev_preprocessed.csv')\ntest_df = pd.read_csv('./data/preprocessed/test_preprocessed.csv')",
+   "location": "Repo baseline/my_import.py, lines 66-68 (pre-made splits loaded; no split or dedup code anywhere in the repo)"
+  },
+  {
+   "quote": "       clean       0.51      0.85      0.64       999\n     warning       0.77      0.34      0.47       801\n     seeding       0.43      0.28      0.34       613",
+   "location": "Repo system/baseline/20/results_logs_train_20.log, lines 266-268 (test-set classification report, DistilmBERT+LSTM trained on the 20% subset)"
+  },
+  {
+   "quote": "API_DETAIL = 'https://muaban.net/listing/v1/classifieds/'",
+   "location": "Repo system/client_handler/preprocess.py, line 31 (deployed system's data source; the corpus source itself is not confirmed)"
+  },
+  {
+   "quote": "Size: 12,054 manually annotated job postings.",
+   "location": "Repo ViReCAX_User_Agreement.docx, 'Dataset Information'"
+  },
+  {
+   "quote": "Do not redistribute the dataset. This dataset may be modified or improved to serve a research purpose better, but the edited dataset may not be distributed.",
+   "location": "Repo ViReCAX_User_Agreement.docx, 'Terms and Conditions'"
+  }
+ ],
+ "preemption": [
+  {
+   "claim": "C1",
+   "verdict": "does_not_preempt",
+   "reason": "C1 is an EMSCAD experiment: near-duplicates of test items removed from training, with a size-matched control. ViReCAX is a different, Vietnamese corpus. The abstract lists a dataset, baselines and online-learning strategies, and nothing on duplicates. The public experiment code loads pre-made splits and has no deduplication, near-duplicate or size-control step and no EMSCAD loader. Basis is abstract plus the full code archive, not the paper text; a collection-time duplicate filter described in the paper would still not be C1."
+  },
+  {
+   "claim": "C2",
+   "verdict": "partially_preempts",
+   "reason": "The form exists already: 12,054 job-board postings each carry a manually written explanation plus four aspect judgements, with agreement reported (0.6, 0.59; BLEU-2 0.74 and BERTScore 0.73 between annotators' explanations). Any claim to the first human explanation-annotated job-posting corpus, or v1's 'no equivalent for job-board postings', is gone. The substance of C2 is not done: it is not EMSCAD; the label is abnormality/quality, not known fraud; explanations are templated sentences, not evidence types or spans; and the schema I read has no 'no textual evidence' outcome (NOT-MENTIONED means the aspect is absent from the posting). Whether annotation was fully double and blind, and whether the guidelines contain a no-evidence case, could not be checked without the full text."
+  },
+  {
+   "claim": "C3",
+   "verdict": "does_not_preempt",
+   "reason": "The evaluation code computes only overall and per-class accuracy/precision/recall/F1, confusion matrices and generation metrics. Nothing stratifies detector recall by human evidence presence, and nothing computes near-duplicate presence in training, so the two-way crossing cannot have been produced by this code. Basis is abstract plus code archive; an error-analysis section in the paper was not readable, but it could not contain the near-duplicate factor without code that is absent."
+  },
+  {
+   "claim": "C4",
+   "verdict": "does_not_preempt",
+   "reason": "No contrast set, insertion of scam content into legitimate postings, benign look-alike controls or flip-rate metric appears in the abstract, the code, the sample or any result file; the test files are predictions on the standard 2,412 to 2,415-row test split. Basis is abstract plus code archive, not the paper text."
+  },
+  {
+   "claim": "C5",
+   "verdict": "does_not_preempt",
+   "reason": "The corpus is Vietnamese job-board postings labelled by annotators, not Indonesian fact-checker debunks, and nothing I read measures how often falsity is established off-text. One adjacent point to cite: sample explanations state that the company and address were 'verified' (5 of 10 sample rows contain 'xác thực'), so the company-aspect label seems to draw on an off-text check. That is an annotation input, not a measured rate, and it is in another country and label source. Whether the paper quantifies such checks is unknown."
+  }
+ ],
+ "corrections_to_v1": "1. Abstract availability. v1 said no abstract was available and content came from the README only. The publisher's RIS citation export carries the official abstract, and it matches the README text, so the README abstract can be cited as the paper's abstract.\n2. Omitted abstract facts. v1 left out the aspect label set (POSITIVE, NEGATIVE, NEUTRAL, NOT-MENTIONED) and the explanation agreement (BLEU-2 0.74, BERTScore 0.73). Both are in the abstract. v1 also did not mention the three online streaming learning strategies.\n3. \"Labels not defined on the page\". Still no prose definitions, but the code gives the Vietnamese class names: CLEAN = 'rõ ràng' (clear), WARNING = 'cảnh báo', SEEDING = 'có yếu tố thu hút' (has enticing elements). The four aspects are title, description, company, other.\n4. Gap 1 in 03-rancangan-penelitian.md (\"possible unread counter-example\"). Now partly confirmed: per-posting human explanation text exists for job-board postings, with agreement. Reword Gap 1 to say that no evidence-span or evidence-type annotation with a no-evidence outcome was found for job-board postings, and that free-text explanation annotation exists (ViReCAX). The sample shows no span columns.\n5. \"Abnormal/seeding is not the same construct as verified fraud\" (v1 relevance note). Supported by primary data: test class supports are clean 999 / warning 801 / seeding 613 (58.6% non-clean), and sample rows labelled WARNING include a job-seeker's own advert and a posting with all four aspects positive.\n6. Source. v1 said \"from Vietnamese job platforms\". The deployed system and the sample's field names point to a single site, muaban.net; treat this as probable, not confirmed.\n7. Split sizes were missing in v1: dev 1,207, test 2,413 (logs); train about 8,434 by subtraction.\n8. Results were missing in v1. Repo artefacts show Task 1 accuracy about 0.53 to 0.56 and macro-F1 about 0.46 to 0.53 (20%-start and online settings); Task 3 BERTScore F1 0.83, BLEU 0.40, ROUGE-1 0.72. These are repo files, not the paper's headline tables.\n9. Citation detail: add article number 445 (volume 38, issue 11). Author forms in publisher metadata are \"Bao-Khanh Phuoc Truong\" and \"Son T. Luu\".\n10. \"ViReCAX abstract (none in OpenAlex, web search found nothing)\" in the critic record: still true for OpenAlex, but the abstract is obtainable as in item 1.\n11. No arXiv, Zenodo or Hugging Face version exists as far as I could find; the README's early arXiv link was a placeholder to https://arxiv.org/. The dataset is not public: signed agreement, non-commercial, no redistribution. v1's suggestion to use ViReCAX as an extra test target therefore needs a signed agreement (a supervisor's signature for students) and cannot be redistributed with the thesis.",
+ "unresolved": "The article body was not read; Springer serves a bot challenge and no open copy exists. Unresolved from the full text:\n- Prose definitions of CLEAN, WARNING, SEEDING and of each aspect value; whether SEEDING means bait/advertising posts.\n- Annotation protocol: number and background of annotators, training, whether all 12,054 items or a subset were double-annotated, blindness, adjudication, guideline text.\n- Which coefficient the 0.6 and 0.59 are, and which task each belongs to (Cohen's kappa is my inference from the reference list).\n- Whether explanations were written freely or chosen/adapted from guideline templates.\n- How company \"verification\" was done (external lookup or in-text consistency) and whether its frequency is reported.\n- Corpus source(s), collection period, any duplicate filtering at collection, and how the split was drawn.\n- The paper's full-train baseline tables, best models, and any error analysis.\n- Whether the paper compares with or runs anything on EMSCAD (it cites Vidros et al. 2017; the code has no EMSCAD path).\n- Row-count mismatch in repo outputs (2,412 and 2,415 versus 2,413).\nOne search-engine summary attributed to the paper the statements that the dataset will be published for research and that personal information is anonymized; I saw this only as a search summary, though the sample's masking is consistent with it.\nTo close these: obtain the PDF through a library subscription or request an author copy from the corresponding author listed in the README."
+}

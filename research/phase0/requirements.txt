@@ -1,0 +1,13 @@
+# Phase 0 (gate G0) reproduction harness - exact versions used for every number in results/.
+# Interpreter (not installable through pip; checked by src/00b_environment.py):
+# python==3.13.18
+#
+# This file is independent of the application's root requirements.txt (Torch stack,
+# CPython 3.12). Phase 0 uses linear / classical models only and needs no GPU.
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+scikit-learn==1.10.0
+# transitive dependencies of scikit-learn, pinned because they are imported at run time
+joblib==1.6.0
+threadpoolctl==3.8.0

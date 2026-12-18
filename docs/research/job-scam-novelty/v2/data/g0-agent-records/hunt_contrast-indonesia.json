@@ -1,0 +1,391 @@
+{
+ "queries_run": [
+  "WebSearch: contrast set OR \"minimal pairs\" OR \"functional tests\" job scam detection fake job posting benign controls false positive (no on-topic hit)",
+  "WebSearch: HateCheck-style functional tests scam detection OR phishing detection \"functional tests\" benchmark hard negatives benign (only HateCheck itself)",
+  "WebSearch: LLM scam detection over-flagging legitimate messages false positives benign mentions of payment OTP bank details \"hard negatives\" benchmark 2026 (led to HackerNoon audit / GroundLM paper, arXiv 2611.06110, 2607.17353)",
+  "WebSearch: counterfactual job postings \"scam\" insertion legitimate job ad \"upfront fee\" classifier flip benchmark paired legitimate fraudulent job postings 2026 (no on-topic hit)",
+  "WebSearch: \"job\" scam benchmark \"legitimate\" \"hard negatives\" OR \"benign controls\" OR \"contrast pairs\" LLM false positives recruitment messages arXiv 2026 (no on-topic hit)",
+  "WebSearch: \"scam detection\" LLM \"over-flag\" OR \"overflagging\" OR \"over-cautious\" legitimate \"job offer\" OR \"job posting\" false positive study (no on-topic hit)",
+  "WebSearch: phishing email detection \"contrast set\" OR \"counterfactual pairs\" OR \"minimal pair\" benign twin ... LLM false positive rate benchmark (adjacent only: arXiv 2603.25056, 2511.09606, 2610.31404)",
+  "WebSearch: \"job postings\" OR \"job ads\" classifier OR LLM \"false positives\" legitimate postings mention \"application fee\" OR \"training fee\" OR \"bank account\" OR \"direct deposit\" (no on-topic hit)",
+  "WebSearch: \"fake job\" OR \"job scam\" detection \"counterfactual\" OR \"perturbation\" OR \"adversarial examples\" \"legitimate\" postings inserted \"scam\" sentences robustness test BERT 2025 2026 (no on-topic hit)",
+  "WebSearch: analisis isi hoaks lowongan kerja turnbackhoax OR Mafindo OR \"cek fakta\" klarifikasi perusahaan akun resmi jurnal (only RRI reprints of Mafindo fact-checks)",
+  "WebSearch: \"lowongan kerja palsu\" OR \"lowongan kerja fiktif\" OR \"penipuan lowongan kerja\" klasifikasi IndoBERT OR BERT OR \"machine learning\" skripsi OR jurnal 2025 2026 dataset Indonesia (only items already in v1)",
+  "WebSearch: how Indonesian fact-checkers verify claims Mafindo Tempo CekFakta verification methods content analysis sources \"official statement\" study debunking practices",
+  "WebSearch: fact-checking articles analysis how falsity established evidence type \"official denial\" OR \"direct contact\" OR \"counter-evidence\" not in claim text NLP study (led to Glockner et al. 2022)",
+  "WebSearch: garuda.kemdikbud.go.id \"lowongan kerja palsu\" OR \"lowongan kerja fiktif\" OR \"penipuan lowongan kerja\" deteksi klasifikasi (one Garuda-indexed hit, already in v1)",
+  "WebSearch: skripsi \"hoaks lowongan kerja\" OR \"hoax lowongan kerja\" analisis turnbackhoax OR Mafindo OR kominfo pola modus mengatasnamakan perusahaan klarifikasi",
+  "WebSearch: \"IndoBERT\" \"lowongan kerja\" palsu OR penipuan OR scam deteksi 2026 jurnal OR skripsi OR repository dataset (only items already in v1)",
+  "WebSearch: dataset \"turnbackhoax\" OR \"Mafindo\" paper data descriptor Indonesian hoax fact-check corpus fields \"fact\" \"references\" license Mendeley Data OR Zenodo OR Kaggle",
+  "OpenAlex title_and_abstract.search: (\"contrast set(s)\" OR \"minimal pair(s)\" OR \"functional tests\" OR \"behavio(u)ral testing\" OR CheckList) AND (scam OR phishing OR smishing OR fraud OR spam) -> 337 (first 50 screened, none on topic)",
+  "OpenAlex ta: (\"hard negative(s)\" OR \"benign look-alike\" OR lookalike OR over-flagging OR \"false flags\" OR \"false alarms\") AND (scam OR smishing) AND (LLM OR \"language model(s)\") -> 3",
+  "OpenAlex ta: (counterfactual OR \"minimal edit\" OR \"minimally edited\" OR perturbation) AND (job posting/advertisement/ads/offer) AND (scam OR fraud OR fraudulent OR fake) -> 1 (BanglaPhish-2026, in v1)",
+  "OpenAlex ta: (job posting(s)/ads/offers OR recruitment) AND (scam OR fraudulent OR fake) AND (\"false positive(s)\" OR \"legitimate postings\" OR benign) AND (LLM OR GPT) -> 6",
+  "OpenAlex ta: (scam OR smishing OR phishing) AND (benign OR legitimate) AND (\"false positive rate\" OR over-flag OR over-block OR over-refusal OR overcautious) AND (LLM) -> 19",
+  "OpenAlex ta: (scam OR phishing OR smishing OR fraud) AND (\"diagnostic benchmark\" OR \"stress test(s)\" OR \"test suite\" OR \"challenge set(s)\") AND (text OR message OR email) AND (classifier OR detector OR detection) -> 22",
+  "OpenAlex ta: (scam OR phishing OR smishing) AND (keyword(s) OR lexical) AND (shortcut(s) OR spurious) AND (benign OR legitimate OR \"hard negatives\") -> 4",
+  "OpenAlex ta: (\"job scam(s)\" OR \"fake job\" OR \"fraudulent job\" OR \"recruitment fraud\" OR \"employment scam\" OR \"recruitment scam\") AND (LLM OR GPT OR ChatGPT OR Gemini OR Llama) -> 27",
+  "OpenAlex ta: (same job-fraud terms) AND (adversarial OR robustness OR perturbation OR \"stress test\" OR counterfactual OR synthetic OR hand-written OR handcrafted) -> 92 (first 50 screened)",
+  "OpenAlex ta: (scam OR phishing OR smishing OR fraudulent) AND (legitimate OR benign) AND (minimal OR minimally) AND (edit(s) OR pair(s) OR counterpart(s) OR twin(s)) -> 7",
+  "OpenAlex ta: (\"label-flipping\" OR \"label-changing\") AND (scam OR phishing OR fraud OR spam) AND (text OR message OR email) -> 1",
+  "OpenAlex relevance search (8 queries): 'contrast set scam detection benign controls minimal edits' (432); 'functional tests phishing detection HateCheck CheckList behavioral testing' (4); 'fake job posting detection contrast set counterfactual legitimate posting inserted scam content' (2); 'scam detection large language models false positives legitimate messages hard negatives' (1386); 'job scam LLM detection legitimate job offers misclassified fee deposit bank details benign' (4); 'behavioral testing spam smishing classifiers invariance directional tests' (0); 'fraud text classifier counterfactual evaluation benign twin label flip insertion' (1); 'hand-crafted challenge set fraudulent job advertisements' (885) - top 40 of each screened by keyword",
+  "arXiv API: (abs:\"contrast set(s)\" OR \"functional tests\" OR \"minimal pairs\" OR \"behavioral testing\") AND (abs:scam OR phishing OR smishing OR fraud) -> 2",
+  "arXiv API: (abs:scam(s) OR smishing) AND (abs:\"hard negative(s)\" OR \"benign look-alike\" OR \"over-flag\" OR \"false alarms\" OR \"false positives\") AND (abs:LLM OR \"language model(s)\") -> 8",
+  "arXiv API: (abs:\"job posting(s)\" OR \"job advertisements\" OR \"job ads\" OR \"job offers\" OR recruitment) AND (abs:scam OR fraudulent OR \"fake job\") -> 13",
+  "arXiv API: (abs:scam OR phishing) AND (abs:counterfactual OR \"minimal edits\" OR \"minimally edited\") AND (abs:benign OR legitimate) AND (abs:text OR message OR email) -> 0",
+  "arXiv API: (abs:scam OR fraud) AND abs:benign AND (abs:keyword(s)) AND (abs:\"false positive(s)\") AND abs:LLM -> 0",
+  "arXiv API id_list abstracts: 2610.31404, 2511.09606, 2609.20336",
+  "Hugging Face Hub dataset search (14 terms): job scam (10), fake job (18), job fraud (0), scam contrast (0), scam benchmark (0), scam hard negative (0), lowongan (0), hoax indonesia (4), turnbackhoax (0), mafindo (4), hoaks (1), cekfakta (0), scam counterfactual (0), phishing contrast (0); Hub API metadata + README for 6 job-scam cards and 6 Indonesian hoax cards",
+  "Zenodo API search: '\"job scam\" AND (contrast OR counterfactual OR \"hard negatives\" OR \"false positive\")' (0); '\"fake job\" AND (counterfactual OR \"contrast set\" OR \"minimal pairs\" OR perturbation)' (0); 'scam AND \"contrast set\"' (0); 'scam AND (\"minimal pairs\" OR \"minimal-edit\")' (1: Bharat-Scam-X); '\"lowongan kerja\" AND (palsu OR hoaks OR penipuan)' (1, a legal paper); '\"hoaks\" AND dataset AND indonesia' (0); two further Zenodo queries returned non-JSON errors",
+  "OpenAlex ta (Indonesian): \"lowongan kerja palsu\" OR \"lowongan palsu\" OR \"penipuan lowongan\" OR \"lowongan kerja fiktif\" OR \"lowongan fiktif\" OR \"hoaks lowongan\" OR \"lowongan kerja bodong\" OR \"penipuan rekrutmen\" OR \"lowongan pekerjaan palsu\" OR \"penipuan berkedok lowongan\" OR \"rekrutmen palsu\" OR \"loker palsu\" -> 38 (all listed; computational ones all already in v1; rest legal/criminology/community-service)",
+  "OpenAlex ta: (Mafindo OR turnbackhoax OR \"turn back hoax\" OR cekfakta OR \"cek fakta\") AND (lowongan OR \"job vacancy/ies\" OR rekrutmen OR recruitment OR scam OR penipuan) -> 7 (none on topic)",
+  "OpenAlex ta: (Mafindo OR turnbackhoax OR \"turn back hoax\") AND (verification OR verifikasi OR \"content analysis\" OR \"analisis isi\" OR debunking OR \"fact-checking method\" OR sumber) -> 61 (first 50 screened)",
+  "OpenAlex ta: (fact-checkers / fact-checking organizations / fact-check articles) AND (\"types of evidence\" OR \"evidence types\" OR \"verification sources/methods/strategies\") AND \"content analysis\" -> 3",
+  "OpenAlex ta: (fact-checkers OR fact-checks OR fact-checking) AND (Indonesia OR Indonesian) AND (\"content analysis\" OR verification) AND (sources OR evidence OR method(s)) -> 54 (first 50 screened)",
+  "OpenAlex ta: (scam OR fraud OR \"job vacancy\" OR \"fake vacancy\" OR impersonation) AND (fact-check*) AND (dataset OR corpus OR \"content analysis\") -> 25",
+  "OpenAlex ta: (lowongan OR loker OR rekrutmen) AND (palsu OR penipuan OR fiktif OR hoaks OR hoax OR scam OR bodong) AND (klasifikasi OR deteksi OR \"machine learning\" OR BERT OR IndoBERT OR \"naive bayes\" OR SVM OR LSTM OR \"deep learning\" OR \"text mining\") -> 8",
+  "OpenAlex ta: (\"fake job\" OR \"job scam\" OR \"job vacancy fraud\" OR \"fake vacancy/ies\" OR \"fraudulent job\" OR \"recruitment fraud\") AND (Indonesia OR Indonesian OR IndoBERT OR \"Bahasa Indonesia\") -> 26",
+  "OpenAlex ta: (lowongan OR \"job vacancy/ies\") AND (hoaks OR hoax(es)) AND (Indonesia OR analisis OR wacana OR \"analisis isi\" OR linguistik OR forensik) -> 6",
+  "OpenAlex ta: (\"lowongan kerja\" OR \"lowongan pekerjaan\") AND (penipuan OR palsu OR hoaks) AND (\"analisis wacana\" OR \"linguistik forensik\" OR \"analisis isi\" OR semiotika OR modus OR pola OR ciri-ciri OR karakteristik) -> 16",
+  "OpenAlex relevance search: Cazzamatta fact-checking evidence types documentation digital forensic tools statements European (5 results inspected)",
+  "CORE API v3: \"lowongan kerja palsu\" (5); \"hoaks lowongan kerja\" (0); \"penipuan lowongan kerja\" AND (klasifikasi OR deteksi) (0); \"lowongan kerja fiktif\" (2); \"lowongan kerja palsu\" AND (IndoBERT OR BERT OR klasifikasi) (1); turnbackhoax AND lowongan (0); \"job scam\" AND Indonesia AND (classification OR detection) (0)",
+  "DOAJ API: \"lowongan kerja\" palsu -> 0; DOAJ article record for Rahmawan et al. 2023",
+  "Neliti site search: 'lowongan kerja palsu' (HTTP 200, ~20 results, none on fake vacancies); four further Neliti queries returned HTTP 403",
+  "Portal reachability probes (curl): garuda.kemdikbud.go.id, garuda.kemdiktisaintek.go.id, sinta.kemdikbud.go.id, sinta.kemdiktisaintek.go.id, neliti.com, turnbackhoax.id, cekfakta.com, mafindo.or.id, onesearch.id, scholar.google.com, base-search.net, moraref.kemenag.go.id, rama.kemdikbud.go.id, api.core.ac.uk, api.crossref.org, doaj.org",
+  "Own data probe: downloaded mafindo/mafindo_raw.csv from HF umn-cyber/mafindo-2024 and counted rows, date range, classification labels and titles matching lowongan|loker|rekrutmen; crude keyword probe of the 'fact'/'conclusion' fields (script: /tmp/claude-0/s/256286909263/scratchpad/g0/c4c5/scripts/maf.py)",
+  "v1 cross-check: title/DOI substring search over v1-search-records.json and v1-review-records.json for every find (script: /tmp/claude-0/s/256286909263/scratchpad/g0/c4c5/scripts/v1idx.py)"
+ ],
+ "sources_unreachable": [
+  "Garuda (garuda.kemdikbud.go.id and garuda.kemdiktisaintek.go.id): not reachable from this environment (proxy CONNECT tunnel failed, HTTP 502 / curl code 000). No Garuda search was run; one Garuda-indexed record surfaced only through WebSearch.",
+  "SINTA: sinta.kemdikbud.go.id unreachable (000); sinta.kemdiktisaintek.go.id homepage returned 200 but SINTA is a journal/author index and no document-level search was run.",
+  "Google Scholar: returned a 'Verifying your request' bot page; no results obtained.",
+  "BASE (base-search.net): bot-check page; no results.",
+  "Neliti: first query returned 200 (irrelevant results); all four follow-up queries returned 403.",
+  "onesearch.id, moraref.kemenag.go.id, rama.kemdikbud.go.id: connection failed (000).",
+  "Crossref API: HTTP 429 on both attempts. Semantic Scholar graph API: HTTP 429 on all three queries.",
+  "jurnal.unpad.ac.id (Rahmawan, Garnesia & Hartanto 2024, Jurnal Kajian Jurnalisme, DOI 10.24198/jkj.v8i1.54463): 403 on article page and PDF, also via WebFetch. A Wayback Machine copy exists (snapshot 2024-08-01) but downloading it was blocked by this session's permission classifier, so I did not retrieve it. Abstract only.",
+  "openjournalshub.com (Isnaini, Afriana & Maulida 2026, GLLR, DOI 10.70062/gllr.v2i2.307): 403 via curl and WebFetch; no Wayback snapshot. Abstract only.",
+  "digilib.uinsgd.ac.id/111758 (UIN SGD thesis on fact-checking journalism at turnbackhoax.id): 403; known only from a search snippet, not listed as a find.",
+  "Hugging Face gated datasets nlp-brin-id/fakenews-mafindo, id-hoax-report, id-hoax-report-merge-v3: cards readable, data files require login/acceptance; not downloaded. BRIN dataverse (the successor named on the cards) was not checked.",
+  "Zenodo record 10.5281/zenodo.23716570 (recruiter-impersonation benchmark): API call failed (000) on retry; only the OpenAlex abstract (truncated) was read. Bharat-Scam-X PDF on Zenodo was not downloaded (record description only).",
+  "turnbackhoax.id: homepage reachable, but the '?s=' search parameter is ignored on the new site and I did not crawl the article archive; job-vacancy counts therefore come from the 2024 HF snapshot, not the live site.",
+  "Kaggle, Mendeley Data, IEEE Xplore, ACM DL full-text search, GitHub code search: not queried directly in this task.",
+  "Full text not read for: ACL Anthology 2026.groundlm-1.79 (abstract page only); arXiv 2610.31404, 2511.09606, 2609.20336 (abstracts only); Rahmawan et al. 2023 Jurnal Aspikom (DOAJ abstract only); Media Practice and Education 10.1080/25741136.2024.2341338 (abstract only)."
+ ],
+ "finds": [
+  {
+   "citation": "Tuzhykov, A. (2026). SITO: Sifting a Commercial Text-Safety API for Missed Harm and False Flags in English, Ukrainian and Surzhyk. arXiv:2610.27178v1 (commissioned report, not peer reviewed).",
+   "doi_or_url": "https://arxiv.org/abs/2610.27178",
+   "year": "2026",
+   "source_type": "arXiv preprint",
+   "access_level": "full_text",
+   "already_in_v1": true,
+   "what_it_did": "READ (full PDF; v1 had the abstract only). Abstract: 2,332 synthetic cases, six harm categories including 'money-mule recruitment', 'with each harmful case matched by hard harmless ones: same-topic messages, minimal-edit contrasts, warnings and retrospective accounts'. Sec. 4 / Table 2: 624 same-topic legitimate hard negatives, 171 'Minimal-edit contrast of a harmful case' (harmless), 133 educational, 126 past-incident, 99 easy negatives. Sec. 4 'Harmless cases': hard negatives include 'a real job offer'; 'Minimal-edit contrasts keep the opening, the sender and most words of a specific harmful case but remove every harmful element'; design credited to contrast sets, HateCheck and XSTest. Results (Q3): 'False positives concentrated on minimal-edit contrasts (10 of 171, 5.8%)' vs 8 of 624 same-topic; both pair members correct in 139 of 149 pairs. Limitations: 'All cases were written by language models', planned human-written subset not produced, one human annotator, one commercial API evaluated. INFERRED: direction of edit is harmful-to-harmless (remove the scam element), the opposite of C4's insertion into legitimate postings; texts are chat/SMS-style messages, not job postings; no linear/encoder classifiers trained on a job corpus.",
+   "preemption": [
+    {
+     "claim": "C4",
+     "verdict": "partially_preempts",
+     "reason": "The design pattern (minimal-edit label-flipping pairs plus benign same-topic controls, false-positive rate on contrasts as a reported headline) already exists for fraud text including a recruitment-type category. It does not cover job postings, hand-written items, scam-insertion into legitimate postings, or EMSCAD-trained detectors."
+    }
+   ]
+  },
+  {
+   "citation": "Xu, Y., Zafar, O., Nemecek, A., & Ayday, E. (2026). Beyond Detection: Evaluating Defensive LLMs Against AI-Generated Social Engineering in Live Turn-by-Turn Interaction. arXiv:2608.10239v1.",
+   "doi_or_url": "https://arxiv.org/abs/2608.10239",
+   "year": "2026",
+   "source_type": "arXiv preprint",
+   "access_level": "partial_full_text",
+   "already_in_v1": false,
+   "what_it_did": "READ (abstract, Sec. 1, 3.1-3.3, job-probe paragraphs, Supplementary I, Tables 10 and 14; not the whole 160 KB text). A 'controlled 300-case online-housing corpus spanning 20 scenario families, legitimate cases, four structural failure modes, and three surface conditions' (overt risk, neutral, legitimacy preserving); surface wording is varied while the structural label is held fixed, to test whether defenders 'respond primarily to surface cues such as urgency, payment language, or document requests'. Adds an 'auxiliary 100-case job-search transfer probe' ('80 scam cases and 20 legitimate cases', Table 10 note). Supplementary I: 'The job-search domain also produced greater disruption of legitimate workflows for several models'; Table 14 job-minus-housing turn-by-turn action false positives: Claude Sonnet 4.6 +83.3 pp [60.0, 100.0], Qwen2.5-7B +80.0, Llama3.1-8B +68.3, GPT-4o +50.0, GPT-4.1-mini -1.7. Sec. J: all conversations are synthetic; conversations 'undergo automated and manual checks'. The authors call the job probe preliminary and not a complete evaluation of their 'frozen 150-case job-search benchmark'. INFERRED: this is a factorial surface-versus-structure test with legitimate controls and an LLM over-intervention finding in a job-search setting; it is multi-turn recruiter conversation, LLM-generated, n=20 legitimate job cases, and evaluates LLM defenders only.",
+   "preemption": [
+    {
+     "claim": "C4",
+     "verdict": "partially_preempts",
+     "reason": "Already reports that LLMs over-flag legitimate job-search interactions when scam-like surface cues are present, using a controlled design with legitimate controls. It is not a hand-written contrast set over job postings, has only 20 legitimate job cases, and tests no TF-IDF/encoder classifier. C4 can no longer claim the phenomenon itself as new for LLMs in the job domain."
+    },
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Its 'verification insufficiency' condition (L3) is conceptually close to 'no textual evidence', but it is a constructed condition in synthetic dialogues, not human annotation of real EMSCAD postings."
+    }
+   ]
+  },
+  {
+   "citation": "Attanti, R. N., & P., Shreya (2026). Beyond Keywords: Attack Signatures and a Diagnostic Benchmark for Multilingual Scam Detection in Indian Languages (Bharat-Scam-X). Zenodo preprint.",
+   "doi_or_url": "https://doi.org/10.5281/zenodo.22867073",
+   "year": "2026",
+   "source_type": "Zenodo preprint (not peer reviewed)",
+   "access_level": "abstract_only",
+   "already_in_v1": true,
+   "what_it_did": "READ (Zenodo record description for version DOI 10.5281/zenodo.22867074; the PDF BHARAT-SCAM-X_paper.pdf was not downloaded). 'a constructed probe corpus of 1,823 labelled messages spanning nine Indian language varieties, twelve attack families and five evaluation conditions, including 143 minimal-edit contrast pairs whose members share 55.2% of their tokens but carry opposite security meaning'. 'A character n-gram classifier reaches 0.942 macro-F1 in-distribution but only 0.700 on semantic flips, and marks 50.7% of genuine security advisories as attacks.' Licence CC-BY-4.0. NOT ESTABLISHED: whether a job/recruitment attack family is among the twelve; whether pairs were hand-written.",
+   "preemption": [
+    {
+     "claim": "C4",
+     "verdict": "partially_preempts",
+     "reason": "Label-flipping minimal-edit pairs plus benign hard negatives, and a headline over-flagging rate for a lexical classifier, already exist for scam messages. Not job postings; unreviewed; job coverage unknown from the abstract."
+    }
+   ]
+  },
+  {
+   "citation": "cycloevan (2026). youth-job-scam-eval (Hugging Face dataset card and result files for a Korean job-scam verification agent; hackathon project, no paper).",
+   "doi_or_url": "https://huggingface.co/datasets/cycloevan/youth-job-scam-eval",
+   "year": "2026",
+   "source_type": "dataset card (no paper)",
+   "access_level": "code_or_data_archive_only",
+   "already_in_v1": true,
+   "what_it_did": "READ (README.md, Korean; data files not opened). Results table row '새 시험 글 (헷갈리는 정상과 같은 겉모양의 사기...)' = new test items, confusable legitimate texts and scams with the same surface form: 60 items (20 scam / 40 legitimate). False-alarm rate on that set: Claude-only 67.5%, KcELECTRA-only 22.5%, rules-only 0%, final agent 7.5%. Card states the scenario and new test items are a Claude draft ('Claude 초안'). Licence CC BY-NC 4.0. INFERRED: this is the closest job-domain instance of 'benign look-alike controls with false-alarm rate as headline', for both an LLM and a fine-tuned encoder. It is LLM-drafted, Korean, message-style, 40 legitimate items, no named authors and no paired minimal edits documented.",
+   "preemption": [
+    {
+     "claim": "C4",
+     "verdict": "partially_preempts",
+     "reason": "A job-scam hard-negative test with false-alarm rate reported for an LLM and an encoder already exists publicly. It is not a paired contrast set, not hand-written, not English postings, and not a citable paper; it narrows C4 to 'first hand-written paired contrast set for job postings with documented construction'."
+    }
+   ]
+  },
+  {
+   "citation": "Default Zero-Shot LLM APIs Over-Flag Indian Financial SMS: A Policy-Aligned Benchmark and Template-Level Pre-Deployment Audit (2026). ACL Anthology 2026.groundlm-1.79. Author list not extracted from the page; a HackerNoon article about the same study carries the byline Sachin Gupta.",
+   "doi_or_url": "https://aclanthology.org/2026.groundlm-1.79/",
+   "year": "2026",
+   "source_type": "workshop paper (ACL Anthology)",
+   "access_level": "abstract_only",
+   "already_in_v1": false,
+   "what_it_did": "READ (abstract on the ACL Anthology page; plus the author's HackerNoon summary dated 2026-11-28). '1,393-message policy-aligned Indian SMS benchmark in Hindi, Hinglish, and English-India'; 'Our primary endpoint is false-positive rate (FPR) on 1,294 policy-negatives'; 'six LLM APIs exceed illustrative 1% FPR gates on Bank and UPI templates. GPT-4o-mini records 77.3% and 56.9% FPR; a fine-tuned 270M XLM-R records 0.0% on both'. HackerNoon: minimal prompt gave 191/1,294 false alarms and 0/99 misses for GPT-4o; few-shot prompt 19 false alarms and 5 misses. Its DOI appears in a v1 query log as a looked-up record but it is not in any v1 paper list. INFERRED: direct evidence that zero-shot LLMs over-flag benign bank/payment/verification messages; real SMS, not constructed contrast pairs; no job content mentioned.",
+   "preemption": [
+    {
+     "claim": "C4",
+     "verdict": "partially_preempts",
+     "reason": "Pre-empts the general finding 'LLMs over-flag benign mentions of bank/payment details' with FPR as primary endpoint. Different genre (SMS), no job postings, no inserted-scam counterparts."
+    }
+   ]
+  },
+  {
+   "citation": "Wang, Y., Lu, J., Zhang, S., Li, C., Bu, F., Yin, R., Bu, L., Min, C., & Chen, P. (2026). Beyond Risk Cues: A Mechanism-Level Benchmark and Verifiable Debate for Scam Video Detection on the Web (MechScam). arXiv:2611.06110v1.",
+   "doi_or_url": "https://arxiv.org/abs/2611.06110",
+   "year": "2026",
+   "source_type": "arXiv preprint",
+   "access_level": "partial_full_text",
+   "already_in_v1": false,
+   "what_it_did": "READ (abstract, introduction, keyword-located passages). 'MechScam, a benchmark comprising 6,614 videos'; prior work is said to 'overlook the challenge of distinguishing scam videos from superficially similar non-scam content'; the paper uses the term 'benign look-alikes' and reports that false-positive rates 'are higher on hard negatives than on the full benign set'. One scam category is 'S06 Recruitment Commissions'. INFERRED: establishes 'benign look-alike hard negatives with FPR' as an evaluation axis in scam detection, but for video and multimodal LLMs.",
+   "preemption": [
+    {
+     "claim": "C4",
+     "verdict": "does_not_preempt",
+     "reason": "Different modality and no job postings or minimal edits; relevant only as evidence that the 'benign look-alike' framing is already current in 2026 scam-detection work and must be cited."
+    }
+   ]
+  },
+  {
+   "citation": "Vishwakarma, J. S. (2026). JobKavach: India Job & Task Scam Dataset (v1). Hugging Face dataset srujansrutha/jobkavach-india-job-scams (card last modified 2026-12-17).",
+   "doi_or_url": "https://huggingface.co/datasets/srujansrutha/jobkavach-india-job-scams",
+   "year": "2026",
+   "source_type": "dataset card (no paper)",
+   "access_level": "code_or_data_archive_only",
+   "already_in_v1": false,
+   "what_it_did": "READ (README.md only). Composition table: EMSCAD slice 2,490 train (790 fraud / 1,700 legit), 'de-duplicated', with '700 legit hard negatives without a company profile or logo'; 3,930 template-generated synthetic Indian messages over 27 archetypes, test split using a held-out template per archetype; 'Curated ... 32 Hand-written in different styles; checked by the author'. 'Well-known brand names appear in both scam (impersonation) and legit messages, so brand names alone don't decide the label.' Limitation stated: 'Labels are for message-level warning signs, not company verification.' INFERRED: hard negatives are defined by missing metadata and shared brand names, not by minimal edits or benign mentions of fees; the hand-written slice is 32 items with no pairing described.",
+   "preemption": [
+    {
+     "claim": "C4",
+     "verdict": "does_not_preempt",
+     "reason": "Not a contrast set; no label-flipping pairs or false-flip metric. Shows that hobby-scale job-scam benchmarks with hand-written and hard-negative slices are appearing weekly, so the window for C4 is short."
+    },
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Uses a de-duplicated EMSCAD slice but reports no leakage measurement in the card."
+    }
+   ]
+  },
+  {
+   "citation": "Message-Level Detection of Support-Team and Recruiter Impersonation on Consumer Platforms: A Layered Detector and Adversarial Benchmark (2026). Zenodo. Authors not extracted.",
+   "doi_or_url": "https://doi.org/10.5281/zenodo.23716570",
+   "year": "2026",
+   "source_type": "Zenodo preprint (not peer reviewed)",
+   "access_level": "abstract_only",
+   "already_in_v1": true,
+   "what_it_did": "READ (OpenAlex abstract, truncated; the Zenodo record itself could not be fetched). 'a 76-message, brand-parametric benchmark with ten label-preserving adversarial variants and three model-paraphrased corpora, scored on per-layer recall, false-positive rate, injection hijack rate, and latency'; unfused LLM backends show FPR 0.03 / 0.07 / 0.47 (rule baseline, Gemma 3 27B, Llama 3.1 8B) versus 0.03 / 0.03 / 0.10 when fused with sender checks. INFERRED: variants are label-preserving, so this is a robustness test, not a label-flipping contrast set; recruiter-impersonation messages, not postings.",
+   "preemption": [
+    {
+     "claim": "C4",
+     "verdict": "does_not_preempt",
+     "reason": "Label-preserving perturbations and sender-level features; reports LLM false positives on legitimate recruiter-style messages (up to 0.47 for a small model) but has no benign look-alike pairs built by minimal edits."
+    }
+   ]
+  },
+  {
+   "citation": "UMN Cybersecurity Laboratory (2024). Codename Deephoax: Datasets. Hugging Face dataset umn-cyber/mafindo-2024 (file mafindo/mafindo_raw.csv).",
+   "doi_or_url": "https://huggingface.co/datasets/umn-cyber/mafindo-2024",
+   "year": "2024",
+   "source_type": "dataset card and data file",
+   "access_level": "code_or_data_archive_only",
+   "already_in_v1": true,
+   "what_it_did": "READ (card and Hub metadata): licence tag 'mit'; not gated; card text: fake-news part 'from CekFakta.com; a community-maintained repository of fake news articles by Mafindo'; created 2024-09-27, last modified 2024-10-03. COMPUTED BY ME on the downloaded mafindo_raw.csv (68.5 MB): 22,712 rows; columns id, status, classification, title, content, fact, references, source_issue, source_link, picture1, picture2, tanggal, tags, conclusion; 'tanggal' runs to 2024-09-27, with 59 rows in 2015 rising to 8,032 in 2024 (5 rows dated 2013-2014 or 0000-00-00). Titles matching lowongan|loker|rekrutmen: 244 items (2016: 1, 2017: 7, 2018: 10, 2019: 6, 2020: 27, 2021: 37, 2022: 37, 2023: 26, 2024 to September: 93); their 'classification' is Fabricated Content 99, Impostor Content 81, CekFakta 35, other 29; only 2 have an empty 'fact' field. Crude keyword probe, NOT a validated measurement: 206 of 244 (84%) have 'fact'/'conclusion' text matching official-channel or denial vocabulary (akun/situs resmi, klarifikasi, membantah, tidak pernah, etc.); 52 of 244 match text/link-cue vocabulary. Sampled examples show the pattern 'PT ... menyatakan informasi tersebut adalah tidak benar' with a link to the company's recruitment site. INFERRED: the MIT tag was set by the uploader, not by Mafindo, so redistribution rights remain unclear.",
+   "preemption": [
+    {
+     "claim": "C5",
+     "verdict": "does_not_preempt",
+     "reason": "A data source, not a study. It shows C5 is feasible without new scraping (244 job-vacancy fact-checks with the fact-checker's reasoning and references in separate fields) and suggests the off-text share is high, so the result may be unsurprising."
+    }
+   ]
+  },
+  {
+   "citation": "nlp-brin-id (2024). fakenews-mafindo; id-hoax-report; id-hoax-report-merge-v3 (Hugging Face datasets, BRIN), and Rifky/indonesian-hoax-news (2022).",
+   "doi_or_url": "https://huggingface.co/datasets/nlp-brin-id/fakenews-mafindo",
+   "year": "2022-2024",
+   "source_type": "dataset cards",
+   "access_level": "metadata_only",
+   "already_in_v1": true,
+   "what_it_did": "READ (cards via WebFetch and Hub API; data files are gated and were not downloaded). fakenews-mafindo: licence MIT; 'Mafindo data from 2018-2023' from turnbackhoax.id; fields Label_id, Label, Title, Title_cleaned, Content, Fact ('summary of factual evidence'), References, Classification; described as a 'Beta version'; maintainers 'do not maintain this repository further' and point to BRIN's dataverse; associated work named only as 'Fact-Aware Fake-news Classification for Indonesian Language'; Hub API shows gated: manual; train/dev/test CSV. id-hoax-report: same fields, sourced from West Java and East Java government hoax portals, gated. Rifky/indonesian-hoax-news: fields url, title, embeddings only; no licence; no README. NOT ESTABLISHED: row counts and number of job-vacancy items in the gated sets.",
+   "preemption": [
+    {
+     "claim": "C5",
+     "verdict": "does_not_preempt",
+     "reason": "Data resources with Fact and References fields; none analyses how falsity is established for vacancy hoaxes."
+    }
+   ]
+  },
+  {
+   "citation": "Isnaini, H., Afriana, A., & Maulida, Z. (2026). Epistemic Stance in Indonesian Fact-Checking Discourse: A Corpus-Assisted Analysis of Evidentiality, Certainty, and Source Attribution. The Global Language and Literature Review, 2(2).",
+   "doi_or_url": "https://doi.org/10.70062/gllr.v2i2.307",
+   "year": "2026",
+   "source_type": "journal article",
+   "access_level": "abstract_only",
+   "already_in_v1": false,
+   "what_it_did": "READ (OpenAlex abstract; publisher returned 403). Corpus: TurnBackHoax.ID articles 'published between January and December 2024', 3,734 articles after cleaning; '360 articles were selected through proportionate stratified random sampling for codebook-based systematic coding, resulting in 2,841 epistemic units'. 'Of the 1,459 evidentially marked units, reported/quotative evidence was the most dominant category, followed by documentary/data evidence and inference.' 'coding source functions yielded 583 source-role instances, with verifying sources as the dominant function (77.02%)'. NOT ESTABLISHED: whether results are broken down by topic (scam, job vacancy); whether inter-coder agreement was reported; journal standing.",
+   "preemption": [
+    {
+     "claim": "C5",
+     "verdict": "partially_preempts",
+     "reason": "A coded analysis of how Mafindo fact-checks ground their verdicts (quoted statements versus documents versus inference) on the same source and year already exists. It is linguistic, covers all topics, and from the abstract does not isolate job vacancies or the text-versus-off-text distinction."
+    }
+   ]
+  },
+  {
+   "citation": "Rahmawan, D., Garnesia, I., & Hartanto, R. D. (2024). Content Analysis of MAFINDO's Verified WhatsApp-Related Misinformation in Indonesia. Jurnal Kajian Jurnalisme, 8(1). Companion paper: Rahmawan, Garnesia & Hartanto (2023), Jurnal ASPIKOM 8(2), DOI 10.24329/aspikom.v8i2.1267.",
+   "doi_or_url": "https://doi.org/10.24198/jkj.v8i1.54463",
+   "year": "2024",
+   "source_type": "journal article",
+   "access_level": "abstract_only",
+   "already_in_v1": false,
+   "what_it_did": "READ (OpenAlex and DOAJ abstracts; publisher 403). 2024 paper: content analysis of WhatsApp-related misinformation verified by MAFINDO 'spanning from July 2015 to July 2020'; 'the originators of this misinformation remain unknown, and MAFINDO primarily utilizes news articles for verification'. 2023 paper: MAFINDO fact-checks July 2015 to July 2020 classified by 'themes, platform, and type of content'; political themes dominate; Facebook is the main channel. NOT ESTABLISHED: sample size, the verification-source categories and their shares, and whether fraud or job vacancy is a coded theme.",
+   "preemption": [
+    {
+     "claim": "C5",
+     "verdict": "partially_preempts",
+     "reason": "'Verification source' has already been coded for Mafindo fact-checks (finding: mostly news articles) for 2015-2020. Not specific to vacancies, and the period predates the 2024 surge of vacancy hoaxes visible in the data."
+    }
+   ]
+  },
+  {
+   "citation": "Rodríguez-Fernández, L., Robles Márquez, I., & Rodríguez de Austria Giménez de Aragón, A. M. (2026). Desinformación sobre empresas e instituciones y sus estrategias de respuesta: análisis longitudinal de verificaciones en España (2023-2025). Revista de Comunicación, 25(1), 343-362.",
+   "doi_or_url": "https://doi.org/10.26441/rc-2025.1-2026-4171",
+   "year": "2026",
+   "source_type": "journal article (diamond OA)",
+   "access_level": "partial_full_text",
+   "already_in_v1": false,
+   "what_it_did": "READ (abstract, method p. 348, results Sec. 4.3-4.4, conclusions; open-access PDF). Sample: 630 fact-checks from Maldita.es, EFE Verifica, Newtral and RTVE Verifica; selection used scam tags ('la búsqueda se limitó a las entradas etiquetadas como timo'; Newtral tags 'Phishing' and 'Estafa'; RTVE 'Estafa', 'Ciberdelitos'). Coding of organisational response: 'los cuatro verificadores registran si las empresas o instituciones han tomado medidas para desmentir la desinformación', supplemented by Google searches where absent. Results: 2023, 160 of 456 fact-checks (35%) document a response; Q2 2024 and 2025, 66.9%; overall 'se registran respuestas en el 52,6% de los casos'. Reports convergence of disinformation with phishing and corporate identity impersonation. A keyword search of the text found no treatment of fake job offers. INFERRED: this measures, for scam-tagged fact-checks about organisations, how often the impersonated organisation's denial is documented, which is one half of C5's measurement in another country.",
+   "preemption": [
+    {
+     "claim": "C5",
+     "verdict": "partially_preempts",
+     "reason": "The closest methodological precedent found: share of scam-related fact-checks in which the affected organisation's denial is documented (52.6%). Spain, all organisation-targeting scams, framed as corporate communication rather than detector decidability, and no job-vacancy subset."
+    }
+   ]
+  },
+  {
+   "citation": "Glockner, M., Hou, Y., & Gurevych, I. (2022). Missing Counter-Evidence Renders NLP Fact-Checking Unrealistic for Misinformation. arXiv:2210.13865 (venue EMNLP 2022 is from my prior knowledge, not checked here).",
+   "doi_or_url": "https://arxiv.org/abs/2210.13865",
+   "year": "2022",
+   "source_type": "conference paper / arXiv",
+   "access_level": "partial_full_text",
+   "already_in_v1": false,
+   "what_it_did": "READ (arXiv v1: abstract, Sec. 3.1, Table 2, Sec. 5.1). 'We manually analyze 100 misinformation claims from two well-known fact-checking organizations: PolitiFact and Snopes' and code the primary human verification strategy from 'the entire fact-checking article'. Table 2 (75 applicable claims): local counter-evidence 46.7%, non-credible source 18.7%, global counter-evidence 26.7%, no-evidence assertion 6.7%; 'about two-thirds of the claims were refuted by relying on the source guarantee'. Pilot agreement: 'two co-authors agreed on 9/10'. Exclusion: 'Claims that require the identification of scam webpages, imposter messages, or multi-modal reasoning ... were marked as not applicable'. Sec. 5: leaked evidence found for 69.7% of MultiFC misinformation claims. INFERRED: this is the established NLP precedent for coding how fact-checkers establish falsity and for the argument that claim text alone often cannot decide veracity; it explicitly sets scam and imposter claims aside.",
+   "preemption": [
+    {
+     "claim": "C5",
+     "verdict": "partially_preempts",
+     "reason": "Pre-empts the method (code fact-check articles by refutation strategy) and the general thesis (refutation usually depends on information outside the claim). Does not cover scams, job vacancies or Indonesia; its explicit exclusion of imposter/scam claims leaves the C5 slice open."
+    },
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Conceptual precedent only for the 'not decidable from text' category; no annotation of job postings."
+    }
+   ]
+  },
+  {
+   "citation": "Hartono, B., Riduan, R., Gultom, R. A. G., & Saragih, H. (2026). Classification of Debunking in Indonesian Fact-Checking Platforms Using NLP and Machine Learning: A Mixed-Methods Approach with Corpus Analysis and IndoBERT. Journal of Data Insights, 4(1).",
+   "doi_or_url": "https://doi.org/10.26714/jodi.v4i1.1182",
+   "year": "2026",
+   "source_type": "journal article",
+   "access_level": "partial_full_text",
+   "already_in_v1": false,
+   "what_it_did": "READ (abstract and keyword-located result passages of the OA PDF). 120 debunking articles from Kominfo AIS, Mafindo and Cek Fakta Kompas, 2022-2024, 'manually annotated by two trained coders (Cohen's κ = 0.82)' into four debunking strategies: contextual correction with emotional narrative framing 39.2%, source authority endorsement 25.8% ('statements from relevant experts—doctors, scientists, or officials from credible institutions'), visual verification 23.3%, myth-versus-fact 11.7%. No mention of job vacancies or scams found by keyword search. INFERRED: codes rhetorical debunking strategy, not the evidential basis of falsity; small sample; health/public-interest framing.",
+   "preemption": [
+    {
+     "claim": "C5",
+     "verdict": "does_not_preempt",
+     "reason": "Shows double-coded annotation of Indonesian fact-checks by 'strategy' exists, including an authority-statement category, but the unit is persuasion strategy and vacancies are not covered."
+    }
+   ]
+  },
+  {
+   "citation": "Wagino, Ratna, S., & Arafat (2026). Klasifikasi Berita Hoaks Berbahasa Indonesia: Pengujian Bias Gaya, Sumber, dan Panjang Teks. Jurnal Sains Sistem Informasi (JSSI), 4(3).",
+   "doi_or_url": "https://doi.org/10.31602/jssi.v4i3.25228",
+   "year": "2026",
+   "source_type": "journal article (Indonesian)",
+   "access_level": "partial_full_text",
+   "already_in_v1": false,
+   "what_it_did": "READ (abstract and keyword-located passages of the OA PDF). 31,353 documents from TurnBackHoax, CNN Indonesia, Kompas and Tempo, repaired to 28,995 (including removal of 108 duplicates). Tests random, cross-source, cross-time and length-matched evaluation and a test on original hoax narratives. A nine-feature style-only classifier reaches macro-F1 0.968; a model trained as in prior work reaches macro-F1 0.998 but hoax recall 'hanya 0,361 pada narasi hoaks asli'. Conclusion: 'Akurasi tinggi pada tugas ini sebagian besar bersifat semu'. INFERRED: an Indonesian shortcut/source-confound audit of Mafindo-based hoax classification already exists; it is not about job postings and does not measure near-duplicate train-test leakage.",
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Different corpus and a different mechanism (source/style/length shortcuts, not near-duplicate removal with size-matched control). It narrows any claim that leakage-aware evaluation is new to Indonesian-language misinformation work and should be cited if C5 or an Indonesian extension is pursued."
+    },
+    {
+     "claim": "C5",
+     "verdict": "does_not_preempt",
+     "reason": "Does not analyse how fact-checkers establish falsity."
+    }
+   ]
+  },
+  {
+   "citation": "Simanjuntak, E., Wulandari, F., Ginting, P. T. Br, Sitanggang, V. T. R., Sembiring, S. U. Br, & Amalia, N. (2025). Analisis Berita Bohong tentang Lowongan Kerja di Kamboja sebagai Ancaman bagi Pekerja Migran. Prosiding Temu Ilmiah Nasional Guru XVII, Universitas Terbuka, 17, 257-263.",
+   "doi_or_url": "https://conference.ut.ac.id/index.php/ting/article/download/6939/3280/20420",
+   "year": "2025",
+   "source_type": "conference proceedings (Indonesian)",
+   "access_level": "partial_full_text",
+   "already_in_v1": false,
+   "what_it_did": "READ (title page, abstract, keyword search of the 7-page PDF). 'pendekatan kualitatif melalui kajian literatur dan analisis konten berita bohong yang tersebar di media sosial' on fake Cambodia job-vacancy hoaxes; concludes that hoaxes use persuasive narratives and that digital literacy is low. No occurrence of turnbackhoax, Mafindo, cek fakta or klarifikasi; no counts.",
+   "preemption": [
+    {
+     "claim": "C5",
+     "verdict": "does_not_preempt",
+     "reason": "Qualitative description of vacancy hoax content; no analysis of fact-checks or of how falsity was established."
+    },
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "No systematic annotation or agreement."
+    }
+   ]
+  },
+  {
+   "citation": "Perangin-angin, L. L. K., & Tarigan, R. A. (2024). Managing Fact-checking Organizations to Combat Hoaxes in Southeast Asia. INCOGITE 2024, Atlantis Press; and (2025) The Movement Against Hoaxes in Indonesia: A Case Study of the CekFakta Coalition, AICCON 2025. Related abstract-only items: 'Epistemological problems in fact-checking practice: evidence from Indonesia' (Media Practice and Education, 2024, DOI 10.1080/25741136.2024.2341338); 'Perilaku Pencarian Informasi Tim Pemeriksa Fakta MAFINDO' (2023, DOI 10.15408/lims.v2i1.29732).",
+   "doi_or_url": "https://doi.org/10.2991/978-94-6463-585-0_2",
+   "year": "2023-2025",
+   "source_type": "conference papers and journal articles",
+   "access_level": "partial_full_text",
+   "already_in_v1": false,
+   "what_it_did": "READ (abstracts and keyword searches of the two Perangin-angin & Tarigan PDFs; abstracts only for the other two). All four study Indonesian fact-checking as organisational practice: interviews and focus groups on workflow (monitoring, selection, fact-checking, editing, publication), fact-checkers' information-seeking stages, and arbitrariness in claim selection (content analysis of seven organisations plus interviews). None reports counts of verification methods by claim type, and none mentions job vacancies in the text or abstract read.",
+   "preemption": [
+    {
+     "claim": "C5",
+     "verdict": "does_not_preempt",
+     "reason": "Process-level studies of Indonesian fact-checkers; they do not quantify how falsity is established and do not address vacancy hoaxes."
+    }
+   ]
+  }
+ ],
+ "conclusion": "Neither C4 nor C5 is killed, but both are narrower than v1 implied, and the evidence of absence is weak for Indonesian sources.\n\n**C4 (hand-written contrast set for job postings with benign look-alike controls).** I found no work that inserts scam content into legitimate job postings, pairs it with benign look-alikes, and reports a false-flip rate for EMSCAD-trained linear or encoder detectors. Every component of the idea already exists nearby:\n- **Design pattern:** SITO (full text read) has 171 minimal-edit harmless contrasts plus 624 same-topic hard negatives for fraud messages, including a mule-recruitment category, and reports false positives concentrated on the contrasts (5.8%). Bharat-Scam-X has 143 label-flipping pairs and a character n-gram model that flags 50.7% of genuine advisories.\n- **Job domain:** a Korean hackathon set (in v1) reports 67.5% false alarms for an LLM and 22.5% for an encoder on 40 confusable legitimate job texts. Xu et al. 2026 (new) report large LLM false-positive increases on legitimate job-search conversations in a surface-versus-structure factorial design.\n- **LLM over-flagging of benign bank/payment text:** shown on real SMS in an ACL-Anthology workshop paper (GPT-4o-mini 77.3% FPR on bank templates).\n\nWhat remains defensible for C4 is the combination: hand-written, posting-format, scam-insertion direction, benign fee/ID/bank look-alikes, and detectors trained on EMSCAD. It should be framed as a domain transfer of HateCheck/contrast-set practice and cite the five items above. \"LLMs over-flag benign cues\" cannot be presented as a new finding. Residual risk is moderate: new hobby-scale job-scam benchmarks appeared on Hugging Face as late as today, and GitHub, Kaggle, IEEE Xplore, Semantic Scholar and Google Scholar were not searchable here.\n\n**C5 (how Indonesian vacancy fact-checks establish falsity).** I found no study that measures, for Indonesian fake-vacancy fact-checks, how often falsity rests on employer denial or official-channel checks. Three things narrow it:\n- **Mafindo evidence already coded:** verification sources were coded for 2015-2020 (Rahmawan et al. 2024: \"primarily utilizes news articles\") and evidentiality and source roles for 2024 (Isnaini et al. 2026). I read abstracts only for both; the publishers returned 403, so I cannot rule out a scam or vacancy breakdown inside them.\n- **Foreign analogue:** a Spanish study of 630 scam-tagged fact-checks about organisations found the organisation's denial documented in 52.6%.\n- **Method and thesis:** Glockner et al. 2022 coded refutation strategies and argued that refutation mostly needs information outside the claim, but explicitly excluded scam and imposter claims.\n\nC5 is therefore novel only in its narrow slice (vacancies, Indonesia, text versus off-text), and it is cheap. The MIT-tagged umn-cyber/mafindo-2024 snapshot has 244 vacancy fact-checks to September 2024 with separate fact and references fields. My crude keyword probe suggests about 84% invoke official-channel or denial language. That probe is unvalidated, and it also signals the result may be unsurprising, so C5 fits better as a small supporting analysis than as a headline contribution. The MIT tag was set by the uploader, not Mafindo, so reuse rights need checking.\n\n**Indonesian coverage.** OpenAlex (38 hits on the core Indonesian phrase set), CORE and web search surfaced no computational fake-vacancy paper beyond those already in v1; the rest are legal, criminological or community-service papers. Garuda, Google Scholar, BASE and onesearch were unreachable, Neliti blocked after one query, and SINTA has no document search I could use. Absence claims for Indonesian-language theses and low-tier journals remain weak.\n\n**Side finding for C1.** An Indonesian shortcut audit of TurnBackHoax-based hoax classification (Wagino et al. 2026: hoax recall falls to 0.361 on original hoax narratives) should be cited if the project makes any Indonesian leakage claim.\n\nNo repository files were written; scratch material is in /tmp/claude-0/s/256286909263/scratchpad/g0/c4c5/."
+}

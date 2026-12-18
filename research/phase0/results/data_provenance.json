@@ -1,0 +1,311 @@
+{
+ "dataset": "EMSCAD, Kaggle release 'Real / Fake Job Posting Prediction' (fake_job_postings.csv)",
+ "pinned": {
+  "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+  "bytes": 50061601,
+  "rows": 17880,
+  "columns": 18,
+  "fraudulent": 866,
+  "column_names": [
+   "job_id",
+   "title",
+   "location",
+   "department",
+   "salary_range",
+   "company_profile",
+   "description",
+   "requirements",
+   "benefits",
+   "telecommuting",
+   "has_company_logo",
+   "has_questions",
+   "employment_type",
+   "required_experience",
+   "required_education",
+   "industry",
+   "function",
+   "fraudulent"
+  ]
+ },
+ "verified_local_file": {
+  "path": "data/fake_job_postings.csv",
+  "bytes": 50061601,
+  "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+  "rows": 17880,
+  "columns": 18,
+  "fraudulent": 866,
+  "legitimate": 17014
+ },
+ "copies": [
+  {
+   "id": "hf_victor",
+   "role": "primary",
+   "host": "Hugging Face",
+   "repo": "victor/real-or-fake-fake-jobposting-prediction",
+   "url": "https://huggingface.co/datasets/victor/real-or-fake-fake-jobposting-prediction/resolve/main/fake_job_postings.csv",
+   "separate_upload": true,
+   "independence": "Third-party upload of the Kaggle file (2022). Primary copy used by the harness.",
+   "bytes": 50061601,
+   "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+   "byte_identical_to_primary": true,
+   "status": "ok",
+   "host_published_sha256": {
+    "available": true,
+    "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+    "bytes": 50061601,
+    "repo_revision": "a751f55136a26da3c36e26aa207a9e187ca24b45",
+    "repo_created": "2022-06-28T16:03:38.000Z"
+   }
+  },
+  {
+   "id": "kaggle_shivamb_v1",
+   "role": "upstream_release",
+   "host": "Kaggle",
+   "repo": "shivamb/real-or-fake-fake-jobposting-prediction",
+   "url": "https://www.kaggle.com/api/v1/datasets/download/shivamb/real-or-fake-fake-jobposting-prediction",
+   "separate_upload": true,
+   "independence": "The Kaggle release itself (owner shivamb, version 1, 2020-02-29), downloaded from Kaggle without credentials as a zip archive. This is the file every other copy claims to mirror.",
+   "archive_bytes": 16868281,
+   "archive_sha256": "f16bb321da9fb38afb9a028a63a7d9d480889beda9342735927f00f4b2bd15ec",
+   "archive_members": [
+    "fake_job_postings.csv"
+   ],
+   "member": "fake_job_postings.csv",
+   "member_crc32": "a04f4987",
+   "member_timestamp_in_archive": "2020-02-29T08:23:40",
+   "bytes": 50061601,
+   "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+   "byte_identical_to_primary": true,
+   "status": "ok",
+   "host_published_archive_checksum": {
+    "available": true,
+    "object": "archive.zip (Google Cloud Storage object behind the Kaggle download)",
+    "published_md5": "720b87177496c52f028ec184935f8031",
+    "downloaded_archive_md5": "720b87177496c52f028ec184935f8031",
+    "match": true,
+    "published_crc32c_base64": "FkajnA==",
+    "stored_object_bytes": "16868281",
+    "object_generation": "1582964626831517",
+    "object_generation_utc": "2020-02-29T08:23:46+00:00",
+    "object_last_modified": "Sat, 29 Feb 2020 08:23:46 GMT"
+   }
+  },
+  {
+   "id": "hf_haoxianc",
+   "role": "mirror",
+   "host": "Hugging Face",
+   "repo": "haoxianc/shivamb_real-or-fake-fake-jobposting-prediction",
+   "url": "https://huggingface.co/datasets/haoxianc/shivamb_real-or-fake-fake-jobposting-prediction/resolve/main/fake_job_postings.csv",
+   "separate_upload": true,
+   "independence": "Separate uploader with its own dataset card (tag kaggle-mirror); uploaded independently of hf_victor.",
+   "bytes": 50061601,
+   "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+   "byte_identical_to_primary": true,
+   "status": "ok",
+   "host_published_sha256": {
+    "available": true,
+    "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+    "bytes": 50061601,
+    "repo_revision": "89573bd19a9f82d68cf23af56886d9d7cbfb0a48",
+    "repo_created": "2026-10-06T04:27:37.000Z"
+   }
+  },
+  {
+   "id": "hf_haja17",
+   "role": "mirror",
+   "host": "Hugging Face",
+   "repo": "haja17/real-or-fake-fake-jobposting-prediction",
+   "url": "https://huggingface.co/datasets/haja17/real-or-fake-fake-jobposting-prediction/resolve/main/fake_job_postings.csv",
+   "separate_upload": false,
+   "independence": "Probably a duplicate of hf_victor (identical README and .gitattributes sizes); counted as a copy, NOT as independent evidence.",
+   "bytes": 50061601,
+   "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+   "byte_identical_to_primary": true,
+   "status": "ok",
+   "host_published_sha256": {
+    "available": true,
+    "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+    "bytes": 50061601,
+    "repo_revision": "69c8fcd51a6713e11c48a673d079ccb013228c7f",
+    "repo_created": "2026-02-18T08:16:55.000Z"
+   }
+  },
+  {
+   "id": "hf_nehalvatss",
+   "role": "mirror",
+   "host": "Hugging Face",
+   "repo": "nehalvatss/real-or-fake-fake-jobposting-prediction",
+   "url": "https://huggingface.co/datasets/nehalvatss/real-or-fake-fake-jobposting-prediction/resolve/main/fake_job_postings.csv",
+   "separate_upload": false,
+   "independence": "Probably a duplicate of hf_victor; NOT independent evidence.",
+   "bytes": 50061601,
+   "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+   "byte_identical_to_primary": true,
+   "status": "ok",
+   "host_published_sha256": {
+    "available": true,
+    "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+    "bytes": 50061601,
+    "repo_revision": "0c09d2966b2cbda8595e33ffd2e9495d2b825109",
+    "repo_created": "2026-06-29T07:34:27.000Z"
+   }
+  },
+  {
+   "id": "hf_adilsharma2007",
+   "role": "mirror",
+   "host": "Hugging Face",
+   "repo": "ADILSHARMA2007/real-or-fake-fake-jobposting-prediction",
+   "url": "https://huggingface.co/datasets/ADILSHARMA2007/real-or-fake-fake-jobposting-prediction/resolve/main/fake_job_postings.csv",
+   "separate_upload": false,
+   "independence": "Probably a duplicate of hf_victor; NOT independent evidence.",
+   "bytes": 50061601,
+   "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+   "byte_identical_to_primary": true,
+   "status": "ok",
+   "host_published_sha256": {
+    "available": true,
+    "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+    "bytes": 50061601,
+    "repo_revision": "d3f52f3d9b4e4185947183d6a0e6fe6d1fb73760",
+    "repo_created": "2026-08-27T04:45:17.000Z"
+   }
+  },
+  {
+   "id": "gh_anshupriya2694",
+   "role": "mirror",
+   "host": "GitHub",
+   "repo": "Anshupriya2694/Fake-Job-Posting-Prediction",
+   "url": "https://raw.githubusercontent.com/Anshupriya2694/Fake-Job-Posting-Prediction/master/data/fake_job_postings.csv",
+   "separate_upload": true,
+   "independence": "Project repository created 2020-06-16, two years before hf_victor existed; a separate copy of the Kaggle download on a different host. Branch URL (the commit could not be pinned: the GitHub API is not enabled for third-party repositories in the session that built this harness).",
+   "bytes": 50061601,
+   "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+   "byte_identical_to_primary": true,
+   "status": "ok"
+  },
+  {
+   "id": "gh_isabelanyc",
+   "role": "mirror",
+   "host": "GitHub",
+   "repo": "isabelanyc/Fake-Job-Posting-Prediction",
+   "url": "https://raw.githubusercontent.com/isabelanyc/Fake-Job-Posting-Prediction/main/data/fake_job_postings.csv",
+   "separate_upload": true,
+   "independence": "Project repository created 2021-05-24 (not a fork); separate copy on a different host. Branch URL.",
+   "bytes": 50061601,
+   "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+   "byte_identical_to_primary": true,
+   "status": "ok"
+  },
+  {
+   "id": "gh_aehabv",
+   "role": "mirror",
+   "host": "GitHub",
+   "repo": "aehabv/Indeed-fake-job-posting-prediction",
+   "url": "https://raw.githubusercontent.com/aehabv/Indeed-fake-job-posting-prediction/main/data/fake_job_postings.csv",
+   "separate_upload": true,
+   "independence": "Project repository created 2023-05-12 (not a fork). Stored with LF line endings (the release uses CRLF), so it is NOT byte-identical; it is compared at row level. Branch URL.",
+   "bytes": 50043721,
+   "sha256": "cec194ca0185a973d9c339d7d83c43d80fb65b2efdcd5f5a7a12c80c85cae3e2",
+   "byte_identical_to_primary": false,
+   "row_level_comparison": {
+    "identical": true,
+    "differing_cells": 0,
+    "cells_compared": 321840,
+    "crlf_line_ends": {
+     "primary": 17880,
+     "copy": 0
+    },
+    "byte_identical_after_crlf_to_lf": true
+   },
+   "status": "ok"
+  }
+ ],
+ "relation_to_original": "The pinned file is the Kaggle release (uploaded by a third party, Shivam Bansal, on 2020-02-29, licence CC0 as declared on Kaggle), not the file distributed by the EMSCAD authors (Laboratory of Information and Communication Systems Security, University of the Aegean). What links the two here is only the description: 17,880 postings, 866 fraudulent, the same field names. Whether the Kaggle uploader changed the content (for example markup removal or dropped columns) could not be checked, because the original file was not obtainable from this session.",
+ "kaggle_metadata": {
+  "available": true,
+  "ref": "shivamb/real-or-fake-fake-jobposting-prediction",
+  "title": "Real / Fake Job Posting Prediction",
+  "owner": "Shivam Bansal",
+  "license": "CC0: Public Domain",
+  "total_bytes": 50061601,
+  "current_version": 1,
+  "last_updated": "2020-02-29T08:23:34.75Z",
+  "versions": [
+   {
+    "version": 1,
+    "created": "2020-02-29T08:23:34.75Z",
+    "notes": "Initial release"
+   }
+  ],
+  "files": [
+   {
+    "name": "fake_job_postings.csv",
+    "total_bytes": 50061601,
+    "created": "2020-02-29T08:23:38.716Z"
+   }
+  ],
+  "checksum_field_in_metadata": false
+ },
+ "original_source_probe": {
+  "url": "https://emscad.samos.aegean.gr/",
+  "reachable": false,
+  "failure": "tls_certificate_error"
+ },
+ "not_obtained_manual_attempts_2026_12_17": [
+  {
+   "source": "University of the Aegean EMSCAD page (original publisher)",
+   "url": "http://emscad.samos.aegean.gr/",
+   "outcome": "HTTP answers 301 to https://emscad.samos.aegean.gr/. The HTTPS endpoint presents a certificate with subject CN=*.aegean.gr, which does not cover the two-level host name emscad.samos.aegean.gr, so certificate verification fails. TLS verification was not disabled, so neither the page nor the original file nor any checksum was read. The script re-probes this URL on every online run (see original_source_probe)."
+  },
+  {
+   "source": "Internet Archive Wayback Machine snapshot of the EMSCAD page",
+   "url": "https://web.archive.org/web/20180117185518/http://emscad.samos.aegean.gr:80/",
+   "outcome": "The availability API (archive.org/wayback/available) reports a snapshot dated 2018-01-17, but every connection to web.archive.org (CDX API and the snapshot itself, five attempts) was reset inside the session's egress tunnel, and the session's web fetch tool refuses that host. The snapshot was not read."
+  },
+  {
+   "source": "Zenodo",
+   "url": "https://zenodo.org/api/records?q=EMSCAD",
+   "outcome": "HTTP 403 from Zenodo ('restricted due to unusual traffic from your network'), on two attempts. Not retried. No Zenodo deposit of EMSCAD is known to the authors of this harness either."
+  },
+  {
+   "source": "Pinned commits of the GitHub copies",
+   "url": "https://api.github.com/repos/<owner>/<repo>/commits",
+   "outcome": "raw.githubusercontent.com is reachable (three copies were hashed), but the GitHub API answers 403 for third-party repositories in this session, so the three GitHub copies are referenced by branch name, not by commit."
+  },
+  {
+   "source": "Derived Hugging Face datasets (james-burton/fake_job_postings2, multabench/core-text-cls-fake-job-posting)",
+   "url": "https://huggingface.co/datasets/james-burton/fake_job_postings2",
+   "outcome": "Parquet re-packagings with changed columns/splits; not compared because the pinned environment has no parquet reader and they are not copies of the release file."
+  }
+ ],
+ "summary": {
+  "copies_hashed": 9,
+  "copies_byte_identical": 8,
+  "copies_row_level_identical_only": [
+   "gh_aehabv"
+  ],
+  "copies_with_different_content": [],
+  "copies_failed": [],
+  "hosts_with_a_matching_copy": [
+   "GitHub",
+   "Hugging Face",
+   "Kaggle"
+  ],
+  "copies_judged_separate_uploads": [
+   "hf_victor",
+   "kaggle_shivamb_v1",
+   "hf_haoxianc",
+   "gh_anshupriya2694",
+   "gh_isabelanyc",
+   "gh_aehabv"
+  ],
+  "note_on_independence": "Every copy descends from the same Kaggle upload. 'Separate upload' means that a different person downloaded the Kaggle file and re-published it on their own (a separate custody chain); copies that look like re-uploads of hf_victor are not counted. Agreement across separate uploads shows that the Kaggle file has not changed since 2020 and was not altered in transit; it says nothing about fidelity to the original EMSCAD file.",
+  "matches_kaggle_release_download": true,
+  "kaggle_archive_md5_matches_md5_published_by_kaggle_storage": true,
+  "checksum_published_by_original_source_obtained": false,
+  "checksum_of_csv_in_kaggle_public_metadata": false,
+  "original_aegean_file_obtained": false,
+  "verified_against_original_emscad_file": false,
+  "statement": "The CSV (sha256 59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60) is byte-identical to the file inside the archive that Kaggle serves for shivamb/real-or-fake-fake-jobposting-prediction (version 1, 2020-02-29) and to 6 further hashed copies (hosts: GitHub, Hugging Face); 1 more copy/copies (gh_aehabv) differ only in line endings (LF instead of CRLF) and match cell by cell. The only checksums published by a host are (a) the MD5 that Kaggle's storage back end reports for the zip archive, which the downloaded archive matches, and (b) the sha256 that Hugging Face reports for each mirrored file. Kaggle's dataset metadata carries no checksum of the CSV (only its byte size, which matches). No checksum published by the original source (University of the Aegean) could be obtained, and the original file could not be downloaded, so the Kaggle release was NOT compared with the original EMSCAD file. The checksum is therefore 'identical to the Kaggle release as served today, and consistent across 9 copies on 3 hosts (6 of them separate uploads)', NOT 'verified against the original'."
+ }
+}

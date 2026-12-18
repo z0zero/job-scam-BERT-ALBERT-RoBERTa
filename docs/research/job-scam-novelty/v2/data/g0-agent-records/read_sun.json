@@ -1,0 +1,120 @@
+{
+ "work": "Q. Sun, Wu, Ye, Lee, Li & Liu (2026), \"Detecting cyber employment fraud in platform-based space: A multi-agent large language model approach\", Journal of Criminal Justice 105, 102692",
+ "full_citation": "Sun, Q., Wu, L., Ye, X., Lee, C., Li, W., & Liu, C. (2026). Detecting cyber employment fraud in platform-based space: A multi-agent large language model approach. Journal of Criminal Justice, 105, 102692. https://doi.org/10.1016/j.jcrimjus.2026.102692 (PII S0047235226000991; ISSN 0047-2352; Crossref record created 2026-06-29, issue date July 2026; funder asserted by publisher: National Science Foundation; Unpaywall marks Ling Wu and Xinyue Ye as corresponding authors. Affiliations per OpenAlex/Unpaywall: Texas A&M University (Sun, Li, Liu), University of Alabama (Wu, Ye), University of Massachusetts Lowell (Lee). Name variants: Crossref gives \"Claire Lee\" and \"Cuiling Liu\"; Semantic Scholar gives \"Claire S. Lee\" and \"Cui-Ling Liu\".)",
+ "doi_or_url": "https://doi.org/10.1016/j.jcrimjus.2026.102692",
+ "access_level": "abstract_only",
+ "sources_fetched": [
+  "RePEc IDEAS record https://ideas.repec.org/a/eee/jcjust/v105y2026ics0047235226000991.html (full abstract, 15 RePEc-matched references) - READ DIRECTLY",
+  "RePEc EconPapers record https://econpapers.repec.org/RePEc:eee:jcjust:v:105:y:2026:i:c:s0047235226000991 (same abstract plus author keywords) - READ DIRECTLY",
+  "Crossref https://api.crossref.org/works/10.1016/j.jcrimjus.2026.102692 (metadata, 138-item reference list, NSF funder, licence dates; no abstract) - READ DIRECTLY",
+  "OpenAlex https://api.openalex.org/works/doi:10.1016/j.jcrimjus.2026.102692 (W7166503899; closed, no abstract, no full text; affiliations; 122 referenced works; OpenAlex-assigned keywords)",
+  "Unpaywall https://api.unpaywall.org/v2/10.1016/j.jcrimjus.2026.102692 (oa_status closed, no OA locations, no repository copy)",
+  "Semantic Scholar graph API paper DOI lookup (abstract null, status CLOSED) and its citations endpoint (one citing paper, IEEE ICOSICS 2026, with citation contexts)",
+  "OpenAlex cites:W7166503899 (one citing work: Krishnaveni et al. 2026, closed)",
+  "OpenAlex author-work listings for Quan Sun, Cuiling Liu, Wei Li, Ling Wu, Xinyue Ye (no preprint or companion version found)",
+  "colab.ws record for the DOI (metadata only)",
+  "WebSearch tool results that index the ScienceDirect abstract page (https://www.sciencedirect.com/science/article/abs/pii/S0047235226000991): SECOND-HAND summaries of the page's highlights and introduction snippet, not read directly",
+  "CONTEXT ONLY, different paper by an overlapping group: Gong, Lee, Li, Adkison, Li, Wu & Ye (2025), Journal of Crime and Justice, https://doi.org/10.1080/0735648X.2024.2448804, full text PDF from NSF PAR https://par.nsf.gov/servlets/purl/10656730 (23 pages, read in part)",
+  "Local files: /tmp/claude-0/s/256286909263/scratchpad/g0/qsun/dl/ (ideas.html, econpapers.html, crossref.json, openalex.json, unpaywall.json, s2.json, s2cit.json, par_10656730.pdf) and /tmp/claude-0/s/256286909263/scratchpad/g0/qsun/work/ (abstract_repec.txt, par_10656730.txt)"
+ ],
+ "access_attempts_failed": [
+  "ScienceDirect abstract page via WebFetch (https://www.sciencedirect.com/science/article/abs/pii/S0047235226000991): HTTP 403",
+  "doi.org -> linkinghub.elsevier.com via WebFetch: only a 'Redirecting' stub",
+  "ScienceDirect volume 105 listing via WebFetch: HTTP 403",
+  "Elsevier text-mining API links listed in Crossref and a browser-User-Agent curl of ScienceDirect: NOT executed - the session's permission classifier blocked that command (reason given: Unauthorized Access); I did not retry it another way",
+  "Unpaywall: no OA location; OpenAlex: any_repository_has_fulltext=false",
+  "Semantic Scholar: abstract null, openAccessPdf CLOSED; snippet-search endpoint HTTP 429",
+  "CORE API v3 (DOI query): totalHits 0",
+  "Europe PMC REST search: HTTP 503 twice, timeout once",
+  "arXiv API (\"employment fraud\" with and without \"multi-agent\"): 0 entries",
+  "OSF preprints API (3 title queries): 0 results",
+  "DataCite DOI search (\"cyber employment fraud\"): 0 results",
+  "Zenodo records API: HTTP 403",
+  "GitHub repository search API (employment fraud multi-agent EMSCAD QCEW): 0 repositories",
+  "NSF Public Access Repository search (\"cyber employment fraud\", \"employment fraud\"): 0 resources for this paper (only the 2025 Gong et al. predecessor is deposited)",
+  "OSTI API: empty list",
+  "Wayback Machine availability API for the ScienceDirect/linkinghub URLs: no snapshots; CDX query HTTP 429/connection reset",
+  "Fatcat / scholar.archive.org: rate-limited and connection reset",
+  "KrimDok record 195004825X: JavaScript bot challenge (and that record appears to be the 2025 Gong et al. paper, not this one)",
+  "ResearchGate search via WebFetch: HTTP 403",
+  "OUCI (ouci.dntb.gov.ua): HTTP 403 bot challenge",
+  "Texas A&M OAKTrust API: proxy 502; University of Alabama IR API: HTTP 403",
+  "ORCID public record of Ling Wu (0000-0002-7479-1701): no entry for this paper",
+  "University of Alabama faculty page of Ling Wu via WebFetch: HTTP 405",
+  "Crossref bibliographic search for a posted-content/preprint version: HTTP 429 three times",
+  "DuckDuckGo HTML, BASE: bot challenges; Bing HTML: no relevant hits",
+  "Extended web searches for preprint/SSRN/arXiv/GitHub/accepted-manuscript versions: none found. One search summary mentioned a co-author LinkedIn post calling the paper open access; I could not verify this and Unpaywall says closed"
+ ],
+ "dataset_and_task": "READ (abstract, RePEc): the study \"examines whether ChatGPT-4o can effectively identify fraudulent job postings using the Employment Scam Aegean Dataset (EMSCAD)\". The same dataset as the thesis project. The task is binary fraud detection in which ChatGPT-4o produces a fraud risk score (0-10) per posting, used as a feature in conventional classifiers. One sub-agent uses the \"QCEW database\" for \"contextual validation\".\n\nNOT STATED in anything I read: the number of EMSCAD postings actually used (full 17,880 / 866, or a US-only or sampled subset), which text and metadata fields are passed to the LLM, the fraud typology (if any), the exact model snapshot, and the prompt wording.\n\nINFERENCE (not read): QCEW is presumably the US Bureau of Labor Statistics Quarterly Census of Employment and Wages; the Crossref reference list contains \"Bureau of Labor Statistics\", \"U.S. Census Bureau\" and \"US Counties Database | Simplemaps.com\", which is consistent with a US-county-level check and suggests a US-located subset may be involved. This is a guess from reference titles.\n\nSECOND-HAND (search-engine summary of the ScienceDirect page, not read directly): the multi-agent framework's three sub-agents \"independently evaluate eight fraud-related red flags of a job posting\"; the introduction cites FBI figures of 20,044 incidents in 2024.\n\nCONTEXT from the group's earlier paper (Gong et al. 2025, read directly, p. 6 of the PDF): \"EMSCAD is a publicly available dataset that was obtained from Kaggle. It comprises 17,880 genuine job advertisements posted from 2012 to 2014, including 17,014 legitimate and 866\" fraudulent. That paper used the full dataset; this does not establish what the 2026 paper used.",
+ "methodology": "READ (abstract): two LLM configurations are compared. (1) \"a single-pass ChatGPT-4o API call\". (2) \"a multi-agent framework featuring a specialized judging agent and three sub-agents for consistency verification, legitimacy assessment, and contextual validation with QCEW database integration\". \"Both approaches generate fraud risk scores (0–10 scale), which are integrated as features into Logistic Regression (LR), Random Forest (RF), XGBoost (XGB), and Multilayer Perceptron Neural Network (MLP) models using Monte Carlo cross-validation.\" The relationship between the risk scores and \"fraudulent prevalence rates\" is tested for monotonicity.\n\nSo, as far as the abstract shows, the LLM is a feature generator for tabular classifiers, not a stand-alone detector compared against encoders. The abstract mentions no BERT-family encoder, no TF-IDF baseline, no fine-tuning, and no human evaluation.\n\nAuthor keywords (EconPapers): \"Cyber employment fraud detection; Cybercrime prevention; Machine learning; Large language models; Multi-agent framework; Feature engineering\".\n\nINFERENCE from the Crossref reference list: Chawla 2002 (SMOTE) and Xu 2001 (\"Monte Carlo cross validation\") are cited, so oversampling was probably used, as in the group's 2025 paper (which applied SMOTE and a 70/30 split). Not confirmed for this paper.\n\nNOT ACCESSIBLE: the baseline feature set, number of Monte Carlo repetitions, split ratio, where SMOTE is applied relative to the split, hyperparameters, prompts, what each sub-agent outputs (score only, or per-red-flag findings with quoted evidence), cost figures, and any explainability analysis.",
+ "annotation_process": "Nothing I could read describes any human annotation. The abstract mentions no human coding, no coders, no agreement statistic and no manual validation of the LLM outputs. Ground truth appears to be the existing EMSCAD fraudulent/legitimate label, since the abstract speaks only of using EMSCAD and of \"fraudulent prevalence rates\" (this is my inference; the abstract does not say it in those words).\n\nThe \"eight fraud-related red flags\" reported second-hand from the ScienceDirect highlights appear to be assessed by the LLM sub-agents, not by humans. Whether the full text includes a human check of those red-flag judgments, a per-posting red-flag table, or any \"no red flag present\" category could not be determined.\n\nThe Crossref reference list (138 items) contains no title on inter-rater agreement, kappa, annotation guidelines or content analysis; this is weak indirect evidence only.",
+ "deduplication_and_split": "The only evaluation detail I read is \"Monte Carlo cross-validation\" (abstract), i.e. repeated random train/test partitions rather than a fixed test set. The abstract says nothing about exact or near-duplicate postings, grouping by company or campaign, leakage, or a size-matched control. No reference title in the Crossref list concerns duplicates, leakage, shortcuts or memorisation. Whether the full text deduplicates EMSCAD or discusses template reuse is unknown.\n\nContext only: the group's 2025 paper (Gong et al., read directly) used SMOTE and a random \"70% training and 30% test\" split with 5-fold GridSearchCV on the full 17,880 postings and does not mention duplicates in the parts I scanned by keyword.",
+ "key_results": "READ (abstract), qualitative only: \"Results show that both approaches can significantly improve machine learning model performance metrics.\" and \"These ChatGPT-4o generated risk scores exhibit a statistically significant monotonic relationship with fraudulent prevalence rates\". The abstract gives no numbers (no AUC, F1, recall, precision, sample size or cost).\n\nSECOND-HAND, NOT VERIFIED (WebSearch tool summaries of the ScienceDirect page highlights; wording may be the search tool's paraphrase, and I did not see the page): (a) the eight red flags \"yield relative fraud risks from 0.86 to 3.69\"; (b) \"multiple concurrent red flags\" raise fraud probability \"by up to 31.3 times\"; (c) \"single-pass prompting is cheaper; multi-agent design is more explainable\"; (d) LLM-engineered risk scores improve traditional fraud-detection models rather than replacing them. If (a) is accurate, at least one LLM-assessed red flag has a relative risk below 1 on EMSCAD, i.e. is not associated with the fraud label. These figures must be confirmed against the article before being cited.\n\nNo stand-alone LLM detection recall/precision on EMSCAD, and no analysis of which fraudulent postings are or are not identifiable from text, is visible in anything I read.",
+ "verbatim_quotes": [
+  {
+   "quote": "This study examines whether ChatGPT-4o can effectively identify fraudulent job postings using the Employment Scam Aegean Dataset (EMSCAD).",
+   "location": "Abstract, as reproduced on RePEc IDEAS and EconPapers (handle RePEc:eee:jcjust:v:105:y:2026:i:c:s0047235226000991)"
+  },
+  {
+   "quote": "We introduce a single-pass ChatGPT-4o API call and a multi-agent framework featuring a specialized judging agent and three sub-agents for consistency verification, legitimacy assessment, and contextual validation with QCEW database integration.",
+   "location": "Abstract (RePEc IDEAS / EconPapers)"
+  },
+  {
+   "quote": "Both approaches generate fraud risk scores (0–10 scale), which are integrated as features into Logistic Regression (LR), Random Forest (RF), XGBoost (XGB), and Multilayer Perceptron Neural Network (MLP) models using Monte Carlo cross-validation.",
+   "location": "Abstract (RePEc IDEAS / EconPapers)"
+  },
+  {
+   "quote": "Results show that both approaches can significantly improve machine learning model performance metrics. These ChatGPT-4o generated risk scores exhibit a statistically significant monotonic relationship with fraudulent prevalence rates",
+   "location": "Abstract (RePEc IDEAS / EconPapers)"
+  },
+  {
+   "quote": "Although machine learning techniques are increasingly used to detect cyber employment fraud, the potential of large language models (LLMs) remains largely unexplored, particularly in relation to the geographically distributed nature of online labor markets and platform ecosystems.",
+   "location": "Abstract (RePEc IDEAS / EconPapers)"
+  },
+  {
+   "quote": "Overall, the study serves as proof of concept for integrating LLMs in cybercrime prevention and criminal justice practice",
+   "location": "Abstract (RePEc IDEAS / EconPapers)"
+  },
+  {
+   "quote": "Cyber employment fraud detection ; Cybercrime prevention ; Machine learning ; Large language models ; Multi-agent framework ; Feature engineering",
+   "location": "Keywords field, EconPapers record"
+  },
+  {
+   "quote": "© 2026 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies.",
+   "location": "Crossref record, publisher assertion 'copyright' (the same record lists an accepted-manuscript licence starting 2027-06-29)"
+  },
+  {
+   "quote": "EMSCAD is a publicly available dataset that was obtained from Kaggle. It comprises 17,880 genuine job advertisements posted from 2012 to 2014, including 17,014 legitimate and 866",
+   "location": "CONTEXT ONLY - a different, earlier paper by an overlapping author group: Gong et al. 2025, Journal of Crime and Justice, Data section (NSF PAR PDF, text lines 289-290); not the work under review"
+  }
+ ],
+ "preemption": [
+  {
+   "claim": "C1",
+   "verdict": "cannot_tell",
+   "reason": "Only the abstract was readable. It describes random repeated splits (\"Monte Carlo cross-validation\") on EMSCAD and says nothing about exact or near-duplicate removal, a fixed test set, or a size-matched control. No title in the 138-item Crossref reference list concerns duplicates or leakage. That makes pre-emption look unlikely, but the methods section was not read, so I am not asserting it."
+  },
+  {
+   "claim": "C2",
+   "verdict": "cannot_tell",
+   "reason": "The abstract mentions no human annotation or agreement. However, second-hand search summaries of the article's highlights say LLM sub-agents evaluate eight fraud-related red flags per posting on EMSCAD and report relative fraud risks per red flag. That is LLM coding, not double-blind human coding, and I saw no sign of a 'no textual evidence' outcome, but I could not read the full text to rule out a human validation sample or a per-posting evidence typology. This is the claim with the closest neighbour risk: an LLM-coded red-flag profile of EMSCAD already exists in print."
+  },
+  {
+   "claim": "C3",
+   "verdict": "cannot_tell",
+   "reason": "The abstract relates LLM risk scores to \"fraudulent prevalence rates\" (and, second-hand, red-flag counts to fraud probability). That is the association of LLM-assessed cues with the label, not detector recall stratified by human-judged evidence and by near-duplicate presence in training. Nothing I read suggests a cross-tabulation of that kind, but the results section was not accessible."
+  },
+  {
+   "claim": "C4",
+   "verdict": "cannot_tell",
+   "reason": "Nothing in the abstract, keywords or reference titles indicates a hand-written contrast set, scam-content insertion into legitimate postings, benign look-alike controls or a false-flip rate; the stated data are EMSCAD postings only. Pre-emption looks very unlikely from the stated design, but I did not read the full text, so I leave the formal verdict open rather than assert a negative."
+  },
+  {
+   "claim": "C5",
+   "verdict": "does_not_preempt",
+   "reason": "The abstract states the data source explicitly as EMSCAD (English-language postings, 2012-2014 per the group's own earlier description) with a US labour-statistics database (QCEW) for contextual validation. Nothing Indonesian and no fact-check corpus is involved, so it does not measure how often falsity of Indonesian fact-checked vacancies is established off-text. Caveat: based on the abstract; the 'contextual validation' agent is a conceptual neighbour (checking a posting against external data), which should be cited as related work."
+  }
+ ],
+ "corrections_to_v1": "1. Access level. All four v1 entries (v1-search-records sweeps[0].papers[29], sweeps[8].papers[19], attack_papers[3].papers[8]; v1-review-records candidates[1].attacks[1].killing_or_closest_papers[8]) and v2 inventory row L030 say \"bibliographic record only / no abstract\". The full abstract and author keywords are available from RePEc (IDEAS and EconPapers). L030 should move from metadata_only to abstract_only; 04-daftar-pustaka.md line 203 \"[hanya rekaman bibliografis; abstrak tidak tersedia]\" is out of date.\n\n2. Dataset. v1 did not know the data source. The abstract states it is EMSCAD, the thesis's own dataset. The paper is therefore a direct neighbour, not just a generic \"LLM agent for job fraud\" paper.\n\n3. Nature of the method. v1 treated it as a possible LLM detector comparison (01-tinjauan-literatur.md lines 51 and 170 list it as possibly containing a strict LLM vs encoder vs TF-IDF comparison under controlled splits). Per the abstract, ChatGPT-4o risk scores (0-10) are added as features to LR, RF, XGBoost and MLP, evaluated with Monte Carlo cross-validation. No encoder or TF-IDF comparison and no leakage-controlled split is mentioned in the abstract. The v1 gap statement is not contradicted by the abstract, but the full text is still unread.\n\n4. \"Employer or posting verification agent\" worry (attack_papers[3] and candidates[1]). The abstract names the three sub-agents: \"consistency verification, legitimacy assessment, and contextual validation with QCEW database integration\", under a \"judging agent\". External checking is against a labour-statistics database, not (as far as the abstract shows) against employer official channels. What \"legitimacy assessment\" does in detail is unknown.\n\n5. Authors and dates. The v1 verification record (Sun as first-author family name) is correct. sweeps[8].papers[19] had the sixth author as \"Liu (family name only seen)\": Crossref gives Cuiling Liu. Crossref issue date is July 2026 and the record was created 2026-06-29 (OpenAlex/Unpaywall publication date 2026-06-29), consistent with v1's \"July 2026\".\n\n6. \"Closed access\" in v1 is confirmed (Unpaywall closed, no repository copy). New detail: Crossref lists an accepted-manuscript licence starting 2027-06-29, and the publisher asserts NSF funding, so an open copy may appear in NSF PAR after that date; it is not there now.\n\n7. Reference counts differ by source: Crossref 138, Semantic Scholar 124, OpenAlex 122. The list cites Vidros 2017, Naudé 2023, Mahbub 2018, Nindyati 2019, Nanath 2023, Akram 2024, Sofy 2023 and Gong 2025.",
+ "unresolved": "Full text was not reached; everything beyond the abstract is unverified. Open points that matter for G0:\n\n- Whether the full 17,880 postings (866 fraudulent) or a US-only / sampled subset was scored, and with which fields.\n- Whether any deduplication, grouping or leakage discussion exists; Monte Carlo CV details; whether SMOTE precedes the split.\n- What the eight red flags are, whether per-posting red-flag outputs or quoted evidence are produced or released, and whether any human checked them (decisive for C2/C3).\n- The highlight figures seen only second-hand (relative risks 0.86-3.69; up to 31.3 times with multiple red flags; 20,044 FBI incidents in 2024) need confirmation on the article page.\n- Actual performance numbers, baseline features, and whether a stand-alone LLM detection rate on EMSCAD fraud is reported.\n- Whether code, prompts or scored data are shared (one search summary claimed an author page says code is shared; no repository found).\n- The Elsevier text-mining API route and a browser-User-Agent fetch of ScienceDirect were blocked by this session's permission classifier and not attempted further. A reader with institutional ScienceDirect access (or a request to the corresponding authors, Ling Wu and Xinyue Ye) is the remaining way to resolve C1-C4.\n\nUntil then, the report should cite this paper as \"abstract read; full text not accessed\" and should not use the word \"first\" for any EMSCAD red-flag or evidence-coding claim without that check."
+}

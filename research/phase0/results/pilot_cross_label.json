@@ -1,0 +1,907 @@
+{
+ "full_text_pairs_legit_nn_ge_0_8": [
+  {
+   "fraud_job_id": 17745,
+   "legit_job_id": 4084,
+   "cosine": 0.957622,
+   "best_fraud_neighbour_cosine": 0.116955,
+   "fraud_title": "Required Assistant Accountant",
+   "legit_title": "Accounting Assistant",
+   "text_fields": {
+    "company_profile": {
+     "identical": true,
+     "fraud_chars": 0,
+     "legit_chars": 0
+    },
+    "description": {
+     "identical": false,
+     "word_ratio": 0.7006,
+     "fraud_chars": 473,
+     "legit_chars": 849
+    },
+    "requirements": {
+     "identical": true,
+     "fraud_chars": 519,
+     "legit_chars": 519
+    },
+    "benefits": {
+     "identical": false,
+     "word_ratio": 0.0,
+     "fraud_chars": 280,
+     "legit_chars": 0
+    }
+   },
+   "metadata": {
+    "location": {
+     "fraud": "AU, NSW, Sydney",
+     "legit": "AU, NSW, Sydney",
+     "same": true
+    },
+    "salary_range": {
+     "fraud": "25000-35000",
+     "legit": null,
+     "same": false
+    },
+    "has_company_logo": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "has_questions": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "telecommuting": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "employment_type": {
+     "fraud": "Part-time",
+     "legit": null,
+     "same": false
+    },
+    "industry": {
+     "fraud": "Accounting",
+     "legit": null,
+     "same": false
+    }
+   }
+  },
+  {
+   "fraud_job_id": 9139,
+   "legit_job_id": 15237,
+   "cosine": 0.923226,
+   "best_fraud_neighbour_cosine": 0.053081,
+   "fraud_title": "Front-End/JavaScript Engineer",
+   "legit_title": "Developer",
+   "text_fields": {
+    "company_profile": {
+     "identical": false,
+     "word_ratio": 0.0,
+     "fraud_chars": 0,
+     "legit_chars": 708
+    },
+    "description": {
+     "identical": true,
+     "fraud_chars": 1972,
+     "legit_chars": 1972
+    },
+    "requirements": {
+     "identical": true,
+     "fraud_chars": 554,
+     "legit_chars": 554
+    },
+    "benefits": {
+     "identical": true,
+     "fraud_chars": 1190,
+     "legit_chars": 1190
+    }
+   },
+   "metadata": {
+    "location": {
+     "fraud": "ID, JW, Jakarta",
+     "legit": "GR, I, Athens",
+     "same": false
+    },
+    "salary_range": {
+     "fraud": null,
+     "legit": null,
+     "same": true
+    },
+    "has_company_logo": {
+     "fraud": 0,
+     "legit": 1,
+     "same": false
+    },
+    "has_questions": {
+     "fraud": 1,
+     "legit": 1,
+     "same": true
+    },
+    "telecommuting": {
+     "fraud": 1,
+     "legit": 0,
+     "same": false
+    },
+    "employment_type": {
+     "fraud": null,
+     "legit": "Full-time",
+     "same": false
+    },
+    "industry": {
+     "fraud": null,
+     "legit": "Computer Software",
+     "same": false
+    }
+   }
+  },
+  {
+   "fraud_job_id": 17741,
+   "legit_job_id": 6523,
+   "cosine": 0.9017,
+   "best_fraud_neighbour_cosine": 0.025886,
+   "fraud_title": "Brand & Logo Design Contest",
+   "legit_title": "Brand & Logo Design Contest!!!",
+   "text_fields": {
+    "company_profile": {
+     "identical": false,
+     "word_ratio": 0.0,
+     "fraud_chars": 0,
+     "legit_chars": 315
+    },
+    "description": {
+     "identical": false,
+     "word_ratio": 0.97,
+     "fraud_chars": 774,
+     "legit_chars": 763
+    },
+    "requirements": {
+     "identical": true,
+     "fraud_chars": 115,
+     "legit_chars": 115
+    },
+    "benefits": {
+     "identical": true,
+     "fraud_chars": 87,
+     "legit_chars": 87
+    }
+   },
+   "metadata": {
+    "location": {
+     "fraud": "US, MI, Grand Rapids",
+     "legit": "US, MI, Grand Rapids",
+     "same": true
+    },
+    "salary_range": {
+     "fraud": null,
+     "legit": null,
+     "same": true
+    },
+    "has_company_logo": {
+     "fraud": 0,
+     "legit": 1,
+     "same": false
+    },
+    "has_questions": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "telecommuting": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "employment_type": {
+     "fraud": "Other",
+     "legit": "Other",
+     "same": true
+    },
+    "industry": {
+     "fraud": null,
+     "legit": "Design",
+     "same": false
+    }
+   }
+  },
+  {
+   "fraud_job_id": 1923,
+   "legit_job_id": 1824,
+   "cosine": 0.894609,
+   "best_fraud_neighbour_cosine": 0.880149,
+   "fraud_title": "Data entry",
+   "legit_title": "Data Entry",
+   "text_fields": {
+    "company_profile": {
+     "identical": true,
+     "fraud_chars": 0,
+     "legit_chars": 0
+    },
+    "description": {
+     "identical": false,
+     "word_ratio": 0.8746,
+     "fraud_chars": 1311,
+     "legit_chars": 1185
+    },
+    "requirements": {
+     "identical": false,
+     "word_ratio": 0.9268,
+     "fraud_chars": 199,
+     "legit_chars": 198
+    },
+    "benefits": {
+     "identical": false,
+     "word_ratio": 0.6182,
+     "fraud_chars": 138,
+     "legit_chars": 292
+    }
+   },
+   "metadata": {
+    "location": {
+     "fraud": "US, TX, Fort Worth",
+     "legit": "US, WA, ARDENVOIR WA  ",
+     "same": false
+    },
+    "salary_range": {
+     "fraud": "20000-38000",
+     "legit": null,
+     "same": false
+    },
+    "has_company_logo": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "has_questions": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "telecommuting": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "employment_type": {
+     "fraud": "Full-time",
+     "legit": null,
+     "same": false
+    },
+    "industry": {
+     "fraud": "Accounting",
+     "legit": null,
+     "same": false
+    }
+   }
+  },
+  {
+   "fraud_job_id": 17651,
+   "legit_job_id": 1659,
+   "cosine": 0.887265,
+   "best_fraud_neighbour_cosine": 0.781212,
+   "fraud_title": "Data Entry",
+   "legit_title": "Data Entry",
+   "text_fields": {
+    "company_profile": {
+     "identical": true,
+     "fraud_chars": 0,
+     "legit_chars": 0
+    },
+    "description": {
+     "identical": false,
+     "word_ratio": 0.9836,
+     "fraud_chars": 1159,
+     "legit_chars": 1184
+    },
+    "requirements": {
+     "identical": false,
+     "word_ratio": 0.0548,
+     "fraud_chars": 411,
+     "legit_chars": 198
+    },
+    "benefits": {
+     "identical": false,
+     "word_ratio": 0.069,
+     "fraud_chars": 282,
+     "legit_chars": 410
+    }
+   },
+   "metadata": {
+    "location": {
+     "fraud": "US, FL, HILLIARD FL  ",
+     "legit": "US, FL, miami",
+     "same": false
+    },
+    "salary_range": {
+     "fraud": "25-30",
+     "legit": null,
+     "same": false
+    },
+    "has_company_logo": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "has_questions": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "telecommuting": {
+     "fraud": 0,
+     "legit": 1,
+     "same": false
+    },
+    "employment_type": {
+     "fraud": "Contract",
+     "legit": null,
+     "same": false
+    },
+    "industry": {
+     "fraud": "Consumer Services",
+     "legit": null,
+     "same": false
+    }
+   }
+  },
+  {
+   "fraud_job_id": 8058,
+   "legit_job_id": 9029,
+   "cosine": 0.851639,
+   "best_fraud_neighbour_cosine": 0.047107,
+   "fraud_title": "Marketing/sales Coordinator",
+   "legit_title": "Appointment coordinator",
+   "text_fields": {
+    "company_profile": {
+     "identical": false,
+     "word_ratio": 0.0,
+     "fraud_chars": 0,
+     "legit_chars": 370
+    },
+    "description": {
+     "identical": false,
+     "word_ratio": 0.9418,
+     "fraud_chars": 1312,
+     "legit_chars": 1304
+    },
+    "requirements": {
+     "identical": false,
+     "word_ratio": 0.967,
+     "fraud_chars": 411,
+     "legit_chars": 406
+    },
+    "benefits": {
+     "identical": true,
+     "fraud_chars": 0,
+     "legit_chars": 0
+    }
+   },
+   "metadata": {
+    "location": {
+     "fraud": "US, IL, chicago",
+     "legit": "US, IL, burbank",
+     "same": false
+    },
+    "salary_range": {
+     "fraud": "35000-75000",
+     "legit": null,
+     "same": false
+    },
+    "has_company_logo": {
+     "fraud": 0,
+     "legit": 1,
+     "same": false
+    },
+    "has_questions": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "telecommuting": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "employment_type": {
+     "fraud": "Full-time",
+     "legit": "Contract",
+     "same": false
+    },
+    "industry": {
+     "fraud": "Marketing and Advertising",
+     "legit": "Automotive",
+     "same": false
+    }
+   }
+  },
+  {
+   "fraud_job_id": 2978,
+   "legit_job_id": 1824,
+   "cosine": 0.838895,
+   "best_fraud_neighbour_cosine": 0.880149,
+   "fraud_title": "Administrative Assistant/Customer Service",
+   "legit_title": "Data Entry",
+   "text_fields": {
+    "company_profile": {
+     "identical": true,
+     "fraud_chars": 0,
+     "legit_chars": 0
+    },
+    "description": {
+     "identical": false,
+     "word_ratio": 0.7352,
+     "fraud_chars": 1783,
+     "legit_chars": 1185
+    },
+    "requirements": {
+     "identical": false,
+     "word_ratio": 0.8444,
+     "fraud_chars": 228,
+     "legit_chars": 198
+    },
+    "benefits": {
+     "identical": false,
+     "word_ratio": 0.5373,
+     "fraud_chars": 250,
+     "legit_chars": 292
+    }
+   },
+   "metadata": {
+    "location": {
+     "fraud": "US, CA, San diego",
+     "legit": "US, WA, ARDENVOIR WA  ",
+     "same": false
+    },
+    "salary_range": {
+     "fraud": "60000-80000",
+     "legit": null,
+     "same": false
+    },
+    "has_company_logo": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "has_questions": {
+     "fraud": 1,
+     "legit": 0,
+     "same": false
+    },
+    "telecommuting": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "employment_type": {
+     "fraud": "Full-time",
+     "legit": null,
+     "same": false
+    },
+    "industry": {
+     "fraud": "Accounting",
+     "legit": null,
+     "same": false
+    }
+   }
+  },
+  {
+   "fraud_job_id": 5451,
+   "legit_job_id": 2741,
+   "cosine": 0.819284,
+   "best_fraud_neighbour_cosine": 0.973294,
+   "fraud_title": "Retail Demonstrator",
+   "legit_title": "Demonstrator",
+   "text_fields": {
+    "company_profile": {
+     "identical": false,
+     "word_ratio": 0.0,
+     "fraud_chars": 0,
+     "legit_chars": 943
+    },
+    "description": {
+     "identical": false,
+     "word_ratio": 0.9831,
+     "fraud_chars": 1416,
+     "legit_chars": 1420
+    },
+    "requirements": {
+     "identical": false,
+     "word_ratio": 0.7568,
+     "fraud_chars": 101,
+     "legit_chars": 158
+    },
+    "benefits": {
+     "identical": true,
+     "fraud_chars": 546,
+     "legit_chars": 546
+    }
+   },
+   "metadata": {
+    "location": {
+     "fraud": "US, WA, Seattle",
+     "legit": "US, WA, Seattle",
+     "same": true
+    },
+    "salary_range": {
+     "fraud": null,
+     "legit": null,
+     "same": true
+    },
+    "has_company_logo": {
+     "fraud": 0,
+     "legit": 1,
+     "same": false
+    },
+    "has_questions": {
+     "fraud": 1,
+     "legit": 1,
+     "same": true
+    },
+    "telecommuting": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "employment_type": {
+     "fraud": null,
+     "legit": null,
+     "same": true
+    },
+    "industry": {
+     "fraud": null,
+     "legit": null,
+     "same": true
+    }
+   }
+  },
+  {
+   "fraud_job_id": 17668,
+   "legit_job_id": 6427,
+   "cosine": 0.813175,
+   "best_fraud_neighbour_cosine": 0.052319,
+   "fraud_title": "Quant Analyst ",
+   "legit_title": "Senior Quant Analyst",
+   "text_fields": {
+    "company_profile": {
+     "identical": false,
+     "word_ratio": 0.0,
+     "fraud_chars": 0,
+     "legit_chars": 589
+    },
+    "description": {
+     "identical": false,
+     "word_ratio": 0.7167,
+     "fraud_chars": 427,
+     "legit_chars": 303
+    },
+    "requirements": {
+     "identical": false,
+     "word_ratio": 0.8506,
+     "fraud_chars": 1731,
+     "legit_chars": 1672
+    },
+    "benefits": {
+     "identical": false,
+     "word_ratio": 0.0,
+     "fraud_chars": 95,
+     "legit_chars": 0
+    }
+   },
+   "metadata": {
+    "location": {
+     "fraud": "GB, LND, London",
+     "legit": "GB, , ",
+     "same": false
+    },
+    "salary_range": {
+     "fraud": "55000-65000",
+     "legit": "85000-95000",
+     "same": false
+    },
+    "has_company_logo": {
+     "fraud": 0,
+     "legit": 1,
+     "same": false
+    },
+    "has_questions": {
+     "fraud": 1,
+     "legit": 0,
+     "same": false
+    },
+    "telecommuting": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "employment_type": {
+     "fraud": "Full-time",
+     "legit": "Full-time",
+     "same": true
+    },
+    "industry": {
+     "fraud": "Banking",
+     "legit": "Financial Services",
+     "same": false
+    }
+   }
+  },
+  {
+   "fraud_job_id": 3147,
+   "legit_job_id": 2741,
+   "cosine": 0.812037,
+   "best_fraud_neighbour_cosine": 0.973294,
+   "fraud_title": "Bilingual Retail Demonstrator",
+   "legit_title": "Demonstrator",
+   "text_fields": {
+    "company_profile": {
+     "identical": false,
+     "word_ratio": 0.0,
+     "fraud_chars": 0,
+     "legit_chars": 943
+    },
+    "description": {
+     "identical": false,
+     "word_ratio": 0.9621,
+     "fraud_chars": 1482,
+     "legit_chars": 1420
+    },
+    "requirements": {
+     "identical": false,
+     "word_ratio": 0.7568,
+     "fraud_chars": 101,
+     "legit_chars": 158
+    },
+    "benefits": {
+     "identical": true,
+     "fraud_chars": 546,
+     "legit_chars": 546
+    }
+   },
+   "metadata": {
+    "location": {
+     "fraud": "US, CA, San Diego",
+     "legit": "US, WA, Seattle",
+     "same": false
+    },
+    "salary_range": {
+     "fraud": null,
+     "legit": null,
+     "same": true
+    },
+    "has_company_logo": {
+     "fraud": 0,
+     "legit": 1,
+     "same": false
+    },
+    "has_questions": {
+     "fraud": 0,
+     "legit": 1,
+     "same": false
+    },
+    "telecommuting": {
+     "fraud": 0,
+     "legit": 0,
+     "same": true
+    },
+    "employment_type": {
+     "fraud": null,
+     "legit": null,
+     "same": true
+    },
+    "industry": {
+     "fraud": null,
+     "legit": null,
+     "same": true
+    }
+   }
+  }
+ ],
+ "n_full_text_pairs": 10,
+ "v1_illustrative_pair_claims": [
+  {
+   "fraud_job_id": 17745,
+   "legit_job_id": 4084,
+   "claim": "both postings located in Sydney",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 17745,
+   "legit_job_id": 4084,
+   "claim": "requirements identical",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 17745,
+   "legit_job_id": 4084,
+   "claim": "a description paragraph of the legit posting appears in the fraud posting's benefits",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 17745,
+   "legit_job_id": 4084,
+   "claim": "fraud adds salary 25000-35000, employment type and industry",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 9139,
+   "legit_job_id": 15237,
+   "claim": "description, requirements and benefits identical",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 9139,
+   "legit_job_id": 15237,
+   "claim": "fraud drops the (Workable) company profile",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 9139,
+   "legit_job_id": 15237,
+   "claim": "logo flag 1 -> 0",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 9139,
+   "legit_job_id": 15237,
+   "claim": "location Athens -> Jakarta",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 9139,
+   "legit_job_id": 15237,
+   "claim": "telecommuting 0 -> 1",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 17741,
+   "legit_job_id": 6523,
+   "claim": "exactly two changed spans in description",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 17741,
+   "legit_job_id": 6523,
+   "claim": "company profile removed",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 17741,
+   "legit_job_id": 6523,
+   "claim": "logo flag 1 -> 0",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 17741,
+   "legit_job_id": 6523,
+   "claim": "same city",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 8058,
+   "legit_job_id": 9029,
+   "claim": "job title swapped inside the text (appointment setter -> marketing and sales coordinator)",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 8058,
+   "legit_job_id": 9029,
+   "claim": "company profile removed",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 8058,
+   "legit_job_id": 9029,
+   "claim": "logo flag 1 -> 0",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 8058,
+   "legit_job_id": 9029,
+   "claim": "salary 35000-75000 added",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 8058,
+   "legit_job_id": 9029,
+   "claim": "location suburb (Burbank) -> Chicago",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 5451,
+   "legit_job_id": 2741,
+   "claim": "both postings located in Seattle",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 5451,
+   "legit_job_id": 2741,
+   "claim": "benefits identical",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 5451,
+   "legit_job_id": 2741,
+   "claim": "description 98% same (word-level ratio rounds to 0.98)",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 5451,
+   "legit_job_id": 2741,
+   "claim": "client name removed (v1 wording): 'dyson' absent from the fraud description",
+   "holds": false
+  },
+  {
+   "fraud_job_id": 5451,
+   "legit_job_id": 2741,
+   "claim": "narrower reading: only the header 'company: dyson corp.' is removed",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 5451,
+   "legit_job_id": 2741,
+   "claim": "one experience requirement removed",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 5451,
+   "legit_job_id": 2741,
+   "claim": "'Pay: $18.50/hr' present only in the fraud posting",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 5451,
+   "legit_job_id": 2741,
+   "claim": "company profile removed",
+   "holds": true
+  },
+  {
+   "fraud_job_id": 5451,
+   "legit_job_id": 2741,
+   "claim": "logo flag 1 -> 0",
+   "holds": true
+  }
+ ],
+ "field_restricted": {
+  "description": {
+   "n_fraud_ge30words": 817,
+   "n_legit_ge30words": 16269,
+   "legit_nn>=0.7": 25,
+   "legit_nn>=0.8": 16,
+   "legit_nn>=0.9": 8,
+   "legit_nn>=0.95": 5,
+   "fraud_nn>=0.8": 505,
+   "fraud_nn>=0.9": 465,
+   "fraud_nn>=0.95": 422,
+   "median_legit_nn": 0.09326101839542389,
+   "median_fraud_nn": 0.9635345339775085
+  },
+  "desc+req": {
+   "n_fraud_ge30words": 845,
+   "n_legit_ge30words": 16842,
+   "legit_nn>=0.7": 16,
+   "legit_nn>=0.8": 12,
+   "legit_nn>=0.9": 7,
+   "legit_nn>=0.95": 3,
+   "fraud_nn>=0.8": 508,
+   "fraud_nn>=0.9": 471,
+   "fraud_nn>=0.95": 411,
+   "median_legit_nn": 0.08964001387357712,
+   "median_fraud_nn": 0.9395847320556641
+  },
+  "title+desc+req+benefits": {
+   "n_fraud_ge30words": 848,
+   "n_legit_ge30words": 16883,
+   "legit_nn>=0.7": 16,
+   "legit_nn>=0.8": 10,
+   "legit_nn>=0.9": 7,
+   "legit_nn>=0.95": 5,
+   "fraud_nn>=0.8": 484,
+   "fraud_nn>=0.9": 425,
+   "fraud_nn>=0.95": 381,
+   "median_legit_nn": 0.08854835480451584,
+   "median_fraud_nn": 0.9033038020133972
+  }
+ }
+}

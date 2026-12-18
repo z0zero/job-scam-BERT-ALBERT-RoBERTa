@@ -1,0 +1,373 @@
+{
+ "queries_run": [
+  "WebSearch: fraudulent job postings human annotation red flags annotated dataset inter-annotator agreement scam cues",
+  "WebSearch: EMSCAD label noise mislabeled fraudulent job postings re-annotation relabel \"EMSCAD\"",
+  "WebSearch: can humans detect fake job advertisements experiment participants accuracy fraudulent job ads user study",
+  "WebSearch: content analysis typology of fake job advertisements coding scheme coders Cohen's kappa recruitment fraud",
+  "WebSearch: \"job scam\" OR \"employment scam\" annotated corpus \"red flags\" span annotation explanation rationale dataset job posts LinkedIn Telegram 2025 2026",
+  "WebSearch: \"fake job\" OR \"fraudulent job\" postings \"manually labeled\" OR \"manually annotated\" \"annotators\" \"kappa\" dataset detection",
+  "WebSearch: job seekers ability to identify fraudulent job postings experiment cues deception detection \"job postings\" eye-tracking OR survey OR vignette",
+  "WebSearch (extended): \"job\" scam posts dataset \"explanation\" human-written annotators \"abnormal\" OR \"fraudulent\" recruitment posts explainable detection benchmark annotation guideline agreement",
+  "WebSearch (extended): \"employment scam\" OR \"job scam\" \"codebook\" qualitative coding of scam job listings \"Cohen's kappa\" indicators present in posting text Craigslist OR Indeed OR Facebook",
+  "WebSearch (extended): study participants shown real and fake job postings asked to judge legitimacy accuracy deception detection human performance versus machine learning",
+  "WebSearch: \"An investigation of crowdsourcing methods in enhancing the machine learning approach for detecting online recruitment fraud\" Nanath Olney",
+  "WebSearch: crowdsourced judgments fake job postings \"net promoter\" question crowd workers EMSCAD hybrid human machine Nanath",
+  "WebSearch: Yelp filtered fake reviews text features insufficient behavioral features \"What Yelp fake review filter might be doing\"",
+  "WebSearch (extended): \"fake job\" OR \"job scam\" posts Facebook OR Telegram OR WhatsApp dataset \"two annotators\" OR \"three annotators\" OR \"inter-annotator\" Bangla OR Hindi OR Arabic OR Chinese OR Urdu OR Indonesian detection",
+  "WebSearch (extended): employment scam job listings qualitative content analysis \"job advertisements\" scam characteristics coded researchers criminology Craigslist OR Gumtree OR Seek OR Indeed",
+  "WebSearch (extended): dissertation \"fraudulent job\" OR \"employment scam\" OR \"recruitment fraud\" human judges OR raters OR annotators identify deceptive job postings linguistic cues ProQuest thesis",
+  "WebSearch (extended): Lee Cho \"Online job scams\" overconfidence digital literacy algorithmic literacy \"false job advertisements\" New Media & Society detection accuracy participants ads EMSCAD pdf",
+  "WebSearch (extended): \"job\" scam OR fraudulent postings \"human evaluators\" OR \"human raters\" OR \"crowd workers\" judged \"legitimate or fraudulent\" job ads accuracy Prolific OR MTurk",
+  "WebSearch (extended): EMSCAD fraudulent job ads \"appear legitimate\" OR \"indistinguishable\" manual inspection of fraudulent postings clusters templates duplicates analysis of the 866 fraudulent",
+  "WebSearch: money mule recruitment advertisements social media content analysis coded posts fake job offers Instagram Telegram qualitative study indicators",
+  "WebSearch: scam job postings freelance platforms Upwork Freelancer measurement study manually labeled scam jobs characterization annotators",
+  "WebSearch: \"hoaks lowongan kerja\" analisis isi klarifikasi perusahaan turnbackhoax OR kominfo \"lowongan kerja palsu\" penelitian anotasi manual dataset Indonesia",
+  "WebSearch: LLM explanations fake job postings human evaluation rationale annotated \"red flags\" job scam dataset benchmark arXiv 2025 2026",
+  "WebSearch: \"Trafficking-10k\" OR \"human trafficking\" escort ads annotators label from text alone validity ground truth critique",
+  "WebSearch (extended): fraud detection dataset labels from platform moderation behavior not text \"text alone\" cannot determine human annotators \"insufficient information\" audit of benchmark label validity content-only",
+  "WebSearch: cleanlab OR \"confident learning\" OR \"label errors\" \"fake job postings\" OR EMSCAD OR \"fake_job_postings\" mislabeled examples analysis",
+  "WebSearch (Chinese): 虚假招聘信息 识别 数据集 人工标注 标注一致性 OR 众包 关键词 招聘欺诈 检测 研究",
+  "WebSearch: experiment students susceptibility fake job offer email OR posting \"employment scam\" simulated phishing university click rate cues",
+  "WebSearch (extended): \"job postings\" fraud \"expert annotators\" OR \"domain experts labeled\" OR \"HR experts\" labeled fraudulent reasons categories dataset LinkedIn Indeed 2024 2025 2026",
+  "WebSearch: phishing detector performance stratified by human-annotated cue presence \"Phish Scale\" OR \"cue count\" human difficulty rating vs model recall",
+  "WebSearch: \"fake job\" OR \"fraudulent job\" postings EMSCAD \"near-duplicate\" OR \"duplicate\" \"data leakage\" train test overlap deduplication performance drop 2025 2026",
+  "OpenAlex title_and_abstract.search: \"job\" AND scam AND (annotat OR annotated OR annotators OR inter-rater OR inter-annotator OR kappa) -> 6",
+  "OpenAlex title_and_abstract.search: (fake job|fraudulent job|job scam|recruitment fraud|employment scam|recruitment scam) AND (annotated|annotators|manually labeled|human evaluation|human judges|coders) -> 26",
+  "OpenAlex title_and_abstract.search: (job-fraud phrases) AND (content analysis|thematic analysis|typology|taxonomy|codebook) -> 14",
+  "OpenAlex title_and_abstract.search: (job-fraud phrases) AND (participants|respondents|experiment) AND (detect|identify|recognize|discern) -> 36",
+  "OpenAlex title_and_abstract.search: (job advertisements|job postings|job ads|job offers) AND (fraudulent|scam|fake|deceptive) AND (human|manual) AND (annotation|coding|labelling) AND (agreement|kappa|reliability) -> 0",
+  "OpenAlex title_and_abstract.search: (job advertisements|job postings|job ads) AND (fraudulent|scam|fake) AND (label noise|noisy labels|mislabeled|confident learning|relabel) -> 0",
+  "OpenAlex title_and_abstract.search: (job ads|vacancies) AND (trafficking|exploitation) AND (indicators|red flags) AND (annotated|coded|coding|annotation) -> 4",
+  "OpenAlex relevance search x12 (e.g. 'fraudulent job postings human annotation', 'job scam posts annotated red flags', 'fake job advertisements content analysis coding', 'recruitment fraud human detection experiment', 'EMSCAD label noise', 'crowdsourcing fake job postings human judgment', 'human perception of fraudulent job advertisements experiment', 'job seekers detect employment scams cues experiment legitimacy judgments', 'recruitment fraud job advertisement content analysis indicators coded', 'fake job offers social media manual annotation dataset', 'scam job advertisements linguistic cues deception theory human raters', 'thesis fraudulent job postings detection human evaluation annotation')",
+  "OpenAlex systematic harvest + regex screen of abstracts (1,085 unique works): 19 English job-fraud phrases (692 works); 7 Indonesian phrases (36); EMSCAD / 'Employment Scam Aegean' (69); (job ad phrases) AND (scam|fraud|fake|deceptive|trafficking|bogus|hoax) (624); second phrase set incl. 'false job', 'abnormal job', 'deceptive recruitment', 'task scam', '虚假招聘' (250). Screen terms: annotat*, inter-rater/annotator/coder, kappa, Krippendorff, crowdsourc*, MTurk, Prolific, participants, respondents, human judg*/evaluat*/rater, manually label*/cod*/review*, content analysis, codebook, label noise, mislabel*, relabel, user study, near-duplicate, data leakage",
+  "OpenAlex venue screen of the harvest (MISQ, ISR, JMIS, DSS, POM, CHI, CSCW/PACM HCI, SOUPS, eCrime, criminology journals, New Media & Society, SSRN, AIS eLibrary, theses, ACL venues) -> 36 job-titled works listed",
+  "OpenAlex citing-works harvest + same screen: cites Vidros 2017 (181), Naude 2022 (49), Nanath & Olney 2023 (28), Mahbub 2022 (30), Volodko 2019 (81), Ravenelle 2022 (32), Moyo 2025 (27); cites Lee & Cho 2025 (7)",
+  "OpenAlex reference list of Lee & Cho 2025 (44 resolved references)",
+  "arXiv API: abs:(job scam|employment scam|recruitment scam|recruitment fraud|fake job|fraudulent job) -> 11; abs:\"job postings\" AND (scam|fraudulent|deceptive) AND (annotated|annotation|human) -> 0; abs:\"job advertisements\" AND (fraud|scam|trafficking|deceptive) -> 3",
+  "Semantic Scholar graph API: DOI lookups for Nanath & Olney 2023 and Lee & Cho 2025 (worked); snippet search x6 (all HTTP 429)",
+  "Unpaywall: 10.1016/j.jjimei.2023.100167; 10.1177/14614448251377994",
+  "Crossref: 10.1177/14614448251377994 (metadata)",
+  "DBLP publication search x5 (job scam, employment scam, recruitment fraud, recruitment scam, fraudulent job) - all blocked by bot challenge",
+  "v1 record lookups by title/author/DOI substring against v1-search-records.json (sweeps, verification, attack_papers) and v1-review-records.json for every find below"
+ ],
+ "sources_unreachable": [
+  "ScienceDirect (HTTP 403 / captcha page) - worked around for Nanath & Olney via the Middlesex University repository PDF",
+  "Elsevier article API (requires API key; then 429)",
+  "SAGE Journals (HTTP 403) - Lee & Cho 2025 full text NOT obtained; abstract and reference list only",
+  "ResearchGate (HTTP 403) - no full text for Lee & Cho 2025",
+  "SpringerLink (3 KB login/redirect page for article HTML and content/pdf) - Volodko 2019 and ViReCAX full text not obtained by me; Naude 2022 read from an HTML copy already present in a sibling agent's scratch directory (/tmp/claude-0/s/256286909263/scratchpad/g0/naude/dl/tdm.html, canonical URL link.springer.com/article/10.1007/s00146-022-01469-0)",
+  "Taylor & Francis (HTTP 403) and Cardiff ORCA repository (HTTP 403) - Giommoni 2024 full text not obtained",
+  "IEEE Xplore - not queried directly; Wang & Liu ICAIBD 2022 known from OpenAlex abstract only",
+  "ACM Digital Library - not queried directly (covered only through OpenAlex/arXiv records)",
+  "DBLP search API (bot-challenge page on dblp.org and dblp.uni-trier.de)",
+  "Semantic Scholar snippet (full-text) search - HTTP 429 on all six attempts, so no full-text phrase search was possible",
+  "Europe PMC search (503), CORE API (empty response)",
+  "AAAI OJS PDF endpoint (returned HTML; later HTTP 520) - worked around for Mukherjee 2013 via the author's university page",
+  "Google Scholar, Scopus, ProQuest Dissertations, NDLTD, CNKI: no direct query access; covered only indirectly through web-search phrasing and OpenAlex dissertation/repository records (one Chinese-language web query only)",
+  "OpenAlex cursor paging (API key required) - page-based paging used instead; OpenAlex lists only 181 works citing Vidros 2017, which is likely well below the true count, so citation chasing is incomplete",
+  "Crossref (intermittent empty responses)"
+ ],
+ "finds": [
+  {
+   "citation": "Nanath, K., & Olney, L. (2023). An investigation of crowdsourcing methods in enhancing the machine learning approach for detecting online recruitment fraud. International Journal of Information Management Data Insights, 3(1), 100167.",
+   "doi_or_url": "https://doi.org/10.1016/j.jjimei.2023.100167 (read from https://repository.mdx.ac.uk/id/eprint/864/1/1-s2.0-S2667096823000149-main.pdf)",
+   "year": "2023",
+   "access_level": "full_text",
+   "source_type": "journal article (IS venue, gold OA)",
+   "already_in_v1": false,
+   "what_it_did": "READ (Sec. 3.1, 4.1-4.5, 5.3, 6.3): A stratified EMSCAD subset of 1,000 postings at a 70/30 ratio (so 300 fraudulent) was shown to humans. Sec. 4.5: \"Each job in the reduced EMSCAD dataset (1000 job postings) was recreated on an online survey tool (Qualtrics)\"; \"One hundred surveys were created ... every survey of 10 job postings had seven legitimate job postings and three fraudulent postings\"; \"The respondents were chosen based on convenience sampling\"; \"A total of 100 respondents responded to the surveys, covering the crowdsourcing exercise of 1000 job postings.\" Four indirect questions per posting (net-promoter 0-10, reliability slider 0-1, quality 1-5 stars, thumbs up/down). The direct question \"Is this job posting a fraudulent one?\" was deliberately not asked (Sec. 3.2, 4.1), and the study purpose was hidden from respondents. Each rating was added as a 14th feature to five RapidMiner classifiers; Sec. 6: \"There was a jump of sixteen percent in predictive accuracy with the top-performing machine learning algorithm.\" INFERRED: each posting was rated by exactly one respondent (100 respondents x 10 postings = 1,000). No inter-rater agreement, no cue or evidence-type coding, no 'no evidence' outcome and no human-only accuracy are reported; I searched the text for 'agreement', 'inter-rater', 'alone' and found none.",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "Human judgments on 300 fraudulent and 700 legitimate EMSCAD postings already exist, so 'first human assessment of EMSCAD postings' is not claimable. It is single-rater, lay, indirect perception rating with no evidence typing, no agreement and no 'no textual evidence' category, so the specific C2 design is untouched."
+    },
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "Human ratings are used as an extra model feature (hybrid accuracy), not to stratify detector recall by evidence presence or by near-duplicate exposure. It does narrow any claim to be first to combine human judgments with detectors on EMSCAD."
+    }
+   ]
+  },
+  {
+   "citation": "Lee, J., & Cho, M.-J. (2025). Online job scams: Unveiling the impact of overconfidence, digital literacy, and algorithmic literacy on user susceptibility to false job advertisements. New Media & Society, 28(9), 4903-4924 (online 4 Oct 2025).",
+   "doi_or_url": "https://doi.org/10.1177/14614448251377994",
+   "year": "2025",
+   "access_level": "abstract_only",
+   "source_type": "journal article (communication/HCI venue, closed access)",
+   "already_in_v1": false,
+   "what_it_did": "READ (abstract via OpenAlex/Semantic Scholar/Crossref): \"Leveraging a data set of 17,879 ads, we develop machine learning models to distinguish false from legitimate ads and survey a representative US sample (N = 635) to assess user susceptibility. Results show that ad veracity is predicted by visual (e.g. company logo) and linguistic cues (e.g. 'team,' 'we') that signal credibility. Survey findings indicate a strong Dunning-Kruger effect: overconfident individuals were less accurate in detecting false ads, perceived them as more credible, and were more likely to share them.\" READ (OpenAlex reference list): cites Vidros et al. 2017, Amaar et al. 2022 and Naude et al. 2022. INFERRED: the 17,879-ad corpus is EMSCAD (count is one below 17,880 and the EMSCAD paper is cited); the abstract does not name it. NOT ACCESSED: full text (SAGE and ResearchGate 403). Unknown: how many ads each participant judged, how stimuli were sampled, mean human accuracy, whether per-ad human accuracy was related to model output or to cues, any agreement statistic.",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "A human-detectability experiment on false job ads (probably EMSCAD items) with a representative sample exists, so 'no human study of whether people can tell these ads are fake' is false. It measures lay detection accuracy and individual differences, not expert/double-blind coding of textual evidence presence and type. Full text must be read before G0 closes; this is the least-resolved high-relevance item."
+    },
+    {
+     "claim": "C3",
+     "verdict": "cannot_tell",
+     "reason": "The paper has both ML cue models and human accuracy on the same corpus. Whether it relates per-ad human detectability to model performance cannot be determined from the abstract. No mention of near-duplicates."
+    }
+   ]
+  },
+  {
+   "citation": "Wang, J., & Liu, B. (2022). Recruitment Fraud Detection Method Based on Crowdsourcing and Multi-feature Fusion. 2022 5th International Conference on Artificial Intelligence and Big Data (ICAIBD), IEEE.",
+   "doi_or_url": "https://doi.org/10.1109/icaibd55127.2022.9820055",
+   "year": "2022",
+   "access_level": "abstract_only",
+   "source_type": "IEEE conference paper (closed access)",
+   "already_in_v1": false,
+   "what_it_did": "READ (abstract via OpenAlex): \"Firstly, the keywords in the recruitment text are extracted through a data crowdsourcing platform; Secondly, a text classification model merged ... BERT, ... BiLSTM, ... CNN and Attention mechanism is constructed ... Finally, the keywords extracted by the crowdsourcing platform are integrated into the model to guide its training and highlight the role of keywords in classification ... the classification accuracy of the proposed model is increased by 5.3% on average.\" NOT ACCESSED: full text. Unknown: corpus and language (author names suggest a Chinese corpus; that is my guess), number of crowd workers, whether keywords were marked on fraudulent items only, any agreement statistic, any 'no keyword' outcome.",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "Human (crowd) marking of cue keywords in recruitment-fraud text is a rationale-style annotation on fraudulent job postings and predates the proposal. From the abstract it is a feature-engineering step, with no evidence typology, no agreement and no absence category visible. Strength of pre-emption cannot be fixed without the full text."
+    },
+    {
+     "claim": "C3",
+     "verdict": "cannot_tell",
+     "reason": "Human keywords guide training and raise accuracy; the abstract shows no analysis of detector performance by cue presence/absence. Full text not read."
+    }
+   ]
+  },
+  {
+   "citation": "Moyo, T. J. (2024). Investigating and detecting human trafficking recruitment on online platforms using a responsible innovation approach. DPhil thesis, University of Oxford.",
+   "doi_or_url": "https://doi.org/10.5287/ora-zog2a2rk9 (PDF: https://ora.ox.ac.uk/objects/uuid:96ffff1b-2e91-4c37-90be-3d4c3005fbc4/files/d7p88ch361)",
+   "year": "2024",
+   "access_level": "partial_full_text",
+   "source_type": "doctoral thesis (Oxford ORA); v1 holds only the derived CSCW 2025 paper, not the thesis",
+   "already_in_v1": false,
+   "what_it_did": "READ (Ch. 6, Sec. 6.2.1-6.2.3, thesis pp. ~200-205): 1,000 job advertisements from one job board ('Website A', 22,100 records, Mar-Aug 2023) were labelled independently by two domain experts from an anti-trafficking organisation as Not Suspicious / Suspicious / High Risk of Human Trafficking, using an annotation guide of indicators (Appendix C.1). \"Suspicious - This label applied to job advertisements that appeared to be illegitimate but there was insufficient evidence of human trafficking.\" Agreement: \"The calculation showed a fair level of agreement, with a score of 0.27\"; after a second round \"The IRR in the second iteration demonstrated a score of 0.03, indicating a slight agreement.\" Labels were then settled in seven consensus workshops (15 hours). One expert \"had considerable contextual knowledge about the locations and companies that helped them determine whether the advertisements were related to human trafficking\"; the other hesitated to assign high risk \"because of the lack of detailed investigation.\" I read only the Chapter 6 annotation sections and the abstract, not the whole thesis. INFERRED: there is no independent ground-truth label; the expert label is the label.",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "Double expert annotation with Cohen's kappa of whether job ads show textual signs of fraudulent (trafficking) recruitment has been done, including an 'insufficient evidence' middle class. Different corpus and target, no evidence-type coding, no behaviour-derived reference label. It is also a feasibility warning: kappa was 0.27 then 0.03 before consensus workshops, and experts leaned on off-text knowledge."
+    },
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "Annotations serve as training/evaluation labels for classifiers; no stratification of detector recall by evidence presence or duplicates in the sections read."
+    }
+   ]
+  },
+  {
+   "citation": "Naude, M., Adebayo, K. J., & Nanda, R. (2022). A machine learning approach to detecting fraudulent job types. AI & Society, 38, 1013-1024.",
+   "doi_or_url": "https://doi.org/10.1007/s00146-022-01469-0",
+   "year": "2022",
+   "access_level": "full_text",
+   "source_type": "journal article; text read from a Springer HTML copy saved by a sibling agent (Springer blocked my own fetch)",
+   "already_in_v1": true,
+   "what_it_did": "READ (Sec. 3.3 Data annotation, 3.4, 5.2): \"all 866 fraudulent jobs from the EMSCAD dataset were isolated and individually annotated\" into identity theft / corporate identity theft / multi-level marketing; \"the following criteria were developed in collaboration with a Human Resource Management (HRM) industry expert and subsequently applied to annotate the job's company profile, description, requirements and benefits text fields\" (e.g. \"Explicit requests of personal information ... outside of typical submission of CV\"; \"Referral to an external web-page or e-mail address to finish application\"). Result: \"556 type-1 jobs, 234 type-2 jobs\" and 72 type-3 before upsampling to 150. Corporate identity theft is described as the type that \"aims to be indistinguishable from real job advertisements\". Sec. 5.2 names \"the homogeneity of fraudulent job advertisements\" as a limitation. INFERRED: 556+234+72 = 862, so 4 of 866 are unaccounted for in the text. The words 'annotator' and inter-annotator 'agreement' do not occur; number of annotators, blinding and reliability are not reported, and every fraud item is forced into one of three types (no 'none/undecidable').",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "A hand-coded, text-criteria typology over every fraudulent EMSCAD posting already exists. C2 cannot be framed as the first human content annotation or first typology of EMSCAD frauds. What remains new: double blind coding with agreement, cluster-level coding, and an explicit 'no textual evidence' outcome (Naude's scheme has no such class)."
+    },
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "Types are prediction targets for a multi-class classifier; binary-detector recall is not analysed by type, evidence presence or duplicates."
+    }
+   ]
+  },
+  {
+   "citation": "Nguyen, V.-Q. H., Truong, B.-K. P., Tran, A. H., Pham, D. T., Luu, S. T., & Do, T.-H. (2026). Abnormal job postings detection with explanation on Vietnamese job hunter platforms (ViReCAX). Neural Computing and Applications.",
+   "doi_or_url": "https://doi.org/10.1007/s00521-026-12153-5 (repo: ViReCAX GitHub README and data-sample/train_sample_10.csv, as cloned by a sibling agent)",
+   "year": "2026",
+   "access_level": "code_or_data_archive_only",
+   "source_type": "journal article; I read the abstract (in the repository README), and a 10-row public data sample, not the article body",
+   "already_in_v1": true,
+   "what_it_did": "READ (README abstract): \"The dataset comprises 12,054 manually annotated job postings, covering three tasks: job posting classification (CLEAN, WARNING, SEEDING), aspect-level verification (POSITIVE, NEGATIVE, NEUTRAL, NOT-MENTIONED), and explanation generation. Inter-annotator agreement scores were moderate for the classification tasks (0.6 and 0.59) and high for the text generation task (BLEU-2 score of 0.74 and BERTScore of 0.73).\" READ (data sample columns): title_aspect, desc_aspect, company_aspect, other_aspect, label, explanation. Sample explanations cite textual reasons (e.g. title wording that is urgent, salary inconsistent between fields, description too short) and at least one off-text check (an explanation stating the recruiting company was verified against the stated address). INFERRED: the class label is assigned by the annotators from the posting, so positives have annotator-visible reasons by construction; there is no separate behaviour-derived fraud label against which 'no textual evidence' could be measured. NOT ACCESSED: article body (annotation protocol, blinding, any analysis of model performance by aspect).",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "Multi-annotator, agreement-reported, aspect-typed textual evidence annotation with free-text reasons for abnormal job postings already exists (Vietnamese). It pre-empts 'no red-flag/explanation annotation of job postings exists'. It does not test whether independently labelled fraud lacks textual evidence, and it is not EMSCAD."
+    },
+    {
+     "claim": "C3",
+     "verdict": "cannot_tell",
+     "reason": "Article body not read; README describes classification and generation baselines only."
+    }
+   ]
+  },
+  {
+   "citation": "Li, H., Huang, S., & Park, J. (2026). SCAMBENCH: A Multi-Dimensional Scam Benchmark through Human-AI Collaborative Data Construction. Findings of EMNLP 2026.",
+   "doi_or_url": "https://aclanthology.org/2026.findings-emnlp.404.pdf",
+   "year": "2026",
+   "access_level": "full_text",
+   "source_type": "ACL Findings paper",
+   "already_in_v1": true,
+   "what_it_did": "READ (abstract; Sec. 3.2-3.4, 4.1-4.2, 5): 1,836 victim-reported scam messages from BBB Scam Tracker in six types including employment, plus 1,834 non-scam texts (employment negatives are \"job postings on Indeed\"). Annotation of persuasion strategies, user-perspective red flags with verbatim evidence spans, and severity. Human part is small: \"one message per type (6 items) was independently double-coded by both coders ... yielding 0.72 (persuasion strategies, Jaccard ...), 0.68 (red flags, Jaccard ...), and 0.77 (severity ...)\"; Claude-Sonnet-4.6 annotated the rest; a 120-message human audit gave 0.75 Jaccard on red flags. Sec. 4.1: \"an average of 2.76 persuasion strategies and 3.92 red flags per message.\" Cue-removal test: annotated evidence spans were rephrased by an LLM; \"all five detectors perform worse on cue-removed examples\" (e.g. recall losses of 14.3-16.4 points for stronger models), confirmed on \"115 human-validated cue-removed scams\". INFERRED: units are scam messages, not job postings; every positive is a victim-confirmed scam and the paper reports cue density, not a 'no red flag' rate.",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "Typed red-flag annotation with evidence spans exists for employment scams, but on messages, mostly LLM-labelled, with six double-coded items, and with no 'no textual evidence' outcome."
+    },
+    {
+     "claim": "C3",
+     "verdict": "partially_preempts",
+     "reason": "Relating detector recall to the presence of annotated cues is done here by intervention (cue removal) for LLM detectors. C3's observational cross with near-duplicate exposure on a behaviour-labelled job-posting corpus is not done. The general idea 'recall depends on annotated cue presence' is not new."
+    },
+    {
+     "claim": "C4",
+     "verdict": "does_not_preempt",
+     "reason": "Edits go from scam to cue-removed scam; there is no insertion of scam content into legitimate postings and no benign look-alike control or false-flip rate."
+    }
+   ]
+  },
+  {
+   "citation": "Vidros, S., Kolias, C., Kambourakis, G., & Akoglu, L. (2017). Automatic Detection of Online Recruitment Frauds: Characteristics, Methods, and a Public Dataset. Future Internet, 9(1), 6.",
+   "doi_or_url": "https://doi.org/10.3390/fi9010006",
+   "year": "2017",
+   "access_level": "full_text",
+   "source_type": "journal article (dataset paper)",
+   "already_in_v1": true,
+   "what_it_did": "READ (Sec. 5, p. 7-8): \"All the entries were manually annotated by specialized Workable employees. The annotation process pertained to out-of-band quality assurance procedures. The criteria for the classification were based on client's suspicious activity on the system, false contact or company information, candidate complaints and periodic meticulous analysis of the clientele.\" Also: \"it contains duplicates and entries with blank fields due to the fact that fraudsters can quickly and repeatedly try to post the same job ad\"; the authors built a 450/450 balanced corpus \"by skipping duplicates\"; \"some entries in the full dataset may have been misclassified ... Overall, we expect their number to be insignificant.\" Sec. 6.4: hand-rule random forest on all 17,880 records gives fraud precision 0.282, recall 0.751. INFERRED: labels are largely behaviour- and complaint-derived, and the label-error statement is an expectation, not a measurement.",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "No per-posting coding of textual evidence. It supports the premise that EMSCAD labels are not text-derived. No EMSCAD label-noise audit by anyone was found in this hunt."
+    },
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Duplicates are acknowledged and skipped for one balanced subset; their effect on performance is not measured."
+    }
+   ]
+  },
+  {
+   "citation": "Volodko, A., Cockbain, E., & Kleinberg, B. (2019). 'Spotting the signs' of trafficking recruitment online: exploring the characteristics of advertisements targeted at migrant job-seekers. Trends in Organized Crime, 23, 7-35.",
+   "doi_or_url": "https://doi.org/10.1007/s12117-019-09376-5",
+   "year": "2019",
+   "access_level": "abstract_only",
+   "source_type": "criminology journal article",
+   "already_in_v1": true,
+   "what_it_did": "READ (abstract via OpenAlex): hand assessment of 430 job advertisements from a Lithuanian work-abroad site for \"the presence of trafficking indicators\". \"The vast majority (98.4%) contained at least one indicator, suggesting certain 'indicators' may in fact be commonplace characteristics of this labour market ... additional information is needed to ascertain actual labour trafficking.\" NOT ACCESSED: full text (coding procedure, number of coders, agreement). INFERRED: ads have no known fraud/trafficking outcome, so this is prevalence of cues in unlabelled ads.",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Methodological precedent for human coding of indicator presence in job ads and for the conclusion that ad text alone is insufficient, but on unlabelled ads and for trafficking indicators. It must be cited as the origin of the 'indicators are commonplace' argument."
+    }
+   ]
+  },
+  {
+   "citation": "Giommoni, L. (2024). Why We Cannot Identify Human Trafficking from Online Advertisements. Journal of Human Trafficking.",
+   "doi_or_url": "https://doi.org/10.1080/23322705.2024.2435198",
+   "year": "2024",
+   "access_level": "abstract_only",
+   "source_type": "criminology journal article (critique)",
+   "already_in_v1": false,
+   "what_it_did": "READ (abstract via OpenAlex): critiques studies that detect trafficking from online sex advertisements, listing among seven issues \"a lack of evidence concerning the accuracy of human annotators and trafficking indicators, subjective interpretation of these indicators, an assumption of the veracity of ads\"; \"the paper ultimately concludes that it remains unlikely for research to detect victims of human trafficking based solely on online ads.\" NOT ACCESSED: full text (Taylor & Francis and Cardiff repository both 403).",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Conceptual critique in an adjacent ad-based detection field, not an annotation study of job fraud. It does pre-empt the general thesis that ad content alone cannot decide a harm that is established off-text."
+    },
+    {
+     "claim": "C5",
+     "verdict": "does_not_preempt",
+     "reason": "Analogous argument (ground truth lives outside the ad) but no measurement on fact-checked vacancies."
+    }
+   ]
+  },
+  {
+   "citation": "Mukherjee, A., Venkataraman, V., Liu, B., & Glance, N. (2013). What Yelp Fake Review Filter Might Be Doing? Proceedings of ICWSM 2013.",
+   "doi_or_url": "https://ojs.aaai.org/index.php/ICWSM/article/view/14389 (read from https://www2.cs.uh.edu/~arjun/papers/ICWSM-Spam_final_camera-submit.pdf)",
+   "year": "2013",
+   "access_level": "full_text",
+   "source_type": "conference paper (analogue domain: fake reviews with behaviour-derived labels)",
+   "already_in_v1": false,
+   "what_it_did": "READ (Introduction, p. 1-2): applying the Ott et al. n-gram method to Yelp's filtered vs unfiltered reviews \"yielded an accuracy of 67.8%, which is significantly lower than 89.6% as reported on the AMT data\"; \"the suspicious reviewers (spammers) according to Yelp's filter used very similar language in their (fake) reviews as other non-fake (unfiltered) reviews\"; \"the behavioral features significantly outperform linguistic n-grams on detection performance.\"",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "No human evidence annotation and a different domain. It is the canonical earlier demonstration that platform/behaviour-derived fraud labels are only weakly recoverable from text, so the 'text-decidability' framing is not new in general, only in job postings."
+    },
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "Compares feature families, not recall by human-rated evidence or duplicates."
+    }
+   ]
+  },
+  {
+   "citation": "Tran, A., Kusi-Fordjour, Y. N., Al Tabishi, H., Gaspar, D., Nazari, H., & Zhao, Z. (2026). Designing Against Employment Smishing: Interface Affordances, Cue Use, and Trust Miscalibration. Poster, Graphics Interface 2026.",
+   "doi_or_url": "https://cs.uwaterloo.ca/~dvogel/gi2026/posters/1026c.pdf",
+   "year": "2026",
+   "access_level": "full_text",
+   "source_type": "3-page poster paper; v1's critic listed it as seen but unverified",
+   "already_in_v1": true,
+   "what_it_did": "READ (Sec. 3-4): MTurk study, \"554 qualified participants\" aged 18-34; \"four legitimate and four smishing messages\" about jobs, shown as iMessage/Android SMS/WhatsApp screenshots; binary legitimacy judgment plus multi-select cue identification. \"Participants showed chance-level discrimination between legitimate and fraudulent messages (A' = 0.50-0.57)\"; participants \"relied on similar heuristic cues ... regardless of judgment correctness\".",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Human detectability of employment scams has been tested, but on eight SMS messages with lay participants; no posting-level evidence annotation."
+    }
+   ]
+  },
+  {
+   "citation": "Goyal, N., Sachdeva, N., & Kumaraguru, P. (2021). Spy the Lie: Fraudulent Jobs Detection in Recruitment Domain using Knowledge Graphs. KSEM 2021 (LNCS).",
+   "doi_or_url": "https://doi.org/10.1007/978-3-030-82147-0_50 (read from https://precog.iiit.ac.in/pubs/2021_June_Spy_the_lie.pdf)",
+   "year": "2021",
+   "access_level": "partial_full_text",
+   "source_type": "conference paper",
+   "already_in_v1": true,
+   "what_it_did": "READ (Sec. 5.1 and ablation discussion): proprietary set \"by sampling 70K Legitimate and 70K Fraudulent job postings from the legacy database annotated by domain-experts\" of an Indian recruitment platform; \"we also verified the significant reasons to mark these job postings as fraudulent include seek money, use of legitimate employer names, advertise paid training-based courses, share multiple accounts for promotion, etc.\" I read only these passages. INFERRED: reasons are reported in one sentence without counts, coding protocol or agreement; data are not public.",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Shows that platform experts hold reason codes for fraud labels, some textual and some behavioural ('share multiple accounts'), but reports no systematic evidence coding."
+    }
+   ]
+  },
+  {
+   "citation": "Wang, T., Xu, D. J., Siau, K. L., & Zhang, Z. (2026). Fighting against recruitment scams: Theory-driven supervised learning and empirical analysis for digital fraudulent recruitment posting behavior. Production and Operations Management.",
+   "doi_or_url": "https://doi.org/10.1177/10591478261457242",
+   "year": "2026",
+   "access_level": "abstract_only",
+   "source_type": "journal article (IS/OM venue)",
+   "already_in_v1": true,
+   "what_it_did": "READ (abstract via OpenAlex): combines \"ChatGPT with prompting engineering and supervised machine learning\" with interpersonal deception theory to predict fraudulent recruitment postings on \"two testbeds\", with explanation analyses and \"A between-subjects user experiment empirically shows that IDT-driven explanations enhance users' trust, understanding, and perceived usefulness.\" NOT ACCESSED: full text. INFERRED: theory-driven cue features appear to be machine-extracted and the user study evaluates explanations, not human evidence coding; this needs the full text to confirm.",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "cannot_tell",
+     "reason": "Abstract shows LLM-extracted deception-theory cues and a user experiment on explanations; whether humans coded cue presence per posting is not visible."
+    },
+    {
+     "claim": "C3",
+     "verdict": "cannot_tell",
+     "reason": "Instance-specific explanation analyses could include performance by cue; not determinable from the abstract."
+    }
+   ]
+  },
+  {
+   "citation": "Pradhan, R., & Shehory, O. M. (2025/2026). EXPLOIT Scan / ExploitScan: A design science framework for detecting internet-facilitated labor trafficking. Conference poster (Zenodo) and ECIS 2026 TREOS paper (AIS eLibrary).",
+   "doi_or_url": "https://doi.org/10.5281/zenodo.18366372 ; https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1114&context=treos_ecis2026",
+   "year": "2025-2026",
+   "access_level": "abstract_only",
+   "source_type": "poster abstract and short IS conference paper",
+   "already_in_v1": false,
+   "what_it_did": "READ (two abstracts via OpenAlex): UNODC/ILO trafficking indicators turned into a lexicon for weak labels plus active learning; \"evaluated on a manually annotated job advertisements subset of a Dutch social media dataset for low-skilled labor recruitment\". NOT ACCESSED: full text; size of the annotated subset, annotators and agreement unknown.",
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Manual annotation is used as an evaluation label for exploitative ads; no typed evidence coding or absence outcome is visible in the abstracts."
+    }
+   ]
+  }
+ ],
+ "conclusion": "No source I could reach does C2 or C3 as specified, but both claims must be narrowed: v1 missed four directly relevant works and three analogue or adjacent ones.\n\n**What is not pre-empted (as far as this hunt reached)**\n- **C2 exact form:** I found no double, blind human annotation, with agreement, of whether each fraudulent EMSCAD posting or cluster contains observable textual scam evidence, with an explicit \"no textual evidence\" outcome.\n- **C3 exact form:** I found no analysis of detector recall crossed by human-evidence presence and near-duplicate exposure.\n- **EMSCAD label noise:** I found no label-noise or relabelling audit. The only statement is Vidros et al.'s own unmeasured expectation that misclassified entries are \"insignificant\".\n\n**Why the claims must shrink**\n- **Human judgments on EMSCAD already exist.** Nanath & Olney (2023, new to v1, full text read) had 100 respondents rate 1,000 EMSCAD postings, 300 of them fraudulent. Lee & Cho (2025, new, abstract only) surveyed 635 US adults on detecting false job ads from a 17,879-ad corpus that I infer is EMSCAD.\n- **Every EMSCAD fraud is already hand-typed.** Naudé et al. (2022, in v1) annotated all 866 against text-based criteria. They report no agreement and have no \"none\" class.\n- **Typed red-flag and reason annotation of job content exists elsewhere.** ViReCAX (Vietnamese, 12,054 postings, agreement 0.6/0.59) and ScamBench (employment scam messages, evidence spans) are both in v1. Wang & Liu (2022, new, abstract only) used crowdsourced keywords.\n- **The core of C3 has a precedent.** ScamBench shows detector recall falls when annotated cues are removed, though by intervention, on messages, for LLM detectors.\n- **The general thesis is established in other domains.** Mukherjee et al. (2013, new) showed it for Yelp's filtered reviews; Giommoni (2024, new) and Volodko et al. (2019, in v1) argue it for trafficking ads.\n\n**Feasibility risk for C2**\nMoyo's Oxford thesis (2024, new) is the closest double-expert annotation of suspicious job ads. Cohen's kappa was 0.27, then 0.03 on a second round, and labels were settled only in consensus workshops. One expert relied on off-text knowledge of companies and locations.\n\n**Calibration**\n- My rough estimate is 70–80% that no exact C2 precedent exists in indexed literature, and somewhat higher for C3.\n- Absence is weak evidence here: Semantic Scholar full-text search, DBLP, IEEE/ACM full text, CNKI, ProQuest and Google Scholar were not directly searchable.\n- Lee & Cho's full text is the most important unread item: it could contain per-ad human accuracy related to model cues. The Wang & Liu and Wang et al. (POM) full texts are also unread.\n- One search-summary claim was false on checking: the \"635 US adults\" survey belongs to Lee & Cho, not Amaar et al. (2022), whose full text has no survey.\n- C1, C4 and C5 were not hunted; I saw nothing new on C1 beyond v1's records.\n\n**Safe wording**\nAvoid \"first human annotation/study of EMSCAD\" and \"first typology\". The defensible claim is the conjunction: blind double coding of evidence presence and type on behaviour-labelled fraud items, an explicit absence category, and the cross with near-duplicate exposure and detector recall.\n\nDownloads and scripts are in /tmp/claude-0/s/256286909263/scratchpad/g0/priorart/ (dl/ holds the PDFs and extracted text; queries.log holds the API query log)."
+}

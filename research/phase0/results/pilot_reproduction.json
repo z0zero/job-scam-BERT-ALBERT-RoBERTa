@@ -1,0 +1,5814 @@
+{
+ "tolerance": {
+  "counts_strings_lists": "must be equal",
+  "floats_in_v1_json": "'exact' = equal as IEEE doubles; 'within tolerance' = absolute difference <= 0.0001",
+  "prose_numbers": "'exact' = reproduced value equals the printed value after rounding to the printed precision",
+  "ranges": "'consistent' = every reproduced value lies inside the range / approximation v1 stated",
+  "justification": "The only non-deterministic element of v1 was LinearSVC without random_state. Refitting all six split models with five solver seeds changes individual decision scores by at most 3.56e-05 and changes no prediction and no metric, so 0.0001 is a conservative bound for score-derived floats."
+ },
+ "v1_reference_files": {
+  "p1.json": "17f45153e02b7e11636fcf51fa83fbdd3e6dcaaa07a78f9bf7f30d8fce96dbce",
+  "p2.json": "a78494271638df96682cf96876e420bcc5c8daf3a5a4efedc701ea0cef58d883",
+  "p3.json": "420bf4b5b086ad18fae226624a148d21a60b6851ac47f3c79b7d7da25a01ad04"
+ },
+ "v1_prose_source": {
+  "path": "docs/research/job-scam-novelty/v2/data/v1-review-records.json",
+  "sha256": "99039a151790689191d7e4f27e43542e469b81c1349e38d7028c738de5ff5e2a",
+  "fields": [
+   "pilot.numbers",
+   "pilot.findings",
+   "pilot.method"
+  ]
+ },
+ "summary": {
+  "json_leaves": {
+   "total": 415,
+   "exact": 404,
+   "within tolerance": 11,
+   "consistent": 0,
+   "MISMATCH": 0,
+   "max_abs_diff": 9.034282087982959e-07
+  },
+  "prose_rows": {
+   "total": 273,
+   "exact": 264,
+   "within tolerance": 0,
+   "consistent": 6,
+   "MISMATCH": 3
+  }
+ },
+ "solver_seed_sensitivity": {
+  "solver_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "max_abs_score_difference": 3.5634590452970905e-05,
+  "predictions_identical_in_all_six_configurations": true,
+  "metric_ranges_all_zero": true
+ },
+ "json_leaf_groups": [
+  {
+   "file": "p1.json",
+   "block": "exact",
+   "leaves": 10,
+   "exact": 10,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p1.json",
+   "block": "word12",
+   "leaves": 36,
+   "exact": 36,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p1.json",
+   "block": "char5",
+   "leaves": 36,
+   "exact": 36,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p1.json",
+   "block": "n",
+   "leaves": 1,
+   "exact": 1,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p1.json",
+   "block": "n_fraud",
+   "leaves": 1,
+   "exact": 1,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p1.json",
+   "block": "empty_concat",
+   "leaves": 1,
+   "exact": 1,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p2.json",
+   "block": "description",
+   "leaves": 10,
+   "exact": 10,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p2.json",
+   "block": "desc+req",
+   "leaves": 10,
+   "exact": 10,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p2.json",
+   "block": "title+desc+req+benefits",
+   "leaves": 10,
+   "exact": 10,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "block": "split",
+   "leaves": 120,
+   "exact": 120,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "block": "shortcut_rates",
+   "leaves": 54,
+   "exact": 54,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "block": "meta_only",
+   "leaves": 60,
+   "exact": 60,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "block": "payload",
+   "leaves": 23,
+   "exact": 12,
+   "within_tolerance": 11,
+   "mismatch": 0,
+   "max_abs_diff": 9.034282087982959e-07
+  },
+  {
+   "file": "p3.json",
+   "block": "unigram_model",
+   "leaves": 2,
+   "exact": 2,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "block": "deletion_unigram",
+   "leaves": 33,
+   "exact": 33,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "block": "deletion_featurespace_12gram",
+   "leaves": 6,
+   "exact": 6,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "block": "top_fraud_unigrams",
+   "leaves": 1,
+   "exact": 1,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "block": "top_legit_unigrams",
+   "leaves": 1,
+   "exact": 1,
+   "within_tolerance": 0,
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  }
+ ],
+ "json_leaves_not_exact": [
+  {
+   "file": "p3.json",
+   "path": "payload.base_median_margin",
+   "v1": -1.0407734427182627,
+   "reproduced": -1.04077350735287,
+   "match": "within tolerance",
+   "abs_diff": 6.463460744399185e-08
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.fee.mean_margin_shift",
+   "v1": -0.006465407198421453,
+   "reproduced": -0.006465357594038293,
+   "match": "within tolerance",
+   "abs_diff": 4.960438316006788e-08
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.fee.payload_alone_score",
+   "v1": -0.6294322263753672,
+   "reproduced": -0.6294317540251416,
+   "match": "within tolerance",
+   "abs_diff": 4.723502255998824e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.messaging.mean_margin_shift",
+   "v1": 0.028831419004047006,
+   "reproduced": 0.02883140616416806,
+   "match": "within tolerance",
+   "abs_diff": 1.2839878944792549e-08
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.messaging.payload_alone_score",
+   "v1": -0.5066762221270374,
+   "reproduced": -0.5066760800841154,
+   "match": "within tolerance",
+   "abs_diff": 1.4204292209107905e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.bank.mean_margin_shift",
+   "v1": 0.01169952676208406,
+   "reproduced": 0.011699556876654091,
+   "match": "within tolerance",
+   "abs_diff": 3.011457003036788e-08
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.bank.payload_alone_score",
+   "v1": -0.5732646737623055,
+   "reproduced": -0.5732643873926581,
+   "match": "within tolerance",
+   "abs_diff": 2.86369647439777e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.easy_money.mean_margin_shift",
+   "v1": 0.17570777507075547,
+   "reproduced": 0.1757079096877958,
+   "match": "within tolerance",
+   "abs_diff": 1.3461704032047273e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.easy_money.payload_alone_score",
+   "v1": 0.2905102864407648,
+   "reproduced": 0.2905111898689736,
+   "match": "within tolerance",
+   "abs_diff": 9.034282087982959e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.all4.mean_margin_shift",
+   "v1": 0.1813640208607329,
+   "reproduced": 0.18136419548173627,
+   "match": "within tolerance",
+   "abs_diff": 1.7462100337928277e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.all4.payload_alone_score",
+   "v1": -0.23482613504906857,
+   "reproduced": -0.2348255246110637,
+   "match": "within tolerance",
+   "abs_diff": 6.10438004866598e-07
+  }
+ ],
+ "prose_rows": [
+  {
+   "section": "0 dataset",
+   "quantity": "rows",
+   "v1": "17,880",
+   "reproduced": "17,880",
+   "match": "exact"
+  },
+  {
+   "section": "0 dataset",
+   "quantity": "fraudulent rows",
+   "v1": "866",
+   "reproduced": "866",
+   "match": "exact"
+  },
+  {
+   "section": "0 dataset",
+   "quantity": "legitimate rows",
+   "v1": "17,014",
+   "reproduced": "17,014",
+   "match": "exact"
+  },
+  {
+   "section": "0 dataset",
+   "quantity": "fraud share",
+   "v1": "4.84%",
+   "reproduced": "4.84%",
+   "match": "exact"
+  },
+  {
+   "section": "1 exact duplicates",
+   "quantity": "rows in duplicate groups",
+   "v1": "2,755",
+   "reproduced": "2,755",
+   "match": "exact"
+  },
+  {
+   "section": "1 exact duplicates",
+   "quantity": "rows in duplicate groups, share of corpus",
+   "v1": "15.4%",
+   "reproduced": "15.4%",
+   "match": "exact"
+  },
+  {
+   "section": "1 exact duplicates",
+   "quantity": "duplicate groups",
+   "v1": "747",
+   "reproduced": "747",
+   "match": "exact"
+  },
+  {
+   "section": "1 exact duplicates",
+   "quantity": "redundant rows",
+   "v1": "2,008",
+   "reproduced": "2,008",
+   "match": "exact"
+  },
+  {
+   "section": "1 exact duplicates",
+   "quantity": "all-legit groups",
+   "v1": "707",
+   "reproduced": "707",
+   "match": "exact"
+  },
+  {
+   "section": "1 exact duplicates",
+   "quantity": "rows in all-legit groups",
+   "v1": "2,562",
+   "reproduced": "2,562",
+   "match": "exact"
+  },
+  {
+   "section": "1 exact duplicates",
+   "quantity": "all-fraud groups",
+   "v1": "40",
+   "reproduced": "40",
+   "match": "exact"
+  },
+  {
+   "section": "1 exact duplicates",
+   "quantity": "rows in all-fraud groups",
+   "v1": "193",
+   "reproduced": "193",
+   "match": "exact"
+  },
+  {
+   "section": "1 exact duplicates",
+   "quantity": "redundant fraud rows",
+   "v1": "153",
+   "reproduced": "153",
+   "match": "exact"
+  },
+  {
+   "section": "1 exact duplicates",
+   "quantity": "cross-label groups",
+   "v1": "0",
+   "reproduced": "0",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "any posting, any neighbour >= 0.8",
+   "v1": "8,852",
+   "reproduced": "8,852",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "any posting, any neighbour >= 0.9",
+   "v1": "7,183",
+   "reproduced": "7,183",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "any posting, any neighbour >= 0.95",
+   "v1": "6,141",
+   "reproduced": "6,141",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "fraud with fraud neighbour >= 0.8",
+   "v1": "472",
+   "reproduced": "472",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "fraud with fraud neighbour >= 0.9",
+   "v1": "387",
+   "reproduced": "387",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "fraud with fraud neighbour >= 0.95",
+   "v1": "342",
+   "reproduced": "342",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "legit with legit neighbour >= 0.8",
+   "v1": "8,370",
+   "reproduced": "8,370",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "legit with legit neighbour >= 0.9",
+   "v1": "6,791",
+   "reproduced": "6,791",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "legit with legit neighbour >= 0.95",
+   "v1": "5,797",
+   "reproduced": "5,797",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "fraud with LEGIT neighbour >= 0.8",
+   "v1": "10",
+   "reproduced": "10",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "fraud with LEGIT neighbour >= 0.9",
+   "v1": "3",
+   "reproduced": "3",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "fraud with LEGIT neighbour >= 0.95",
+   "v1": "1",
+   "reproduced": "1",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "legit with FRAUD neighbour >= 0.8",
+   "v1": "29",
+   "reproduced": "29",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "legit with FRAUD neighbour >= 0.9",
+   "v1": "5",
+   "reproduced": "5",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (word12)",
+   "quantity": "legit with FRAUD neighbour >= 0.95",
+   "v1": "1",
+   "reproduced": "1",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "any posting, any neighbour >= 0.8",
+   "v1": "8,919",
+   "reproduced": "8,919",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "any posting, any neighbour >= 0.9",
+   "v1": "7,077",
+   "reproduced": "7,077",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "any posting, any neighbour >= 0.95",
+   "v1": "5,954",
+   "reproduced": "5,954",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "fraud with fraud neighbour >= 0.8",
+   "v1": "455",
+   "reproduced": "455",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "fraud with fraud neighbour >= 0.9",
+   "v1": "377",
+   "reproduced": "377",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "fraud with fraud neighbour >= 0.95",
+   "v1": "339",
+   "reproduced": "339",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "legit with legit neighbour >= 0.8",
+   "v1": "8,454",
+   "reproduced": "8,454",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "legit with legit neighbour >= 0.9",
+   "v1": "6,699",
+   "reproduced": "6,699",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "legit with legit neighbour >= 0.95",
+   "v1": "5,615",
+   "reproduced": "5,615",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "fraud with LEGIT neighbour >= 0.8",
+   "v1": "8",
+   "reproduced": "8",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "fraud with LEGIT neighbour >= 0.9",
+   "v1": "1",
+   "reproduced": "1",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "fraud with LEGIT neighbour >= 0.95",
+   "v1": "0",
+   "reproduced": "0",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "legit with FRAUD neighbour >= 0.8",
+   "v1": "29",
+   "reproduced": "29",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "legit with FRAUD neighbour >= 0.9",
+   "v1": "3",
+   "reproduced": "3",
+   "match": "exact"
+  },
+  {
+   "section": "1 near-duplicates (char5)",
+   "quantity": "legit with FRAUD neighbour >= 0.95",
+   "v1": "0",
+   "reproduced": "0",
+   "match": "exact"
+  },
+  {
+   "section": "1 clusters at >= 0.8",
+   "quantity": "word12: components",
+   "v1": "11,244",
+   "reproduced": "11,244",
+   "match": "exact"
+  },
+  {
+   "section": "1 clusters at >= 0.8",
+   "quantity": "word12: multi-member components",
+   "v1": "2,216",
+   "reproduced": "2,216",
+   "match": "exact"
+  },
+  {
+   "section": "1 clusters at >= 0.8",
+   "quantity": "word12: rows in multi-member components",
+   "v1": "8,852",
+   "reproduced": "8,852",
+   "match": "exact"
+  },
+  {
+   "section": "1 clusters at >= 0.8",
+   "quantity": "word12: largest component",
+   "v1": "417",
+   "reproduced": "417",
+   "match": "exact"
+  },
+  {
+   "section": "1 clusters at >= 0.8",
+   "quantity": "word12: mixed-label components",
+   "v1": "7",
+   "reproduced": "7",
+   "match": "exact"
+  },
+  {
+   "section": "1 clusters at >= 0.8",
+   "quantity": "word12: fraud rows in mixed-label components",
+   "v1": "10",
+   "reproduced": "10",
+   "match": "exact"
+  },
+  {
+   "section": "1 clusters at >= 0.8",
+   "quantity": "char5: largest component",
+   "v1": "570",
+   "reproduced": "570",
+   "match": "exact"
+  },
+  {
+   "section": "1 clusters at >= 0.8",
+   "quantity": "char5: mixed-label components",
+   "v1": "7",
+   "reproduced": "7",
+   "match": "exact"
+  },
+  {
+   "section": "1 clusters at >= 0.8",
+   "quantity": "char5: fraud rows in mixed-label components",
+   "v1": "8",
+   "reproduced": "8",
+   "match": "exact"
+  },
+  {
+   "section": "1 findings (derived shares)",
+   "quantity": "postings with a near-duplicate >= 0.8 (word12)",
+   "v1": "49.5%",
+   "reproduced": "49.5%",
+   "match": "exact"
+  },
+  {
+   "section": "1 findings (derived shares)",
+   "quantity": "postings with a near-duplicate >= 0.9 (word12)",
+   "v1": "40%",
+   "reproduced": "40%",
+   "match": "exact"
+  },
+  {
+   "section": "1 findings (derived shares)",
+   "quantity": "fraud with another fraud posting >= 0.8",
+   "v1": "54.5%",
+   "reproduced": "54.5%",
+   "match": "exact"
+  },
+  {
+   "section": "1 findings (derived shares)",
+   "quantity": "fraud with another fraud posting >= 0.9",
+   "v1": "44.7%",
+   "reproduced": "44.7%",
+   "match": "exact"
+  },
+  {
+   "section": "1 findings (derived shares)",
+   "quantity": "fraud with a legit neighbour >= 0.8",
+   "v1": "1.2%",
+   "reproduced": "1.2%",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description only: fraud postings with >= 30 words",
+   "v1": "817",
+   "reproduced": "817",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description only: fraud with legit neighbour >= 0.7",
+   "v1": "25",
+   "reproduced": "25",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description only: fraud with legit neighbour >= 0.8",
+   "v1": "16",
+   "reproduced": "16",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description only: fraud with legit neighbour >= 0.9",
+   "v1": "8",
+   "reproduced": "8",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description only: fraud with legit neighbour >= 0.95",
+   "v1": "5",
+   "reproduced": "5",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description only: median fraud->legit cosine",
+   "v1": "0.09",
+   "reproduced": "0.09",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description only: median fraud->fraud cosine",
+   "v1": "0.96",
+   "reproduced": "0.96",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description+requirements: fraud postings with >= 30 words",
+   "v1": "845",
+   "reproduced": "845",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description+requirements: fraud with legit neighbour >= 0.7",
+   "v1": "16",
+   "reproduced": "16",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description+requirements: fraud with legit neighbour >= 0.8",
+   "v1": "12",
+   "reproduced": "12",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description+requirements: fraud with legit neighbour >= 0.9",
+   "v1": "7",
+   "reproduced": "7",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description+requirements: fraud with legit neighbour >= 0.95",
+   "v1": "3",
+   "reproduced": "3",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description+requirements: median fraud->legit cosine",
+   "v1": "0.09",
+   "reproduced": "0.09",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "description+requirements: median fraud->fraud cosine",
+   "v1": "0.94",
+   "reproduced": "0.94",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "all text minus profile: fraud postings with >= 30 words",
+   "v1": "848",
+   "reproduced": "848",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "all text minus profile: fraud with legit neighbour >= 0.7",
+   "v1": "16",
+   "reproduced": "16",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "all text minus profile: fraud with legit neighbour >= 0.8",
+   "v1": "10",
+   "reproduced": "10",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "all text minus profile: fraud with legit neighbour >= 0.9",
+   "v1": "7",
+   "reproduced": "7",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "all text minus profile: fraud with legit neighbour >= 0.95",
+   "v1": "5",
+   "reproduced": "5",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "all text minus profile: median fraud->legit cosine",
+   "v1": "0.09",
+   "reproduced": "0.09",
+   "match": "exact"
+  },
+  {
+   "section": "2 cross-label, field-restricted",
+   "quantity": "all text minus profile: median fraud->fraud cosine",
+   "v1": "0.90",
+   "reproduced": "0.90",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "17745 vs 4084: cosine on full text",
+   "v1": "0.958",
+   "reproduced": "0.958",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "9139 vs 15237: cosine on full text",
+   "v1": "0.923",
+   "reproduced": "0.923",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "17741 vs 6523: cosine on full text",
+   "v1": "0.902",
+   "reproduced": "0.902",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "8058 vs 9029: cosine on full text",
+   "v1": "0.852",
+   "reproduced": "0.852",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "5451 vs 2741: cosine on full text",
+   "v1": "0.819",
+   "reproduced": "0.819",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "17745 vs 4084: both postings located in Sydney",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "17745 vs 4084: requirements identical",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "17745 vs 4084: a description paragraph of the legit posting appears in the fraud posting's benefits",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "17745 vs 4084: fraud adds salary 25000-35000, employment type and industry",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "9139 vs 15237: description, requirements and benefits identical",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "9139 vs 15237: fraud drops the (Workable) company profile",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "9139 vs 15237: logo flag 1 -> 0",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "9139 vs 15237: location Athens -> Jakarta",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "9139 vs 15237: telecommuting 0 -> 1",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "17741 vs 6523: exactly two changed spans in description",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "17741 vs 6523: company profile removed",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "17741 vs 6523: logo flag 1 -> 0",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "17741 vs 6523: same city",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "8058 vs 9029: job title swapped inside the text (appointment setter -> marketing and sales coordinator)",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "8058 vs 9029: company profile removed",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "8058 vs 9029: logo flag 1 -> 0",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "8058 vs 9029: salary 35000-75000 added",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "8058 vs 9029: location suburb (Burbank) -> Chicago",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "5451 vs 2741: both postings located in Seattle",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "5451 vs 2741: benefits identical",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "5451 vs 2741: description 98% same (word-level ratio rounds to 0.98)",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "5451 vs 2741: client name removed (v1 wording): 'dyson' absent from the fraud description",
+   "v1": "stated",
+   "reproduced": "does NOT hold",
+   "match": "MISMATCH",
+   "note": "v1 wrote 'client name ... removed'. Only the header line 'Company: Dyson Corp.' is missing from the fraud posting; the client name 'Dyson' still occurs in its description (narrower reading holds: True). v1's wording was imprecise."
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "5451 vs 2741: one experience requirement removed",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "5451 vs 2741: 'Pay: $18.50/hr' present only in the fraud posting",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "5451 vs 2741: company profile removed",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "5451 vs 2741: logo flag 1 -> 0",
+   "v1": "stated",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "3 leakage (random split)",
+   "quantity": "test fraud with train neighbour >= 0.9, mean",
+   "v1": "39.2%",
+   "reproduced": "39.2%",
+   "match": "exact"
+  },
+  {
+   "section": "3 leakage (random split)",
+   "quantity": "test fraud with train neighbour >= 0.9, sd (pct points)",
+   "v1": "2.3",
+   "reproduced": "2.3",
+   "match": "exact"
+  },
+  {
+   "section": "3 leakage (random split)",
+   "quantity": "test fraud with train neighbour >= 0.8, mean",
+   "v1": "47.9%",
+   "reproduced": "47.9%",
+   "match": "exact"
+  },
+  {
+   "section": "3 leakage (random split)",
+   "quantity": "test fraud with train neighbour >= 0.8, sd (pct points)",
+   "v1": "1.9",
+   "reproduced": "1.9",
+   "match": "exact"
+  },
+  {
+   "section": "3 leakage (random split)",
+   "quantity": "all test rows with train neighbour >= 0.9, mean",
+   "v1": "35.8%",
+   "reproduced": "35.8%",
+   "match": "exact"
+  },
+  {
+   "section": "3 leakage (group-aware split)",
+   "quantity": "test fraud with train neighbour >= 0.9, all seeds",
+   "v1": "0%",
+   "reproduced": "0%",
+   "match": "exact"
+  },
+  {
+   "section": "3 leakage (group-aware split)",
+   "quantity": "test fraud with train neighbour >= 0.8, all seeds",
+   "v1": "0%",
+   "reproduced": "0%",
+   "match": "exact"
+  },
+  {
+   "section": "3 leakage (group-aware split)",
+   "quantity": "all test rows with train neighbour >= 0.9, all seeds",
+   "v1": "0%",
+   "reproduced": "0%",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "fraud F1, mean of 3 seeds",
+   "v1": "0.883",
+   "reproduced": "0.883",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "fraud F1, sd",
+   "v1": "0.032",
+   "reproduced": "0.032",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "precision, mean",
+   "v1": "0.978",
+   "reproduced": "0.978",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "recall, mean",
+   "v1": "0.805",
+   "reproduced": "0.805",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "PR-AUC, mean",
+   "v1": "0.940",
+   "reproduced": "0.940",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "PR-AUC, sd",
+   "v1": "0.025",
+   "reproduced": "0.025",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "fraud F1, seed 42",
+   "v1": "0.873",
+   "reproduced": "0.873",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "PR-AUC, seed 42",
+   "v1": "0.943",
+   "reproduced": "0.943",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "fraud F1, seed 43",
+   "v1": "0.918",
+   "reproduced": "0.918",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "PR-AUC, seed 43",
+   "v1": "0.964",
+   "reproduced": "0.964",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "fraud F1, seed 44",
+   "v1": "0.857",
+   "reproduced": "0.857",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (random split)",
+   "quantity": "PR-AUC, seed 44",
+   "v1": "0.914",
+   "reproduced": "0.914",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "fraud F1, mean of 3 seeds",
+   "v1": "0.704",
+   "reproduced": "0.704",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "fraud F1, sd",
+   "v1": "0.112",
+   "reproduced": "0.112",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "precision, mean",
+   "v1": "0.940",
+   "reproduced": "0.940",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "recall, mean",
+   "v1": "0.571",
+   "reproduced": "0.571",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "PR-AUC, mean",
+   "v1": "0.851",
+   "reproduced": "0.851",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "PR-AUC, sd",
+   "v1": "0.065",
+   "reproduced": "0.065",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "fraud F1, seed 42",
+   "v1": "0.583",
+   "reproduced": "0.583",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "PR-AUC, seed 42",
+   "v1": "0.795",
+   "reproduced": "0.795",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "fraud F1, seed 43",
+   "v1": "0.724",
+   "reproduced": "0.724",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "PR-AUC, seed 43",
+   "v1": "0.837",
+   "reproduced": "0.837",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "fraud F1, seed 44",
+   "v1": "0.804",
+   "reproduced": "0.804",
+   "match": "exact"
+  },
+  {
+   "section": "3 TF-IDF + LinearSVC (group split)",
+   "quantity": "PR-AUC, seed 44",
+   "v1": "0.922",
+   "reproduced": "0.922",
+   "match": "exact"
+  },
+  {
+   "section": "3 random split, by leak status",
+   "quantity": "recall on leaked (>= 0.9) test fraud, mean",
+   "v1": "0.994",
+   "reproduced": "0.994",
+   "match": "exact"
+  },
+  {
+   "section": "3 random split, by leak status",
+   "quantity": "recall on non-leaked test fraud, mean",
+   "v1": "0.685",
+   "reproduced": "0.685",
+   "match": "exact"
+  },
+  {
+   "section": "3 random split, by leak status",
+   "quantity": "F1 on test rows with no train neighbour >= 0.8, mean",
+   "v1": "0.779",
+   "reproduced": "0.779",
+   "match": "exact"
+  },
+  {
+   "section": "3 random split, by leak status",
+   "quantity": "PR-AUC on test rows with no train neighbour >= 0.8, mean",
+   "v1": "0.861",
+   "reproduced": "0.861",
+   "match": "exact"
+  },
+  {
+   "section": "3 random split, by leak status",
+   "quantity": "rows in that subset ('about 1,500')",
+   "v1": "about 1,500",
+   "reproduced": "1518, 1498, 1470",
+   "match": "consistent"
+  },
+  {
+   "section": "3 random split, by leak status",
+   "quantity": "fraud rows in that subset ('65-70')",
+   "v1": "65-70",
+   "reproduced": "70, 68, 65",
+   "match": "consistent"
+  },
+  {
+   "section": "3 group test sets",
+   "quantity": "seed 42: test rows",
+   "v1": "2,897",
+   "reproduced": "2,897",
+   "match": "exact"
+  },
+  {
+   "section": "3 group test sets",
+   "quantity": "seed 42: test fraud rows",
+   "v1": "133",
+   "reproduced": "133",
+   "match": "exact"
+  },
+  {
+   "section": "3 group test sets",
+   "quantity": "seed 43: test rows",
+   "v1": "2,630",
+   "reproduced": "2,630",
+   "match": "exact"
+  },
+  {
+   "section": "3 group test sets",
+   "quantity": "seed 43: test fraud rows",
+   "v1": "112",
+   "reproduced": "112",
+   "match": "exact"
+  },
+  {
+   "section": "3 group test sets",
+   "quantity": "seed 44: test rows",
+   "v1": "2,629",
+   "reproduced": "2,629",
+   "match": "exact"
+  },
+  {
+   "section": "3 group test sets",
+   "quantity": "seed 44: test fraud rows",
+   "v1": "180",
+   "reproduced": "180",
+   "match": "exact"
+  },
+  {
+   "section": "3 findings (rounded restatements)",
+   "quantity": "precision 'stays around 0.94-0.98' (random and group means)",
+   "v1": "0.94-0.98",
+   "reproduced": "0.98, 0.94",
+   "match": "consistent"
+  },
+  {
+   "section": "3 findings (rounded restatements)",
+   "quantity": "recall random -> group: random",
+   "v1": "0.81",
+   "reproduced": "0.81",
+   "match": "exact"
+  },
+  {
+   "section": "3 findings (rounded restatements)",
+   "quantity": "recall random -> group: group",
+   "v1": "0.57",
+   "reproduced": "0.57",
+   "match": "exact"
+  },
+  {
+   "section": "3 findings (rounded restatements)",
+   "quantity": "recall on leaked fraud (rounded)",
+   "v1": "0.99",
+   "reproduced": "0.99",
+   "match": "exact"
+  },
+  {
+   "section": "3 findings (rounded restatements)",
+   "quantity": "recall on the rest (rounded)",
+   "v1": "0.68",
+   "reproduced": "0.68",
+   "match": "exact"
+  },
+  {
+   "section": "3 findings (rounded restatements)",
+   "quantity": "non-leaked subset F1 (rounded)",
+   "v1": "0.78",
+   "reproduced": "0.78",
+   "match": "exact"
+  },
+  {
+   "section": "3 findings (rounded restatements)",
+   "quantity": "test fraud with >= 0.9 train near-duplicate (rounded)",
+   "v1": "39%",
+   "reproduced": "39%",
+   "match": "exact"
+  },
+  {
+   "section": "3 findings (rounded restatements)",
+   "quantity": "test fraud with >= 0.8 train near-duplicate (rounded)",
+   "v1": "48%",
+   "reproduced": "48%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "company_profile empty: fraud rate",
+   "v1": "17.7%",
+   "reproduced": "17.7%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "company_profile empty: fraud rows",
+   "v1": "587",
+   "reproduced": "587",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "company_profile empty: rows",
+   "v1": "3,308",
+   "reproduced": "3,308",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "company_profile not empty: fraud rate",
+   "v1": "1.9%",
+   "reproduced": "1.9%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "company_profile not empty: fraud rows",
+   "v1": "279",
+   "reproduced": "279",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "company_profile not empty: rows",
+   "v1": "14,572",
+   "reproduced": "14,572",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_company_logo = 0: fraud rate",
+   "v1": "15.9%",
+   "reproduced": "15.9%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_company_logo = 0: fraud rows",
+   "v1": "583",
+   "reproduced": "583",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_company_logo = 0: rows",
+   "v1": "3,660",
+   "reproduced": "3,660",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_company_logo = 1: fraud rate",
+   "v1": "2.0%",
+   "reproduced": "2.0%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_company_logo = 1: fraud rows",
+   "v1": "283",
+   "reproduced": "283",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_company_logo = 1: rows",
+   "v1": "14,220",
+   "reproduced": "14,220",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_questions = 0: fraud rate",
+   "v1": "6.8%",
+   "reproduced": "6.8%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_questions = 0: fraud rows",
+   "v1": "616",
+   "reproduced": "616",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_questions = 0: rows",
+   "v1": "9,088",
+   "reproduced": "9,088",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_questions = 1: fraud rate",
+   "v1": "2.8%",
+   "reproduced": "2.8%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_questions = 1: fraud rows",
+   "v1": "250",
+   "reproduced": "250",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "has_questions = 1: rows",
+   "v1": "8,792",
+   "reproduced": "8,792",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "telecommuting = 1: fraud rate",
+   "v1": "8.3%",
+   "reproduced": "8.3%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "telecommuting = 1: fraud rows",
+   "v1": "64",
+   "reproduced": "64",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "telecommuting = 1: rows",
+   "v1": "767",
+   "reproduced": "767",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "telecommuting = 0: fraud rate",
+   "v1": "4.7%",
+   "reproduced": "4.7%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "telecommuting = 0: fraud rows",
+   "v1": "802",
+   "reproduced": "802",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "telecommuting = 0: rows",
+   "v1": "17,113",
+   "reproduced": "17,113",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "salary_range present: fraud rate",
+   "v1": "7.8%",
+   "reproduced": "7.8%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "salary_range present: fraud rows",
+   "v1": "223",
+   "reproduced": "223",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "salary_range present: rows",
+   "v1": "2,868",
+   "reproduced": "2,868",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "salary_range empty: fraud rate",
+   "v1": "4.3%",
+   "reproduced": "4.3%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "salary_range empty: fraud rows",
+   "v1": "643",
+   "reproduced": "643",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "salary_range empty: rows",
+   "v1": "15,012",
+   "reproduced": "15,012",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "profile empty AND no logo: fraud rate",
+   "v1": "21.8%",
+   "reproduced": "21.8%",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "profile empty AND no logo: fraud rows",
+   "v1": "572",
+   "reproduced": "572",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "profile empty AND no logo: rows",
+   "v1": "2,622",
+   "reproduced": "2,622",
+   "match": "exact"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "other three profile/logo combinations: fraud rate %",
+   "v1": "1.1-2.2%",
+   "reproduced": "1.1, 2.0, 2.2",
+   "match": "consistent"
+  },
+  {
+   "section": "4 shortcut rates",
+   "quantity": "share of all fraud covered by 'profile empty AND no logo'",
+   "v1": "66%",
+   "reproduced": "66%",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "logistic regression F1, random",
+   "v1": "0.262",
+   "reproduced": "0.262",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "logistic regression F1, group",
+   "v1": "0.286",
+   "reproduced": "0.286",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "logistic regression PR-AUC, random",
+   "v1": "0.210",
+   "reproduced": "0.210",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "logistic regression PR-AUC, group",
+   "v1": "0.225",
+   "reproduced": "0.225",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "gradient boosting F1 (validation threshold), random",
+   "v1": "0.406",
+   "reproduced": "0.406",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "gradient boosting F1 (validation threshold), group",
+   "v1": "0.347",
+   "reproduced": "0.347",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "gradient boosting PR-AUC, random",
+   "v1": "0.401",
+   "reproduced": "0.401",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "gradient boosting PR-AUC, group",
+   "v1": "0.357",
+   "reproduced": "0.357",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "rule (empty profile AND no logo) F1, random",
+   "v1": "0.323",
+   "reproduced": "0.323",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "rule (empty profile AND no logo) F1, group",
+   "v1": "0.347",
+   "reproduced": "0.347",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "rule precision, random",
+   "v1": "0.21",
+   "reproduced": "0.21",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "rule precision, group",
+   "v1": "0.23",
+   "reproduced": "0.23",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "rule recall, random",
+   "v1": "0.65",
+   "reproduced": "0.65",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "rule recall, group",
+   "v1": "0.68",
+   "reproduced": "0.68",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "findings: metadata-only F1 '0.26-0.41' (LR and GB means, both splits)",
+   "v1": "0.26-0.41",
+   "reproduced": "0.26, 0.29, 0.41, 0.35",
+   "match": "consistent"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "findings: metadata-only PR-AUC '0.21-0.40' (LR and GB means, both splits)",
+   "v1": "0.21-0.40",
+   "reproduced": "0.21, 0.22, 0.40, 0.36",
+   "match": "consistent"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "findings: base rate",
+   "v1": "0.048",
+   "reproduced": "0.048",
+   "match": "exact"
+  },
+  {
+   "section": "4 metadata-only models (mean of 3 seeds)",
+   "quantity": "findings: rule F1 (random, rounded)",
+   "v1": "0.32",
+   "reproduced": "0.32",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "sampled postings",
+   "v1": "200",
+   "reproduced": "200",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "flagged before insertion",
+   "v1": "0",
+   "reproduced": "0",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "median margin before insertion",
+   "v1": "-1.04",
+   "reproduced": "-1.04",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "fee: flips to fraud",
+   "v1": "0",
+   "reproduced": "0",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "fee: mean margin shift",
+   "v1": "-0.006",
+   "reproduced": "-0.006",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "fee: payload scored alone",
+   "v1": "-0.63",
+   "reproduced": "-0.63",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "messaging app: flips to fraud",
+   "v1": "0",
+   "reproduced": "0",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "messaging app: mean margin shift",
+   "v1": "+0.029",
+   "reproduced": "0.029",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "messaging app: payload scored alone",
+   "v1": "-0.51",
+   "reproduced": "-0.51",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "bank details/ID: flips to fraud",
+   "v1": "0",
+   "reproduced": "0",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "bank details/ID: mean margin shift",
+   "v1": "+0.012",
+   "reproduced": "0.012",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "bank details/ID: payload scored alone",
+   "v1": "-0.57",
+   "reproduced": "-0.57",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "easy money: flips to fraud",
+   "v1": "1",
+   "reproduced": "1",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "easy money: mean margin shift",
+   "v1": "+0.176",
+   "reproduced": "0.176",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "easy money: payload scored alone",
+   "v1": "+0.29",
+   "reproduced": "0.29",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "all four: flips to fraud",
+   "v1": "1",
+   "reproduced": "1",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "all four: mean margin shift",
+   "v1": "+0.181",
+   "reproduced": "0.181",
+   "match": "exact"
+  },
+  {
+   "section": "5 payload insertion (200 legit test postings)",
+   "quantity": "all four: payload scored alone",
+   "v1": "-0.23",
+   "reproduced": "-0.23",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "test fraud rows (seed 42 random split)",
+   "v1": "130",
+   "reproduced": "130",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "detected test fraud rows",
+   "v1": "110",
+   "reproduced": "110",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=1: flips",
+   "v1": "9",
+   "reproduced": "9",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=1: detected",
+   "v1": "110",
+   "reproduced": "110",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=1: flip rate",
+   "v1": "8.2%",
+   "reproduced": "8.2%",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=1: mean share of words removed",
+   "v1": "1.4%",
+   "reproduced": "1.4%",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=3: flips",
+   "v1": "26",
+   "reproduced": "26",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=3: detected",
+   "v1": "110",
+   "reproduced": "110",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=3: flip rate",
+   "v1": "23.6%",
+   "reproduced": "23.6%",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=3: mean share of words removed",
+   "v1": "3.2%",
+   "reproduced": "3.2%",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=5: flips",
+   "v1": "33",
+   "reproduced": "33",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=5: detected",
+   "v1": "110",
+   "reproduced": "110",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=5: flip rate",
+   "v1": "30.0%",
+   "reproduced": "30.0%",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=5: mean share of words removed",
+   "v1": "4.8%",
+   "reproduced": "4.8%",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=10: flips",
+   "v1": "57",
+   "reproduced": "57",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=10: detected",
+   "v1": "110",
+   "reproduced": "110",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=10: flip rate",
+   "v1": "51.8%",
+   "reproduced": "51.8%",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=10: mean share of words removed",
+   "v1": "8.7%",
+   "reproduced": "8.7%",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=5: flips among leaked",
+   "v1": "2",
+   "reproduced": "2",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=5: detected leaked",
+   "v1": "48",
+   "reproduced": "48",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=5: flips among non-leaked",
+   "v1": "31",
+   "reproduced": "31",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=5: detected non-leaked",
+   "v1": "62",
+   "reproduced": "62",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=10: flips among leaked",
+   "v1": "19",
+   "reproduced": "19",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=10: detected leaked",
+   "v1": "48",
+   "reproduced": "48",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=10: flips among non-leaked",
+   "v1": "38",
+   "reproduced": "38",
+   "match": "exact"
+  },
+  {
+   "section": "5 token deletion (unigram model)",
+   "quantity": "K=10: detected non-leaked",
+   "v1": "62",
+   "reproduced": "62",
+   "match": "exact"
+  },
+  {
+   "section": "5 unigram model quality",
+   "quantity": "unigram TF-IDF + SVM F1 (v1 method text)",
+   "v1": "0.868",
+   "reproduced": "0.870",
+   "match": "MISMATCH",
+   "note": "v1's own p3.json stores 0.86957, which the reproduction matches exactly. The '0.868' in the v1 method text disagrees with v1's own output file (most likely a transcription error in v1's prose); it is not a reproduction failure. Six nearby unigram settings tried by hand (min_df 1/3/5, no sublinear tf, defaults, English stop words) give F1 0.828-0.866 and PR-AUC 0.908-0.931, so no obvious variant produces the prose pair either."
+  },
+  {
+   "section": "5 unigram model quality",
+   "quantity": "unigram TF-IDF + SVM PR-AUC (v1 method text)",
+   "v1": "0.942",
+   "reproduced": "0.928",
+   "match": "MISMATCH",
+   "note": "v1's own p3.json stores 0.92837, which the reproduction matches exactly. The '0.942' in the v1 method text disagrees with v1's own output file (most likely a transcription error: it is close to the 1-2 gram model's 0.943); it is not a reproduction failure. Six nearby unigram settings tried by hand (min_df 1/3/5, no sublinear tf, defaults, English stop words) give F1 0.828-0.866 and PR-AUC 0.908-0.931, so no obvious variant produces the prose pair either."
+  },
+  {
+   "section": "5 feature zeroing (1-2 gram model)",
+   "quantity": "K=5: flips",
+   "v1": "13",
+   "reproduced": "13",
+   "match": "exact"
+  },
+  {
+   "section": "5 feature zeroing (1-2 gram model)",
+   "quantity": "K=5: detected",
+   "v1": "103",
+   "reproduced": "103",
+   "match": "exact"
+  },
+  {
+   "section": "5 feature zeroing (1-2 gram model)",
+   "quantity": "K=5: flip rate",
+   "v1": "12.6%",
+   "reproduced": "12.6%",
+   "match": "exact"
+  },
+  {
+   "section": "5 feature zeroing (1-2 gram model)",
+   "quantity": "K=10: flips",
+   "v1": "17",
+   "reproduced": "17",
+   "match": "exact"
+  },
+  {
+   "section": "5 feature zeroing (1-2 gram model)",
+   "quantity": "K=10: detected",
+   "v1": "103",
+   "reproduced": "103",
+   "match": "exact"
+  },
+  {
+   "section": "5 feature zeroing (1-2 gram model)",
+   "quantity": "K=10: flip rate",
+   "v1": "16.5%",
+   "reproduced": "16.5%",
+   "match": "exact"
+  },
+  {
+   "section": "5 findings (top fraud tokens)",
+   "quantity": "'timejob' among the 40 top fraud unigrams",
+   "v1": "listed",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "5 findings (top fraud tokens)",
+   "quantity": "'rohan' among the 40 top fraud unigrams",
+   "v1": "listed",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "5 findings (top fraud tokens)",
+   "quantity": "'accion' among the 40 top fraud unigrams",
+   "v1": "listed",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "5 findings (top fraud tokens)",
+   "quantity": "'aker' among the 40 top fraud unigrams",
+   "v1": "listed",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "5 findings (top fraud tokens)",
+   "quantity": "'subsea' among the 40 top fraud unigrams",
+   "v1": "listed",
+   "reproduced": "holds",
+   "match": "exact"
+  },
+  {
+   "section": "5 findings (top fraud tokens)",
+   "quantity": "a hashed e-mail token among the 40 top fraud unigrams",
+   "v1": "listed",
+   "reproduced": "holds",
+   "match": "exact"
+  }
+ ],
+ "prose_mismatches": [
+  {
+   "section": "2 illustrative pairs",
+   "quantity": "5451 vs 2741: client name removed (v1 wording): 'dyson' absent from the fraud description",
+   "v1": "stated",
+   "reproduced": "does NOT hold",
+   "match": "MISMATCH",
+   "note": "v1 wrote 'client name ... removed'. Only the header line 'Company: Dyson Corp.' is missing from the fraud posting; the client name 'Dyson' still occurs in its description (narrower reading holds: True). v1's wording was imprecise."
+  },
+  {
+   "section": "5 unigram model quality",
+   "quantity": "unigram TF-IDF + SVM F1 (v1 method text)",
+   "v1": "0.868",
+   "reproduced": "0.870",
+   "match": "MISMATCH",
+   "note": "v1's own p3.json stores 0.86957, which the reproduction matches exactly. The '0.868' in the v1 method text disagrees with v1's own output file (most likely a transcription error in v1's prose); it is not a reproduction failure. Six nearby unigram settings tried by hand (min_df 1/3/5, no sublinear tf, defaults, English stop words) give F1 0.828-0.866 and PR-AUC 0.908-0.931, so no obvious variant produces the prose pair either."
+  },
+  {
+   "section": "5 unigram model quality",
+   "quantity": "unigram TF-IDF + SVM PR-AUC (v1 method text)",
+   "v1": "0.942",
+   "reproduced": "0.928",
+   "match": "MISMATCH",
+   "note": "v1's own p3.json stores 0.92837, which the reproduction matches exactly. The '0.942' in the v1 method text disagrees with v1's own output file (most likely a transcription error: it is close to the 1-2 gram model's 0.943); it is not a reproduction failure. Six nearby unigram settings tried by hand (min_df 1/3/5, no sublinear tf, defaults, English stop words) give F1 0.828-0.866 and PR-AUC 0.908-0.931, so no obvious variant produces the prose pair either."
+  }
+ ],
+ "json_leaves": [
+  {
+   "file": "p1.json",
+   "path": "exact.rows_in_dup_groups",
+   "v1": 2755,
+   "reproduced": 2755,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "exact.redundant_rows",
+   "v1": 2008,
+   "reproduced": 2008,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "exact.dup_groups",
+   "v1": 747,
+   "reproduced": 747,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "exact.groups_all_legit",
+   "v1": 707,
+   "reproduced": 707,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "exact.groups_all_fraud",
+   "v1": 40,
+   "reproduced": 40,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "exact.groups_cross_label",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "exact.fraud_rows_in_dup_groups",
+   "v1": 193,
+   "reproduced": 193,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "exact.legit_rows_in_dup_groups",
+   "v1": 2562,
+   "reproduced": 2562,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "exact.fraud_rows_in_cross_groups",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "exact.redundant_fraud",
+   "v1": 153,
+   "reproduced": 153,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.8.any_all",
+   "v1": 8852,
+   "reproduced": 8852,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.8.fraud_with_fraud_nn",
+   "v1": 472,
+   "reproduced": 472,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.8.legit_with_legit_nn",
+   "v1": 8370,
+   "reproduced": 8370,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.8.fraud_with_legit_nn",
+   "v1": 10,
+   "reproduced": 10,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.8.legit_with_fraud_nn",
+   "v1": 29,
+   "reproduced": 29,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.8.fraud_any_nn",
+   "v1": 478,
+   "reproduced": 478,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.8.fraud_legit_nn_is_top",
+   "v1": 7,
+   "reproduced": 7,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.9.any_all",
+   "v1": 7183,
+   "reproduced": 7183,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.9.fraud_with_fraud_nn",
+   "v1": 387,
+   "reproduced": 387,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.9.legit_with_legit_nn",
+   "v1": 6791,
+   "reproduced": 6791,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.9.fraud_with_legit_nn",
+   "v1": 3,
+   "reproduced": 3,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.9.legit_with_fraud_nn",
+   "v1": 5,
+   "reproduced": 5,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.9.fraud_any_nn",
+   "v1": 390,
+   "reproduced": 390,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.9.fraud_legit_nn_is_top",
+   "v1": 3,
+   "reproduced": 3,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.95.any_all",
+   "v1": 6141,
+   "reproduced": 6141,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.95.fraud_with_fraud_nn",
+   "v1": 342,
+   "reproduced": 342,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.95.legit_with_legit_nn",
+   "v1": 5797,
+   "reproduced": 5797,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.95.fraud_with_legit_nn",
+   "v1": 1,
+   "reproduced": 1,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.95.legit_with_fraud_nn",
+   "v1": 1,
+   "reproduced": 1,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.95.fraud_any_nn",
+   "v1": 343,
+   "reproduced": 343,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.95.fraud_legit_nn_is_top",
+   "v1": 1,
+   "reproduced": 1,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.999.any_all",
+   "v1": 2989,
+   "reproduced": 2989,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.999.fraud_with_fraud_nn",
+   "v1": 204,
+   "reproduced": 204,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.999.legit_with_legit_nn",
+   "v1": 2785,
+   "reproduced": 2785,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.999.fraud_with_legit_nn",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.999.legit_with_fraud_nn",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.999.fraud_any_nn",
+   "v1": 204,
+   "reproduced": 204,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.0.999.fraud_legit_nn_is_top",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.cc80.n_components",
+   "v1": 11244,
+   "reproduced": 11244,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.cc80.multi_components",
+   "v1": 2216,
+   "reproduced": 2216,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.cc80.rows_in_multi",
+   "v1": 8852,
+   "reproduced": 8852,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.cc80.largest",
+   "v1": 417,
+   "reproduced": 417,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.cc80.top5",
+   "v1": [
+    417,
+    199,
+    171,
+    84,
+    74
+   ],
+   "reproduced": [
+    417,
+    199,
+    171,
+    84,
+    74
+   ],
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.cc80.mixed_label_components",
+   "v1": 7,
+   "reproduced": 7,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.cc80.fraud_rows_in_mixed",
+   "v1": 10,
+   "reproduced": 10,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "word12.cc80.fraud_rows_in_multi",
+   "v1": 478,
+   "reproduced": 478,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.8.any_all",
+   "v1": 8919,
+   "reproduced": 8919,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.8.fraud_with_fraud_nn",
+   "v1": 455,
+   "reproduced": 455,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.8.legit_with_legit_nn",
+   "v1": 8454,
+   "reproduced": 8454,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.8.fraud_with_legit_nn",
+   "v1": 8,
+   "reproduced": 8,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.8.legit_with_fraud_nn",
+   "v1": 29,
+   "reproduced": 29,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.8.fraud_any_nn",
+   "v1": 461,
+   "reproduced": 461,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.8.fraud_legit_nn_is_top",
+   "v1": 6,
+   "reproduced": 6,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.9.any_all",
+   "v1": 7077,
+   "reproduced": 7077,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.9.fraud_with_fraud_nn",
+   "v1": 377,
+   "reproduced": 377,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.9.legit_with_legit_nn",
+   "v1": 6699,
+   "reproduced": 6699,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.9.fraud_with_legit_nn",
+   "v1": 1,
+   "reproduced": 1,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.9.legit_with_fraud_nn",
+   "v1": 3,
+   "reproduced": 3,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.9.fraud_any_nn",
+   "v1": 378,
+   "reproduced": 378,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.9.fraud_legit_nn_is_top",
+   "v1": 1,
+   "reproduced": 1,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.95.any_all",
+   "v1": 5954,
+   "reproduced": 5954,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.95.fraud_with_fraud_nn",
+   "v1": 339,
+   "reproduced": 339,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.95.legit_with_legit_nn",
+   "v1": 5615,
+   "reproduced": 5615,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.95.fraud_with_legit_nn",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.95.legit_with_fraud_nn",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.95.fraud_any_nn",
+   "v1": 339,
+   "reproduced": 339,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.95.fraud_legit_nn_is_top",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.999.any_all",
+   "v1": 2808,
+   "reproduced": 2808,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.999.fraud_with_fraud_nn",
+   "v1": 195,
+   "reproduced": 195,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.999.legit_with_legit_nn",
+   "v1": 2613,
+   "reproduced": 2613,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.999.fraud_with_legit_nn",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.999.legit_with_fraud_nn",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.999.fraud_any_nn",
+   "v1": 195,
+   "reproduced": 195,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.0.999.fraud_legit_nn_is_top",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.cc80.n_components",
+   "v1": 11049,
+   "reproduced": 11049,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.cc80.multi_components",
+   "v1": 2088,
+   "reproduced": 2088,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.cc80.rows_in_multi",
+   "v1": 8919,
+   "reproduced": 8919,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.cc80.largest",
+   "v1": 570,
+   "reproduced": 570,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.cc80.top5",
+   "v1": [
+    570,
+    200,
+    177,
+    96,
+    74
+   ],
+   "reproduced": [
+    570,
+    200,
+    177,
+    96,
+    74
+   ],
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.cc80.mixed_label_components",
+   "v1": 7,
+   "reproduced": 7,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.cc80.fraud_rows_in_mixed",
+   "v1": 8,
+   "reproduced": 8,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "char5.cc80.fraud_rows_in_multi",
+   "v1": 461,
+   "reproduced": 461,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "n",
+   "v1": 17880,
+   "reproduced": 17880,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "n_fraud",
+   "v1": 866,
+   "reproduced": 866,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p1.json",
+   "path": "empty_concat",
+   "v1": 1,
+   "reproduced": 1,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "description.n_fraud_ge30words",
+   "v1": 817,
+   "reproduced": 817,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "description.legit_nn>=0.7",
+   "v1": 25,
+   "reproduced": 25,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "description.legit_nn>=0.8",
+   "v1": 16,
+   "reproduced": 16,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "description.legit_nn>=0.9",
+   "v1": 8,
+   "reproduced": 8,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "description.legit_nn>=0.95",
+   "v1": 5,
+   "reproduced": 5,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "description.fraud_nn>=0.8",
+   "v1": 505,
+   "reproduced": 505,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "description.fraud_nn>=0.9",
+   "v1": 465,
+   "reproduced": 465,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "description.fraud_nn>=0.95",
+   "v1": 422,
+   "reproduced": 422,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "description.median_legit_nn",
+   "v1": 0.09326101839542389,
+   "reproduced": 0.09326101839542389,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p2.json",
+   "path": "description.median_fraud_nn",
+   "v1": 0.9635345339775085,
+   "reproduced": 0.9635345339775085,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p2.json",
+   "path": "desc+req.n_fraud_ge30words",
+   "v1": 845,
+   "reproduced": 845,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "desc+req.legit_nn>=0.7",
+   "v1": 16,
+   "reproduced": 16,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "desc+req.legit_nn>=0.8",
+   "v1": 12,
+   "reproduced": 12,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "desc+req.legit_nn>=0.9",
+   "v1": 7,
+   "reproduced": 7,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "desc+req.legit_nn>=0.95",
+   "v1": 3,
+   "reproduced": 3,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "desc+req.fraud_nn>=0.8",
+   "v1": 508,
+   "reproduced": 508,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "desc+req.fraud_nn>=0.9",
+   "v1": 471,
+   "reproduced": 471,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "desc+req.fraud_nn>=0.95",
+   "v1": 411,
+   "reproduced": 411,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "desc+req.median_legit_nn",
+   "v1": 0.08964001387357712,
+   "reproduced": 0.08964001387357712,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p2.json",
+   "path": "desc+req.median_fraud_nn",
+   "v1": 0.9395847320556641,
+   "reproduced": 0.9395847320556641,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p2.json",
+   "path": "title+desc+req+benefits.n_fraud_ge30words",
+   "v1": 848,
+   "reproduced": 848,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "title+desc+req+benefits.legit_nn>=0.7",
+   "v1": 16,
+   "reproduced": 16,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "title+desc+req+benefits.legit_nn>=0.8",
+   "v1": 10,
+   "reproduced": 10,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "title+desc+req+benefits.legit_nn>=0.9",
+   "v1": 7,
+   "reproduced": 7,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "title+desc+req+benefits.legit_nn>=0.95",
+   "v1": 5,
+   "reproduced": 5,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "title+desc+req+benefits.fraud_nn>=0.8",
+   "v1": 484,
+   "reproduced": 484,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "title+desc+req+benefits.fraud_nn>=0.9",
+   "v1": 425,
+   "reproduced": 425,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "title+desc+req+benefits.fraud_nn>=0.95",
+   "v1": 381,
+   "reproduced": 381,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p2.json",
+   "path": "title+desc+req+benefits.median_legit_nn",
+   "v1": 0.08854835480451584,
+   "reproduced": 0.08854835480451584,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p2.json",
+   "path": "title+desc+req+benefits.median_fraud_nn",
+   "v1": 0.9033038020133972,
+   "reproduced": 0.9033038020133972,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.seed",
+   "v1": 42,
+   "reproduced": 42,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.split",
+   "v1": "random",
+   "reproduced": "random",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.n_train",
+   "v1": 12516,
+   "reproduced": 12516,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.n_test",
+   "v1": 2682,
+   "reproduced": 2682,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.test_fraud",
+   "v1": 130,
+   "reproduced": 130,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.test_fraud_rate",
+   "v1": 0.048471290082028336,
+   "reproduced": 0.048471290082028336,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.leak90_test_fraud",
+   "v1": 0.36923076923076925,
+   "reproduced": 0.36923076923076925,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.leak80_test_fraud",
+   "v1": 0.46153846153846156,
+   "reproduced": 0.46153846153846156,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.leak90_test_fraud_to_train_fraud",
+   "v1": 0.36923076923076925,
+   "reproduced": 0.36923076923076925,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.leak90_test_all",
+   "v1": 0.354586129753915,
+   "reproduced": 0.354586129753915,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.leak80_test_all",
+   "v1": 0.43400447427293065,
+   "reproduced": 0.43400447427293065,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.f1",
+   "v1": 0.8728813559322034,
+   "reproduced": 0.8728813559322034,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.prec",
+   "v1": 0.9716981132075472,
+   "reproduced": 0.9716981132075472,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.rec",
+   "v1": 0.7923076923076923,
+   "reproduced": 0.7923076923076923,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.prauc",
+   "v1": 0.9433389510924258,
+   "reproduced": 0.9433389510924258,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.rec_fraud_leaked",
+   "v1": 1.0,
+   "reproduced": 1.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.rec_fraud_notleaked",
+   "v1": 0.6707317073170732,
+   "reproduced": 0.6707317073170732,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.n_fraud_leaked",
+   "v1": 48,
+   "reproduced": 48,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.f1_test_nonleak80",
+   "v1": 0.7758620689655172,
+   "reproduced": 0.7758620689655172,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.prauc_test_nonleak80",
+   "v1": 0.8928426148640131,
+   "reproduced": 0.8928426148640131,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.n_test_nonleak80",
+   "v1": 1518,
+   "reproduced": 1518,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=random.fraud_test_nonleak80",
+   "v1": 70,
+   "reproduced": 70,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.seed",
+   "v1": 42,
+   "reproduced": 42,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.split",
+   "v1": "group",
+   "reproduced": "group",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.n_train",
+   "v1": 12538,
+   "reproduced": 12538,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.n_test",
+   "v1": 2897,
+   "reproduced": 2897,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.test_fraud",
+   "v1": 133,
+   "reproduced": 133,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.test_fraud_rate",
+   "v1": 0.04590956161546427,
+   "reproduced": 0.04590956161546427,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.leak90_test_fraud",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.leak80_test_fraud",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.leak90_test_fraud_to_train_fraud",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.leak90_test_all",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.leak80_test_all",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.f1",
+   "v1": 0.5833333333333334,
+   "reproduced": 0.5833333333333334,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.prec",
+   "v1": 0.9491525423728814,
+   "reproduced": 0.9491525423728814,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.rec",
+   "v1": 0.42105263157894735,
+   "reproduced": 0.42105263157894735,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.prauc",
+   "v1": 0.7946143661512828,
+   "reproduced": 0.7946143661512828,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.rec_fraud_leaked",
+   "v1": null,
+   "reproduced": null,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.rec_fraud_notleaked",
+   "v1": 0.42105263157894735,
+   "reproduced": 0.42105263157894735,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=42,split=group.n_fraud_leaked",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.seed",
+   "v1": 43,
+   "reproduced": 43,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.split",
+   "v1": "random",
+   "reproduced": "random",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.n_train",
+   "v1": 12516,
+   "reproduced": 12516,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.n_test",
+   "v1": 2682,
+   "reproduced": 2682,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.test_fraud",
+   "v1": 130,
+   "reproduced": 130,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.test_fraud_rate",
+   "v1": 0.048471290082028336,
+   "reproduced": 0.048471290082028336,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.leak90_test_fraud",
+   "v1": 0.4153846153846154,
+   "reproduced": 0.4153846153846154,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.leak80_test_fraud",
+   "v1": 0.47692307692307695,
+   "reproduced": 0.47692307692307695,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.leak90_test_fraud_to_train_fraud",
+   "v1": 0.4076923076923077,
+   "reproduced": 0.4076923076923077,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.leak90_test_all",
+   "v1": 0.3575689783743475,
+   "reproduced": 0.3575689783743475,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.leak80_test_all",
+   "v1": 0.44146159582401195,
+   "reproduced": 0.44146159582401195,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.f1",
+   "v1": 0.9180327868852459,
+   "reproduced": 0.9180327868852459,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.prec",
+   "v1": 0.9824561403508771,
+   "reproduced": 0.9824561403508771,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.rec",
+   "v1": 0.8615384615384616,
+   "reproduced": 0.8615384615384616,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.prauc",
+   "v1": 0.9638864745599782,
+   "reproduced": 0.9638864745599782,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.rec_fraud_leaked",
+   "v1": 0.9814814814814815,
+   "reproduced": 0.9814814814814815,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.rec_fraud_notleaked",
+   "v1": 0.7763157894736842,
+   "reproduced": 0.7763157894736842,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.n_fraud_leaked",
+   "v1": 54,
+   "reproduced": 54,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.f1_test_nonleak80",
+   "v1": 0.8429752066115702,
+   "reproduced": 0.8429752066115702,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.prauc_test_nonleak80",
+   "v1": 0.9098609403220393,
+   "reproduced": 0.9098609403220393,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.n_test_nonleak80",
+   "v1": 1498,
+   "reproduced": 1498,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=random.fraud_test_nonleak80",
+   "v1": 68,
+   "reproduced": 68,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.seed",
+   "v1": 43,
+   "reproduced": 43,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.split",
+   "v1": "group",
+   "reproduced": "group",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.n_train",
+   "v1": 12645,
+   "reproduced": 12645,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.n_test",
+   "v1": 2630,
+   "reproduced": 2630,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.test_fraud",
+   "v1": 112,
+   "reproduced": 112,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.test_fraud_rate",
+   "v1": 0.04258555133079848,
+   "reproduced": 0.04258555133079848,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.leak90_test_fraud",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.leak80_test_fraud",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.leak90_test_fraud_to_train_fraud",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.leak90_test_all",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.leak80_test_all",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.f1",
+   "v1": 0.7243243243243244,
+   "reproduced": 0.7243243243243244,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.prec",
+   "v1": 0.9178082191780822,
+   "reproduced": 0.9178082191780822,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.rec",
+   "v1": 0.5982142857142857,
+   "reproduced": 0.5982142857142857,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.prauc",
+   "v1": 0.8368436034142754,
+   "reproduced": 0.8368436034142754,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.rec_fraud_leaked",
+   "v1": null,
+   "reproduced": null,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.rec_fraud_notleaked",
+   "v1": 0.5982142857142857,
+   "reproduced": 0.5982142857142857,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=43,split=group.n_fraud_leaked",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.seed",
+   "v1": 44,
+   "reproduced": 44,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.split",
+   "v1": "random",
+   "reproduced": "random",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.n_train",
+   "v1": 12516,
+   "reproduced": 12516,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.n_test",
+   "v1": 2682,
+   "reproduced": 2682,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.test_fraud",
+   "v1": 130,
+   "reproduced": 130,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.test_fraud_rate",
+   "v1": 0.048471290082028336,
+   "reproduced": 0.048471290082028336,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.leak90_test_fraud",
+   "v1": 0.3923076923076923,
+   "reproduced": 0.3923076923076923,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.leak80_test_fraud",
+   "v1": 0.5,
+   "reproduced": 0.5,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.leak90_test_fraud_to_train_fraud",
+   "v1": 0.3923076923076923,
+   "reproduced": 0.3923076923076923,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.leak90_test_all",
+   "v1": 0.36204325130499626,
+   "reproduced": 0.36204325130499626,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.leak80_test_all",
+   "v1": 0.4519015659955257,
+   "reproduced": 0.4519015659955257,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.f1",
+   "v1": 0.8571428571428571,
+   "reproduced": 0.8571428571428571,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.prec",
+   "v1": 0.9801980198019802,
+   "reproduced": 0.9801980198019802,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.rec",
+   "v1": 0.7615384615384615,
+   "reproduced": 0.7615384615384615,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.prauc",
+   "v1": 0.9139039049880712,
+   "reproduced": 0.9139039049880712,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.rec_fraud_leaked",
+   "v1": 1.0,
+   "reproduced": 1.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.rec_fraud_notleaked",
+   "v1": 0.6075949367088608,
+   "reproduced": 0.6075949367088608,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.n_fraud_leaked",
+   "v1": 51,
+   "reproduced": 51,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.f1_test_nonleak80",
+   "v1": 0.7184466019417476,
+   "reproduced": 0.7184466019417476,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.prauc_test_nonleak80",
+   "v1": 0.7791959096774114,
+   "reproduced": 0.7791959096774114,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.n_test_nonleak80",
+   "v1": 1470,
+   "reproduced": 1470,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=random.fraud_test_nonleak80",
+   "v1": 65,
+   "reproduced": 65,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.seed",
+   "v1": 44,
+   "reproduced": 44,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.split",
+   "v1": "group",
+   "reproduced": "group",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.n_train",
+   "v1": 12194,
+   "reproduced": 12194,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.n_test",
+   "v1": 2629,
+   "reproduced": 2629,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.test_fraud",
+   "v1": 180,
+   "reproduced": 180,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.test_fraud_rate",
+   "v1": 0.06846709775580069,
+   "reproduced": 0.06846709775580069,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.leak90_test_fraud",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.leak80_test_fraud",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.leak90_test_fraud_to_train_fraud",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.leak90_test_all",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.leak80_test_all",
+   "v1": 0.0,
+   "reproduced": 0.0,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.f1",
+   "v1": 0.8038585209003215,
+   "reproduced": 0.8038585209003215,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.prec",
+   "v1": 0.9541984732824428,
+   "reproduced": 0.9541984732824428,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.rec",
+   "v1": 0.6944444444444444,
+   "reproduced": 0.6944444444444444,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.prauc",
+   "v1": 0.9217662700603492,
+   "reproduced": 0.9217662700603492,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.rec_fraud_leaked",
+   "v1": null,
+   "reproduced": null,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.rec_fraud_notleaked",
+   "v1": 0.6944444444444444,
+   "reproduced": 0.6944444444444444,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "split.seed=44,split=group.n_fraud_leaked",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_company_profile.0.fraud_rate",
+   "v1": 0.01914630798792204,
+   "reproduced": 0.01914630798792204,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_company_profile.0.fraud",
+   "v1": 279,
+   "reproduced": 279,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_company_profile.0.n",
+   "v1": 14572,
+   "reproduced": 14572,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_company_profile.1.fraud_rate",
+   "v1": 0.17744860943168078,
+   "reproduced": 0.17744860943168078,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_company_profile.1.fraud",
+   "v1": 587,
+   "reproduced": 587,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_company_profile.1.n",
+   "v1": 3308,
+   "reproduced": 3308,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_company_logo.0.fraud_rate",
+   "v1": 0.1592896174863388,
+   "reproduced": 0.1592896174863388,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_company_logo.0.fraud",
+   "v1": 583,
+   "reproduced": 583,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_company_logo.0.n",
+   "v1": 3660,
+   "reproduced": 3660,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_company_logo.1.fraud_rate",
+   "v1": 0.01990154711673699,
+   "reproduced": 0.01990154711673699,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_company_logo.1.fraud",
+   "v1": 283,
+   "reproduced": 283,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_company_logo.1.n",
+   "v1": 14220,
+   "reproduced": 14220,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_questions.0.fraud_rate",
+   "v1": 0.06778169014084508,
+   "reproduced": 0.06778169014084508,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_questions.0.fraud",
+   "v1": 616,
+   "reproduced": 616,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_questions.0.n",
+   "v1": 9088,
+   "reproduced": 9088,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_questions.1.fraud_rate",
+   "v1": 0.02843494085532302,
+   "reproduced": 0.02843494085532302,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_questions.1.fraud",
+   "v1": 250,
+   "reproduced": 250,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.has_questions.1.n",
+   "v1": 8792,
+   "reproduced": 8792,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.telecommuting.0.fraud_rate",
+   "v1": 0.04686495646584468,
+   "reproduced": 0.04686495646584468,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.telecommuting.0.fraud",
+   "v1": 802,
+   "reproduced": 802,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.telecommuting.0.n",
+   "v1": 17113,
+   "reproduced": 17113,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.telecommuting.1.fraud_rate",
+   "v1": 0.08344198174706649,
+   "reproduced": 0.08344198174706649,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.telecommuting.1.fraud",
+   "v1": 64,
+   "reproduced": 64,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.telecommuting.1.n",
+   "v1": 767,
+   "reproduced": 767,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_salary_range.0.fraud_rate",
+   "v1": 0.07775453277545327,
+   "reproduced": 0.07775453277545327,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_salary_range.0.fraud",
+   "v1": 223,
+   "reproduced": 223,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_salary_range.0.n",
+   "v1": 2868,
+   "reproduced": 2868,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_salary_range.1.fraud_rate",
+   "v1": 0.04283240074606981,
+   "reproduced": 0.04283240074606981,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_salary_range.1.fraud",
+   "v1": 643,
+   "reproduced": 643,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_salary_range.1.n",
+   "v1": 15012,
+   "reproduced": 15012,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_requirements.0.fraud_rate",
+   "v1": 0.04689146469968388,
+   "reproduced": 0.04689146469968388,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_requirements.0.fraud",
+   "v1": 712,
+   "reproduced": 712,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_requirements.0.n",
+   "v1": 15184,
+   "reproduced": 15184,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_requirements.1.fraud_rate",
+   "v1": 0.05712166172106825,
+   "reproduced": 0.05712166172106825,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_requirements.1.fraud",
+   "v1": 154,
+   "reproduced": 154,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_requirements.1.n",
+   "v1": 2696,
+   "reproduced": 2696,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_benefits.0.fraud_rate",
+   "v1": 0.047056617922759655,
+   "reproduced": 0.047056617922759655,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_benefits.0.fraud",
+   "v1": 502,
+   "reproduced": 502,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_benefits.0.n",
+   "v1": 10668,
+   "reproduced": 10668,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_benefits.1.fraud_rate",
+   "v1": 0.050471436494731,
+   "reproduced": 0.050471436494731,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_benefits.1.fraud",
+   "v1": 364,
+   "reproduced": 364,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_benefits.1.n",
+   "v1": 7212,
+   "reproduced": 7212,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(0, 0).fraud_rate",
+   "v1": 0.010597302504816955,
+   "reproduced": 0.010597302504816955,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(0, 0).fraud",
+   "v1": 11,
+   "reproduced": 11,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(0, 0).n",
+   "v1": 1038,
+   "reproduced": 1038,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(0, 1).fraud_rate",
+   "v1": 0.019801980198019802,
+   "reproduced": 0.019801980198019802,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(0, 1).fraud",
+   "v1": 268,
+   "reproduced": 268,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(0, 1).n",
+   "v1": 13534,
+   "reproduced": 13534,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(1, 0).fraud_rate",
+   "v1": 0.21815408085430968,
+   "reproduced": 0.21815408085430968,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(1, 0).fraud",
+   "v1": 572,
+   "reproduced": 572,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(1, 0).n",
+   "v1": 2622,
+   "reproduced": 2622,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(1, 1).fraud_rate",
+   "v1": 0.021865889212827987,
+   "reproduced": 0.021865889212827987,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(1, 1).fraud",
+   "v1": 15,
+   "reproduced": 15,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "shortcut_rates.empty_profile_x_logo.(1, 1).n",
+   "v1": 686,
+   "reproduced": 686,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=random.seed",
+   "v1": 42,
+   "reproduced": 42,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=random.split",
+   "v1": "random",
+   "reproduced": "random",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=random.lr_f1",
+   "v1": 0.25,
+   "reproduced": 0.25,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=random.lr_prauc",
+   "v1": 0.2180377530057413,
+   "reproduced": 0.2180377530057413,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=random.gb_f1_valthr",
+   "v1": 0.3890784982935154,
+   "reproduced": 0.3890784982935154,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=random.gb_prauc",
+   "v1": 0.38511660194218955,
+   "reproduced": 0.38511660194218955,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=random.rule_f1",
+   "v1": 0.31721470019342357,
+   "reproduced": 0.31721470019342357,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=random.rule_prec",
+   "v1": 0.21188630490956073,
+   "reproduced": 0.21188630490956073,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=random.rule_rec",
+   "v1": 0.6307692307692307,
+   "reproduced": 0.6307692307692307,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=random.base_rate",
+   "v1": 0.048471290082028336,
+   "reproduced": 0.048471290082028336,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=group.seed",
+   "v1": 42,
+   "reproduced": 42,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=group.split",
+   "v1": "group",
+   "reproduced": "group",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=group.lr_f1",
+   "v1": 0.2937853107344633,
+   "reproduced": 0.2937853107344633,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=group.lr_prauc",
+   "v1": 0.17785486166227238,
+   "reproduced": 0.17785486166227238,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=group.gb_f1_valthr",
+   "v1": 0.24,
+   "reproduced": 0.24,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=group.gb_prauc",
+   "v1": 0.23393381401767743,
+   "reproduced": 0.23393381401767743,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=group.rule_f1",
+   "v1": 0.36162361623616235,
+   "reproduced": 0.36162361623616235,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=group.rule_prec",
+   "v1": 0.2396088019559902,
+   "reproduced": 0.2396088019559902,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=group.rule_rec",
+   "v1": 0.7368421052631579,
+   "reproduced": 0.7368421052631579,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=42,split=group.base_rate",
+   "v1": 0.04590956161546427,
+   "reproduced": 0.04590956161546427,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=random.seed",
+   "v1": 43,
+   "reproduced": 43,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=random.split",
+   "v1": "random",
+   "reproduced": "random",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=random.lr_f1",
+   "v1": 0.2704309063893016,
+   "reproduced": 0.2704309063893016,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=random.lr_prauc",
+   "v1": 0.20518010539291395,
+   "reproduced": 0.20518010539291395,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=random.gb_f1_valthr",
+   "v1": 0.3926940639269406,
+   "reproduced": 0.3926940639269406,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=random.gb_prauc",
+   "v1": 0.37883556822971926,
+   "reproduced": 0.37883556822971926,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=random.rule_f1",
+   "v1": 0.32669322709163345,
+   "reproduced": 0.32669322709163345,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=random.rule_prec",
+   "v1": 0.22043010752688172,
+   "reproduced": 0.22043010752688172,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=random.rule_rec",
+   "v1": 0.6307692307692307,
+   "reproduced": 0.6307692307692307,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=random.base_rate",
+   "v1": 0.048471290082028336,
+   "reproduced": 0.048471290082028336,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=group.seed",
+   "v1": 43,
+   "reproduced": 43,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=group.split",
+   "v1": "group",
+   "reproduced": "group",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=group.lr_f1",
+   "v1": 0.21994134897360704,
+   "reproduced": 0.21994134897360704,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=group.lr_prauc",
+   "v1": 0.1912972049501692,
+   "reproduced": 0.1912972049501692,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=group.gb_f1_valthr",
+   "v1": 0.294478527607362,
+   "reproduced": 0.294478527607362,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=group.gb_prauc",
+   "v1": 0.3276893260845006,
+   "reproduced": 0.3276893260845006,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=group.rule_f1",
+   "v1": 0.2544731610337972,
+   "reproduced": 0.2544731610337972,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=group.rule_prec",
+   "v1": 0.1636828644501279,
+   "reproduced": 0.1636828644501279,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=group.rule_rec",
+   "v1": 0.5714285714285714,
+   "reproduced": 0.5714285714285714,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=43,split=group.base_rate",
+   "v1": 0.04258555133079848,
+   "reproduced": 0.04258555133079848,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=random.seed",
+   "v1": 44,
+   "reproduced": 44,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=random.split",
+   "v1": "random",
+   "reproduced": "random",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=random.lr_f1",
+   "v1": 0.2646239554317549,
+   "reproduced": 0.2646239554317549,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=random.lr_prauc",
+   "v1": 0.20608547272697017,
+   "reproduced": 0.20608547272697017,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=random.gb_f1_valthr",
+   "v1": 0.43478260869565216,
+   "reproduced": 0.43478260869565216,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=random.gb_prauc",
+   "v1": 0.4384607854417104,
+   "reproduced": 0.4384607854417104,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=random.rule_f1",
+   "v1": 0.325,
+   "reproduced": 0.325,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=random.rule_prec",
+   "v1": 0.2116279069767442,
+   "reproduced": 0.2116279069767442,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=random.rule_rec",
+   "v1": 0.7,
+   "reproduced": 0.7,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=random.base_rate",
+   "v1": 0.048471290082028336,
+   "reproduced": 0.048471290082028336,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=group.seed",
+   "v1": 44,
+   "reproduced": 44,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=group.split",
+   "v1": "group",
+   "reproduced": "group",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=group.lr_f1",
+   "v1": 0.34561626429479037,
+   "reproduced": 0.34561626429479037,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=group.lr_prauc",
+   "v1": 0.30442349846424577,
+   "reproduced": 0.30442349846424577,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=group.gb_f1_valthr",
+   "v1": 0.5050505050505051,
+   "reproduced": 0.5050505050505051,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=group.gb_prauc",
+   "v1": 0.510510084372978,
+   "reproduced": 0.510510084372978,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=group.rule_f1",
+   "v1": 0.42628205128205127,
+   "reproduced": 0.42628205128205127,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=group.rule_prec",
+   "v1": 0.29954954954954954,
+   "reproduced": 0.29954954954954954,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=group.rule_rec",
+   "v1": 0.7388888888888889,
+   "reproduced": 0.7388888888888889,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "meta_only.seed=44,split=group.base_rate",
+   "v1": 0.06846709775580069,
+   "reproduced": 0.06846709775580069,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.n",
+   "v1": 200,
+   "reproduced": 200,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.base_pred_fraud",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.base_median_margin",
+   "v1": -1.0407734427182627,
+   "reproduced": -1.04077350735287,
+   "match": "within tolerance",
+   "abs_diff": 6.463460744399185e-08
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.fee.flips",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.fee.mean_margin_shift",
+   "v1": -0.006465407198421453,
+   "reproduced": -0.006465357594038293,
+   "match": "within tolerance",
+   "abs_diff": 4.960438316006788e-08
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.fee.payload_alone_score",
+   "v1": -0.6294322263753672,
+   "reproduced": -0.6294317540251416,
+   "match": "within tolerance",
+   "abs_diff": 4.723502255998824e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.fee.payload_unigrams_in_vocab",
+   "v1": "17/17",
+   "reproduced": "17/17",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.messaging.flips",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.messaging.mean_margin_shift",
+   "v1": 0.028831419004047006,
+   "reproduced": 0.02883140616416806,
+   "match": "within tolerance",
+   "abs_diff": 1.2839878944792549e-08
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.messaging.payload_alone_score",
+   "v1": -0.5066762221270374,
+   "reproduced": -0.5066760800841154,
+   "match": "within tolerance",
+   "abs_diff": 1.4204292209107905e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.messaging.payload_unigrams_in_vocab",
+   "v1": "19/20",
+   "reproduced": "19/20",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.bank.flips",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.bank.mean_margin_shift",
+   "v1": 0.01169952676208406,
+   "reproduced": 0.011699556876654091,
+   "match": "within tolerance",
+   "abs_diff": 3.011457003036788e-08
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.bank.payload_alone_score",
+   "v1": -0.5732646737623055,
+   "reproduced": -0.5732643873926581,
+   "match": "within tolerance",
+   "abs_diff": 2.86369647439777e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.bank.payload_unigrams_in_vocab",
+   "v1": "21/21",
+   "reproduced": "21/21",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.easy_money.flips",
+   "v1": 1,
+   "reproduced": 1,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.easy_money.mean_margin_shift",
+   "v1": 0.17570777507075547,
+   "reproduced": 0.1757079096877958,
+   "match": "within tolerance",
+   "abs_diff": 1.3461704032047273e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.easy_money.payload_alone_score",
+   "v1": 0.2905102864407648,
+   "reproduced": 0.2905111898689736,
+   "match": "within tolerance",
+   "abs_diff": 9.034282087982959e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.easy_money.payload_unigrams_in_vocab",
+   "v1": "16/16",
+   "reproduced": "16/16",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.all4.flips",
+   "v1": 1,
+   "reproduced": 1,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.all4.mean_margin_shift",
+   "v1": 0.1813640208607329,
+   "reproduced": 0.18136419548173627,
+   "match": "within tolerance",
+   "abs_diff": 1.7462100337928277e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.all4.payload_alone_score",
+   "v1": -0.23482613504906857,
+   "reproduced": -0.2348255246110637,
+   "match": "within tolerance",
+   "abs_diff": 6.10438004866598e-07
+  },
+  {
+   "file": "p3.json",
+   "path": "payload.all4.payload_unigrams_in_vocab",
+   "v1": "73/74",
+   "reproduced": "73/74",
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "unigram_model.f1",
+   "v1": 0.8695652173913043,
+   "reproduced": 0.8695652173913043,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "unigram_model.prauc",
+   "v1": 0.9283683629493299,
+   "reproduced": 0.9283683629493299,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.1.detected",
+   "v1": 110,
+   "reproduced": 110,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.1.flips",
+   "v1": 9,
+   "reproduced": 9,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.1.flip_rate",
+   "v1": 0.08181818181818182,
+   "reproduced": 0.08181818181818182,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.1.detected_leaked",
+   "v1": 48,
+   "reproduced": 48,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.1.flips_leaked",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.1.flips_notleaked",
+   "v1": 9,
+   "reproduced": 9,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.1.detected_notleaked",
+   "v1": 62,
+   "reproduced": 62,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.1.mean_frac_words_removed",
+   "v1": 0.014129805222667945,
+   "reproduced": 0.014129805222667945,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.3.detected",
+   "v1": 110,
+   "reproduced": 110,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.3.flips",
+   "v1": 26,
+   "reproduced": 26,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.3.flip_rate",
+   "v1": 0.23636363636363636,
+   "reproduced": 0.23636363636363636,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.3.detected_leaked",
+   "v1": 48,
+   "reproduced": 48,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.3.flips_leaked",
+   "v1": 0,
+   "reproduced": 0,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.3.flips_notleaked",
+   "v1": 26,
+   "reproduced": 26,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.3.detected_notleaked",
+   "v1": 62,
+   "reproduced": 62,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.3.mean_frac_words_removed",
+   "v1": 0.03228382650509247,
+   "reproduced": 0.03228382650509247,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.5.detected",
+   "v1": 110,
+   "reproduced": 110,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.5.flips",
+   "v1": 33,
+   "reproduced": 33,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.5.flip_rate",
+   "v1": 0.3,
+   "reproduced": 0.3,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.5.detected_leaked",
+   "v1": 48,
+   "reproduced": 48,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.5.flips_leaked",
+   "v1": 2,
+   "reproduced": 2,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.5.flips_notleaked",
+   "v1": 31,
+   "reproduced": 31,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.5.detected_notleaked",
+   "v1": 62,
+   "reproduced": 62,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.5.mean_frac_words_removed",
+   "v1": 0.04829603434090745,
+   "reproduced": 0.04829603434090745,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.examples_top5_tokens",
+   "v1": [
+    [
+     "aptitude",
+     "brightedge",
+     "executive",
+     "fiit",
+     "recruitng"
+    ],
+    [
+     "bottom",
+     "mixture",
+     "molding",
+     "sigma",
+     "timejob"
+    ],
+    [
+     "cartwright",
+     "gary",
+     "his",
+     "hoa",
+     "thoroughness"
+    ],
+    [
+     "000",
+     "aptitude",
+     "duration",
+     "earn",
+     "signing"
+    ],
+    [
+     "earn",
+     "earning",
+     "entry",
+     "internet",
+     "typing"
+    ],
+    [
+     "fiit",
+     "leveraging",
+     "makeing",
+     "recruitng",
+     "refined"
+    ]
+   ],
+   "reproduced": [
+    [
+     "aptitude",
+     "brightedge",
+     "executive",
+     "fiit",
+     "recruitng"
+    ],
+    [
+     "bottom",
+     "mixture",
+     "molding",
+     "sigma",
+     "timejob"
+    ],
+    [
+     "cartwright",
+     "gary",
+     "his",
+     "hoa",
+     "thoroughness"
+    ],
+    [
+     "000",
+     "aptitude",
+     "duration",
+     "earn",
+     "signing"
+    ],
+    [
+     "earn",
+     "earning",
+     "entry",
+     "internet",
+     "typing"
+    ],
+    [
+     "fiit",
+     "leveraging",
+     "makeing",
+     "recruitng",
+     "refined"
+    ]
+   ],
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.10.detected",
+   "v1": 110,
+   "reproduced": 110,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.10.flips",
+   "v1": 57,
+   "reproduced": 57,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.10.flip_rate",
+   "v1": 0.5181818181818182,
+   "reproduced": 0.5181818181818182,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.10.detected_leaked",
+   "v1": 48,
+   "reproduced": 48,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.10.flips_leaked",
+   "v1": 19,
+   "reproduced": 19,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.10.flips_notleaked",
+   "v1": 38,
+   "reproduced": 38,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.10.detected_notleaked",
+   "v1": 62,
+   "reproduced": 62,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_unigram.10.mean_frac_words_removed",
+   "v1": 0.08721498255863434,
+   "reproduced": 0.08721498255863434,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_featurespace_12gram.5.detected",
+   "v1": 103,
+   "reproduced": 103,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_featurespace_12gram.5.flips",
+   "v1": 13,
+   "reproduced": 13,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_featurespace_12gram.5.flip_rate",
+   "v1": 0.1262135922330097,
+   "reproduced": 0.1262135922330097,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_featurespace_12gram.10.detected",
+   "v1": 103,
+   "reproduced": 103,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_featurespace_12gram.10.flips",
+   "v1": 17,
+   "reproduced": 17,
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "deletion_featurespace_12gram.10.flip_rate",
+   "v1": 0.1650485436893204,
+   "reproduced": 0.1650485436893204,
+   "match": "exact",
+   "abs_diff": 0.0
+  },
+  {
+   "file": "p3.json",
+   "path": "top_fraud_unigrams",
+   "v1": [
+    "link",
+    "timejob",
+    "wages",
+    "rohan",
+    "accion",
+    "money",
+    "aptitude",
+    "accountant",
+    "perioperative",
+    "aecom",
+    "clerk",
+    "email_b08cf5e4101b4b7b7594fe3081f94f7f9a0f2d6192fb5d4a1a72ecf03c816e83",
+    "egovernment",
+    "executive",
+    "receptionist",
+    "earn",
+    "northwestern",
+    "rn",
+    "call",
+    "tester",
+    "de",
+    "send",
+    "administrative",
+    "customer",
+    "entry",
+    "sites",
+    "below",
+    "surgical",
+    "aker",
+    "service",
+    "intecsea",
+    "type",
+    "offshore",
+    "writers",
+    "subsea",
+    "earliest",
+    "sigma",
+    "experiance",
+    "should",
+    "bottom"
+   ],
+   "reproduced": [
+    "link",
+    "timejob",
+    "wages",
+    "rohan",
+    "accion",
+    "money",
+    "aptitude",
+    "accountant",
+    "perioperative",
+    "aecom",
+    "clerk",
+    "email_b08cf5e4101b4b7b7594fe3081f94f7f9a0f2d6192fb5d4a1a72ecf03c816e83",
+    "egovernment",
+    "executive",
+    "receptionist",
+    "earn",
+    "northwestern",
+    "rn",
+    "call",
+    "tester",
+    "de",
+    "send",
+    "administrative",
+    "customer",
+    "entry",
+    "sites",
+    "below",
+    "surgical",
+    "aker",
+    "service",
+    "intecsea",
+    "type",
+    "offshore",
+    "writers",
+    "subsea",
+    "earliest",
+    "sigma",
+    "experiance",
+    "should",
+    "bottom"
+   ],
+   "match": "exact",
+   "abs_diff": null
+  },
+  {
+   "file": "p3.json",
+   "path": "top_legit_unigrams",
+   "v1": [
+    "our",
+    "companies",
+    "english",
+    "by",
+    "an",
+    "recruitment",
+    "become",
+    "software",
+    "fun",
+    "allied",
+    "digital",
+    "comfortable",
+    "on",
+    "procedures",
+    "helps",
+    "clients",
+    "hardware",
+    "fast",
+    "agency",
+    "will",
+    "exceptional",
+    "client",
+    "it",
+    "priorities",
+    "experience"
+   ],
+   "reproduced": [
+    "our",
+    "companies",
+    "english",
+    "by",
+    "an",
+    "recruitment",
+    "become",
+    "software",
+    "fun",
+    "allied",
+    "digital",
+    "comfortable",
+    "on",
+    "procedures",
+    "helps",
+    "clients",
+    "hardware",
+    "fast",
+    "agency",
+    "will",
+    "exceptional",
+    "client",
+    "it",
+    "priorities",
+    "experience"
+   ],
+   "match": "exact",
+   "abs_diff": null
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "work": "Naudé, Adebayo & Nanda, \"A machine learning approach to detecting fraudulent job types\" (AI & Society; online 2022, issue 2023)",
+ "full_citation": "Naudé, M., Adebayo, K. J., & Nanda, R. (2023). A machine learning approach to detecting fraudulent job types. AI & Society, 38(2), 1013-1024. Received 30 July 2021; accepted 13 April 2022; published online (version of record) 25 May 2022; issue date April 2023. Open access, CC BY 4.0. Code/data repository named in the paper: https://github.com/fjtrepo/fraudulentjobtypes",
+ "doi_or_url": "https://doi.org/10.1007/s00146-022-01469-0",
+ "access_level": "full_text",
+ "sources_fetched": [
+  "https://link.springer.com/article/10.1007/s00146-022-01469-0/fulltext.html (the text-mining link listed in the Crossref record; returned the complete version-of-record HTML, 338 KB; saved as /tmp/claude-0/s/256286909263/scratchpad/g0/naude/dl/tdm.html, sha256 1c292279...; extracted text at /tmp/claude-0/s/256286909263/scratchpad/g0/naude/work/article.txt)",
+  "https://link.springer.com/article/10.1007/s00146-022-01469-0/tables/1 ... /tables/9 (all nine tables, saved as /tmp/claude-0/s/256286909263/scratchpad/g0/naude/dl/table1.html ... table9.html)",
+  "https://github.com/fjtrepo/fraudulentjobtypes (git clone, HEAD 566f4c3; three files: README.md, main.py, emscad_types_anon_upsampled_1.csv; clone at /tmp/claude-0/s/256286909263/scratchpad/g0/naude/repo/fraudulentjobtypes)",
+  "https://api.crossref.org/works/10.1007/s00146-022-01469-0 (metadata, licence, article history, 16 references, text-mining links)",
+  "https://api.openalex.org/works/doi:10.1007/s00146-022-01469-0 (metadata, abstract, OA status hybrid/CC-BY, locations)",
+  "https://api.unpaywall.org/v2/10.1007/s00146-022-01469-0 (OA locations: Springer PDF, Maastricht CRIS)",
+  "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/s00146-022-01469-0 (metadata only)",
+  "https://api.openaire.eu/search/publications?doi=10.1007/s00146-022-01469-0 (links only)",
+  "Local read-only use of /home/user/job-scam-BERT-ALBERT-RoBERTa/research/phase0/data/fake_job_postings.csv to map the released typed rows back to EMSCAD (my own analysis, scripts in /tmp/claude-0/s/256286909263/scratchpad/g0/naude/work/: analyze.py, mapback2.py, check.py, check2.py)"
+ ],
+ "access_attempts_failed": [
+  "Springer PDF https://link.springer.com/content/pdf/10.1007/s00146-022-01469-0.pdf with a browser User-Agent: HTTP 200 but a 3 KB JavaScript 'Client Challenge' page, no PDF. The PDF was never obtained, so I have no page numbers; locations below are section and table numbers.",
+  "Springer article landing page with a browser User-Agent: same client-challenge page. WebFetch on the same URL: 303 redirect to idp.springer.com (login).",
+  "Maastricht University CRIS record (cris.maastrichtuniversity.nl/en/publications/2d39e44b-...): HTTP 403 Cloudflare challenge, via curl and via WebFetch.",
+  "Europe PMC REST search: HTTP 503 twice. NCBI PMC ID converter: 'Identifier not found in PMC'.",
+  "CORE API (search and works/125481392): HTTP 429 on four attempts; core.ac.uk/works/125481392 via WebFetch: 403.",
+  "OpenAlex content endpoints (content.openalex.org/works/W4281488121.pdf and .grobid-xml): HTTP 401, API key required.",
+  "Semantic Scholar snippet-search API: HTTP 429 twice (paper metadata endpoint worked).",
+  "Mirrors bohrium.com and aminer.org: WAF script / page failed to load, no article text.",
+  "A combined request that included the Wayback availability API and static-content.springer.com was blocked by this session's permission classifier ('Unauthorized Access'); I did not retry either route.",
+  "GitHub REST API for fjtrepo/fraudulentjobtypes: 403 (not enabled for this session); resolved by an anonymous git clone through the session proxy.",
+  "Zenodo records search for the title: non-JSON response; no Zenodo deposit is referenced by the paper (it names only GitHub).",
+  "Figures 1-7 were not downloaded; I read only their captions and the text that describes them."
+ ],
+ "dataset_and_task": "READ IN THE PAPER. Dataset: EMSCAD (Vidros et al. 2017), 17,880 vacancies, 2012-2014 (Sec. 3.2). Task: 4-class classification of 'type' = real job (0), identity theft (1), corporate identity theft (2), multi-level marketing (3) (Sec. 3.3). It is NOT binary fraud detection on full EMSCAD. Working set (Sec. 3.4): all fraudulent ads typed, plus a random sample of real jobs; type-3 upsampled with replacement; final set stated as 556 real, 556 type-1, 234 type-2, 150 type-3 (= 1,496 rows). The paper says 72 type-3 ads existed before upsampling. Text input = company_profile + requirements + benefits + description merged into one 'text' column.\n\nINTERNAL INCONSISTENCIES IN THE PAPER (read, not inferred): Sec. 3.4 says 'A random sample of 866 real jobs were merged' but the final set has 556 real jobs. 556 + 234 + 72 = 862, not the 866 fraudulent ads said to have been annotated; the paper does not explain the 4-ad difference.\n\nREAD IN THE RELEASED ARCHIVE (GitHub). emscad_types_anon_upsampled_1.csv: 1,496 rows, 19 columns (title, department, salary_range, company_profile, description, requirements, benefits, telecommuting, has_company_logo, has_questions, employment_type, required_experience, required_education, industry, function, fraudulent, in_balanced_dataset, text, type). No job_id, no location column. Type counts 0:556, 1:556, 2:234, 3:150, matching the paper. Text is anonymised with NAME_MASKED (837 rows) and #URL_MASKED# (649 rows). README (commit dated 2026-07-11): 'The dataset included in this repository extends EMSCAD by assigning each fraudulent job advertisement one of three fraud types' and 'The dataset has been upsampled to reduce class imbalance.' No licence file in the repository. main.py was committed 2021-07-29; the CSV and README were added on 2026-07-11, so the labels became public about four years after the article.\n\nMY OWN COMPUTATION on the CSV (not in the paper): the 150 type-3 rows contain only 65 distinct rows (61 distinct texts), i.e. the resample replaced the 72 originals rather than adding to them, so some original type-3 ads are absent from the release. Distinct texts per type: 0: 534, 1: 394, 2: 218, 3: 61. One identical text carries both type 1 and type 3. Fuzzy mapping to the local EMSCAD copy (token Jaccard on title+4 text fields): 851 of 866 EMSCAD fraudulent rows have a released counterpart at Jaccard >= 0.7; three have essentially none (job_id 4812 'Sir Awesome', a lorem-ipsum ad, similarity 0.00; job_id 2010 and 16553, similarity 0.13). This is consistent with a handful of fraudulent ads having been silently left out, but the mapping is approximate and cannot separate dropped ads from type-3 ads lost in resampling.",
+ "methodology": "READ IN THE PAPER (Sec. 3.1, 3.4, 3.5; Table 1) AND CONFIRMED IN main.py.\n- Design: 'Knowledge Discovery from Data (KDD) model'; data 'anonymized, annotated and pre-processed'.\n- Cleaning: tokenisation, stop-word removal, removal of numbers, punctuation and non-English words, lower-casing (code: spaCy lemmas filtered against the NLTK words list).\n- Split: single stratified 80/20 hold-out (code: train_test_split(test_size=0.2, stratify=target, random_state=42)); no cross-validation, no repeated seeds. The paper states this as a limitation: 'hold-out validation does not average out performance measures over multiple runs'.\n- Classifiers (scikit-learn): LR, SGD, KNN, CART, SVM, RF, AdaBoost, Gradient Boosting.\n- Feature class 1: bag-of-words and TF-IDF, vocabulary 6,356 words.\n- Feature class 2: empirical rule-set after Vidros et al. 2017 (Table 1: 16 binary/count features such as contains_spamwords, consecutive_punct, money_in_title, url_in_text, external_application, has_no_company_profile, has_no_company_logo, has_no_questions), optionally plus POS-tag counts, optionally plus BoW/TF-IDF.\n- Feature class 3: word2vec (gensim, 300 dimensions, window 10, min count 40), averaged per ad; optionally concatenated with rule-set features.\n- Feature class 4: BERT (bert-base-cased), RoBERTa (roberta-base), XLNet (xlnet-base-cased) fine-tuned with SimpleTransformers (code: 5 epochs, max_seq_length 256, batch 16, lr 5e-5, 4 labels).\n- Metrics: precision, recall, F-score (weighted average), MCC.\n- Explainability: permutation importance and LIME on the RF rule-set+POS model.\n\nREAD IN main.py ONLY (not stated in the paper): CountVectorizer and TfidfVectorizer are fitted on the whole 1,496-row set before the split (lines 141-147); the script loads the already-upsampled CSV and splits afterwards (lines 103, 79, 431, 532); word2vec is trained on the training split only.",
+ "annotation_process": "READ IN THE PAPER (Sec. 3.3 'Data annotation', Sec. 3.2, 'Contributions').\n- Who/what: 'all 866 fraudulent jobs from the EMSCAD dataset were isolated and individually annotated'. Only fraudulent ads were typed; real jobs were assigned type 0 automatically.\n- How: by humans applying written criteria to the ad text, not by automatic rules. The criteria 'were developed in collaboration with a Human Resource Management (HRM) industry expert and subsequently applied to annotate the job's company profile, description, requirements and benefits text fields'.\n- Criteria: (1) Identity theft: explicit requests for personal information outside normal CV submission; referral to an external web page or e-mail address to finish the application. (2) Corporate identity theft: fraudulent ad that claims to be from a legitimate, reputable company; implies that company is involved in the posting. (3) Multi-level marketing: ad incentivises or requests involvement in a referral/commission scheme; benefit depends on the number of further candidates recruited.\n- Taxonomy origin: literature and grey sources (Vidros 2016, FlexJobs, Job-Hunt, Scamwatch, SEC, FTC); reduced to three types because 'an empirical analysis of the EMSCAD dataset revealed a relatively low diversity and number of fraudulent jobs'.\n- Number of annotators: NOT STATED. The passive voice hides who annotated. The contributions statement says the second author 'contributed to supervision, review of the data annotation', and the first author to implementation and analysis; no annotation role is assigned explicitly.\n- Agreement: NONE REPORTED. No kappa, no double annotation, no adjudication procedure. The words 'agreement', 'kappa', 'annotator' and 'inter-rater' do not occur in the article.\n- Blinding: not applicable/not done. Annotators worked only on ads already labelled fraudulent by Workable, so they knew every ad was fraudulent.\n- Untypeable ads / 'none' category: NONE REPORTED. There is no 'other', 'unclear' or 'no evidence' class. Every fraudulent row in the released CSV carries type 1, 2 or 3. The paper does not say how ads meeting none (or several) of the criteria were handled. The counts 556 + 234 + 72 = 862 leave 4 of 866 unaccounted for without comment.\n- Unit: individual ad, not lexical-similarity cluster. Duplicates were not grouped.\n- Corporate identity theft was judged from the ad's own text; the paper reports no check against the real company or its careers page.\n- Release: the paper's Data availability statement points only to EMSCAD; the Code availability statement gives the GitHub URL. The labels are in that repository (CSV added 2026-07-11), in upsampled and anonymised form without job_id.\n\nMY INFERENCE (flagged). Type 1 holds 556 of about 862 typed ads (64%). Its criterion (b), referral to an external page or e-mail, is broad, and there is no residual class, so type 1 probably works as the default bucket. I did not verify this by reading the type-1 ads systematically; three random type-1 rows I printed were generic sales/work-from-home ads whose first 260 characters contained no explicit personal-information request. The annotation therefore answers 'which of three types', not 'does the text contain scam evidence'.",
+ "deduplication_and_split": "READ IN THE PAPER. No deduplication step is described anywhere. The order in Sec. 3.4-3.5 is: type-3 ads 'randomly upsampled using resample with replacement method', then 'The dataset was split into an 80/20 training and testing set with stratified sampling'. The Limitations section concedes that upsampling 'may have further compounded the issue of homogeneity within the dataset' but does not mention train/test overlap. The only reference to duplication is speculative (Discussion): 'some of these type 2 job advertisements may potentially be a direct duplicate of a real job advertisement'; this is not measured.\n\nREAD IN main.py. The script loads the upsampled CSV and calls train_test_split afterwards; there is no drop_duplicates or grouping; BoW/TF-IDF vectorisers are fitted on all rows before the split.\n\nMY OWN COMPUTATION on the released CSV (not in the paper). Re-running the split call (stratified, test_size 0.2, random_state 42) gives a 300-row test set with support 112/111/47/30 for types 0/1/2/3; these supports reproduce the per-class recalls printed in Tables 2-8 as exact fractions (e.g. 0.553 = 26/47, 0.933 = 28/30). In that split 75 of 300 test rows have a byte-identical 'text' in the training set: type 0: 9/112, type 1: 33/111, type 2: 7/47, type 3: 26/30. Caveat: I ran scikit-learn 1.10; the authors' version is older (the script imports plot_confusion_matrix), so exact row membership may differ, although the supports agree and any random split of this file would overlap to a similar degree. Near-duplicates were not counted.\n\nConsequence: the paper does not measure any dedup effect, has no size-matched control and no fixed deduplicated test set. Its own numbers, especially type-3 recall of 0.93-0.97, are inflated by exact train/test duplicates.",
+ "key_results": "READ IN THE PAPER (Tables 2-9; all are weighted-average F1 on the 4-class task, single hold-out).\nTable 9 summary: BoW + SGD 0.854 (MCC 0.790); TF-IDF + SVM 0.868 (MCC 0.814); rule-set + RF 0.730; rule-set + POS + RF 0.815; rule-set + POS + BoW + Gradient Boosting 0.883 (best); rule-set + POS + TF-IDF + GB 0.863; word2vec + GB 0.766; word2vec + rule-set + POS + RF 0.834; BERT 0.780 (MCC 0.694); RoBERTa 0.806 (MCC 0.723); XLNet 0.839 (MCC 0.768).\nPer-class recall (class 0/1/2/3): BoW-SGD 0.866/0.820/0.830/0.966 (Table 2); TF-IDF-SVM 0.973/0.802/0.723/0.967 (Table 3); rule-set RF 0.732/0.747/0.553/0.933 (Table 4); word2vec GB 0.866/0.712/0.553/0.967 (Table 5); XLNet 0.875/0.802/0.851/0.800 (Table 8).\nAuthors' reading: corporate identity theft is the hardest class in every non-transformer model; XLNet has the best recall on it. Important rule-set features: consecutive punctuation, noun count, short company profile, company logo, incomplete extra attributes (Sec. 4.2.3, Fig. 5 caption and text).\n\nMY OBSERVATIONS ON THE NUMBERS. (1) The abstract's statement that embedding and transformer features 'consistently outperformed' the rule-set holds only against the rule-set alone (0.730); plain BoW (0.854) and TF-IDF (0.868) beat all three transformers, and word2vec alone (0.766) is below rule-set + POS (0.815). (2) Sec. 4.3 says word2vec performed 'in the same range as the bag of words models', which Table 9 does not support (0.766 vs 0.854/0.868). (3) The test set is about 300 rows (47 type-2, 30 type-3), so differences of a few points are within noise; no confidence intervals or seeds are given. (4) All figures are affected by the exact train/test duplicates described under deduplication. The results therefore give only weak support to 'lexical models match transformers on EMSCAD', and only for fraud-type classification on a 1,496-row balanced subset, not for binary detection.",
+ "verbatim_quotes": [
+  {
+   "quote": "What lexical, syntactic, semantic or contextual features can distinguish different types of recruitment fraud in the EMSCAD dataset?",
+   "location": "Sec. 1 Introduction, research question 1"
+  },
+  {
+   "quote": "Three distinct types of fraudulent jobs were conceptualized after a thorough analysis of the literature: identity theft, corporate identity theft, and pyramid schemes or multi-level marketing.",
+   "location": "Sec. 1 Introduction"
+  },
+  {
+   "quote": "A new categorical numeric variable ‘type’ was created. There are four possible values of this variable: real job (0), identity theft (1), corporate identity theft (2), and multi-level marketing (3).",
+   "location": "Sec. 3.3 Data annotation"
+  },
+  {
+   "quote": "an empirical analysis of the EMSCAD dataset revealed a relatively low diversity and number of fraudulent jobs, which did not allow for a very high granularity in distinguishing between these job types.",
+   "location": "Sec. 3.3 Data annotation"
+  },
+  {
+   "quote": "all 866 fraudulent jobs from the EMSCAD dataset were isolated and individually annotated. To determine which category a given job advertisement belongs to, the following criteria were developed in collaboration with a Human Resource Management (HRM) industry expert and subsequently applied to annotate the job’s company profile, description, requirements and benefits text fields.",
+   "location": "Sec. 3.3 Data annotation"
+  },
+  {
+   "quote": "Explicit requests of personal information (e.g., full name, address, phone number) outside of typical submission of CV",
+   "location": "Sec. 3.3, criterion 1(a) Identity theft"
+  },
+  {
+   "quote": "Referral to an external web-page or e-mail address to finish application",
+   "location": "Sec. 3.3, criterion 1(b) Identity theft"
+  },
+  {
+   "quote": "Fraudulent job ad which claims to be from a legitimate, reputable company",
+   "location": "Sec. 3.3, criterion 2 Corporate identity theft"
+  },
+  {
+   "quote": "Job ad incentivizes or requests applicant’s involvement in a referral/commission-based scheme (get paid for successfully sharing the job ad with someone else)",
+   "location": "Sec. 3.3, criterion 3 Multi-level marketing"
+  },
+  {
+   "quote": "A random sample of 866 real jobs were merged into the annotated fraudulent job dataset and assigned a type value of 0. [...] There were only 72 of type-3 jobs compared to 556 type-1 jobs. To mitigate class imbalance, type-3 jobs were randomly upsampled using resample with replacement method. The end result of the annotation process is a dataset with 556 real jobs, 556 type-1 jobs, 234 type-2 jobs, and 150 type-3 jobs.",
+   "location": "Sec. 3.4 Data preparation"
+  },
+  {
+   "quote": "The dataset was split into an 80/20 training and testing set with stratified sampling.",
+   "location": "Sec. 3.5 Feature extraction and classification"
+  },
+  {
+   "quote": "In the configuration with bag-of-words representation, Gradient Boosting achieved the highest performance yet, with an F1-score of 0.88.",
+   "location": "Sec. 4.2.2"
+  },
+  {
+   "quote": "The results indicate that, for this classification task, these transformer-based models do not offer significant improvements in performance in comparison to configurations derived from other feature classes.",
+   "location": "Sec. 4.4 Transformers"
+  },
+  {
+   "quote": "some of these type 2 job advertisements may potentially be a direct duplicate of a real job advertisement.",
+   "location": "Sec. 5 Discussion"
+  },
+  {
+   "quote": "In an attempt to remedy the class imbalance, several type 3 jobs were upsampled through resampling with replacement. While this did address the class imbalance to some extent, it may have further compounded the issue of homogeneity within the dataset, and consequently the generalizability of the findings. Lastly, there remains uncertainty about the robustness of certain models due to the fact that hold-out validation does not average out performance measures over multiple runs.",
+   "location": "Sec. 5.2 Limitations"
+  },
+  {
+   "quote": "Kolawole John Adebayo contributed to supervision, review of the data annotation and editing the original draft.",
+   "location": "Back matter, Contributions"
+  },
+  {
+   "quote": "Employment Scam Aegean Dataset (EMSCAD) is a publicly available dataset containing 17,880 real-life job ads. The dataset is available online at http://emscad.samos.aegean.gr/.",
+   "location": "Back matter, Data availability"
+  },
+  {
+   "quote": "https://github.com/fjtrepo/fraudulentjobtypes.",
+   "location": "Back matter, Code availability"
+  },
+  {
+   "quote": "The dataset included in this repository extends EMSCAD by assigning each fraudulent job advertisement one of three fraud types",
+   "location": "GitHub fjtrepo/fraudulentjobtypes, README.md (commit 566f4c3, 2026-07-11)"
+  },
+  {
+   "quote": "combined_jobs_upsampled = pd.read_csv('emscad_types_anon_upsampled_1.csv')",
+   "location": "GitHub main.py line 103 (the split at lines 79, 431 and 532 runs after this load)"
+  }
+ ],
+ "preemption": [
+  {
+   "claim": "C1",
+   "verdict": "does_not_preempt",
+   "reason": "Full text and code read. The paper performs no deduplication, has no near-duplicate analysis, no size-matched control and no fixed test set. It upsamples with replacement before a single 80/20 split, and my re-run of its split on the released CSV finds 75 of 300 test rows with identical text in training. It is an example of the leakage C1 measures, not a measurement of it. Its task is also 4-class type classification on a 1,496-row subset, not fraud detection on EMSCAD."
+  },
+  {
+   "claim": "C2",
+   "verdict": "partially_preempts",
+   "reason": "The paper already contains a human, criteria-based, text-only annotation of all 866 fraudulent EMSCAD ads into fraud types, and the labels are public (GitHub, CSV added 2026-07-11). The criteria are textual cues (personal-information requests, external referral, claimed reputable company, referral/commission scheme), so the 'what type' component of C2 has direct precedent and any 'first human annotation of EMSCAD fraud content' wording is false. What it lacks: stated number of annotators, double annotation, agreement statistics, blinding (annotators saw only known-fraud ads), a 'no textual evidence' or 'untypeable' outcome (forced choice among three types; every released fraud row is typed), cluster-level units, and any judgement of whether evidence is present at all. Those elements of C2 remain open, but C2 must be framed as extending and auditing this typing, and should reuse or map to its three categories."
+  },
+  {
+   "claim": "C3",
+   "verdict": "does_not_preempt",
+   "reason": "The paper reports per-type recall of a type classifier (corporate identity theft lowest) but does not relate fraud-detector recall to presence or absence of textual evidence, and does not consider duplicates in training at all. The remark that type-2 ads 'may potentially be a direct duplicate of a real job advertisement' is speculation in the Discussion, not an analysis. Per-type recall is the nearest precedent and should be cited."
+  },
+  {
+   "claim": "C4",
+   "verdict": "does_not_preempt",
+   "reason": "No contrast set, no edited or synthetic postings, no benign look-alike controls, no false-flip metric. The paper only classifies existing EMSCAD ads. It does not compare corporate-identity-theft ads with the genuine ads they imitate."
+  },
+  {
+   "claim": "C5",
+   "verdict": "does_not_preempt",
+   "reason": "English-language EMSCAD only; no Indonesian data, no fact-check corpus, no measurement of off-text verification. The only related content is a qualitative sentence in the literature review that job seekers cannot verify the poster's identity, and the fact that corporate identity theft was labelled from ad text without external verification."
+  }
+ ],
+ "corrections_to_v1": "1. Access. Every v1 record (sweeps 0, 1, 2, 5, 6; critic; two reviewers) was abstract-only and reported the Springer page as login-locked. The full version of record is reachable through the Crossref text-mining link (.../fulltext.html), and the article is CC BY. The v2 inventory row L011 ('abstract_only') should become full_text.\n2. Dataset. v1 sweep 1 said 'EMSCAD, per search-result summary'. Confirmed from the paper: EMSCAD, with research question 1 naming it.\n3. Label assignment (v1 design file 03, critic item 8: 'How labels were assigned, and whether any ads were untypeable, is unread'). Now read: manual, individual annotation of all 866 fraudulent ads against written criteria developed with an HRM industry expert, applied to four text fields. Number of annotators and agreement are not reported. No untypeable class exists; counts sum to 862, leaving 4 ads unexplained.\n4. Label release (v1 sweep 1: 'Whether the type labels are released was not confirmed'). They are released at github.com/fjtrepo/fraudulentjobtypes as emscad_types_anon_upsampled_1.csv, but only since 2026-07-11, only in upsampled and anonymised form, with 556 legitimate rows, without job_id and without a licence file. Rows must be fuzzy-matched back to EMSCAD; my match covers 851 of 866 fraud rows at Jaccard >= 0.7.\n5. v1 gap statement (sweep 1, observed_gaps[4]): 'no public dataset marks which fraudulent postings impersonate a real company'. This needs rewording. The released file marks 234 rows (218 distinct texts) as corporate identity theft. The label is an annotator's reading of the ad text, not a verified impersonation, so the accurate statement is 'no dataset with externally verified impersonation or with the imitated original attached'.\n6. v1 sweeps 0 and 5 used the paper as 'independent evidence that sparse lexical features match or beat transformer features on EMSCAD' and file 01 cites 'F1 0,88' in that sense. Qualify: the 0.883 is weighted-average F1 on a 4-class type task (including a 'real job' class) on a 1,496-row balanced, upsampled subset, single 80/20 hold-out of about 300 test rows, with exact train/test duplicates (upsampling before the split) and vectorisers fitted on all rows. It is not a binary-detection result on EMSCAD and carries little weight for the TF-IDF-versus-BERT parity argument. The direction does hold inside the paper: BoW 0.854 and TF-IDF 0.868 exceed BERT 0.780, RoBERTa 0.806, XLNet 0.839.\n7. v1 repeated the abstract's claim that embedding/transformer features 'beat handcrafted rules'. True only against the rule-set alone (0.730). Word2vec alone (0.766) is below rule-set + POS (0.815).\n8. v1 reviewer (candidate 1): 'could not check whether they compare fraudulent ads with real ones'. They do not. The only link is a speculative sentence in the Discussion.\n9. v1 reviewer (candidate 6): 'could not check whether their fraud-type relabelling of EMSCAD already records cue presence'. It does not record cue presence or spans; it records one of three types per fraudulent ad, with criteria that are cue-like.\n10. v1 judge capped originality at 5.5 because this paper was unread. Outcome: it narrows C2 (type annotation exists) but does not remove the evidence-presence, agreement, blinding, cluster-level or 'no evidence' elements.\n11. Citation in v1 verification[156] is correct (AI & Society 38(2), 1013-1024, 2023; online 25 May 2022). Additional facts: received 30 July 2021, accepted 13 April 2022, 16 references, CC BY 4.0.",
+ "unresolved": "1. Number and identity of annotators, and whether the second author's 'review of the data annotation' was a full second pass or a spot check. Not stated anywhere I could read; only the authors can answer.\n2. What happened to the 4 fraudulent ads missing from the count (866 annotated vs 556 + 234 + 72 = 862), and how ads matching none or several criteria were assigned. My mapping suggests at least job_id 4812 (lorem-ipsum ad), 2010 and 16553 are absent from the release, but resampling of type 3 also removed some originals, so I cannot identify the dropped ads with certainty.\n3. The pre-upsampling label file (one row per EMSCAD fraudulent ad with job_id) is not public. The released file lost some type-3 originals, so a complete per-job_id type table cannot be rebuilt from it.\n4. Why the paper says 866 real jobs were sampled but the final and released set has 556.\n5. The PDF and Figures 1-7 were not obtained. Feature-importance and classifier-comparison details that exist only in the figures are unread. All locations are section/table numbers, not pages.\n6. The Maastricht CRIS record (possible thesis version or supplementary files) stayed behind a Cloudflare challenge; I do not know whether a longer thesis with annotation details exists.\n7. My split reproduction used scikit-learn 1.10, not the authors' version; class supports match the paper's recalls, but the exact 75/300 overlap figure should be treated as indicative. Near-duplicate overlap in their split was not measured.\n8. Whether type 1 is in practice a residual bucket is my inference from the criteria and class share (64%); checking it would require reading the 394 distinct type-1 texts, which is annotation work outside this phase.\n9. Repository licence is absent, so reuse terms for the released labels are unclear."
+}

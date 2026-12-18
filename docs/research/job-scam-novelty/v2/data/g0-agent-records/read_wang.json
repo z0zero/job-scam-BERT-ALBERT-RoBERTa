@@ -1,0 +1,114 @@
+{
+ "work": "Wang, Xu, Siau & Zhang 2026 (Production and Operations Management) - \"Fighting against recruitment scams: Theory-driven supervised learning and empirical analysis for digital fraudulent recruitment posting behavior\"",
+ "full_citation": "Wang, T. (Tom Tianteng), Xu, D. J. (David Jingjun), Siau, K. L. (Keng Leng), & Zhang, Z. (Zhongju John) (2026). Fighting against recruitment scams: Theory-driven supervised learning and empirical analysis for digital fraudulent recruitment posting behavior. Production and Operations Management, 36(1), 143-163. Published online 2026-07-22; Crossref gives the print issue date as 2027-01. Publisher: SAGE. Earlier accepted-manuscript (\"EXPRESS\") title recorded by Semantic Scholar and CityUHK Scholars: \"Fighting against Digital Recruitment Scam Behavior: Theory-driven Supervised Learning and Interpretable Analysis\". Affiliations per OpenAlex: Wang - City University of Hong Kong / Renmin University of China; Xu - City University of Hong Kong; Siau - Singapore Management University; Zhang - Arizona State University. Funders per Crossref: Hong Kong Tech 300 (SF202306209); Hong Kong Science and Technology Park Pre-incubation Program (23-329).",
+ "doi_or_url": "https://doi.org/10.1177/10591478261457242 (green OA accepted version listed at https://ink.library.smu.edu.sg/sis_research/11168 - not retrievable from this environment)",
+ "access_level": "abstract_only",
+ "sources_fetched": [
+  "OpenAlex work record W7162438257 (api.openalex.org/works/doi:10.1177/10591478261457242): abstract, authorships, OA locations, 44 resolved referenced works; has_fulltext=false",
+  "Crossref record (api.crossref.org/works/10.1177/10591478261457242): abstract (JATS), volume/issue/pages, funders, 53-item reference list, TDM links",
+  "Unpaywall record: is_oa true, oa_status green, only location = SMU InK landing page, no url_for_pdf",
+  "Semantic Scholar graph API record (paperId 179d0f27211b9eb6092af9203b0b82dfc8063643): EXPRESS title, abstract, TLDR",
+  "SMU InK OAI-PMH GetRecord (ink.library.smu.edu.sg/do/oai/, identifier oai:ink.library.smu.edu.sg:sis_research-12169, document-export and oai_dc): title, abstract, keywords, version=acceptedVersion, publication_status=Advance Online, pages 1-21, licence CC BY-NC-ND, fulltext-url",
+  "CORE API v3 output 752013688 and works search: metadata, source full-text URLs (incl. the exact SMU PDF filename), fulltextStatus=disabled",
+  "archive.org availability API: a Wayback snapshot of the SMU landing page exists (20261201013503); no snapshot of the PDF URL",
+  "OpenAlex cited-by query: one citing work (IRE Journals, 'JOB SHIELD AI', doi 10.64388/irev10i4-1723848) - PDF downloaded; it only lists the paper in its references (with first-author initial wrong, 'Wang J') and describes nothing",
+  "WebSearch (4 queries, 2 extended) - returned only abstract-level synopses (DOI page, SMU record, CityUHK Scholars record, synapsesocial mirror, a gaiforresearch.com blog one-liner)",
+  "gaiforresearch.com blog post (WebFetch): one sentence on the paper, no method detail",
+  "arXiv 2609.20336, 2601.19342, 2602.24223 (downloaded, text-searched): none cites or describes this paper",
+  "Figshare API, DataCite API, OSF API searches for supplementary/e-companion deposits: zero hits",
+  "All downloaded files are in /tmp/claude-0/s/256286909263/scratchpad/g0/pomwang/dl/"
+ ],
+ "access_attempts_failed": [
+  "SAGE publisher: /doi/10.1177/..., /doi/pdf/..., /doi/full-xml/... (Crossref TDM link), /doi/suppl/..., /doi/epub/... - all HTTP 403 (curl and WebFetch)",
+  "SMU InK landing page https://ink.library.smu.edu.sg/sis_research/11168 - Incapsula bot wall (212-byte challenge page) via curl; empty content via WebFetch",
+  "SMU InK PDF, three URL forms: /cgi/viewcontent.cgi?article=12169&context=sis_research, same with &unstamped=1, and /context/sis_research/article/12169/viewcontent/wang_et_al_2026_fighting_against_recruitment_scams_av.pdf (https and http) - Incapsula challenge page / empty content",
+  "CORE: core.ac.uk/download/752013688.pdf, /reader/752013688, /works/385754440 - 403; API /outputs/752013688/download returned the SMU Incapsula page; API fullText field 'Not available for public API users' / fulltextStatus disabled",
+  "Wayback Machine: web.archive.org blocked by this environment's egress policy (connection reset) and refused by WebFetch, so the existing landing-page snapshot could not be read; no PDF snapshot exists per availability API",
+  "CityUHK Scholars record page - 403 (curl and WebFetch)",
+  "ASU Pure portal search - 403; ResearchGate search - 403; synapsesocial.com mirror - 429 (Vercel checkpoint)",
+  "Semantic Scholar snippet-search API (full-text snippets) - 429 on three attempts spaced over several minutes",
+  "Europe PMC REST search - 503 on three attempts",
+  "fatcat API release lookup - connection reset; scholar.archive.org search - empty stub page",
+  "Preprint search (arXiv, SSRN via Crossref/OpenAlex title and author search, DBLP, Zenodo) - no preprint or conference precursor found; Crossref and DBLP rate-limited some of these queries, so absence is weak evidence",
+  "Zenodo API - 403 'unusual traffic' on the second query; first query returned no relevant record",
+  "OpenAlex fulltext.search probes (EMSCAD, Kaggle, duplicate, kappa, LinkedIn, etc.) returned 0, but this is uninformative because OpenAlex holds no full text for this work (has_fulltext=false)",
+  "A third-party reader-proxy fetch of the SMU page was blocked by the session's permission policy and was not pursued further",
+  "No GitHub repository, Zenodo record or supplementary archive for this paper was found"
+ ],
+ "dataset_and_task": "READ IN PRIMARY SOURCE (abstract only): the task is binary prediction of fraudulent recruitment postings on digital recruitment-hiring platforms. The evaluation uses \"two testbeds\". The abstract does not name the testbeds, their sizes, their language, their source platforms or the fraud counts.\n\nNOT ACCESSED: the data section. I cannot say whether EMSCAD is one of the testbeds.\n\nINFERENCE (mine, not the paper's): the Crossref/OpenAlex reference list contains four job-fraud detection papers - Dutta & Bandyopadhyay 2020 (IJETT), Ranparia et al. 2020 (ICIIS), Vo et al. 2021 (CMC, class imbalance in fake job descriptions), Amaar et al. 2022 (Neural Processing Letters). From background knowledge (not re-verified in this session) all four work on EMSCAD / its Kaggle copy, and Ranparia et al. additionally test on scraped LinkedIn postings. That makes EMSCAD a plausible testbed but does not establish it. The reference list contains no Vidros et al. 2017 entry, which is the canonical EMSCAD citation.",
+ "methodology": "READ IN PRIMARY SOURCE (abstract; identical wording in Crossref, OpenAlex and SMU OAI records):\n- Design-science artifact: an \"interpretable IT system\" that combines \"ChatGPT with prompting engineering and supervised machine learning\" with interpersonal deception theory (IDT).\n- Features are described as \"IDT-driven contextualized features\".\n- Comparison against \"state-of-the-art general-purpose algorithms\" on two testbeds.\n- \"Instance-agnostic and instance-specific explanation analyses based on the aggregated marginal contributions\" of the IDT-driven features.\n- A between-subjects user experiment on the explanations (trust, understanding, perceived usefulness).\n- A cost-revenue analysis on \"an illustrative example\".\n- Keywords (SMU record): Cyber Recruitment Scam; Large Language Model; Fraud Detection; Interpersonal Deception Theory; Design Science.\n\nINFERENCE (mine): (a) \"Aggregated marginal contributions\" reads like Shapley-value attribution grouped by IDT construct; the abstract does not name SHAP. (b) That ChatGPT is the instrument that scores or extracts the IDT features from posting text is the natural reading and is supported by the reference list (Han et al. 2024 on LLM feature engineering for tabular learning; Rathje et al. 2024 PNAS on GPT for psychological text analysis; Gorishniy et al. 2021 on tabular deep learning; prompt-calibration and prompt-engineering papers), but the abstract does not state the division of labour between ChatGPT and the supervised learner. (c) The theory is IDT (Buller & Burgoon 1996, both cited); Truth-Default Theory and the fraud diamond / S.C.O.R.E. model are also cited but their role is unknown.\n\nNOT ACCESSED: which IDT constructs become features, how many features, the prompts, the ChatGPT model version, the supervised learners, the baselines, hyperparameters, the metrics.",
+ "annotation_process": "READ IN PRIMARY SOURCE: nothing. The abstract mentions no human coding of postings, no annotators, no codebook and no agreement statistic. The only human-subject component stated is the between-subjects user experiment, which evaluates explanations (trust, understanding, perceived usefulness), not labels.\n\nNOT ACCESSED: whether the full text includes a human validation of ChatGPT-derived feature values (a common step in IS/OM papers of this type), with or without inter-rater agreement. This is the single most important unresolved point for claim C2 and cannot be settled from the abstract.\n\nINFERENCE (mine): the abstract frames the features as produced by \"text mining techniques (i.e., ChatGPT with prompting engineering ...)\", i.e. machine-derived rather than human-coded. If a human check exists it would be a validation of the LLM measurement, which is a different object from a double-blind human judgement of whether each fraudulent posting contains observable scam evidence.",
+ "deduplication_and_split": "READ IN PRIMARY SOURCE: nothing. The abstract says nothing about exact or near-duplicate handling, train/test splitting, cross-validation, grouping by employer or template, temporal splits, or leakage.\n\nNOT ACCESSED: the data preparation and evaluation-protocol sections.\n\nNo inference offered: I have no basis for saying either that duplicates were or were not handled.",
+ "key_results": "READ IN PRIMARY SOURCE (abstract, qualitative only - no numbers appear in any accessible record):\n- The framework is compared with general-purpose algorithms \"to demonstrate the efficacy of our system using two testbeds\" (direction of the result is implied, no metric values given).\n- \"A between-subjects user experiment empirically shows that IDT-driven explanations enhance users' trust, understanding, and perceived usefulness.\"\n- The economic value of the IDT-driven design is quantified \"via a cost-revenue analysis\" on an illustrative example.\n\nNOT ACCESSED: every table and figure - F1/AUC/recall values, baseline identities, feature-importance rankings, sample sizes of the user experiment, the cost-revenue figures.",
+ "verbatim_quotes": [
+  {
+   "quote": "we combine prevailing text mining techniques (i.e., ChatGPT with prompting engineering and supervised machine learning) with interpersonal deception theory (IDT) from social science to design an interpretable IT system to predict fraudulent recruitment postings on digital recruitment-hiring platforms",
+   "location": "Abstract (Crossref JATS abstract; same text in OpenAlex and SMU InK OAI record)"
+  },
+  {
+   "quote": "We compare our designed framework with the state-of-the-art general-purpose algorithms to demonstrate the efficacy of our system using two testbeds.",
+   "location": "Abstract"
+  },
+  {
+   "quote": "we perform instance-agnostic and instance-specific explanation analyses based on the aggregated marginal contributions of IDT-driven contextualized features",
+   "location": "Abstract"
+  },
+  {
+   "quote": "A between-subjects user experiment empirically shows that IDT-driven explanations enhance users’ trust, understanding, and perceived usefulness.",
+   "location": "Abstract"
+  },
+  {
+   "quote": "Using an illustrative example, we further quantify the economic value of IDT-driven design via a cost-revenue analysis.",
+   "location": "Abstract"
+  },
+  {
+   "quote": "the weak surveillance and operations of these platforms, combined with the fact that most job seekers have relatively low vigilance and a strong desire for recruitment offers, enable scammers to easily deceive job seekers for their money and confidential information",
+   "location": "Abstract"
+  },
+  {
+   "quote": "Cyber Recruitment Scam; Large Language Model; Fraud Detection; Interpersonal Deception Theory; Design Science",
+   "location": "Keywords, SMU InK OAI-PMH record oai:ink.library.smu.edu.sg:sis_research-12169 (five <keyword> elements, joined here with semicolons)"
+  },
+  {
+   "quote": "acceptedVersion",
+   "location": "SMU InK OAI-PMH record, field 'version' (publication_status field: 'Advance Online'; fpage 1, lpage 21; distribution licence CC BY-NC-ND 4.0)"
+  },
+  {
+   "quote": "EXPRESS: Fighting against Digital Recruitment Scam Behavior: Theory-driven Supervised Learning and Interpretable Analysis",
+   "location": "Semantic Scholar record title for the same DOI (earlier accepted-manuscript title)"
+  },
+  {
+   "quote": "Not available for public API users.",
+   "location": "CORE API v3, 'fullText' field of work 385754440 (output 752013688 has fulltextStatus 'disabled')"
+  }
+ ],
+ "preemption": [
+  {
+   "claim": "C1",
+   "verdict": "cannot_tell",
+   "reason": "Only the abstract was readable. It says nothing about duplicates, near-duplicates, split design or leakage, and does not name the two testbeds, so I cannot confirm EMSCAD is even used. Nothing in the abstract or keywords points to a near-duplicate-removal ablation with a size-matched control, and such an audit would sit outside the paper's stated design-science contributions (system, explanations, user experiment, cost-revenue). That is a leaning toward no pre-emption, not a finding: the evaluation-protocol section was not read."
+  },
+  {
+   "claim": "C2",
+   "verdict": "cannot_tell",
+   "reason": "This is the claim most exposed to this paper. The abstract describes IDT-driven features obtained with ChatGPT prompting, i.e. machine-derived theory-based textual cues, and mentions no human coding or agreement. But IS/OM papers of this kind often include a human validation of LLM-coded variables, and I could not read the method section or any e-companion to see whether one exists, on which data, with how many coders, or with what agreement. Even if present, validating LLM feature values is not the same as a double-blind human judgement of whether each fraudulent posting or cluster carries observable scam evidence with an explicit 'no textual evidence' outcome; whether the paper does the latter cannot be decided from the abstract."
+  },
+  {
+   "claim": "C3",
+   "verdict": "cannot_tell",
+   "reason": "C3 needs both a human evidence-present/absent label and a near-duplicate-in-training indicator, crossed against detector recall. The abstract shows neither ingredient. The instance-specific explanation analysis attributes predictions to IDT features, which is a different analysis. Since neither the annotation nor the split section was read, I cannot rule out a stratified error analysis; the leaning is no pre-emption."
+  },
+  {
+   "claim": "C4",
+   "verdict": "cannot_tell",
+   "reason": "The abstract mentions no contrast set, no scam-content insertion into legitimate postings, no benign look-alike controls and no false-flip rate. The explanation analyses are attribution-based ('aggregated marginal contributions'), not counterfactual edits. However, the reference list includes a paper on adversarial robustness of predictive analytics (Chai et al. 2024), so a robustness or perturbation check in the full text cannot be excluded without reading it. Leaning: no pre-emption."
+  },
+  {
+   "claim": "C5",
+   "verdict": "does_not_preempt",
+   "reason": "Decided at abstract level, with that limitation stated. The abstract enumerates the paper's studies: a text-based predictive system evaluated on two testbeds, explanation analyses, a user experiment, and a cost-revenue illustration. C5 is a different research object - an analysis of Indonesian fact-check records measuring how often falsity is established by off-text means such as employer denial or official-channel checks. No element of the abstract, keywords (none mentions Indonesia, fact-checking or verification) or the 53-item reference list (no Indonesian or fact-checking source) corresponds to it, and the paper's premise is that fraud is predicted from posting text. Residual uncertainty: testbed identities are unknown."
+  }
+ ],
+ "corrections_to_v1": "v1's description of this work was abstract-based and is accurate as far as it goes; I found no factual error in it, and I could not improve the access level. Specific points:\n1. Citation (v1 verification[7]) lacked volume/pages. Crossref now gives Production and Operations Management 36(1): 143-163, published online 2026-07-22, print issue dated 2027-01. The SMU repository record gives a different date (2026-05-01, status 'Advance Online', pp. 1-21 of the accepted manuscript). Cite as 2026 online-first or as vol. 36(1), consistently.\n2. First author's full name is Tom (Tianteng) Wang; v1 sweeps[0] abbreviates to 'Wang, T.' which is fine. The one citing paper found (IRE Journals 'JOB SHIELD AI') miscites the first author as 'Wang J' - do not copy that form.\n3. Alternate title: the accepted-manuscript/EXPRESS title is 'Fighting against Digital Recruitment Scam Behavior: Theory-driven Supervised Learning and Interpretable Analysis' (Semantic Scholar, CityUHK Scholars). v1 used this string in a query but did not record it as an alias.\n4. Version label: OpenAlex/Unpaywall tag the SMU copy 'submittedVersion'; the SMU OAI record itself says 'acceptedVersion' (file name ends '_av.pdf'). v1 did not record a version.\n5. v1 review records say Wang et al. 'use ChatGPT-extracted cue features' (candidates[6].attacks[0].argument, closest_prior_art). The abstract's wording is 'ChatGPT with prompting engineering and supervised machine learning' combined with IDT, and 'IDT-driven contextualized features'. 'ChatGPT-extracted' is a reasonable reading but is an inference; the abstract does not say which component produces the features. Keep it flagged as inferred.\n6. v1 sweeps[0] relevance line says the paper 'Pre-empts LLM-extracted, theory-driven deception features + explanation + user study'. That scope statement is supported by the abstract and does not touch C1-C5 directly; it should not be read as evidence either way on C1-C5.\n7. v1 sweeps[6] notes that the method description rested on search synopses because the SMU page returned empty content. That remains true: every synopsis found is a restatement of the abstract. The gate-G0 requirement in v1's judge record ('read ... Wang et al. (POM 2026) ... in full') is therefore still NOT met for this work.\n8. v1 correctly stated 'Testbed identities not in abstract'. Still unresolved. New but weak evidence: the reference list cites four EMSCAD-based detection papers (Dutta & Bandyopadhyay 2020; Ranparia et al. 2020; Vo et al. 2021; Amaar et al. 2022) and does not list Vidros et al. 2017.",
+ "unresolved": "Full text was not obtained despite more than a dozen distinct routes, so the following remain open and should not be asserted in either direction:\n1. Identity, size, language and fraud counts of the two testbeds; whether EMSCAD is one of them.\n2. Which IDT constructs are operationalised, how many features, the prompts, the ChatGPT model, and whether ChatGPT outputs were validated against human coders with an agreement statistic (decisive for C2).\n3. Any duplicate or near-duplicate handling, split protocol, or leakage discussion (decisive for C1 and C3).\n4. Any robustness, perturbation or adversarial test (relevant to C4).\n5. All quantitative results, baselines and metrics; the user-experiment design and sample; the cost-revenue figures.\n6. Whether an e-companion / online supplement exists (SAGE supplement page returned 403; no Figshare or DataCite deposit found).\n\nHow a human can close this in a few minutes: the accepted version is open access (CC BY-NC-ND) at https://ink.library.smu.edu.sg/sis_research/11168 - the PDF is at https://ink.library.smu.edu.sg/context/sis_research/article/12169/viewcontent/wang_et_al_2026_fighting_against_recruitment_scams_av.pdf. It opens in an ordinary browser; only automated clients are stopped by the repository's bot wall. If that PDF is saved into /tmp/claude-0/s/256286909263/scratchpad/g0/pomwang/dl/ (or anywhere readable), the deep read can be completed from it. A Wayback snapshot of the landing page (timestamp 20261201013503) also exists but web.archive.org is blocked from this environment.\n\nUntil then, gate G0 for this work is not satisfied: verdicts for C1-C4 are cannot_tell, and the C5 verdict rests on the abstract's enumeration of the paper's studies."
+}

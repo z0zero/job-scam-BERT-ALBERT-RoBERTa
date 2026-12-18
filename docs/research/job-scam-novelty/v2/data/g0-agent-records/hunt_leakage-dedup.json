@@ -1,0 +1,499 @@
+{
+ "queries_run": [
+  "Local: loaded v1-search-records.json (sweeps/verification/attack_papers, 894 items) and v1-review-records.json; grep for duplicate/dedup/leakage/group-split/temporal/size-matched/purged terms to establish what v1 already had",
+  "Local (read-only): sibling scratch dirs under /tmp/claude-0/s/256286909263/scratchpad/g0/ (wuxiao/x = unpacked Zenodo 24492547 archive; jobu/dl probes; pomwang/dl arXiv 2609.20336 text)",
+  "OpenAlex title_and_abstract harvest, page-based (705 unique works with abstracts): \"fake job\" OR \"fraudulent job\" OR \"job scam(s)\" OR \"employment scam\" (509); \"employment scams\" OR \"recruitment fraud\" OR \"recruitment scam(s)\" OR \"job fraud\" (255); \"employment fraud\" OR \"fake recruitment\" OR \"scam job\" OR \"fraudulent recruitment\" OR \"job posting fraud\" (112); \"fake vacancy/vacancies\" OR \"bogus job\" OR \"deceptive job\" OR \"fake employment\" (54); \"hiring scam(s)\" OR \"job offer scam(s)\" (58); EMSCAD OR \"Employment Scam Aegean\" OR \"online recruitment fraud(s)\" (144); \"fake job posting(s)\" OR \"fraudulent job postings\" OR \"fraudulent/fake job advertisements\" (273); \"fraudulent job posting\" OR \"fraudulent job ads\" OR \"fake job ads\" OR \"job scam detection\" (185)",
+  "Local regex over those 705 abstracts: near-duplicate | de-duplicat | data leakage | group-aware/GroupKFold/grouped split | cluster-/employer-/company-disjoint | temporal/chronological/out-of-time split | memoriz | template | train-test overlap (12 hits, none new and relevant)",
+  "OpenAlex fulltext.search: EMSCAD AND (\"near-duplicate\" OR \"near duplicate\" OR \"near-duplicates\" OR \"deduplicated\" OR \"deduplication\") (10)",
+  "OpenAlex fulltext.search: EMSCAD AND (\"data leakage\" OR \"GroupKFold\" OR \"group-aware\" OR \"grouped split\" OR \"StratifiedGroupKFold\") (12)",
+  "OpenAlex fulltext.search: \"fake job\" AND (\"near-duplicate\" OR \"near-duplicates\" OR \"GroupKFold\" OR \"group-aware split\" OR \"cluster-disjoint\") (15)",
+  "OpenAlex fulltext.search: EMSCAD AND (\"temporal split\" OR \"chronological split\" OR \"employer-disjoint\" OR \"company-disjoint\" OR \"campaign-disjoint\") (1)",
+  "OpenAlex fulltext.search: \"fraudulent job\" AND (\"duplicate postings\" OR \"duplicate job postings\" OR \"duplicates were removed\" OR \"removing duplicates\" OR \"duplicate records\") (38)",
+  "OpenAlex fulltext.search: EMSCAD AND (same duplicate-phrase set) (13)",
+  "OpenAlex fulltext.search: \"job scam\" AND (\"near-duplicate\" OR \"train-test overlap\" OR \"data leakage\" OR \"GroupKFold\" OR \"template-disjoint\") (15)",
+  "OpenAlex fulltext.search: \"recruitment fraud\" AND (\"near-duplicate\" OR \"train-test overlap\" OR \"data leakage\" OR \"GroupKFold\" OR \"duplicate\") (135)",
+  "OpenAlex: works citing Vidros et al. 2017 (W2593459944, 185 citing works) AND fulltext.search for: near-duplicate(s) (4); \"data leakage\"/\"train-test leakage\"/\"leakage-free\" (7); GroupKFold/group-aware/grouped split/StratifiedGroupKFold (1); temporal split/chronological split/employer-disjoint/company-disjoint/unseen companies (0); duplicate postings/deduplicated/deduplication (7)",
+  "OpenAlex full-text phrase-presence probes restricted to doi:10.1016/j.array.2026.101191 (Jobu et al. 2026), 34 phrases incl. near-duplicate, group-aware, GroupKFold, size-matched, purged, fixed test, random split, cosine similarity, MinHash, campaign, temporal, before deduplication, originally reported, leakage-free, inflation, plus a nonsense control phrase",
+  "OpenAlex record/abstract lookups by DOI: 10.18653/v1/2021.eacl-main.113, .86, .156; 10.1016/j.patter.2023.100804; 10.1145/3359591.3359735; 10.3390/jimaging6060041; 10.18653/v1/P19-1267; 10.2196/99795; 10.18653/v1/2022.acl-long.577; title search for Mu et al. 2024 de-duplication; W7212102410 (NCI dissertation)",
+  "arXiv API: all:EMSCAD (1); all:\"job posting\" AND (fraud|scam|fake) AND (leakage|\"near-duplicate\"|duplicates|\"group split\") (0); all:\"fake job\" AND (duplicate|leakage|split|benchmark) (1); all:\"job scam(s)\" OR \"recruitment fraud\" OR \"employment scam\" (7)",
+  "Zenodo API search: EMSCAD AND (leakage OR near-duplicate OR deduplicated OR group split OR grouped) (0); \"fake job\" AND (near-duplicate OR leakage OR group-aware OR grouped split) (0); \"job posting\" AND fraud AND (near-duplicate OR data leakage OR template) (0); \"job scam\" AND (leakage OR near-duplicate OR benchmark) (0); EMSCAD (10); \"job advertisement\" AND \"near-duplicate\" (1 = Wu Xiao archive); \"fraudulent job\" AND (leakage OR duplicate) (0)",
+  "Zenodo API record + PDF download and full-text grep: 19595878 (VeriSafe), 24964591 (Mhase et al.), 19691281 (Pendor), 20951847 (Liu & Xia); record file list for 23854291 (Rahman review)",
+  "Hugging Face full-text search API: \"EMSCAD near-duplicate\", \"fake job postings leakage\", \"EMSCAD deduplicated\", \"job scam group split\"; HF datasets search: fake job, EMSCAD, job scam, job fraud, recruitment fraud, fraudulent job; raw README fetched for 9 model cards (getSTEAV/system-one-fdb-fakejob, Fernandosr85/emscad-employment-scam-detection-adapter, 1Mood/jobguard-models, Laskenta/jobguard-distilbert, brkom/jobguard-fraud-detection, kainat77, RaidahAhmed, Gigvo/teliti-job-scam-mdistilbert, downieda/vetted-lm)",
+  "WebSearch (extended): EMSCAD fake job postings \"near-duplicate\" train test leakage \"size-matched\" OR \"random removal\" OR \"purged\" control deduplicated performance drop",
+  "WebSearch (extended): kaggle \"real or fake\" fake job posting prediction duplicates data leakage GroupKFold discussion notebook duplicate job descriptions train test",
+  "WebSearch (extended): github fake job postings EMSCAD \"StratifiedGroupKFold\" OR \"GroupShuffleSplit\" OR \"group-aware split\" near-duplicate leakage honest evaluation",
+  "WebSearch: fake job postings \"company_profile\" \"StratifiedGroupKFold\" unseen-company PR-AUC 0.6927 row-level StratifiedKFold 0.9011 EMSCAD",
+  "WebSearch: EMSCAD fake postings \"similarity >= 0.90\" in train \"79 / 162\" near-duplicates removed test set 2,121 rows",
+  "WebSearch (extended): fake job posting detection thesis OR dissertation EMSCAD \"near-duplicate\" OR \"duplicate postings\" \"data leakage\" \"group\" split evaluation transformer BERT 2024 2025 2026",
+  "WebSearch (extended): arXiv 2026 job posting fraud detection benchmark \"leakage\" \"near-duplicate\" \"employer-disjoint\" OR \"company-disjoint\" OR \"temporal split\" re-evaluation EMSCAD inflated",
+  "WebSearch: site:kaggle.com \"fake job\" OR \"fake job postings\" duplicates leakage \"GroupKFold\" OR \"duplicate\" real or fake jobposting prediction notebook discussion",
+  "WebSearch (extended): job scam OR \"fraudulent job\" detection \"temporal split\" OR \"out-of-time\" OR \"time-based split\" OR \"employer-level split\" evaluation paper recruitment fraud generalization unseen employers",
+  "WebSearch (extended): \"EMSCAD\" \"duplicates\" \"cross-validation\" inflated OR overestimate OR \"optimistic\" paper critique evaluation fake job detection reproducibility \"data leakage\" SMOTE before split review 2025 2026",
+  "WebSearch (extended): train-test near-duplicate leakage NLP remove near-duplicates from training set retrain \"randomly removing the same number\" OR \"size-matched\" control performance drop test set fixed",
+  "WebSearch (extended): EMSCAD fraudulent job postings \"near-twins\" OR \"near-duplicates\" \"removed from training\" same test set retrain recall drop \"random\" control experiment github OR arxiv OR zenodo 2026",
+  "WebSearch (extended): EMSCAD fraud label \"not in the text\" OR \"provenance\" OR \"cannot be determined from the text\" legitimate-looking fraudulent job ads reposted real company manual inspection annotated sample",
+  "raw.githubusercontent.com README fetch (27 repos): yugvyas/veridyx, leocarpio16/fraudulent-job-postings-nlp, revaljonathan/jobsjis (+ src/protocol_ablation.py), varshashivanandk/job-scam-detection, rudinaesam239/fake-job-detector, Sohana-018/Fake-Internship-Detector, gauravguptanoida19-bit/jobguard-ai, umamaheswari123-tech/Job-Offer-Scam-Checker and /Fake-Job-Detection, anugrahe2004-prog/careershield, sandeep-136/fake-job-detector, BerkeArdaTurk21/jobguard, mridul2172/fake-job-detection, Sanjeevs239/fake-job-detection-ml, aditya-students/Fraud_Job_Posting_Detection, ketki-joshi-profile/Fake-Job-Posting-Dissertation-, janvi2108/JobShield-AI, BINTANNG99 (two repos), chianxintong/BT4012-Group-16, HarshSingh0604/fake-job-detector, Utkarsh76486/fake-job-detector, ishitha146, Sibghat-Ullah016/Fake-Job-Posting, devloopcode, VictorNzai/JobGuard, gyap009/recruitment_scam, aaditripi18/leakcheck",
+  "WebFetch: github.com commit pages for sandeep-136/fake-job-detector and umamaheswari123-tech/Job-Offer-Scam-Checker (dates); huggingface.co/getSTEAV/system-one-fdb-fakejob",
+  "PDF download + pdftotext + grep: MDPI Information 17(11):1091 (Zeng et al. 2026); arXiv 2102.01818, 1812.06469, 2008.02637, 2005.00636, 1902.00423, 2008.03703, 2207.07048, 2610.39351, 2410.19364, 2606.30410, 2111.02705",
+  "Crossref: query.bibliographic=fake job posting near-duplicate leakage grouped split (15 rows; none relevant); works/10.7717/peerj-cs.4177 (unrelated mpox benchmark)",
+  "CORE v3 search: EMSCAD AND (\"near-duplicate\" OR leakage) (0 hits)",
+  "Semantic Scholar graph search: fake job posting near-duplicate leakage EMSCAD (HTTP 429)",
+  "DBLP publ API: fake job posting (bot-check page)",
+  "Kaggle API kernels/list for the EMSCAD dataset (HTTP 400)"
+ ],
+ "sources_unreachable": [
+  "Jobu et al. 2026 (Array, doi:10.1016/j.array.2026.101191) full text: not read by me (ScienceDirect/SSRN known 403; sibling agent's folder holds no full text either). Only abstract plus indirect OpenAlex full-text phrase probes. This remains the largest unresolved C1 risk for the exact-duplicate before/after delta.",
+  "Wu Xiao et al. manuscript 'Fraudulent Job Advertisement Detection Using Domain Adapted BERT and TextCNN': no preprint/journal version located (only the Zenodo code/data archive, read from a sibling agent's download).",
+  "Semantic Scholar API: HTTP 429 on the one query tried; not retried.",
+  "DBLP search API: returned a 'Making sure you're not a bot' page (HTTP 202 HTML).",
+  "GitHub REST API and commit Atom feeds: blocked for this session (repository-scoped access; atom 403). GitHub code search therefore not possible; READMEs fetched via raw.githubusercontent.com only, commit dates via WebFetch for two repos only.",
+  "Kaggle: dataset discussion threads and notebooks are JS-rendered; API returned 400/needs auth. One site:kaggle.com web search surfaced no Kaggle thread. Kaggle notebooks/discussions are therefore effectively unsearched.",
+  "Zenodo: record 23854291 (Rahman 2026 review) PDF and Protocol_Audit.csv returned HTTP 500/403 ('unusual traffic') at the end of the session; one Zenodo search returned HTTP 500. Rahman's content is taken from v1's reading, not re-read.",
+  "OpenAlex: cursor paging beyond page 1 now requires an API key (401); worked around with page-based paging. OpenAlex full-text index covers only part of the literature, so zero-hit full-text queries are weak evidence.",
+  "Unidentified GitHub project behind web-search summaries quoting '79 / 162 (48.77%) EMSCAD fake test postings with train similarity >= 0.90; 1,655 test postings (43.83%) with a train neighbour >= 0.90; near-duplicate-free test set of 2,121 rows': source page not found among 27 READMEs fetched; figures unverified.",
+  "Not searched at all: Google Scholar, Scopus, Web of Science, IEEE Xplore, ACM DL, ProQuest/NDLTD theses, CNKI and other Chinese-language indexes, Garuda/SINTA, OpenReview, SSRN, TechRxiv, ResearchGate/Academia full texts."
+ ],
+ "finds": [
+  {
+   "citation": "Xiao, W., Zhang, S., Wang, Y., Jiang, Y., Wang, J., & Ye, P. (2026). Source code and data for \"Fraudulent Job Advertisement Detection Using Domain Adapted BERT and TextCNN\" [software/data archive]. Zenodo, issued 2026-11-24. Manuscript itself not located.",
+   "doi_or_url": "https://doi.org/10.5281/zenodo.24492547",
+   "year": "2026",
+   "source_type": "code/data archive for an unpublished manuscript (not peer reviewed as far as can be seen)",
+   "access_level": "code_or_data_archive_only",
+   "what_it_did": "READ (archive files as downloaded by a sibling agent of this workflow to /tmp/claude-0/s/256286909263/scratchpad/g0/wuxiao/x; I read README.md, code/README.md, code/leakage_audit.py, code/fixedtau_design.py, results/r5_cpu_c.json and results/R5_实验结果汇总报告.md). Corpus: README 'merges the open-source EMSCAD corpus with 6,062 newly collected Chinese public recruitment postings' (23,942 rows). Protocol: 'single fixed primary partition generated by cluster-level splitting with seed 42, so that no near-duplicate posting template is shared between training and test data'; near_dupe_pairs.json = '49,101 near-duplicate pairs (TF-IDF cosine >= 0.90) forming 2,357 multi-element clusters'; also employer-isolated and template+employer joint splits; 'paired cluster-level bootstrap intervals (1,634 clusters, B = 2,000)'. Leakage audit (report section 5; r5_cpu_c.json): share of test ads with a train neighbour >0.9 is 32.3% under a random split vs 7.6% under the cluster split; for EMSCAD fraud test ads 45.0% vs 1.3%. Random vs cluster split, F1@0.5 (single seed, classical models, merged corpus): Linear SVM 93.10 vs 80.80, LR 88.14 vs 73.29, NB 85.79 vs 64.50, RF 89.57 vs 55.83; the report heading labels this '协议间差异（观察值，非净泄漏因果效应）' (inter-protocol difference, observed, not a net causal leakage effect) and the script comment says it must not be attributed to a net leakage effect. A 'fixed-test tau design' ('同一测试集，收紧/放宽训练侧隔离' = same test set, tighten/loosen train-side isolation): on the fixed cluster-split test set, training items in the same tau'=0.85 component as any test item are dropped (841 train / 177 val) and models retrained: SVM 83.15 vs 80.80, LR 71.70 vs 73.29; tau'=0.95 drops 0. Deep models under the cluster split: BERT-TextCNN 79.49 +/- 2.20 (5 seeds), BERT-CLS 80.47 +/- 3.22, RoBERTa-TextCNN 81.57 +/- 5.11 (3 seeds), TextCNN from scratch 85.20 +/- 0.60; BERT fixedtau85 80.56 and fixedtau95 84.49 (one run each); employer split 86.55, joint split 75.98 (one run each); EMSCAD-only training 71.02 +/- 6.45 on the EMSCAD part of the test set. INFERRED: the fixed-test comparison starts from an already cluster-disjoint split (not from a random split), has no random-removal control of equal size, no separate exact-duplicate arm that I saw, and every number is on the merged EMSCAD+Chinese corpus with a known label-source confound. NOT ACCESSED: the manuscript; I did not rerun any script.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Already contains a fixed-test-set / purged-training retraining design on a corpus that includes all of EMSCAD, a random-vs-cluster delta, nearest-neighbour overlap audit, employer-disjoint and joint splits, and BERT/RoBERTa encoders under those splits. It lacks the size-matched control, the exact-dedup decomposition, an EMSCAD-only analysis and ALBERT; its own authors decline to call the delta a net leakage effect. v1 knew only the record description; the contents are materially closer to C1 than v1 assumed."
+    },
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "No human evidence labels; only similarity audits and masking interventions."
+    }
+   ]
+  },
+  {
+   "citation": "revaljonathan (GitHub account; no personal name). jobsjis: Fake Job Posting Detection & Scam Early Warning System [repository, apparently coursework]. Commits 7-12 Dec 2026 per v1; not re-dated by me.",
+   "doi_or_url": "https://github.com/revaljonathan/jobsjis",
+   "year": "2026",
+   "source_type": "GitHub project, not peer reviewed",
+   "access_level": "full_text",
+   "what_it_did": "READ first-hand (raw README.md and src/protocol_ablation.py). README: 'EMSCAD contains many repeated postings: 2,164 exact duplicates (159 of them scams)'; group = company profile, or description when no profile. Protocol ablation on the same Logistic Regression (README table, outputs/protocol_ablation.csv): 'With duplicates, random split (old)' PR-AUC 0.950 / F1 0.860; 'Duplicates removed, random split' 0.886 / 0.785; 'Duplicates removed, group split (current)' 0.663 / 0.613. DistilBERT is reported only under the group split (test PR-AUC 0.652). The script draws three different train/test partitions (train_test_split on raw, on clean, then group_train_test_split), one seed, one model. INFERRED: the test set differs in every arm, so the deltas mix leakage, test-set composition and training-size effects; no size-matched control.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Publicly reports the exact decomposition C1 advertises in spirit (raw -> exact-dedup -> group-disjoint) for a linear model on EMSCAD, including how much exact deduplication alone accounts for. It does not hold the test set fixed, has no purged-train or size-matched arm, no encoder comparison across protocols, one seed."
+    }
+   ]
+  },
+  {
+   "citation": "yugvyas (GitHub account). veridyx: Fraudulent job posting detection, evaluated honestly and deployed against a live feed. 'Submitted to ML Bubble 2026'.",
+   "doi_or_url": "https://github.com/yugvyas/veridyx",
+   "year": "2026",
+   "source_type": "GitHub project, not peer reviewed",
+   "access_level": "full_text",
+   "what_it_did": "READ first-hand (raw README). '17,880 postings · 13,327 near-duplicate clusters · 46.8% of fraudulent postings have a twin' (405 of 866); clusters by 'MinHash + LSH banding, exact Jaccard confirmation at 0.80' are 'kept wholly inside one fold. Both split kinds are computed so the leak can be quantified rather than merely avoided.' Table 'What a random split is worth' (PR-AUC grouped vs naive): tfidf-lr full 0.8577 vs 0.9051 (+0.0474), lightgbm full 0.8829 vs 0.9079 (+0.0250), portable regime +0.0611 / +0.0718. DistilBERT only under the grouped split (PR-AUC 0.7453). INFERRED: different test sets per split kind; no size control; no dedup-only arm.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Quantifies random-vs-near-duplicate-cluster-disjoint inflation on EMSCAD for linear and tree models; no fixed test set, no size-matched control, no encoder delta."
+    }
+   ]
+  },
+  {
+   "citation": "Carpio Angeles, L. Y. (GitHub leocarpio16). fraudulent-job-postings-nlp: NLP detector of fraudulent job postings (EMSCAD) with campaign-grouped CV (course project with paper-style notebook).",
+   "doi_or_url": "https://github.com/leocarpio16/fraudulent-job-postings-nlp",
+   "year": "2026",
+   "source_type": "GitHub course project, not peer reviewed",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ first-hand (raw README; notebooks/paper PDF not opened). 'removed exact duplicates: 17,880 -> 14,265 ads (680 fraudulent)'; campaigns = connected components of MiniLM cosine >= 0.95 ('10,300 campaigns, and the 680 fraudulent ads collapse into 506'); '5-fold CV in three variants: random, grouped by campaign, and grouped by shared template sentences'; '36 % of fraudulent test ads have a copy from the same campaign in the training set'; 'Going from a random split to template-grouped CV, the AUC barely moves, but average precision drops sharply for the content layers: lexical 0.87 -> 0.72'. Cites Kaufman et al. 2012 for leakage. No fine-tuned encoder, no fixed-test or size-matched design.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "A three-rung split ladder after exact dedup with a measured drop on EMSCAD; method differs (CV, no fixed test, no size control) and it is unreviewed."
+    }
+   ]
+  },
+  {
+   "citation": "Sagar, S. (GitHub sandeep-136). fake-job-detector: ML classifier that flags fraudulent job postings (TF-IDF + linear SVM, EMSCAD). Three commits, all dated 23 Nov 2026.",
+   "doi_or_url": "https://github.com/sandeep-136/fake-job-detector",
+   "year": "2026",
+   "source_type": "GitHub project, not peer reviewed",
+   "access_level": "full_text",
+   "what_it_did": "READ first-hand (raw README; commit page via WebFetch: commits 'M1: data prep...', 'Fix evaluation: ... quantify near-twin leakage', 'Qualify evaluation: ... group-aware splits next', all Nov 23, 2026). 'The raw data contains 1,814 exact duplicate postings plus 317 more that differ only in case/punctuation... After dedup: 15,749 postings.' 'For every test posting we compute the maximum TF-IDF cosine similarity to any training posting. 1,273 of 3,150 test postings (40%) have a training near-twin (similarity >= 0.8). Results are therefore reported twice'. Final table: 'Full (3,150 postings, 142 fraudulent)' P 0.933 / R 0.789 / F1 0.855; 'Restricted - no training near-twins (1,877 postings, 87 fraudulent)' 0.919 / 0.655 / 0.765. The author calls the restricted row 'only a diagnostic'. v1 had this repo in a review argument (and one v1 verification pass could not reach it); now confirmed with dates.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Fixed model and fixed split with performance reported on the test subset without a train near-twin after exact dedup: the test-side version of C1's question (Elangovan/Lewis style). No retraining on purged data, no size-matched control, linear model only."
+    },
+    {
+     "claim": "C3",
+     "verdict": "partially_preempts",
+     "reason": "Already reports fraud recall by 'near-duplicate in training present/absent' (0.789 full vs 0.655 no-twin), which is one of C3's two axes; no human evidence axis."
+    }
+   ]
+  },
+  {
+   "citation": "STEAV (organisation account getSTEAV). system-one-fdb-fakejob [Hugging Face model card], created 2026-10-09.",
+   "doi_or_url": "https://huggingface.co/getSTEAV/system-one-fdb-fakejob",
+   "year": "2026",
+   "source_type": "Hugging Face model card, not peer reviewed",
+   "access_level": "full_text",
+   "what_it_did": "READ first-hand (raw README.md, Limitations section; HF API for date). 'The benchmark rewards memorisation. FDB's split is random, and near-duplicate postings straddle it: 78 official test postings are exact copies of training postings (107 are identical in the first 700/120 characters of every field), and in cross-validation about 240 of the 679 training fakes had a near-copy (cosine >= 0.9) among the fakes in other folds... the released tree recipe is near perfect on postings with a near-copy and scores 0.991 AUROC and 88.3% recall at 1% FPR on postings without one.' Split: Fraud Dataset Benchmark fixed random 80/20 (14,304 / 3,576; 187 fake in test). The '79/162 (48.77%)' figure that web-search summaries attach to this card is NOT in the card text I read.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Audits a fixed, public EMSCAD split (FDB 'fakejob') for exact and near copies and reports performance with vs without a near-copy. C1's released fixed test set must be positioned against the FDB split. No purged-train retraining or size control."
+    },
+    {
+     "claim": "C3",
+     "verdict": "partially_preempts",
+     "reason": "Stratifies detector recall by near-copy present/absent (one C3 axis) for a tree model; no human evidence axis."
+    }
+   ]
+  },
+  {
+   "citation": "Sibghat-Ullah016 (GitHub account). Fake-Job-Posting: leakage-free PyTorch MLP pipeline for the Kaggle Real/Fake Job Posting dataset. Date not confirmed (no commit page fetched).",
+   "doi_or_url": "https://github.com/Sibghat-Ullah016/Fake-Job-Posting",
+   "year": "2026 (unconfirmed)",
+   "source_type": "GitHub project, not peer reviewed",
+   "access_level": "full_text",
+   "what_it_did": "READ first-hand (raw README). 'Company Profile Overlap: 78.5% of rows (14,036 / 17,880) share a repeated non-empty company_profile. Under strict unseen-company StratifiedGroupKFold, PR-AUC is 0.6927 and Fraud F1 is 0.6257 vs. 0.9011 / 0.8410 under row-level StratifiedKFold.' TF-IDF + MLP only; no dedup-only arm, no fixed test set.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Another public row-level vs employer-disjoint delta on EMSCAD (company-profile groups). Adds to the count of independent public quantifications; not the C1 design."
+    }
+   ]
+  },
+  {
+   "citation": "umamaheswari123-tech (GitHub account). Job-Offer-Scam-Checker (also mirrored as Fake-Job-Detection). Commits 1-3 Dec 2026.",
+   "doi_or_url": "https://github.com/umamaheswari123-tech/Job-Offer-Scam-Checker",
+   "year": "2026",
+   "source_type": "GitHub project, not peer reviewed",
+   "access_level": "full_text",
+   "what_it_did": "READ first-hand (raw README; commit dates via WebFetch). Results on 'EMSCAD, 16,066 postings after removing duplicates': 'Random 80/20 hold-out (3,214 rows, 144 fraud)' P 0.869 / R 0.785 / F1 0.825 / PR-AUC 0.868 vs 'Unseen-company hold-out (whole companies held out)' 0.883 / 0.576 / 0.698 / 0.815, calibrated Linear SVM. Limitations section: 'EMSCAD (2012-2014, English) contains mostly templated \"missing profile\" fraud. In my check only 3 of 718 fraudulent training postings mention a fee and none mention WhatsApp or Telegram' and 'Memorised employer names appear among the model's top words.' v1 had only a web-search summary of this page; the numbers are now confirmed and dated.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Random vs employer-disjoint recall drop on exact-deduplicated EMSCAD for a linear model; different test sets, no control."
+    },
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "A single author's keyword check (3 of 718 mention a fee), not annotation; but it is a public statement that explicit scam cues are nearly absent from EMSCAD fraud text, so H1 will not be a surprise."
+    }
+   ]
+  },
+  {
+   "citation": "Other 2026 public EMSCAD projects that apply (but do not compare) dedup or group-aware protocols: aditya-students/Fraud_Job_Posting_Detection; 1Mood/jobguard-models (HF, created 2026-11-29); gauravguptanoida19-bit/jobguard-ai; BerkeArdaTurk21/jobguard; varshashivanandk/job-scam-detection; HarshSingh0604/fake-job-detector; anugrahe2004-prog/careershield; janvi2108/JobShield-AI; ketki-joshi-profile/Fake-Job-Posting-Dissertation-.",
+   "doi_or_url": "https://github.com/aditya-students/Fraud_Job_Posting_Detection ; https://huggingface.co/1Mood/jobguard-models ; https://github.com/gauravguptanoida19-bit/jobguard-ai ; https://github.com/BerkeArdaTurk21/jobguard ; https://github.com/varshashivanandk/job-scam-detection ; https://github.com/HarshSingh0604/fake-job-detector ; https://github.com/anugrahe2004-prog/careershield ; https://github.com/janvi2108/JobShield-AI ; https://github.com/ketki-joshi-profile/Fake-Job-Posting-Dissertation-",
+   "year": "2026 (dates mostly unconfirmed)",
+   "source_type": "GitHub READMEs / HF model card, not peer reviewed",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ first-hand (raw READMEs, grep for protocol lines only). aditya-students: '1,814 exact text duplicates (10.1%)', hold-out 'StratifiedGroupKFold ... grouped by normalized text MD5 hash' giving F1 0.8647 / PR-AUC 0.9397, and 'EMSCAD lacks posting timestamps and source identifiers' (no temporal split possible). 1Mood: 'Exact duplicates were removed and near-duplicates plus postings of the same company were kept in one split ... 70/15/15 by group'. jobguard-ai: 'Deduplication (-2,296 duplicates)' then 'Union-Find Content Clustering' and 'Group-Stratified 80/20 Split'. BerkeArdaTurk21: 'Exact-duplicate removal, near-duplicate and company grouping, group-aware stratified split' with group bootstrap. varshashivanandk: 'The split is group-aware, so near-duplicate postings never sit on both sides'. HarshSingh0604: random split after removing 281 exact duplicates, but notes 'Only 631 of the 866 fake descriptions are unique' and that removing one scam template 'only lowers test recall from 0.877 (150/171) to 0.867 (137/158). But the combined effect of all campaigns hasn't been measured'. ketki-joshi: lists near-duplicate removal and employer-grouped CV as future work. Several of these were named in v1 query logs; aditya-students and jobguard-ai READMEs were fetched by v1 for other purposes.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "None measures a delta under C1's design. Collectively they show that by late 2026 exact dedup plus near-duplicate/company-grouped splitting on EMSCAD is routine practice in public projects, so C1 cannot present group-disjoint evaluation or the existence of leakage as new."
+    }
+   ]
+  },
+  {
+   "citation": "Zeng, H., Zhang, T., & Zhang, L. (2026). Benchmark Shortcuts and Append Robustness in Phishing Detection: Evidence from University Scam Emails. Information, 17(11), 1091. Received 29 Sep 2026, accepted 24 Oct 2026, published 1 Nov 2026.",
+   "doi_or_url": "https://doi.org/10.3390/info17111091",
+   "year": "2026",
+   "source_type": "peer-reviewed journal article (MDPI)",
+   "access_level": "full_text",
+   "what_it_did": "READ first-hand (publisher PDF, 33 pp., text-extracted; Sections 3.2-3.3, contributions list, text before Table 6). Section 3.2: 'Many companies post several advertisements with the same company profile. We therefore join advertisements that share a normalised company profile or an identical description into connected components, which yields 4573 components (3272 singletons; the largest has 726 advertisements).' Section 3.3: whole EMSCAD components assigned to parts A/S/B/C (40/10/10/40%); 'No component crosses parts.' Results (p. 16): 'in a description-level split, about 75% of held-out legitimate advertisements shared a company profile with a training advertisement, which made both the false-positive control and the fraud recall look better than they are.' EMSCAD is a benign-reference/probe corpus in a phishing-robustness paper; there is no head-to-head random-vs-grouped comparison of job-fraud detectors, no near-duplicate (similarity) clustering of EMSCAD text (the 0.90 TF-IDF near-duplicate grouping is applied to the e-mail corpora), no purged-train or size-matched design.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Peer-reviewed precedent for employer(company-profile)-disjoint EMSCAD partitions and a printed statement that finer splits flatter fraud recall. Does not measure the drop for job-fraud detectors and does not use C1's design; C1 must cite it for the grouping idea."
+    }
+   ]
+  },
+  {
+   "citation": "Jobu, R. A., Baral, A., Rahman, S. M. S., & Probor, M. N. (2026). An explainable, cost-aware hybrid framework for fraudulent online job posting detection. Array, 31, 101191.",
+   "doi_or_url": "https://doi.org/10.1016/j.array.2026.101191",
+   "year": "2026",
+   "source_type": "peer-reviewed journal article (Elsevier, gold OA)",
+   "access_level": "abstract_only",
+   "what_it_did": "READ: abstract only (OpenAlex): results 'On a corrected, deduplicated evaluation split' (fraud-F1 0.906; three-seed mean 0.899 +/- 0.007). INDIRECT EVIDENCE (not a reading): OpenAlex full-text index phrase probes restricted to this DOI returned present for 'duplicates', 'before deduplication', 'originally reported', 'leakage-free', 'inflation', 'template', 'employer', 'corrected', 'DIFrauD', and absent for 'near-duplicate(s)', 'near duplicate', 'exact duplicates', 'group-aware', 'GroupKFold', 'grouped split', 'size-matched', 'purged', 'fixed test', 'same test set', 'random split', 'cosine similarity', 'Jaccard', 'MinHash', 'campaign', 'temporal', 'inflated' (control nonsense phrase absent, 'fraudulent' present). INFERRED: the body very probably contrasts results before and after (exact) deduplication against an earlier/preprint figure, and very probably contains no near-duplicate clustering, group-disjoint split or size-matched control. NOT ACCESSED: full text; the size and design of any before/after-dedup delta are unknown.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "cannot_tell",
+     "reason": "If the body reports a raw-vs-deduplicated delta, the 'how much exact deduplication alone accounts for' sub-claim has a peer-reviewed precedent (for a cascade, not for C1's models or design). Probe evidence suggests the near-duplicate, purged-train and size-matched parts are not in this paper, but a phrase probe is not a reading."
+    }
+   ]
+  },
+  {
+   "citation": "Fernandosr85 (Hugging Face account). Employment Scam Detection - EMSCAD Adapter (LoRA on Mixtral-8x7B) [model card], created 2026-07-22.",
+   "doi_or_url": "https://huggingface.co/Fernandosr85/emscad-employment-scam-detection-adapter",
+   "year": "2026",
+   "source_type": "Hugging Face model card, not peer reviewed",
+   "access_level": "full_text",
+   "what_it_did": "READ first-hand (raw README.md; HF API for date). Section 'The finding that matters most: a text-only ceiling': '1. EMSCAD's fraud label encodes provenance, not text. Several fraudulent ads are scam operators reposting real job advertisements verbatim' with three named examples (e.g. 'Civil Engineer II (AECOM)', 'Mechanical Technician (Aker Solutions)'); 'The text is legitimate; what is fraudulent is who posted it. A text-only model cannot see that, and neither can a human reading only the ad.' It also flags a LEGITIMATE-labelled ad that reads as a scam. '2. A linear model finds signal the frontier model does not. TF-IDF + SGD reaches recall 0.846 against Claude's 0.308, both text-only. The signal is in the text - but it appears to be largely lexical and distributional (templated scam vocabulary repeated across the 2012-2014 fraudulent class) rather than semantic.' Baseline table on 'a 210-row holdout, group-split on normalized description, text-only': Claude zero-shot P 0.694 / R 0.308 / F1 0.426; TF-IDF + SGD 0.757 / 0.846 / 0.799. Data prep: '27.9% of fraudulent descriptions are exact duplicates vs 17.9% of legitimate; removed before splitting'; split 'Grouped on normalized description'. INFERRED: anecdotal (three examples), single author, no annotation protocol, no agreement statistic, no count of evidence-free fraud. v1 listed only this account's dataset (adaption-job-scam-detection), not this card.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "States C2's expected headline in public, five months earlier: EMSCAD fraud is often not identifiable from the text even by a human, with examples and a suspected mislabel. It does not do the measurement (no double blind annotation, no taxonomy, no rate). C2 keeps the measurement but loses the idea; the card should be cited as an earlier informal observation."
+    },
+    {
+     "claim": "C3",
+     "verdict": "partially_preempts",
+     "reason": "Already contrasts a meaning-reading detector (zero-shot LLM, recall 0.308) with a token-counting one (TF-IDF, 0.846) under a description-grouped split and attributes the gap to templated vocabulary rather than scam semantics, which is C3/H2's interpretation. No per-item evidence labels and no near-duplicate stratification; 210 rows."
+    },
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Uses exact dedup and a description-grouped split but reports no random-vs-grouped or purged-vs-control delta."
+    }
+   ]
+  },
+  {
+   "citation": "Purucker, L., Tschalzev, A., Erickson, N., et al. (2026). Beyond IID: How General Are Tabular Foundation Models, Really? arXiv:2606.30410.",
+   "doi_or_url": "https://arxiv.org/abs/2606.30410",
+   "year": "2026",
+   "source_type": "arXiv preprint (benchmark paper)",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ (arXiv PDF text; grep of dataset table, Section on non-IID data, reference [324]). The benchmark types each dataset as IID, Grouped or Temporal ('We treat a dataset's task as non-IID when the application requires a temporal or grouped split'; 'For IID tasks, we use random splits. For grouped tasks, we use grouped splits based on the group index'). The dataset table lists 'emscad [324] ... 2014 ... 17,460 ... Binary IID' ([324] = Vidros et al. 2017). INFERRED: EMSCAD is evaluated with random splits and treated as IID in a 2026 benchmark that is explicitly about split validity; the 17,460 row count implies some row-level dedup. Not read: whole paper.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "No duplicate or group analysis of EMSCAD. Useful as evidence that the dependence structure of EMSCAD is still not recognised in a mainstream benchmark; also, the related Shi et al. 2021 multimodal AutoML benchmark (arXiv:2111.02705, PDF grepped) 'simply assume[s] the data are IID' for its fake-job-postings task."
+    }
+   ]
+  },
+  {
+   "citation": "Low-tier 2026 EMSCAD papers whose indexed full text mentions deduplication/leakage, checked individually: Prusty et al., VeriSafe (Zenodo 10.5281/zenodo.19595877); Mhase et al., Intelligent Detection of Fraudulent Online Job Postings (Zenodo 10.5281/zenodo.24964590, 2026-12-08); Pendor, Online Recruitment Fraud Detection Using Transformer-Based Learning Models (Zenodo 10.5281/zenodo.19691280); Liu & Xia, Automatic Fraud Detection on Employment Scam Datasets (Zenodo 10.5281/zenodo.20951846); Gadikota, Application of NLP for fake job posting detection (NCI MSc dissertation, 2025).",
+   "doi_or_url": "https://doi.org/10.5281/zenodo.19595877 ; https://doi.org/10.5281/zenodo.24964590 ; https://doi.org/10.5281/zenodo.19691280 ; https://doi.org/10.5281/zenodo.20951846 ; https://norma.ncirl.ie/9858/",
+   "year": "2025-2026",
+   "source_type": "Zenodo-hosted papers/preprints and one MSc dissertation",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ (PDFs downloaded via Zenodo API for the four Zenodo items and grepped for duplicate/leakage/group terms; abstract only for the dissertation). VeriSafe: 'Semantic Deduplication: Removal of near-duplicate entries using MiniLM embeddings (cosine similarity >= 0.95)' on a 40,842-sample merged corpus, as preprocessing only. Mhase et al.: resampling 'applied only to the training set to prevent data leakage'. Pendor: duplicates removed in preprocessing. Liu & Xia: 'Duplicate records are removed, keeping the first occurrence' before building a balanced 800+800 subset. None compares protocols or reports a leakage delta. Liu & Xia was already in v1; the others were not.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Deduplication appears only as a cleaning step; no measurement of its effect, no grouped or purged evaluation."
+    }
+   ]
+  },
+  {
+   "citation": "Larson, S., & Leach, K. (2026). Measuring Duplication, Leakage, and Rendering Dependence in Malware-as-Image Benchmarks. arXiv:2610.39351 (v1, 29 Oct 2026).",
+   "doi_or_url": "https://arxiv.org/abs/2610.39351",
+   "year": "2026",
+   "source_type": "arXiv preprint (security ML), methodology precedent",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ (arXiv PDF text; abstract plus the experimental-design passages). Abstract: 'we audit ten of these benchmarks for near-duplicate images and test-train leakage, and retrain standard classifiers under ... content-aware splits'. Design passages: 'ctrl a control for training-set size, evaluated on the dedup test set. Its training set has the same size as that of dedup but is drawn at random from all images outside the dedup test set, so unlike dedup it can contain duplicates of other training images and of test images'; and 'We therefore fix the dedup test set of each seed, remove from the pool every near-duplicate group with a member in that test set, and draw two kinds of training set from the rest: one image per group, as in dedup, or random images together with their duplicates. We train ResNet-50 on each kind at 25, 50, 75 and 100% of the size of the dedup training set'. Not read: full results.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Method only: this is the fixed-test, purged-training, size-matched-control design, published seven weeks ago in an adjacent security-ML domain. It kills any claim that C1's design is methodologically new; it says nothing about EMSCAD or text."
+    }
+   ]
+  },
+  {
+   "citation": "aaditripi18 (GitHub account). leakcheck: Find train/test leakage in security ML datasets and measure how much of the reported accuracy it inflates (8+ benchmarks audited). README carries amendments dated 2026-11-12 and 2026-11-20.",
+   "doi_or_url": "https://github.com/aaditripi18/leakcheck",
+   "year": "2026",
+   "source_type": "GitHub tool and pre-registered-style study, not peer reviewed; methodology precedent",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ first-hand (raw README, 26.6 kB). Audits KDD99, NSL-KDD, UNSW-NB15, CIC-IDS2017, UCI Phishing, PhiUSIIL, SMS spam, EMBER 2018 and later IoT sets; no job-posting data (no 'job'/'EMSCAD' in README). Objections table: 'Retrained with every training copy removed, models still get 97% of KDD99's copied test rows right (98% NSL-KDD, 92-93% UCI Phishing); 0-1% are memorised' (experiment E9) and 'Removing a random subset of the same size and class mix costs -6 points on KDD99 and 0.5-0.7 on NSL-KDD, against 15-17 and 8.5-11.9 for removing the copies: the gap comes from which rows go, mostly (E10)'; hypothesis H14 'Wherever copies cost >= 1 point, random removal costs < 0.5 - not supported: 9 of 23 cells'. INFERRED: both the purged-train retraining arm and a size-and-class-matched random-removal control are implemented for tabular/SMS security benchmarks, and the control turned out to matter in a sizeable minority of cells.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Method only: purged-training retraining plus a size- and class-matched random-removal control already exists for security ML benchmarks (including SMS spam). Not EMSCAD, not encoders. Its H14 result is a warning that the size-matched control can absorb a real share of the apparent leakage effect."
+    }
+   ]
+  },
+  {
+   "citation": "Feldman, V., & Zhang, C. (2020). What Neural Networks Memorize and Why: Discovering the Long Tail via Influence Estimation. NeurIPS 2020; arXiv:2008.03703.",
+   "doi_or_url": "https://arxiv.org/abs/2008.03703",
+   "year": "2020",
+   "source_type": "peer-reviewed conference paper; methodology precedent",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ (arXiv PDF text, Section 1 overview). 'estimate the marginal effect of memorized examples on the test accuracy by removing those examples from the training dataset'; 'The marginal utility of the memorized examples is also significant, in fact higher than a random set of examples of the same size. For example, on the ImageNet ~32% of examples have memorization estimates >= 0.3 and their marginal utility is ~3.4% (vs. ~2.6% for a random subset of 32% of examples).' INFERRED: canonical precedent for comparing the removal of a targeted training subset with removal of a random subset of equal size.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "General methodology source for the size-matched random-removal control; cite as the origin of the control logic. Not about near-duplicates of test items or text."
+    }
+   ]
+  },
+  {
+   "citation": "Allamanis, M. (2019). The adverse effects of code duplication in machine learning models of code. Onward! 2019; arXiv:1812.06469.",
+   "doi_or_url": "https://doi.org/10.1145/3359591.3359735",
+   "year": "2019",
+   "source_type": "peer-reviewed conference paper; methodology precedent",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ (arXiv PDF text: abstract, Section 2, Table 1). Defines three duplicate types: 'in-train' duplicates, 'in-test' duplicates and 'cross-set' duplicates, 'files that appear both in the training and test sets'; near-duplicates by Jaccard thresholds (0.8 / 0.7); 'reported performance metrics are sometimes inflated by up to 100% when testing on duplicated code corpora compared to the performance on de-duplicated corpora'; notes splitting across projects lowers cross-set duplicates (8.9% vs 24.1% average when splitting across files). Not in v1 records.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Earliest well-known measurement of near-duplicate train-test leakage with dedup-vs-raw deltas and the cross-set/in-train/in-test vocabulary C1 should borrow. Different domain."
+    }
+   ]
+  },
+  {
+   "citation": "Elangovan, A., He, J., & Verspoor, K. (2021). Memorization vs. Generalization: Quantifying Data Leakage in NLP Performance Evaluation. EACL 2021, 1325-1335.",
+   "doi_or_url": "https://doi.org/10.18653/v1/2021.eacl-main.113",
+   "year": "2021",
+   "source_type": "peer-reviewed conference paper; methodology precedent",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ (arXiv 2102.01818 PDF text: Sections 3-6). 'A common practice ... is to shuffle data instances in a dataset and generate random splits ... this can inadvertently lead to data leakage from the train set to test set due to the overlaps between similar train and test instances.' Design: 'We split the test sets of BC2GM, ChEMU, BC2ACT and SST2 into four intervals considering four similarity threshold ranges' and, because interval sizes differ, 'split the test set into 4 quartiles based on similarity ranking, so that the number of samples remain the same in each quartile'; for AIMed compares 'AIMed (R) which Randomly splits' with 'AIMed (U)' document-unique folds (e.g. BioBERT F 77.9 vs ~65). INFERRED: test-side similarity stratification and random-vs-unique split comparison; no purged-train retraining with a size-matched control.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Template for similarity-bucketed reporting and random-vs-unique splits in NLP; C1's similarity-threshold range reporting is borrowed from here."
+    },
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "Source of the 'near-duplicate in training present/absent' stratification axis."
+    }
+   ]
+  },
+  {
+   "citation": "Lewis, P., Stenetorp, P., & Riedel, S. (2021). Question and Answer Test-Train Overlap in Open-Domain Question Answering Datasets. EACL 2021, 1000-1008.",
+   "doi_or_url": "https://doi.org/10.18653/v1/2021.eacl-main.86",
+   "year": "2021",
+   "source_type": "peer-reviewed conference paper; methodology precedent",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ (arXiv 2008.02637 PDF text: abstract, Sections 2-3). 'we find that 30% of test-set questions have a near-duplicate paraphrase in their corresponding train sets'; question overlap established by manual annotation of 1,000 test pairs per dataset ('93% agreement, corresponding to a Cohen's Kappa of 0.85'); models 'perform substantially worse on questions that cannot be memorized from train sets'; 'simple nearest-neighbor models outperform a BART closed-book QA model'. INFERRED: test-set partitioning by overlap category with fixed models; no retraining.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Precedent for reporting scores on overlapping vs non-overlapping test items and for a nearest-neighbour memorisation baseline."
+    },
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "Precedent for crossing a human-annotated test-item property with train-overlap status; different task."
+    }
+   ]
+  },
+  {
+   "citation": "Søgaard, A., Ebert, S., Bastings, J., & Filippova, K. (2021). We Need to Talk About Random Splits. EACL 2021, 1823-1832. (Reply to Gorman & Bedrick 2019, We Need to Talk about Standard Splits, ACL 2019, doi:10.18653/v1/P19-1267.)",
+   "doi_or_url": "https://doi.org/10.18653/v1/2021.eacl-main.156",
+   "year": "2021",
+   "source_type": "peer-reviewed conference paper; methodology precedent",
+   "access_level": "abstract_only",
+   "what_it_did": "READ (OpenAlex/ACL abstract; arXiv 2005.00636 PDF downloaded but only skimmed). 'We argue that random splits, like standard splits, lead to overly optimistic performance estimates'; 'if infeasible, we argue that multiple biased splits leads to more realistic performance estimates than multiple random splits.' Gorman & Bedrick 2019 (abstract read): rankings on a standard split do not reliably reproduce on random splits. INFERRED: supports framing the group-disjoint number as a different generalisation target rather than 'the true score'.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "General argument source for why random-split scores are optimistic; no near-duplicate purging design."
+    }
+   ]
+  },
+  {
+   "citation": "Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. Patterns, 4(9), 100804.",
+   "doi_or_url": "https://doi.org/10.1016/j.patter.2023.100804",
+   "year": "2023",
+   "source_type": "peer-reviewed journal article; taxonomy precedent",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ (arXiv 2207.07048 PDF text: taxonomy section and model-info-sheet appendix). Taxonomy items: '[L1.4] Duplicates in datasets. If a dataset with duplicates ...'; '[L3.1] Temporal leakage'; '[L3.2] Nonindependence between train and test samples. Nonindependence between train and test samples constitutes leakage, unless the scientific claim is about a distribution that has the same dependence structure'; remedy 'block cross validation' (Roberts et al. 2017); model info sheets 'require details of whether there are duplicates in the dataset, and if so, how they are handled (Q10)'. INFERRED: EMSCAD exact duplicates map to L1.4 and near-duplicate/campaign/employer clusters to L3.2; the 'unless the claim is about a distribution with the same dependence structure' clause is the honest framing for the group-disjoint number.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Taxonomy and reporting template only; C1 should label its two effects with L1.4 and L3.2."
+    }
+   ]
+  },
+  {
+   "citation": "Barz, B., & Denzler, J. (2020). Do We Train on Test Data? Purging CIFAR of Near-Duplicates. Journal of Imaging, 6(6), 41.",
+   "doi_or_url": "https://doi.org/10.3390/jimaging6060041",
+   "year": "2020",
+   "source_type": "peer-reviewed journal article; methodology precedent",
+   "access_level": "abstract_only",
+   "what_it_did": "READ (OpenAlex abstract; arXiv 1902.00423 PDF downloaded, not analysed). '3.3% and 10% of the images from the test sets of these datasets have duplicates in the training set'; 'we replaced all duplicates in the test sets with new images sampled from the same domain. The training set remains unchanged'; 'significant drop in classification accuracy of between 9% and 14% relative to the original performance on the duplicate-free test set'. INFERRED: the mirror image of C1 (fix training, repair the test set); origin of the word 'purging' in this literature.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Design precedent with the opposite side held fixed; cite for the term and for the practice of releasing a repaired split."
+    }
+   ]
+  },
+  {
+   "citation": "Liu, G., Caragea, D., Ou, X., & Roy, S. (2024/2025). The Impact of Train-Test Leakage on Machine Learning-based Android Malware Detection. arXiv:2410.19364 (v2, 29 Jul 2025).",
+   "doi_or_url": "https://arxiv.org/abs/2410.19364",
+   "year": "2024",
+   "source_type": "arXiv preprint (security ML); methodology precedent",
+   "access_level": "partial_full_text",
+   "what_it_did": "READ (arXiv PDF text: abstract, Sections I-IV). Leakage = 'identical or nearly identical app representations between training and testing datasets'; evaluation 'once using the original testing data ... and again using the same data but after removing apps identified as data leakage'; 'The non-leak evaluation does not change Chen et al.'s original approach; it simply removes leakage apps from testing data'; acknowledges 'When we remove leakage apps from testing set ... we may also have changed the malware ratio'. INFERRED: test-side removal only, with the class-ratio confound noted; no purged-train retraining or size control.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Adjacent security-domain precedent for the test-side variant and for the composition confound that motivates C1's fixed-test design."
+    }
+   ]
+  },
+  {
+   "citation": "Chun, B., & To, P. Y. L. (2026). Dataset-Specific Linguistic Correlates of COVID-19 Misinformation on Twitter: Leakage-Controlled Machine Learning Analysis... JMIR Infodemiology (published 2026-12-10). Also abstract-level checks of Mu, Jin, Song & Aletras (2024), Enhancing Data Quality through Simple De-duplication, EMNLP 2024 (doi:10.18653/v1/2024.emnlp-main.694) and Lee et al. (2022), Deduplicating Training Data Makes Language Models Better, ACL 2022 (doi:10.18653/v1/2022.acl-long.577).",
+   "doi_or_url": "https://doi.org/10.2196/99795",
+   "year": "2026",
+   "source_type": "peer-reviewed journal article (plus two peer-reviewed conference papers); methodology precedents",
+   "access_level": "abstract_only",
+   "what_it_did": "READ (OpenAlex abstracts only). Chun & To: two tasks 'evaluated under 3 protocols: (1) a comparison pipeline with random oversampling before the train-test split, (2) near-duplicate deduplication with repeated 5-fold cross-validation and class weighting within training folds, and (3) duplicate-grouped cross-validation', plus leave-one-dataset-out, temporal validation and a 'surface-and-metadata-only artifact probe'; under protocol 1 '30.1% ... and 47.7% ... of test items were exact duplicates of training items, rising to 47.6% ... and 59.4% ... including near-duplicates'; balanced accuracy 'fell from 0.973 to 0.944' and 'from 0.965 to 0.804'. Lee et al.: train-test overlap 'affects over 4% of the validation set of standard datasets'. Mu et al.: record confirmed (title, authors, venue); content not read by me, v1 describes it as a de-duplication audit across 20 datasets. Chun & To and Mu et al. were already in v1.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Closest peer-reviewed study design in a sibling deception-text domain (raw vs near-duplicate-deduplicated vs duplicate-grouped), published a week ago. Makes 'straightforward application' the obvious reviewer comment; no fixed-test size-matched arm is visible in the abstract."
+    }
+   ]
+  }
+ ],
+ "conclusion": "Bottom line: I found no source, peer-reviewed or grey, that runs C1 as specified (EMSCAD only, one fixed test set, training purged of near-duplicates of test items, compared against a size-matched random-removal control, with the exact-duplicate share separated out, for linear models and BERT/ALBERT/RoBERTa). Every component of C1 is already public, though, so the claim survives only in a narrow, confirmatory form.\n\nWhat is already public, by component:\n- **Random vs group-disjoint delta on EMSCAD:** at least seven independent 2026 sources report it. Six are public projects (veridyx, Carpio, jobsjis, Sibghat-Ullah016, Job-Offer-Scam-Checker, sandeep-136); the seventh is the Wu Xiao et al. Zenodo archive, on a merged EMSCAD + Chinese corpus.\n- **Exact-dedup-alone share:** jobsjis reports a raw → exact-dedup → group ladder for logistic regression (PR-AUC 0.950 / 0.886 / 0.663), but with a different test set in each arm.\n- **Fixed-test, purged-training design:** the Wu Xiao archive has it, with BERT and RoBERTa results under cluster, employer and joint splits. It starts from an already cluster-disjoint split, has no size control, and its authors explicitly decline to call the random-vs-cluster gap a net leakage effect. v1 could not open this archive; its contents are closer to C1 than v1 assumed.\n- **Recall by near-twin present/absent:** sandeep-136 (fraud recall 0.789 on the full test set vs 0.655 without train near-twins) and the STEAV model card already report this axis of C3.\n- **Employer-disjoint EMSCAD partitions in print:** Zeng et al. 2026 (Information), peer reviewed, read in full.\n- **The method itself:** fixed test, purged training and a size-matched control exist in adjacent security ML (Larson & Leach, arXiv 2610.39351, 29 Oct 2026; the leakcheck project). The equal-size random-removal control goes back to Feldman & Zhang 2020.\n\nWording that remains defensible for C1: \"to our knowledge the first EMSCAD-only estimate of the near-duplicate effect net of training-set size, on a fixed test set, for TF-IDF and fine-tuned BERT/ALBERT/RoBERTa, with the exact-duplicate share reported separately\". It should be presented as replication and tightening of the sources above, with the design credited to the leakage literature (Allamanis 2019; Elangovan 2021; Lewis 2021; Kapoor & Narayanan L1.4/L3.2; Feldman & Zhang; Larson & Leach). Claims to have discovered the leakage, introduced group-disjoint or fixed-test evaluation for job fraud, or devised a new protocol are dead.\n\nTwo residual risks:\n- **Jobu et al. 2026 (Array):** full text is still unread. Phrase probes against the OpenAlex full-text index suggest it contrasts results before and after deduplication, with no near-duplicate, grouped or size-matched analysis. A probe is not a reading; if it reports a raw-vs-dedup delta, \"first\" must also be dropped for the exact-duplicate share.\n- **The Wu Xiao manuscript:** once published it would become the nearest peer-reviewed neighbour.\n\nMy rough estimate is 10–15% that an unseen peer-reviewed paper already does C1 exactly, and well over 50% that a reviewer calls C1 incremental on its own.\n\nIncidental finds on other claims (not hunted systematically in this pass):\n- **C2/C3:** a July 2026 Hugging Face model card (Fernandosr85) states in public that \"EMSCAD's fraud label encodes provenance, not text\" and that neither a text-only model nor \"a human reading only the ad\" can see it, with three examples. It also reports zero-shot Claude recall 0.308 vs TF-IDF 0.846 on a description-grouped holdout. This anticipates the thesis's central hypothesis qualitatively but contains no annotation, agreement or rate.\n- **C2:** one project notes that only 3 of 718 fraud training postings mention a fee.\n- **C4, C5:** nothing found; not searched here.\n\nEvidence limits:\n- Absence of hits is weak evidence. Semantic Scholar, DBLP, GitHub code search and Kaggle notebooks/discussions were unreachable, and Google Scholar, Scopus, IEEE Xplore, ACM DL, thesis databases and Chinese-language indexes were not searched.\n- OpenAlex's full-text index is partial.\n- The grey-literature numbers are single-seed READMEs that I read but did not reproduce.\n- Zenodo rate-limited me at the end, so the Rahman 2026 review was not re-read.\n\nNo repository files were written. Downloads, scripts and the query log are under /tmp/claude-0/s/256286909263/scratchpad/g0/priorart_c1/ (dl/, scripts/, work/queries.log)."
+}

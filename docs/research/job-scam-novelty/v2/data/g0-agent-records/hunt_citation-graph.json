@@ -1,0 +1,422 @@
+{
+ "queries_run": [
+  "OpenAlex works/doi:<doi> for each seed (resolved IDs: Vidros W2593459944, DIFrauD W7131779018, Naude W4281488121, Zeng W7225106397, Jobu W7169830759, Mahbub W4290713306, DetoxBench W4403592871); title.search for alternate OpenAlex records of each seed (none found)",
+  "OpenAlex filter=cites:W2593459944 (Vidros) -> 181 fetched (record shows cited_by_count 185)",
+  "OpenAlex filter=cites:W7131779018 (DIFrauD) -> 17",
+  "OpenAlex filter=cites:W4281488121 (Naude) -> 49",
+  "OpenAlex filter=cites:W7225106397 (Zeng) -> 0",
+  "OpenAlex filter=cites:W7169830759 (Jobu) -> 1",
+  "OpenAlex filter=cites:W4290713306 (Mahbub) -> 30",
+  "OpenAlex filter=cites:W4403592871 (DetoxBench) -> 23",
+  "Semantic Scholar graph /paper/{id}/citations with contexts: Vidros 114, DIFrauD (ACL:2024.lrec-main.468) 12, Naude 43, Zeng 0, Jobu 1, Mahbub 22, DetoxBench (ARXIV:2409.06072) 15",
+  "OpenCitations index v2 citations/doi: Vidros 82, Naude 24, Mahbub 17, Jobu 0, Zeng 0, DetoxBench 0, DIFrauD 0 (6 DOIs not in OpenAlex/S2 sets resolved via OpenAlex)",
+  "Crossref works/<doi> is-referenced-by-count: Mahbub 24, Jobu 0 (other seed DOIs returned non-JSON)",
+  "Regex screen of all 225 merged 2023-2026 citing records (title + abstract) for: duplicat|dedup|leak|near-duplic|group split|template|annotat|inter-rater|kappa|human eval|crowd|manual label|contrast set|counterfactual|perturb|adversarial|shortcut|label noise|mislabel|error analysis|indistinguish|external verif|cross-dataset|temporal|OOD|red flag|content analysis|codebook|taxonomy|LLM|benchmark|verif|indones; every title read manually",
+  "Scan of Semantic Scholar citation contexts (2023+) for duplicat|leak|annotat|label|noise|mislabel|manual|human|template|split|limitation|bias|quality -> 19 contexts, none critiquing EMSCAD duplicates/labels",
+  "OpenAlex filter=cites:<seed>,fulltext.search:<term>,publication_year:>2022 for 6 seeds x 34 terms (duplicate, duplicates, deduplication, \"near-duplicate\", leakage, \"data leakage\", GroupKFold, \"group k-fold\", \"grouped split\", \"inter-annotator\", \"inter-rater\", kappa, annotators, \"contrast set\", \"contrast sets\", counterfactual, CheckList, \"minimal pairs\", \"label noise\", mislabeled, \"error analysis\", \"false negatives\", \"manually inspected\", \"manual inspection\", template, \"same company\", \"cosine similarity\", MinHash, \"out-of-distribution\", \"temporal split\", shortcut, memorization, \"hard negatives\", perturbation) -> 116 citing works with >=1 hit",
+  "OpenAlex per-work full-text-index probes (ids.openalex:<id>,fulltext.search:<term>, 39 terms) on Jobu, Zeng, SCAMBENCH, Ugwumba, Fraud-BERT, Sun et al., ViRecAX, Lee & Cho, Boumber IWSPA 2024, DIFrauD, HireSafe, Optimizing-BERT",
+  "OpenAlex filter=cited_by:W7225106397 (Zeng backward references, 35) and cited_by:W7169830759 (Jobu backward references, 32), titles read and checked against v1",
+  "Second-order: OpenAlex filter=cites:<id> for 19 first-order hits (SCAMBENCH 1, Ugwumba 0, Fraud-R1 55, PsyScam 24, Boumber IWSPA 23, Nanath & Olney 28, Lee & Cho 7, Rahman Zenodo review 0, Zhou Traffickers' Pitch 0, Modeling Behavioral Signals 0, Sun multi-agent 1, ViRecAX 0, IntelliHireX 0, Akram ORF 2024 85, Fraud-BERT 51, Optimizing BERT 1, Signal-theoretic 0, Indonesian MSME 0, accuracy-ceiling 2) -> 258 unique, 213 not already first-order; titles read, abstracts regex-screened",
+  "OpenAlex fulltext.search (year>2021), outside the citation graph, 26 queries: EMSCAD \"near-duplicate\"; EMSCAD \"near-duplicates\"; EMSCAD \"near duplicate\" leakage; EMSCAD \"duplicate\" \"leakage\" \"train\"; EMSCAD \"GroupKFold\"; EMSCAD \"group-aware\"; EMSCAD \"inter-annotator\"; EMSCAD \"contrast set\"; EMSCAD \"counterfactual\" \"legitimate\"; EMSCAD \"label noise\"; EMSCAD \"mislabeled\"; EMSCAD \"template\" \"leakage\"; \"fake job postings\" \"near-duplicate\" leakage; \"fake job\" \"near-duplicate\" \"test set\"; \"job postings\" fraudulent \"near-duplicate\" \"train\" \"test\" leakage; \"fake_job_postings\" duplicates leakage; \"job scam\" \"contrast set\"; \"fraudulent job\" \"minimal pairs\"; \"fake job\" \"CheckList\" behavioral; \"recruitment fraud\" \"inter-annotator agreement\" evidence; \"job postings\" scam \"no textual evidence\"; \"lowongan kerja\" hoaks \"cek fakta\" klarifikasi perusahaan; \"lowongan\" \"turnbackhoax\" analisis isi; EMSCAD \"exact duplicates\"; EMSCAD \"deduplicated\"; EMSCAD \"company profile\" duplicate split",
+  "Unpaywall v2 for 10.1177/14614448251377994, 10.1145/3643651.3659898, 10.1016/j.jcrimjus.2026.102692 (generic address)",
+  "WebSearch: \"Online job scams\" \"overconfidence\" \"algorithmic literacy\" \"false job advertisements\" Lee Cho New Media & Society",
+  "WebSearch: \"LLMs for Explainable Few-shot Deception Detection\" Boumber Tuck Verma Qachfar pdf",
+  "arXiv API ti:\"Explainable Few-shot Deception Detection\" -> 0",
+  "Semantic Scholar snippet search (2 queries on Jobu false-negative review / deduplicated split) -> HTTP 429 on all attempts",
+  "Full-text downloads read by keyword-in-context: Zeng et al. (MDPI PDF), Nanath & Olney (copy left by earlier attempt, verified by header), Loconte et al. arXiv 2610.12118, IntelliHireX, IJCOPE 'Benchmarking...' (Gajul et al.), IJCOPE 'Explainable AI Based Smart Job Scam Detection', Research Square rs-9693806, HireShield, Parakh (Nepal), IJARSCT-41344, IJISRT25JUN458, IJAR NCS-046, IJCISIM-5736, arXiv 2609.22149, arXiv 2505.13147, VeriSafe (Zenodo), Gadikota dissertation (NCI), Mhase et al. (Zenodo), Ch'ng & Wong (BAREKENG)",
+  "v1 membership check of every hit by DOI / normalised title against /home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/data/v1-search-records.json (sweeps, verification, attack_papers)"
+ ],
+ "sources_unreachable": [
+  "Google Scholar 'cited by' list for Vidros et al. 2017 (302 redirect to a Google sync page; not followed). Coverage therefore rests on OpenAlex (185), Semantic Scholar (114) and OpenCitations (82); union 188. Google Scholar's count is expected to be materially higher and many EMSCAD users cite the Kaggle copy instead of Vidros.",
+  "Jobu et al. 2026 full text (Array, Elsevier): not obtained in this pass. The copy left by the earlier attempt was a 121-byte 'API key required' stub from the OpenAlex content endpoint. Only the abstract and OpenAlex full-text-index term probes were available to me.",
+  "ACM Digital Library, 10.1145/3643651.3659898 (Boumber, Tuck, Verma, Qachfar, IWSPA 2024): HTTP 403 via WebFetch and an HTML stub via curl; a further retry was stopped by the session's permission policy. No arXiv version exists (arXiv API: 0 results).",
+  "SAGE Journals, 10.1177/14614448251377994 (Lee & Cho, New Media & Society 2025): HTTP 403; Unpaywall reports closed access. Abstract only.",
+  "Journal of Criminal Justice 10.1016/j.jcrimjus.2026.102692 (Sun et al.): closed, no abstract in OpenAlex or Semantic Scholar.",
+  "IEEE Xplore full texts (HireSafe 10.1109/icetics69505.2026.11651297; ICTIIA 10.1109/ictiia61827.2024.10761155; ICITCOM 10.1109/icitcom66635.2025.11265659 and other IEEE conference papers): closed, abstracts only.",
+  "Springer full texts without abstracts in OpenAlex (e.g. 10.1007/s00521-026-12153-5 ViRecAX; 10.1007/978-3-031-94770-4_36; 10.1007/s11042-023-15173-8 and 8 other chapters): title-only in this pass.",
+  "Semantic Scholar: paper-metadata endpoint returned 429 for 5 of 7 seeds (citations endpoint worked); snippet-search endpoint returned 429 on every attempt.",
+  "Crossref REST works/<doi>: non-JSON responses for the MDPI, Springer, arXiv and LREC DOIs (worked for IEEE and Elsevier DOIs only).",
+  "CORE API v3 search: returned a redirect/challenge page, no data.",
+  "NSF PAR records API: 404 for the title query.",
+  "doi.org resolvers for 10.1016/j.jjimei.2023.100167 (Elsevier), 10.55248/gengpi.07.0426.10819 (IJRPR) and scientia-tss.com article 106 returned HTML stubs instead of PDFs; the Elsevier paper was read from a PDF left by the earlier attempt, the other two were screened on abstract only.",
+  "21 of the 225 citing records from 2023-2026 have no abstract in OpenAlex or Semantic Scholar and were screened on title only (list in /tmp/claude-0/s/256286909263/scratchpad/g0/citegraph/work/screen_2023.json, records with empty 'abs')."
+ ],
+ "finds": [
+  {
+   "citation": "Zeng, H., Zhang, T., Zhang, L. (2026). Benchmark Shortcuts and Append Robustness in Phishing Detection: Evidence from University Scam Emails. Information 17(11), 1091.",
+   "doi_or_url": "https://doi.org/10.3390/info17111091",
+   "year": "2026",
+   "access_level": "full_text",
+   "source_type": "peer-reviewed journal article (MDPI, open access); cites Vidros et al. 2017",
+   "what_it_did": "READ (publisher PDF, 33 pp.). EMSCAD is used as a two-class probe and as a benign reference inside a phishing-detector audit (TF-IDF, MiniLM, RoBERTa, zero-shot Qwen2.5-7B). Data section, p.5: \"Many companies post several advertisements with the same company profile. We therefore join advertisements that share a normalised company profile or an identical description into connected components, which yields 4573 components (3272 singletons; the largest has 726 advertisements).\" Sect. 3.3: whole EMSCAD components are assigned to parts A/S/B/C (40/10/10/40%), \"No component crosses parts.\" Sect. 4.6, p.16: \"Splitting by description also lets company boilerplate cross the training, calibration and test parts: in a description-level split, about 75% of held-out legitimate advertisements shared a company profile with a training advertisement, which made both the false-positive control and the fraud recall look better than they are.\" Table 6 (TF-IDF): description-level units give job-ad fraud recall 0.625 and FPR 15.8% (records) / 9.1% (companies); company-level units give 0.475 and 4.1% / 2.9%. Abstract: \"appended legitimate-looking words cut its recall from 0.828 to 0.123\"; TF-IDF \"flags 2.1% of university announcements but 65.3% of short legitimate financial messages\". The cosine >= 0.90 near-duplicate grouping (Sect. 3.2) is applied to the e-mail corpora; EMSCAD is grouped by exact normalised company profile or identical description. INFERRED: the EMSCAD comparison is a by-product of a cross-domain calibration study (training data pooled with two phishing corpora, test partition changes with the grouping rule, no size-matched control, no near-duplicate similarity threshold on EMSCAD, no decomposition into exact vs near duplicates). It has 0 citing works in OpenAlex, Semantic Scholar and OpenCitations.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "Already publishes, on EMSCAD, that splitting below company level leaks boilerplate and inflates fraud recall (0.625 vs 0.475) and quantifies overlap (about 75% of held-out legitimate ads share a company profile with training). It does not do C1's design: fixed test set, removal of near-duplicates of test items from training, size-matched control, exact-vs-near decomposition, standard supervised EMSCAD detectors including encoders."
+    },
+    {
+     "claim": "C4",
+     "verdict": "does_not_preempt",
+     "reason": "Its perturbations append legitimate-looking words to scams (recall drop) and it reports false-positive rates on benign populations. It has no hand-written insertion of scam content into legitimate job postings and no matched benign look-alike controls. It does narrow the framing: false-positive rate on benign text as a headline metric already exists next to EMSCAD."
+    },
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "No human evidence labels; recall is not conditioned on evidence presence or on duplicate status."
+    }
+   ]
+  },
+  {
+   "citation": "Jobu, R. A., Baral, A., Rahman, S. M. S., Probor, M. N. (2026). An explainable, cost-aware hybrid framework for fraudulent online job posting detection. Array 31, 101191.",
+   "doi_or_url": "https://doi.org/10.1016/j.array.2026.101191",
+   "year": "2026",
+   "access_level": "abstract_only",
+   "source_type": "peer-reviewed journal article (Elsevier, gold OA); cites Vidros 2017 and Boumber 2024",
+   "what_it_did": "READ (abstract via OpenAlex only): two-stage SVM + DistilBERT pipeline on EMSCAD. \"On a corrected, deduplicated evaluation split, the two-stage pipeline achieves fraud-class F1 of 0.906 (macro-F1 0.951; three-seed mean fraud-F1 0.899 +/- 0.007)\". \"A manual review of every false negative, cross-dataset validation on the independently curated DIFrauD corpus, and token-level attribution via Integrated Gradients are reported\"; \"the majority of residual false negatives (61.9%) are never seen by Stage 2 at all\". INDEX PROBE, not a reading (OpenAlex full-text index for this work): hits for duplicate, deduplication, leakage, template, \"false negatives\", \"manual review\", \"no textual\", \"text alone\"; no hits for \"near-duplicate\", \"cosine similarity\", Jaccard, MinHash, \"same company\", GroupKFold, \"size-matched\", \"randomly removed\", \"inter-annotator\", kappa, annotators, \"contrast set\". NOT ACCESSED: the full text, so I cannot say whether it reports before/after-deduplication numbers or what the false-negative review categories are. Its 32 OpenAlex references contain no earlier EMSCAD leakage or duplicate study. Citing works: 2 (both student-style 'JobShield AI' system reports, irrelevant).",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "A peer-reviewed EMSCAD paper already evaluates on a 'corrected, deduplicated' split, which covers the exact-duplicate part of C1 at least in spirit. The index probe finds no near-duplicate, grouping or size-matched-control vocabulary, so the near-duplicate removal with control appears untouched; whether it quantifies the exact-duplicate inflation cannot be confirmed without the full text."
+    },
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "It reports a manual review of every false negative, i.e. humans reading fraudulent EMSCAD postings the model missed, and the index shows the phrases 'no textual' and 'text alone'. This is single-team review of model errors only, with no sign of double blind annotation or agreement statistics, and it does not cover all 866 fraud postings or clusters. Details unverified (abstract only)."
+    },
+    {
+     "claim": "C3",
+     "verdict": "cannot_tell",
+     "reason": "The abstract relates false negatives to pipeline stage (61.9% auto-approved by Stage 1), not to evidence presence crossed with duplicate status; the full text was not read."
+    }
+   ]
+  },
+  {
+   "citation": "Li, H., Huang, S., Park, J. (2026). SCAMBENCH: A Multi-Dimensional Scam Benchmark through Human-AI Collaborative Data Construction. Findings of EMNLP 2026, 8540-8563.",
+   "doi_or_url": "https://doi.org/10.18653/2026.findings-emnlp.404",
+   "year": "2026",
+   "access_level": "abstract_only",
+   "source_type": "peer-reviewed conference paper (Findings of EMNLP); cites Vidros 2017 and Boumber 2024",
+   "what_it_did": "READ in this pass (abstract only): 1,836 victim-reported scam messages in six types including employment, plus 1,834 non-scams; \"multi-dimensional annotations that capture persuasion strategies from the scammer perspective, red flags from the user perspective, and severity levels\"; produced by \"a human-AI collaborative pipeline that uses expert-labeled examples to calibrate and validate LLM-assisted annotation at scale\"; \"We further use annotated evidence spans to generate cue-removed hard scam examples by rephrasing explicit persuasion and red-flag cues\"; all five LLM detectors do worse on cue-removed examples. INDEX PROBE: hits for \"inter-annotator\", kappa, annotators, \"red flags\", deduplication, \"cosine similarity\", EMSCAD. SECOND-HAND (v1 record, which read the PDF): 566 employment scams from BBB Scam Tracker, 899 Indeed postings as employment negatives, human reference set of 60 messages, agreement estimated on 6 double-coded items. Cited by 1 work (romance-scam agents, irrelevant).",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "Evidence-span annotation of red flags in employment scams with an agreement figure already exists. It is on victim-reported messages, not EMSCAD postings; annotation is mostly LLM-produced with a small human set; there is no 'no textual evidence' outcome reported in what I read."
+    },
+    {
+     "claim": "C4",
+     "verdict": "partially_preempts",
+     "reason": "It builds perturbed hard examples from annotated evidence spans, but in the opposite direction (removing cues from scams, LLM-rewritten) and without benign look-alike controls or a false-flip rate on legitimate postings."
+    },
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "Recall is related to cue removal, not to evidence presence crossed with near-duplicates in training; no trained detector with a training set is analysed."
+    }
+   ]
+  },
+  {
+   "citation": "Nguyen, V.-Q. H., Truong, B.-K. P., Tran, A. H., Pham, D. T., Luu, S. T., Do, T.-H. (2026). Abnormal job postings detection with explanation on Vietnamese job hunter platforms. Neural Computing and Applications 38(11), 445.",
+   "doi_or_url": "https://doi.org/10.1007/s00521-026-12153-5",
+   "year": "2026",
+   "access_level": "metadata_only",
+   "source_type": "peer-reviewed journal article (Springer, closed); cites Vidros 2017 and Mahbub 2022",
+   "what_it_did": "READ in this pass: title, authors, venue only (no abstract in OpenAlex or Semantic Scholar). INDEX PROBE: hits for \"inter-annotator\" and annotators; no hit for EMSCAD, duplicate, leakage. SECOND-HAND (v1 record, from the project's GitHub README): 12,054 manually annotated Vietnamese job postings, three tasks (posting classification CLEAN/WARNING/SEEDING, aspect-level verification, explanation generation), inter-annotator agreement about 0.60. NOT ACCESSED: full text, label definitions, whether a 'no evidence' outcome exists. Cited by 0.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "partially_preempts",
+     "reason": "A human-annotated, explanation-bearing job-posting dataset with agreement statistics exists, which removes any claim to be the first human evidence annotation of abnormal job postings in general. It is Vietnamese platform data, not EMSCAD, and its label scheme is not a scam-evidence typology as far as the README shows; full text unread."
+    }
+   ]
+  },
+  {
+   "citation": "Nanath, K., Olney, L. (2023). An investigation of crowdsourcing methods in enhancing the machine learning approach for detecting online recruitment fraud. International Journal of Information Management Data Insights 3, 100167.",
+   "doi_or_url": "https://doi.org/10.1016/j.jjimei.2023.100167",
+   "year": "2023",
+   "access_level": "full_text",
+   "source_type": "peer-reviewed journal article (Elsevier, gold OA); cites Vidros 2017",
+   "what_it_did": "READ (PDF, method and results sections). Sect. 3.1: \"An overall subset of 1000 postings was created\" from EMSCAD at a 70-30 legitimate/fraudulent ratio. Sect. 4: \"One hundred surveys were created and administered using Qualtrics to cover all the thousand job postings\"; \"every survey of 10 job postings had seven legitimate job postings and three fraudulent postings\"; \"The respondents were chosen based on convenience sampling\"; \"A total of 100 respondents responded\". Respondents answered four indirect questions per posting (net-promoter 0-10, reliability 0-1, reaction, overall thumbs up/down); the paper states \"Since this research avoids direct fact verification, reliability was chosen\". The ratings are added as one extra feature to five classifiers; the net-promoter item gave the largest accuracy gain. INFERRED from 100 respondents x 10 postings = 1,000: each posting was rated by one lay person. No agreement statistic, no evidence types, no item-level analysis of which fraud postings humans could not recognise.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Humans did read 300 fraudulent EMSCAD postings, but as single lay raters giving indirect credibility scores used as model features. There is no double annotation, no agreement, no evidence typing and no 'no textual evidence' outcome. It only removes a claim that nobody has collected human judgments on EMSCAD postings."
+    },
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "Human ratings are a feature, not a stratifier of detector recall; duplicates are not considered."
+    }
+   ]
+  },
+  {
+   "citation": "Lee, J., Cho, M.-J. (2025). Online job scams: Unveiling the impact of overconfidence, digital literacy, and algorithmic literacy on user susceptibility to false job advertisements. New Media & Society (online first).",
+   "doi_or_url": "https://doi.org/10.1177/14614448251377994",
+   "year": "2025",
+   "access_level": "abstract_only",
+   "source_type": "peer-reviewed journal article (SAGE, closed); cites Vidros 2017 and Naude 2022",
+   "what_it_did": "READ (abstract; Semantic Scholar citation context): \"Leveraging a data set of 17,879 ads, we develop machine learning models to distinguish false from legitimate ads and survey a representative US sample (N = 635) to assess user susceptibility\"; \"overconfident individuals were less accurate in detecting false ads, perceived them as more credible, and were more likely to share them\"; ad veracity \"is predicted by visual (e.g. company logo) and linguistic cues (e.g. 'team,' 'we')\". Citation context: \"leveraging a real-world ad data set labeled as false or legitimate (Vidros et al., 2017)\". NOT ACCESSED: full text, so the number of ads shown, the per-ad human accuracy and any item-level analysis are unknown to me. 7 citing works, none on job-fraud detection.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "This is a person-level susceptibility survey (lay accuracy and credibility ratings on EMSCAD ads), not a double blind annotation of textual scam evidence and its type. Residual uncertainty: the full text may report per-ad human detectability, which would narrow the 'human-observable evidence' angle; I could not check."
+    }
+   ]
+  },
+  {
+   "citation": "Boumber, D., Tuck, B. E., Verma, R. M., Qachfar, F. Z. (2024). LLMs for Explainable Few-shot Deception Detection. Proc. 10th ACM International Workshop on Security and Privacy Analytics (IWSPA '24).",
+   "doi_or_url": "https://doi.org/10.1145/3643651.3659898",
+   "year": "2024",
+   "access_level": "abstract_only",
+   "source_type": "peer-reviewed workshop paper (ACM); cites Vidros 2017 and Boumber 2024 (DIFrauD)",
+   "what_it_did": "READ (abstract): LLMs with retrieval-augmented few-shot prompting for domain-agnostic deception detection, \"with a focus on the explainability of the detection process\" and on how \"different definitions of deception\" affect accuracy. INDEX PROBE: hits for \"manual inspection\", mislabeled, duplicate, annotators, counterfactual, \"fact-check\", \"no textual\"; no hit for EMSCAD by name, \"inter-annotator\" or kappa. NOT ACCESSED: full text (ACM 403, no arXiv copy), so I do not know whether the job-scam domain of DIFrauD was manually inspected or what the inspection found. 23 citing works screened by title and abstract; none concerns job postings.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "cannot_tell",
+     "reason": "The index terms 'manual inspection' and 'mislabeled' suggest some human look at DIFrauD items and LLM explanations, possibly including job scams. A workshop paper across several domains is unlikely to contain a double blind evidence annotation of EMSCAD fraud, but I could not read it."
+    }
+   ]
+  },
+  {
+   "citation": "Loconte, R., Festor, J., Fatjanova, Z., Bolkvadze, M., Kleinberg, B. (2026). A persistent accuracy ceiling in automated verbal deception detection. arXiv:2610.12118.",
+   "doi_or_url": "https://arxiv.org/abs/2610.12118",
+   "year": "2026",
+   "access_level": "partial_full_text",
+   "source_type": "preprint (systematic review and meta-analysis); cites Boumber 2024",
+   "what_it_did": "READ (abstract, main-text sections on ground truth and data source, methods): meta-analysis of 3,653 models in 97 datasets; \"Only 12.46% of reports used data with verifiable ground-truth, and only 23.96% of models were evaluated on independent data\"; pooled accuracy 74.4%, \"suggesting a ceiling of 70-75%\". It names \"fake job posts (49-51)\" (references include Boumber et al. 2024 and two EMSCAD classifier papers) as online naturalistic data and notes \"naturalistic designs often rely on inferred rather than verified ground-truth labels\". Models \"evaluated on independent datasets reported substantially lower accuracies than those evaluated using within cross-validation\". No job-posting-specific experiment, no duplicate analysis, no evidence annotation. Cited by 2.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Field-level argument that label quality and ground-truth verifiability drive reported accuracy; fake-job data appear only as an example category. It weakens the novelty of the general idea that text-based deception labels have a decidability ceiling, not the EMSCAD annotation itself."
+    },
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Shows across the field that evaluation on independent data lowers accuracy, but measures nothing about near-duplicates or EMSCAD."
+    }
+   ]
+  },
+  {
+   "citation": "Kolhe, S., Thakur, K., Khillare, S., Shete, V., Puranik, Y. (2026). IntelliHireX Employment Intelligence Hub: Detecting Fake Job and Internship Scams by Combining a Linear SVM Text Classifier with Company, Recruiter and Document Verification. Iconic Research and Engineering Journals 10(5), 233-257.",
+   "doi_or_url": "https://doi.org/10.64388/ire1724589",
+   "year": "2026",
+   "access_level": "full_text",
+   "source_type": "low-tier journal article (open PDF); cites Vidros 2017",
+   "what_it_did": "READ (PDF, keyword-in-context on leakage, duplicate, template, same company). Contribution 1: \"Leakage-safe text classifier. A TF-IDF and Linear SVM model for recruitment fraud, evaluated on highly imbalanced data with all preprocessing fitted on the training partition only and no oversampling.\" Sect. 6.2 'Splitting the data without leakage': \"The data was split first: 80% for training and 20% for testing, stratified on the label with a fixed random seed of 42.\" Sect. 10: \"a leak-free reference result for a simple and fast model, plus the verification layer that text-only studies do not include\". 'Leakage' here means fitting vocabulary/preprocessing before the split; 'duplicate' occurs only in the literature review; no near-duplicate or grouped analysis. v1 quoted its abstract statement that a copied genuine advert with a changed contact e-mail cannot be detected by a text model; the registry and domain modules are untested on labelled data. Cited by 0.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Random stratified split with preprocessing-order hygiene only; duplicate and near-duplicate leakage across the split is not examined."
+    },
+    {
+     "claim": "C5",
+     "verdict": "does_not_preempt",
+     "reason": "Asserts that some scams are undetectable from text and proposes off-text checks, but measures no frequency and uses no fact-checked corpus."
+    }
+   ]
+  },
+  {
+   "citation": "Gajul, V., Nigde, V., Porya, S., Pawale, S. (2026). Benchmarking Supervised Learning, Contextual Transformers, and Explainability Layers for Online Recruitment Fraud Detection. International Journal of Creative and Open Research in Engineering and Management 2(10), 1-9.",
+   "doi_or_url": "https://doi.org/10.55041/ijcope.v2i10.027",
+   "year": "2026",
+   "access_level": "full_text",
+   "source_type": "low-tier journal article (open PDF); cites Vidros 2017",
+   "what_it_did": "READ (PDF, 5 pp.). Preprocessing section: \"Null values were imputed and duplicate listings were removed to prevent test-set leakage.\" Then SMOTE, Word2Vec + XGBoost 99.44% accuracy, BERT/RoBERTa about 98.7-98.8%; a 70:30 vs 80:20 comparison. No measurement of what deduplication changes, no near-duplicates, no control.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Exact deduplication is a one-line preprocessing step named as a leakage precaution; its effect is not measured. It shows the leakage rationale for deduplication is already common knowledge among EMSCAD users."
+    }
+   ]
+  },
+  {
+   "citation": "Jonathan, J., Taslim, S. V., Farrel, K., Mujhid, A., Hidayaturrahman, H. (2025). Optimizing BERT for Fake Job Posting Detection: A Comparative Study for Data Augmentation Integrity and Model Performance. ICITCOM 2025, 263-268.",
+   "doi_or_url": "https://doi.org/10.1109/icitcom66635.2025.11265659",
+   "year": "2025",
+   "access_level": "abstract_only",
+   "source_type": "IEEE conference paper (closed); cites Naude 2022",
+   "what_it_did": "READ (abstract): EMSCAD, BERT-family vs classical models. \"A key finding of our research was discovering data leakage problems when adding external fake job data to improve our dataset.\" INDEX PROBE: hit for leakage only; no hit for duplicate, near-duplicate, template or grouping terms. Cited by 1 (a DistilBERT + LLM-explanation system paper, in v1).",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "The leakage it reports is an artefact of augmentation with external or synthetic fraud data, not near-duplicate overlap between train and test in EMSCAD."
+    }
+   ]
+  },
+  {
+   "citation": "Mukti, B. P. (2026). Fraud-Risk Classification in Indonesian MSME-Related Online Narratives: A Comparison of IndoBERT and TF-IDF-SVM. Journal of Applied Informatics and Computing 10(5), 4650-4659.",
+   "doi_or_url": "https://doi.org/10.30871/jaic.v10i5.13801",
+   "year": "2026",
+   "access_level": "abstract_only",
+   "source_type": "journal article (Indonesian national journal); cites Naude 2022",
+   "what_it_did": "READ (abstract): \"13,541 deduplicated Indonesian-language texts collected during a three-year window spanning 2023-2026 from Kompas, Detik, YouTube, and X\"; presents \"an auditable Indonesian MSME-related fraud benchmark that combines duplicate control, a strong classical baseline, calibrated decision thresholds, paired uncertainty, category-level diagnostics, and error analysis\". INDEX PROBE: hits for \"data leakage\", kappa, annotators, \"manual inspection\". Not about job vacancies and not about how falsity was established. Cited by 0.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Applies duplicate control and group-disjoint splits as design hygiene on a different Indonesian fraud corpus; it does not measure a near-duplicate removal effect and is not EMSCAD."
+    },
+    {
+     "claim": "C5",
+     "verdict": "does_not_preempt",
+     "reason": "Indonesian fraud narratives, but no fact-checked fake vacancies and no analysis of off-text falsification."
+    }
+   ]
+  },
+  {
+   "citation": "Acharya, R. R., Khadka, A., Paudel, K., Baidhya, M. (2026). Verifying Recruitment Offers for Nepali Migrant Workers: A Provenance-Aware, Bilingual Decision Support System. Proc. ICICSET 3(1).",
+   "doi_or_url": "https://doi.org/10.65091/icicset.v3i1.85",
+   "year": "2026",
+   "access_level": "full_text",
+   "source_type": "conference paper (open PDF); cites Vidros 2017",
+   "what_it_did": "READ (PDF, 7 pp.). System 'Parakh' combines Department of Foreign Employment records, red-flag rules and OCR; abstract: \"It exposes source state and missing evidence rather than issuing an official certificate or autonomous fraud verdict.\" Evaluated on 216 synthetic advertisements for field extraction only. Related-work section contrasts itself with Vidros et al., who \"predict recruitment fraud from the text and metadata of 17,880 online job advertisements\". States that an independently annotated evaluation on natural advertisements remains future work.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C5",
+     "verdict": "does_not_preempt",
+     "reason": "Shares the premise that genuineness is settled by official records rather than by ad text, but it is a system paper on synthetic Nepali ads with no measurement of how often falsity is established off-text and no Indonesian or fact-check data."
+    }
+   ]
+  },
+  {
+   "citation": "Zavrak, S. (2026). Are Persuasion-Technique Detectors Grounded? An Evidence Audit and Intervention on Scams. IDAP 2026 (IEEE).",
+   "doi_or_url": "https://doi.org/10.1109/idap71869.2026.11728084",
+   "year": "2026",
+   "access_level": "abstract_only",
+   "source_type": "IEEE conference paper; second-order (cites PsyScam, which cites DetoxBench)",
+   "what_it_did": "READ (abstract): on PsyScam, \"A per-label counterfactual test deletes the sentence that justifies a technique label and compares the resulting confidence drop with the drop from deleting the same number of random non-evidence sentences\"; \"removing a technique's own justifying sentence lowers confidence by just 0.019 more than a random deletion (95% CI [0.014, 0.024]), and the technique is still predicted in 77% of cases afterward\"; fine-tuned RoBERTa is the least grounded.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C3",
+     "verdict": "does_not_preempt",
+     "reason": "Relates detector behaviour to human evidence spans with a same-count random control, a close methodological cousin, but on scam-report technique labels, not job-posting fraud recall, and with no near-duplicate dimension."
+    },
+    {
+     "claim": "C4",
+     "verdict": "does_not_preempt",
+     "reason": "Deletion test on existing scam reports; no insertion into legitimate postings and no benign controls."
+    }
+   ]
+  },
+  {
+   "citation": "Gupta, S. (2026). Default Zero-Shot LLM APIs Over-Flag Indian Financial SMS: A Policy-Aligned Benchmark and Template-Level Pre-Deployment Audit. GroundLM workshop 2026, 1124-1136.",
+   "doi_or_url": "https://doi.org/10.18653/2026.groundlm-1.79",
+   "year": "2026",
+   "access_level": "abstract_only",
+   "source_type": "workshop paper (ACL Anthology DOI); second-order (cites PsyScam)",
+   "what_it_did": "READ (abstract): 1,393 Indian SMS in Hindi, Hinglish and English; \"Our primary endpoint is false-positive rate (FPR) on 1,294 policy-negatives: 1,222 untouched source negatives plus 72 source positives converted to safe\"; six LLM APIs exceed 1% FPR gates on bank and UPI templates (GPT-4o-mini 77.3% and 56.9%), a fine-tuned XLM-R records 0.0%.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C4",
+     "verdict": "does_not_preempt",
+     "reason": "Uses false-positive rate on benign look-alike text as the headline, including scam items converted to safe, so that evaluation idea is not new in fraud text. Domain is financial SMS, not job postings, and there is no insertion of scam content into legitimate postings."
+    }
+   ]
+  },
+  {
+   "citation": "Ma, S., Ma, T., Liu, J., Song, W., Liang, Z., Xiao, X., et al. (2025). PsyScam: A Benchmark for Psychological Techniques in Real-World Scams. Findings of EMNLP 2025, 12623-12637.",
+   "doi_or_url": "https://doi.org/10.18653/v1/2025.findings-emnlp.675",
+   "year": "2025",
+   "access_level": "abstract_only",
+   "source_type": "peer-reviewed conference paper; cites DetoxBench",
+   "what_it_did": "READ (abstract): \"we collect a wide range of scam reports and ground its annotations of employed PTs in well-established cognitive and psychological theories\"; tasks are technique detection, scam completion and augmentation. INDEX PROBE: hits for annotators, \"manual inspection\", \"error analysis\", duplicate. 24 citing works screened; none on job postings.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Evidence-quoted annotation exists for scam reports in general, but for psychological techniques in victim reports, not for presence or absence of textual scam evidence in job postings."
+    }
+   ]
+  },
+  {
+   "citation": "Rahman, J. U. (2026). Learning to Detect Recruitment Fraud: A Critical Review of Dataset Lineage, Evaluation, and Decision Support. Zenodo preprint.",
+   "doi_or_url": "https://doi.org/10.5281/zenodo.23854290",
+   "year": "2026",
+   "access_level": "metadata_only",
+   "source_type": "non-peer-reviewed preprint; outside the citation graph as indexed (0 parsed references), surfaced by full-text search 'EMSCAD near-duplicate'",
+   "what_it_did": "READ in this pass: only that the OpenAlex full-text index matches it for EMSCAD with \"near-duplicate\", \"near duplicate\" leakage, \"deduplicated\" and \"template\" \"leakage\". SECOND-HAND (v1 record, which read the PDF): it recommends that \"Duplicate and near-duplicate groups should be assigned to partitions before model selection\" and states \"No independent experimental reproduction or dataset-overlap measurement was performed\". Cited by 0.",
+   "already_in_v1": true,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "partially_preempts",
+     "reason": "The prescription (group near-duplicates before splitting) is already written down for this exact field, so the idea is not new; by its own statement it contains no measurement, which leaves the empirical contribution open."
+    }
+   ]
+  },
+  {
+   "citation": "Borquez, M., Mendoza, M., Lavagnino, V., Valdes, G. (2026). JABD - Job Advertisements Bias Dataset. Zenodo.",
+   "doi_or_url": "https://doi.org/10.5281/zenodo.21828060",
+   "year": "2026",
+   "access_level": "abstract_only",
+   "source_type": "dataset record; outside the citation graph, surfaced by full-text search 'EMSCAD inter-annotator'",
+   "what_it_did": "READ (Zenodo description via OpenAlex): \"a token-level, human-annotated corpus for studying linguistic bias in job advertisements. 14,960 sentences drawn from 8,993 real postings ... with 34,598 flagged spans over 12 leaf classes\"; the upstream corpus is EMSCAD; inter-annotator agreement is reported per class. The construct is sociodemographic bias, not fraud.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "Span-level human annotation of EMSCAD text with agreement exists, but for hiring bias. It shows the corpus is annotatable at this grain and removes a 'first human span annotation of EMSCAD' wording, nothing more."
+    }
+   ]
+  },
+  {
+   "citation": "Prusty, S., Nayak, K. K., Sahu, D., Raulo, L. K., Biswal, D. (2026). VeriSafe: A Multi-Modal Job Fraud Detection Framework with Semantic Embeddings, Transformer Fine-Tuning and OSINT Integration. Zenodo.",
+   "doi_or_url": "https://doi.org/10.5281/zenodo.19595877",
+   "year": "2026",
+   "access_level": "full_text",
+   "source_type": "non-peer-reviewed report; outside the citation graph, surfaced by full-text search 'EMSCAD near-duplicate'",
+   "what_it_did": "READ (PDF, 8 pp.): merges 14 sources into 40,842 samples; preprocessing list includes \"Semantic Deduplication: Removal of near-duplicate entries using MiniLM embeddings (cosine similarity >= 0.95)\"; reports XGBoost AUC 0.9979. Near-duplicate removal is applied to the whole corpus before modelling; no before/after comparison, no control, no fixed test set.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C1",
+     "verdict": "does_not_preempt",
+     "reason": "Near-duplicate removal is used as a cleaning step on a merged corpus; its effect on measured performance is not studied."
+    }
+   ]
+  },
+  {
+   "citation": "Velutharambath, A., Sassenberg, K., Klinger, R. (2025/2026). What if Deception Cannot be Detected? A Cross-Linguistic Study on the Limits of Deception Detection from Text. arXiv:2505.13147v3 (Computational Linguistics, long paper).",
+   "doi_or_url": "https://arxiv.org/abs/2505.13147",
+   "year": "2026",
+   "access_level": "partial_full_text",
+   "source_type": "preprint / journal long paper; NOT in the citation graph of any seed (no match for DIFrauD, Vidros, job or scam in its text), found incidentally by web search",
+   "what_it_did": "READ (abstract and opening of introduction): asks \"Can deception be detected solely from written text?\" and hypothesises that reported success is \"largely driven by artifacts introduced during data collection\"; on its belief-based DeFaBel corpora, commonly reported cues show negligible correlation and models \"consistently perform near chance\". Opinion/argument data, no fraud or job-posting material.",
+   "already_in_v1": false,
+   "preemption": [
+    {
+     "claim": "C2",
+     "verdict": "does_not_preempt",
+     "reason": "A general 'limits of text' argument for deception detection already exists in NLP, which reduces the novelty of the text-decidability framing as an idea. It contains nothing on job-posting fraud, evidence annotation or EMSCAD."
+    }
+   ]
+  }
+ ],
+ "conclusion": "SCOPE AND COUNTS. I rebuilt the citation hunt from scratch in a new directory rather than reuse the earlier partial files. Citing works were merged from OpenAlex, Semantic Scholar and OpenCitations.\n\n| Seed | Unique citing works (all years) | 2023-2026 (incl. undated) | With abstract | Title only |\n|---|---|---|---|---|\n| Vidros 2017 | 188 | 134 | 118 | 16 |\n| DIFrauD (Boumber 2024) | 18 | 18 | 17 | 1 |\n| Naude 2022/23 | 53 | 53 | 49 | 4 |\n| Zeng 2026 | 0 | 0 | - | - |\n| Jobu 2026 | 2 | 2 | 1 | 1 |\n| Mahbub 2022 | 30 | 29 | 27 | 2 |\n| DetoxBench | 24 | 24 | 21 | 3 |\n\nUnion: 280 unique citing works, 225 from 2023-2026. All 225 titles were read and all available abstracts were regex-screened and spot-read. Beyond abstracts I ran 204 full-text-index term probes inside the citing sets (116 works matched at least one term), screened 213 further second-order citing works, ran 26 open full-text searches outside the graph, and downloaded and read 19 full texts.\n\nRESULT. I found no work in this citation graph that fully pre-empts any of C1-C5. Every item that narrows a claim was already in v1; the items new to v1 do not pre-empt anything.\n\n- **C1 (near-duplicate removal with size-matched control on EMSCAD): narrowed, not killed.** Zeng et al. 2026 (v1; full text read now) already shows on EMSCAD that splitting below company level inflates results: job-ad fraud recall 0.625 with description-level units versus 0.475 with company-level units, and \"about 75% of held-out legitimate advertisements shared a company profile with a training advertisement\". Jobu et al. 2026 (v1) evaluates on a \"corrected, deduplicated evaluation split\". Rahman's Zenodo review (v1) prescribes grouping near-duplicates before splitting and says it measured nothing. What remains unclaimed: a fixed test set, removal of near-duplicates (not only exact or same-company) from training, a size-matched control, the exact-versus-near decomposition, and standard supervised detectors including encoders. The claim must be worded as a controlled quantification that extends Zeng and Jobu, not as the discovery of leakage in EMSCAD.\n- **C2 (double blind evidence annotation with a \"no textual evidence\" outcome): no pre-emption found.** Narrowing neighbours are SCAMBENCH (red-flag evidence spans on victim-reported employment scams), ViRecAX (annotated Vietnamese postings with agreement), and Jobu's manual review of false negatives (abstract only). New to v1: Nanath & Olney 2023 (100 lay respondents, one indirect rating per posting on 1,000 EMSCAD ads, no agreement or evidence types), Lee & Cho 2025 (N = 635 susceptibility survey, abstract only), and JABD (bias spans on EMSCAD). Claims of \"first human judgments on EMSCAD postings\" or \"first span annotation of EMSCAD\" would be false; the evidence-type annotation with agreement on fraud postings or clusters was not found.\n- **C3 (recall by evidence x near-duplicate):** nothing found. The closest is Zavrak 2026 (v1), an evidence-deletion test with a random control on PsyScam.\n- **C4 (contrast set inserting scam content into legitimate postings with benign controls):** nothing found in the graph. Neighbours go the other way or sit in other domains: Zeng's appended-text attacks and benign false-positive rates, SCAMBENCH's cue-removed scams, and Gupta 2026 (new; false-positive rate on benign SMS as primary endpoint).\n- **C5 (Indonesian fact-checked vacancies, off-text falsification):** nothing found. This graph is a weak instrument for C5, because Indonesian fact-check or communication studies would rarely cite these seeds.\n\nCALIBRATION. Absence here is moderate evidence for C1-C4 and weak evidence for C5.\n\n- The decisive unread source is the Jobu et al. full text. If it reports before/after-deduplication numbers and a typed false-negative review, C1's exact-duplicate sub-question and part of C2 shrink further. This needs a full-text read before gate G0 is closed.\n- Coverage is bounded by the indexes: Google Scholar was unreachable, and many EMSCAD papers cite Kaggle rather than Vidros.\n- 21 records were title-only, and most closed IEEE and Springer papers were screened on abstracts. A leakage analysis buried in a full text would be missed unless the OpenAlex full-text index holds it; that index covered Jobu, Zeng, SCAMBENCH and DIFrauD, but not Sun et al., ViRecAX, Lee & Cho or HireSafe.\n- Zeng and Jobu have 0 and 2 citing works, so no follow-up has yet built on either.\n- My rough estimate that an unseen 2023-2026 work fully pre-empts a claim: C1 about 5-10%, C2 about 5%, C3 and C4 under 5% within this literature, C5 not estimable from this hunt.\n- The other full-text reads (IntelliHireX, IJCOPE, HireShield, Research Square rs-9693806, VeriSafe and others) show that \"leakage\" in this literature means fitting preprocessing or SMOTE before the split, and deduplication is a one-line cleaning step whose effect is not measured.\n\nFILES. Everything is under /tmp/claude-0/s/256286909263/scratchpad/g0/citegraph/:\n- /tmp/claude-0/s/256286909263/scratchpad/g0/citegraph/work/merged.json (280 citing works with seeds and sources)\n- /tmp/claude-0/s/256286909263/scratchpad/g0/citegraph/work/screen_2023.json (225 screened records with keyword flags and v1 flag)\n- /tmp/claude-0/s/256286909263/scratchpad/g0/citegraph/work/second_order.json\n- /tmp/claude-0/s/256286909263/scratchpad/g0/citegraph/work/ft_hits.json\n- /tmp/claude-0/s/256286909263/scratchpad/g0/citegraph/work/ft2_hits.json\n- /tmp/claude-0/s/256286909263/scratchpad/g0/citegraph/work/queries.log (279 logged queries)\n- /tmp/claude-0/s/256286909263/scratchpad/g0/citegraph/scripts/ (harvest, merge, probe and screening scripts)\n- /tmp/claude-0/s/256286909263/scratchpad/g0/citegraph/dl/ (downloaded PDFs and extracted text)\n\nNothing was written to the repository."
+}
