@@ -411,3 +411,18 @@ scores and checks them against the R2 records (210 units, max difference 0), and
 within-partition cluster bootstrap against R2 section 9. Seeded (`numpy.random.default_rng` with
 fixed integer tuples), one thread, no timestamps; two runs give byte-identical output. Runtime: about
 4 minutes on one CPU. Every assumption is listed at the end of `results/power_sim.md`.
+
+## Closed-form power addendum after the independent verification (task R6b)
+
+Full report: `results/power_addendum.md` (machine-readable: `results/power_addendum.json`). Written
+after the independent post-decision verification of the G0 decision (2026-12-18), so that the power
+figures it cites come from a committed script and not from an agent's arithmetic.
+
+| Path | Content |
+| --- | --- |
+| `src/41_power_addendum.py` | reads `results/power_sim.json` only; trains nothing, reads no dataset row, creates no label. (H2.2) effective fraud n of the 713-text census (text-weighted, cluster-robust SE) and of the one-text-per-cluster design (519 texts, cluster-weighted), both from the half-width with true labels (part C), MDE80 on the true scale after symmetric label-error attenuation (adjudicated accuracy of part C) at alpha 0.05 and at the first Holm step 0.025, attainable equivalence margin, and the floor with unlimited legit texts, for 150-2000 legit texts; (H1.1) upper-tail power at the SESOI of the near-duplicate-specific contrast under the combined SE of part B -> `results/power_addendum.json`, `results/power_addendum.md` |
+
+Normal approximation only; the legit arm is assumed to be a simple random sample of unique texts
+(design effect 1). The simulation asked for by RV3(e) of the G0 decision is not done here.
+Deterministic; two runs give byte-identical output.
+

@@ -105,6 +105,12 @@ step src/91_naude_mapping_check.py
 # evidence labels are simulated.  About 4 minutes, one process.
 step src/40_power_sim.py
 
+# R6b - closed-form power addendum written after the independent post-decision verification of the G0
+# decision (results/power_addendum.md): effective fraud n of the census, label-error attenuation and
+# the Holm level for H2.2; power of H1.1 at the SESOI under the combined SE.  Reads
+# results/power_sim.json only; trains nothing; under a minute.
+step src/41_power_addendum.py
+
 # Checksums of every committed result file (the manifest itself excluded).
 ( cd results && find . -maxdepth 1 -type f ! -name MANIFEST.sha256 -printf '%f\n' | LC_ALL=C sort | xargs sha256sum ) > results/MANIFEST.sha256
 echo
