@@ -1,0 +1,380 @@
+{
+ "lens": "PRIOR-ART KILLER: tries to destroy the novelty of C1-C5 (v1 and revised) and of the C3 combination (human-observable textual evidence x training similarity x detector performance), checks whether any matrix 'partially' is really 'preempts', and attacks R2's 1-NN finding. Wrote 24 new works to docs/research/job-scam-novelty/v2/data/inventory-addendum-g0-part3.json (ids P01-P24, matrix_id null). The ids are P.. because the task asks for them, but tools/build_addendum.py accepts only N.. or X.. ids. Run read-only through its own validate_work and deduplicate, the 24 works fail only on the id pattern. With X ids they give 0 errors and 0 duplicates against the inventory and parts 1-2. Coverage limits: Garuda, SINTA and Google Scholar unreachable (inherited). ScienceDirect 403 for the Jobu body. Wang et al. POM abstract-only. Semantic Scholar rate-limited after one query. Crossref 429 for 7 DOIs (OpenAlex used instead). IEEE Xplore and ACM DL full texts not read (P01, P09, P18-P20 abstract-only). Not finding prior art is not proof of absence.",
+ "claim_verdicts": [
+  {
+   "claim": "C1 (v1 wording: near-duplicate/'campaign memorisation' inflates EMSCAD detector performance; fixed test set, size- and class-matched random-removal control, exact-duplicate share reported separately)",
+   "verdict": "incremental (design pre-empted outside EMSCAD; EMSCAD-specific effect already reported in grey literature)",
+   "strongest_evidence_for": "No work found that runs this fixed-test purge vs size/class-matched random-removal design on EMSCAD itself. Matrix: matriks-prior-art.md 'Ringkasan status per klaim', C1 = no full pre-emption, 14 partial works. My searches: GitHub 'EMSCAD near-duplicate' 0 hits; arXiv job AND (fraudulent OR scam) AND near-duplicate 0 hits. The EMSCAD effect is large and reproduced: M1 AP FULL 0.9407, PURGED@0.8 0.8529, CONTROL-R@0.8 0.9286 (research/phase0/results/controlled_experiment.md section 5). This contrasts with published nulls on other corpora, so the EMSCAD estimate itself is informative.",
+   "strongest_evidence_against": "P01 Li (2026), ISPDS, IEEE, peer-reviewed, abstract only (https://doi.org/10.1109/ISPDS72500.2026.11808894). Its abstract says: 'matched training substitution on 5,159 deduplicated messages. Both training arms have identical sizes and class counts and share a fixed 2,064-message test set'. It uses TF-IDF word/char features and group-paired permutation tests corrected for 18 comparisons. That is the same 'controlled conjunction' that MPA section (c) C1 says is all that survives, already peer-reviewed for scam/spam text. Grey precedents for the same conjunction: N34 leakcheck (fixed test, purge and size control all 'yes', includes SMS spam; matriks-prior-art.csv row N34) and N33. Exact-vs-template separation is published: P02 (IJERT 2026, summary of article page), P03 (Future Internet 2026, MDPI full-text page via summary), P21 (README), and as early as 2012 (P20 ICMLA, abstract). Templates as the source of spam near-duplicates are known since P18 (SMUC 2011, abstract). EMSCAD near-duplicate effects are already reported in L084 (peer-reviewed), L209, L232, L253 and N40 (matriks-prior-art.csv). Under a method-level wording, N34's 'partially' is 'preempts' for the design component; only 'on EMSCAD' remains.",
+   "confidence": "high"
+  },
+  {
+   "claim": "C1 (revised, revisi-konstruk sections 0, 2.7, 3.1): estimation (not confirmation) of the sensitivity to near-duplicate removal on EMSCAD with linear models, split into size, generic (TEST-similarity) and near-duplicate-specific parts using a similarity-matched NEXT-NEAREST control and uncertainty at the level of lexical similarity clusters",
+   "verdict": "incremental",
+   "strongest_evidence_for": "I found no scam/fraud/spam work that separates a generic similarity component from a near-duplicate-specific one with a similarity-matched control. R4 reports generic +0.034 AP and specific +0.041 AP, NB 95% [+0.013, +0.069], exploratory (research/phase0/results/replication_report.md sections 0 and 3).",
+   "strongest_evidence_against": "Similarity-matched pruning with retraining is a published design: P05 Mayilvahanan et al., ICLR 2024 (arXiv:2310.09562, abstract only) retrain 'on pruned LAION splits that replicate ImageNet's train-test similarity'. P01 also aims to 'separate these effects' in SMS spam. P22 (README, grey) already uses a cluster bootstrap over near-duplicate groups (2,000 resamples) for fraud SMS. P04, P17, P23 and L164 already stratify evaluation by similarity to training data. The one component that might be new is not established: with cluster-level SE its 95% CI is [-0.021; +0.103] AP (revisi-konstruk-dan-statistik.md section 0, from power_sim.json B).",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C2: double, blind human annotation of human-observable textual evidence in EMSCAD fraud postings, with an explicit 'no textual evidence' category and coding of legitimate postings for specificity",
+   "verdict": "narrow-but-original (only as a job-posting/EMSCAD measurement resource; the annotation method is pre-empted)",
+   "strongest_evidence_for": "I found no multi-annotator, agreement-reported cue census with a 'no evidence' category on job postings. MPA section (c) C2 finds no full pre-emption. My queries returned nothing new: HF 'scam rationale', 'scam explanation' and 'phishing explanation' 0 hits each; arXiv scam AND 'red flags' AND annotat* 0 hits; OpenAlex scam/phishing rationale-annotation filter 69 hits with no job-posting census; WebSearch on rationale datasets found only the known L087, N42 and L268.",
+   "strongest_evidence_against": "P06 Caselli et al., LREC 2020 (https://aclanthology.org/2020.lrec-1.760, PDF partly read) define Explicit as 'always has a surface evidence' and Implicit as 'does not have any surface evidence'. They used 3 annotators on 100 messages, Fleiss kappa 0.61 (63/100 full agreement), 0.86 later. That is the same construct, including a no-surface-evidence class. P13 SpaPhish (Data in Brief 2026, https://doi.org/10.1016/j.dib.2026.112890, abstract only): 'Three independent annotators performed a triple-blind protocol, assigning binary presence labels' on 731 phishing AND 664 legitimate emails, so cue absence on legitimate texts (specificity) is covered. Also P07 Latent Hatred (abstract), P11 Phish Scale (abstract) and P12 (abstract: manual application 'exhibits variability across evaluators'). Significance is challenged by P10 Ott et al., ACL 2011 (PDF partly read): human judges near chance (binomial p = 0.003, 0.10, 0.48), inter-judge Fleiss kappa 0.11, against an automated classifier near 90%. Lack of human-observable evidence does not mean the detector lacks a usable signal. Works that could still pre-empt the EMSCAD slice remain unread: Lee & Cho, Wang POM, Jobu body, Sun article (matriks-prior-art.md section (d)).",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C3 (v1): 2x2 interaction of recall x human evidence present/absent x near-duplicate in training present/absent, as an original contribution",
+   "verdict": "incremental (structure pre-empted; the interaction collapses to the low-similarity evidence gap because of the recall ceiling)",
+   "strongest_evidence_for": "No item-level cross of human evidence labels with near-duplicate exposure on job postings found. MPA C3 rates the evidence of absence 'medium'; my arXiv query implicit AND scam AND annotat* returned 0 hits.",
+   "strongest_evidence_against": "P08 Wiegand et al., NAACL 2019 (https://doi.org/10.18653/v1/N19-1060, PDF partly read): 'Datasets with a higher proportion of implicit abuse are more affected' by sampling and author bias. Implicit items 'may be classified correctly just because biased words ... occur'. 99% of racist tweets in one dataset come from a single author. That is the C3 hypothesis at dataset level, with explicitness estimated by a lexicon. P06 Table 7 (PDF): BERT recall on AbuseEval is 0.098 for implicit vs 0.509 for explicit, i.e. detector performance by surface-evidence class. Exposure axis: L232 on EMSCAD (recall 0.789 vs 0.655 without near-twin; matriks-prior-art.md section (c) C3), L165 (overlap x human annotation) and P04 (easy/hard split by nearest neighbour). Statistically, exposed recall_full is 0.9913 (research/phase0/results/power_sim.json A.strata.high), so the interaction is roughly the low-stratum gap (revisi-konstruk-dan-statistik.md section 1.3(1)).",
+   "confidence": "high"
+  },
+  {
+   "claim": "C3 (revised H3.1): recall gap by human-observable textual evidence inside the low training-similarity stratum (s < 0.3)",
+   "verdict": "incremental; untestable-in-phase0",
+   "strongest_evidence_for": "If C2 labels exist, this would be the first such estimate on job postings. I found no job-posting study of detector recall by human-coded evidence.",
+   "strongest_evidence_against": "The evidence axis is published (P06 Table 7; P07). The stratum is small: 281 texts in 270 lexical similarity clusters, recall_full 0.6715 (power_sim.json A.strata.low). MDE80 is 0.17-0.28 (revisi-konstruk-dan-statistik.md section 0). It needs human labels that Phase 0 forbids.",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C3 combination as novelty core: human-observable textual evidence x training similarity x detector performance",
+   "verdict": "incremental",
+   "strongest_evidence_for": "The three-way combination with human labels on job postings is unclaimed in everything searched (60+ queries in search_log).",
+   "strongest_evidence_against": "Each pairwise axis is published, and two of them in peer-reviewed venues. Evidence x detector performance: P06, P07. Similarity to training x performance: P04 (Findings ACL 2023), L164, L165, L232, P17, P23. Evidence x dataset artefact: P08, P09. Combining published axes in a new domain is a domain transfer, not a new design. revisi-konstruk section 1.3 already rejects the interaction as original; this lens adds the closer precedents P06 and P08.",
+   "confidence": "high"
+  },
+  {
+   "claim": "C4: handwritten job-posting contrast set (scam content inserted into legitimate postings vs paired benign look-alikes), false-flip rate on EMSCAD-trained detectors",
+   "verdict": "incremental (domain transfer); untestable-in-phase0",
+   "strongest_evidence_for": "No job-posting contrast set was found in my new searches. WebSearch on cloned job postings with minimal edits: 9 links. WebSearch on counterfactual fake job posting variants: 10 links, only the known L207, N63 and N64. HF 'fake job contrast' and 'job scam counterfactual': 0 hits each.",
+   "strongest_evidence_against": "The design pattern is published for scam text: L203 SITO, L085 Bharat-Scam-X and N06, plus HateCheck L205 and contrast sets L065 (matriks-prior-art.md section (c) C4). Natural pairs are rare: 10 of 866 fraud rows have a legitimate neighbour at 0.8 or above (research/phase0/results/naude_types.md section 4). The evidence of absence is weak.",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C5: share of Indonesian fake-job fact-checks whose falsity is established outside the posting text",
+   "verdict": "narrow-but-original (low significance)",
+   "strongest_evidence_for": "No Indonesian academic study found. WebSearch in Indonesian on fake-job fact-check analysis returned 15 links, all fact-check pages.",
+   "strongest_evidence_against": "Method precedents: N15 (52.6% organisational denials in 630 Spanish scam fact-checks) and N16 (matriks-prior-art.md section (c) C5). The result is predictable from the genre. Garuda and SINTA are unreachable, so absence is weak.",
+   "confidence": "low"
+  },
+  {
+   "claim": "R2 descriptive finding: 1-NN similarity lookup (M4) reaches AP 0.930 vs 0.941 for linear SVM (M1) under FULL",
+   "verdict": "pre-empted (as a phenomenon); usable only as a descriptive diagnostic",
+   "strongest_evidence_for": "No source reports 1-NN AP against SVM AP on EMSCAD. The WebSearch on EMSCAD KNN found KNN reported as accuracy only (10 links). GitHub code search for 'fake_job_postings' with 'NearestNeighbors' returned 0 hits. R4 rates the number 'usable as evidence (descriptive)' (replication_report.md section 8).",
+   "strongest_evidence_against": "P04 Kambhatla et al., Findings ACL 2023 (https://doi.org/10.18653/v1/2023.findings-acl.183, PDF partly read): 'In nearly every setting ... copying labels from the nearest train example alone achieve a competitive baseline'. The effect is strongest for naturally collected data. Also P16 Opitz (arXiv:2307.15002, PDF partly read): BoW-distance kNN 'can even be competitive with BERT'. Inside Phase 0, the closeness is not specific to near-duplicates. M4 vs M1 AP is 0.8340 vs 0.8529 under PURGED@0.8 and 0.9155 vs 0.9286 under CONTROL-R@0.8 (controlled_experiment.md section 5, M4 rows and M1 table). The lookup tracks the SVM with or without near-duplicates, so it describes EMSCAD's TF-IDF geometry and does not diagnose leakage. Near-duplicate signature matching is also a deployed spam defence (P19 ICC 2012, P18 SMUC 2011, both abstract only). 'Performance obtainable by lookup' is therefore not inflation per se without a template-novel or temporal split.",
+   "confidence": "high"
+  }
+ ],
+ "assumption_challenges": [
+  {
+   "assumption": "F1: the v1 scores (combined project about 6.6; candidate 1 total 6.43 with originality 5.5) justify continuing in this direction",
+   "verdict": "refuted",
+   "evidence": "revisi-konstruk-dan-statistik.md section 1.4 F1 (citing V1R judge.recommended and judge.scores[0]) says the 6.6 is a rough estimate the judge called not adversarially reviewed. The originality sub-scores (5.5 for candidate 1; 3.5 for candidate 2 in 02-evaluasi-kandidat-novelty.md score table) were set without P01, P06, P08, P04 or P13. Each of these pre-empts a component scored as original: C1 design, C2 construct, C3 structure, the 1-NN observation and cue-presence annotation with legitimate controls. The scores cannot serve as evidence and the originality component should fall."
+  },
+  {
+   "assumption": "F2: demoting 'Counterfactual Job Scam Detection' was right",
+   "verdict": "weakened",
+   "evidence": "The demotion rested on feasibility (10 of 866 fraud rows with a legitimate neighbour at 0.8 or above; naude_types.md section 4; 02-evaluasi-kandidat-novelty.md counterfactual verdict), not on prior art. On prior art, the counterfactual/C4 line is no worse than what was kept. The C1 design is pre-empted peer-reviewed (P01) and the C3 structure by P08 and P06. C4's closest works (L203, L085, L205, L065) make it a domain transfer, like C2. The feasibility reason stands; ranking C4 below C1/C3 on originality is not supported."
+  },
+  {
+   "assumption": "F3: 'text-decidability' and Modules A/B as framed in v1",
+   "verdict": "weakened",
+   "evidence": "The v1 construct already exists as explicit/implicit 'surface evidence' in abusive language: P06 (LREC 2020; 'does not have any surface evidence'; kappa 0.61) and P07 (EMNLP 2021). P10 (Ott 2011; humans near chance, kappa 0.11, classifier near 90%) shows that what humans cannot observe can still be machine-detectable. The 'decidability' framing was therefore conceptually unsafe. The R-e1 rename to human-observable textual evidence fixes the wording but not the novelty. Modules A/B (C4/C5): no new prior art found beyond the matrix, with weak absence."
+  },
+  {
+   "assumption": "F4: revisions R-a to R-f are adequate",
+   "verdict": "weakened",
+   "evidence": "Upheld: R-e1/R-e2/R-e3 wording, and R-f's rejection of C3 interaction originality (revisi-konstruk section 1.3), which P08 and P06 strengthen. Weakened: R-a verified seven named works and ran hunts, but missed the closest peer-reviewed C1 precedent (P01), the closest C2 method precedents (P06, P13) and the 1-NN precedent (P04). None of these appear in the inventory, addendum or matrix; checked with the build_addendum.py dedup logic, 0 matches. R-f(4)'s fallback that 'novelty lies in the C2 measurement' is weakened by P06 and P13. R-d's similarity-matched control has a precedent in P05."
+  },
+  {
+   "assumption": "F5: prior-art agent conclusions: no claim fully pre-empted; more likely incremental than original; C3 cross not found",
+   "verdict": "weakened",
+   "evidence": "'No claim fully pre-empted' holds only when every claim is limited to EMSCAD/job postings. With method-level wording, P01's abstract pre-empts the C1 design and P04 pre-empts the 1-NN observation. 'Mostly incremental' is upheld and strengthened; this lens gives no numeric probability. 'C3 cross not found' still holds as a search statement after my queries, but P08 and P06 make it low in significance. The coverage limits listed in the lens field apply."
+  },
+  {
+   "assumption": "F6: R2's plan was not blind, and robustness checks are not independent confirmations",
+   "verdict": "upheld",
+   "evidence": "replication_report.md sections 5-6: the plan was not blind; M2/M3/M4 sign agreement shares partitions (section 8: 'not independent confirmations'). This lens adds that the NEXT-NEAREST probe adds rigour but no novelty: its design is a known pruning control (P05). The M4 closeness to M1 holds equally under PURGED (controlled_experiment.md section 5), so it cannot serve as independent confirmation of a near-duplicate mechanism."
+  }
+ ],
+ "recommended_decision": "REVISE",
+ "decision_rationale": "My verdict is REVISE: the project can continue only after its originality claims are rewritten. If the goal requires methodological originality, the verdict is NO-GO.\n\nOn prior art, no claim survives as methodological novelty:\n- C1's design (fixed test, size- and class-matched training arms, deduplication first, TF-IDF linear, multiplicity correction) is published and peer-reviewed for SMS spam (P01, abstract-level), with grey precedents (N34, N33) and older template audits (P18, P20).\n- The revised decomposition rests on a known similarity-matched pruning control (P05).\n- R2's 1-NN observation is a documented general phenomenon (P04, P16). In R2 it holds equally with and without near-duplicates (controlled_experiment.md section 5), so it adds no evidence about near-duplicates.\n- The C3 structure is pre-empted in abusive language: P08 at dataset level, P06 detector recall by surface-evidence class, L165 for overlap x human annotation. Its interaction reduces to H3.1 under the recall ceiling (power_sim.json A.strata).\n- C2's construct and protocol are pre-empted: P06 (surface evidence present/absent, kappa reported) and P13 (triple-blind cue presence on phishing and legitimate emails).\n\nWhat survives is EMSCAD- and job-posting-specific measurement:\n- a first human census of human-observable textual evidence on EMSCAD fraud and legitimate postings, if G1 passes;\n- a careful EMSCAD replication of a known design whose large effect contrasts with published nulls on SMS spam and abuse benchmarks (P01, P02, P15);\n- a domain-transfer contrast set (C4).\n\nThat is publishable as narrow applied work. It is NO-GO for any framing that claims a new evaluation method, an original interaction, or 'first controlled design'. Sunk cost in the Phase 0 runs does not change this.\n\nUnder the REVISE, the project may proceed only after:\n- the claims are rewritten with P01, P04, P05, P06, P08 and P13 cited;\n- P01's full text and the still unread works are checked (Lee & Cho, Wang POM, Jobu body, Sun article);\n- 'sensitivity to near-duplicate removal' is reframed so that it is not equated with inflation (P18, P19).",
+ "must_fix": [
+  "Cite P01 (Li 2026, ISPDS, https://doi.org/10.1109/ISPDS72500.2026.11808894) as the closest peer-reviewed precedent of the C1 design, with N34 and N33 as grey precedents. Delete every wording that calls the fixed-test / size-matched / exact-separated design new. Read P01's full text (IEEE Xplore, not accessed here) before G1 to confirm whether its arms purge near-duplicates of test items.",
+  "Restate C1 as an EMSCAD-specific estimate that replicates a published design. Report it next to the published small or null effects on other corpora (P01, P02, P15) and do not generalise beyond EMSCAD-linear.",
+  "Cite P05 for the similarity-matched (NEXT-NEAREST) control, P22 for the cluster bootstrap over near-duplicate groups, and P04, P17, P23 and L164 for similarity-stratified evaluation. Remove any novelty language about the decomposition.",
+  "Recast R2's 1-NN result (M4 AP 0.9300 vs M1 0.9407 under FULL; controlled_experiment.md section 5) as descriptive, citing P04 and P16. State that M4 tracks M1 under PURGED@0.8 too (0.8340 vs 0.8529, same table), so the finding is not evidence of near-duplicate reliance.",
+  "Add a construct caveat: near-duplicate and template matching is a legitimate deployed spam defence (P18, P19). Do not interpret sensitivity to near-duplicate removal as inflation without a template-novel or temporal split.",
+  "C2: cite P06, P07, P13, P11 and P12 as method precedents and P10 as the main threat to significance. Narrow C2 to 'first such census on job postings/EMSCAD' until Lee & Cho, Wang POM, the Jobu body and the Sun article are read. Treat P06's kappa 0.61 and P10's kappa 0.11 only as a range of prior agreement, not as evidence of G1 feasibility.",
+  "C3: cite P08 and P06 alongside L165, L232 and L133. Drop 'original interaction' entirely and report H3.1 as estimation within the low-similarity stratum (281 texts / 270 lexical similarity clusters; power_sim.json A.strata.low).",
+  "Remove the v1 scores (6.6, 6.43, originality 5.5) from any justification, and re-score originality with P01, P04, P06, P08 and P13 in view.",
+  "State the coverage limits in every originality statement: Garuda, SINTA and Google Scholar unreachable; ScienceDirect 403 for the Jobu body; Wang POM abstract-only; Semantic Scholar rate-limited; IEEE and ACM full texts of P01, P09, P18-P20 not read.",
+  "Tooling: build_addendum.py accepts only N.. and X.. ids, so part3's P01-P24 fail validate_work ('matrix_id=None bukan id N'). Before building the addendum, map P->X or extend is_extra. A read-only check with X ids gave 0 validation errors and 0 duplicates against the inventory and parts 1-2. Part3 also carries an extra top-level key 'search_log', which the script ignores."
+ ],
+ "new_prior_art": [
+  {
+   "citation": "P01 Li, Z. (2026). Near-duplicate overlap and text robustness in SMS spam detection. 2026 7th ISPDS (pp. 195-198). IEEE.",
+   "doi_or_url": "https://doi.org/10.1109/ISPDS72500.2026.11808894",
+   "access_level": "abstract_only (Crossref, OpenAlex, Semantic Scholar); peer-reviewed proceedings",
+   "claims_affected": "C1 (v1 and revised)",
+   "note": "Fixed 2,064-message test set; training arms with identical size and class counts; 5,159 deduplicated messages; TF-IDF word/char; permutation tests corrected for 18 comparisons; no primary effect found. Pre-empts the C1 design for scam/spam text."
+  },
+  {
+   "citation": "P02 Panda, R. (2026). Deployment-oriented evaluation of lightweight SMS spam filters. IJERT 15(09), IJERTV15IS090399.",
+   "doi_or_url": "https://doi.org/10.5281/zenodo.22854012",
+   "access_level": "partial_full_text via WebFetch summary of the article page (not the PDF); peer review unclear",
+   "claims_affected": "C1",
+   "note": "Exact dedup (5,171 messages), template keys, random vs StratifiedGroupKFold; 11.8% of test spam shares a template; recall difference at most 0.63 points; 'not a material bias'. Published null."
+  },
+  {
+   "citation": "P03 Craven, B., Chano, M., & Hayajneh, T. (2026). Reassessing machine learning for phishing email detection. Future Internet 18(12), 653.",
+   "doi_or_url": "https://doi.org/10.3390/fi18120653",
+   "access_level": "partial_full_text via WebFetch summary of the MDPI HTML; peer-reviewed (MDPI, as L084)",
+   "claims_affected": "C1 (exact component)",
+   "note": "SHA-256 exact-duplicate audit: 419 test messages (6.81%) duplicated in training; no near-duplicate purge or size control."
+  },
+  {
+   "citation": "P04 Kambhatla, G., Nguyen, T., & Choi, E. (2023). Quantifying train-evaluation overlap with nearest neighbors. Findings of ACL 2023, 2905-2920.",
+   "doi_or_url": "https://doi.org/10.18653/v1/2023.findings-acl.183",
+   "access_level": "partial_full_text (ACL PDF: abstract, sections 1-2, 4.3)",
+   "claims_affected": "1-NN finding; C3 similarity axis; C1 revised",
+   "note": "Copying the nearest training label is a competitive baseline in nearly every setting, strongest for naturally collected data; proposes splitting evaluation sets by NN difficulty."
+  },
+  {
+   "citation": "P05 Mayilvahanan, P., et al. (2024). Does CLIP's generalization performance mainly stem from high train-test similarity? ICLR 2024.",
+   "doi_or_url": "https://arxiv.org/abs/2310.09562",
+   "access_level": "abstract_only",
+   "claims_affected": "C1 revised (NEXT-NEAREST / similarity-matched control)",
+   "note": "Retraining on data pruned to replicate a target train-test similarity: a precedent for similarity-matched pruning controls."
+  },
+  {
+   "citation": "P06 Caselli, T., Basile, V., Mitrovic, J., Kartoziya, I., & Granitzer, M. (2020). I feel offended, don't be abusive! LREC 2020, 6193-6202.",
+   "doi_or_url": "https://aclanthology.org/2020.lrec-1.760/",
+   "access_level": "partial_full_text (PDF sections 3-5, Tables 4 and 7)",
+   "claims_affected": "C2, C3, F3",
+   "note": "Explicit = 'always has a surface evidence', implicit = none; Fleiss kappa 0.61 (3 annotators, 100 messages); BERT recall on AbuseEval 0.098 implicit vs 0.509 explicit."
+  },
+  {
+   "citation": "P07 ElSherief, M., et al. (2021). Latent hatred: A benchmark for understanding implicit hate speech. EMNLP 2021, 345-363.",
+   "doi_or_url": "https://doi.org/10.18653/v1/2021.emnlp-main.29",
+   "access_level": "abstract_only",
+   "claims_affected": "C2, C3",
+   "note": "Human labels for implicit (no overt cue) messages and detector analyses on them."
+  },
+  {
+   "citation": "P08 Wiegand, M., Ruppenhofer, J., & Kleinbauer, T. (2019). Detection of abusive language: The problem of biased datasets. NAACL-HLT 2019, 602-608.",
+   "doi_or_url": "https://doi.org/10.18653/v1/N19-1060",
+   "access_level": "partial_full_text (PDF, bias sections and tables)",
+   "claims_affected": "C3 (interaction), C3 combination",
+   "note": "Datasets with more implicit abuse are more affected by topic and author bias; dataset-level analogue of the C3 interaction (explicitness via lexicon, not humans)."
+  },
+  {
+   "citation": "P09 Arango, A., Perez Perez, J. E., & Poblete, B. (2019). Hate speech detection is not as easy as you may think. SIGIR 2019, 45-54.",
+   "doi_or_url": "https://doi.org/10.1145/3331184.3331262",
+   "access_level": "abstract_only",
+   "claims_affected": "C1",
+   "note": "Performance overestimated through overfitting and sampling; re-evaluation after removing user overlap (per P15's related work, on the 2020 extended version)."
+  },
+  {
+   "citation": "P10 Ott, M., Choi, Y., Cardie, C., & Hancock, J. T. (2011). Finding deceptive opinion spam by any stretch of the imagination. ACL-HLT 2011, 309-319.",
+   "doi_or_url": "https://aclanthology.org/P11-1032/",
+   "access_level": "partial_full_text (PDF, human evaluation section)",
+   "claims_affected": "C2 significance, C3 interpretation, F3",
+   "note": "Human judges near chance on 160 opinions (p = 0.003, 0.10, 0.48), Fleiss kappa 0.11; classifier near 90%."
+  },
+  {
+   "citation": "P11 Steves, M. P., Greene, K. K., & Theofanos, M. F. (2020). Categorizing human phishing difficulty: A Phish Scale. Journal of Cybersecurity 6(1), tyaa009.",
+   "doi_or_url": "https://doi.org/10.1093/cybsec/tyaa009",
+   "access_level": "abstract_only",
+   "claims_affected": "C2 (method)",
+   "note": "Cue-based human rating scale for phishing messages."
+  },
+  {
+   "citation": "P12 Skorin, A., Pinacho-Davidson, P., & Gutierrez, F. (2026). Automating the NIST Phish Scale with language models. ICAART 2026.",
+   "doi_or_url": "https://doi.org/10.5220/0014462000004052",
+   "access_level": "abstract_only; peer review unclear (SCITEPRESS)",
+   "claims_affected": "C2 (G1 risk, legitimate-text coding)",
+   "note": "Manual Phish Scale 'exhibits variability across evaluators'; cue coding also on ham and hard ham."
+  },
+  {
+   "citation": "P13 Bustio-Martinez, L., et al. (2026). Spanish phishing and legitimate email dataset with technical and psychological annotations. Data in Brief 67, 112890.",
+   "doi_or_url": "https://doi.org/10.1016/j.dib.2026.112890",
+   "access_level": "abstract_only",
+   "claims_affected": "C2",
+   "note": "Triple-blind, three annotators, binary presence labels for five persuasion dimensions on 731 phishing and 664 legitimate emails."
+  },
+  {
+   "citation": "P14 Desolda, G., Esposito, A., Greco, F., & Tucci, C. (2026). A dataset of phishing and legitimate emails with human classification judgments and psychometric profiles. arXiv:2612.13187.",
+   "doi_or_url": "https://arxiv.org/abs/2612.13187",
+   "access_level": "abstract_only; preprint",
+   "claims_affected": "C2, C3 (human side)",
+   "note": "27 coded cues on 36 designed emails; 6,479 human judgments; links cues to human (not machine) detection."
+  },
+  {
+   "citation": "P15 Patel, D. (2026). Fifty tokens of signal: A cross-dataset audit of overlap, shortcuts, and label divergence in online-abuse benchmarks. WOAH 2026, 307-321.",
+   "doi_or_url": "https://aclanthology.org/2026.woah-1.27/",
+   "access_level": "partial_full_text (abstract, introduction, method)",
+   "claims_affected": "C1 (heterogeneity)",
+   "note": "Near-duplicate leakage up to 9.8% of test items 'barely changes macro-F1' (test-side removal; TF-IDF LR and distilBERT)."
+  },
+  {
+   "citation": "P16 Opitz, J. (2023). Gzip versus bag-of-words for text classification. arXiv:2307.15002.",
+   "doi_or_url": "https://arxiv.org/abs/2307.15002",
+   "access_level": "partial_full_text (v5); preprint",
+   "claims_affected": "1-NN finding",
+   "note": "BoW-distance kNN can be competitive with BERT; identical train and test in one dataset."
+  },
+  {
+   "citation": "P17 Balouchzahi, F., Sidorov, G., & Batyrshin, I. (2026). Similarity weighted F1. arXiv:2612.26974.",
+   "doi_or_url": "https://arxiv.org/abs/2612.26974",
+   "access_level": "abstract_only; preprint",
+   "claims_affected": "C1 revised, C3 similarity axis",
+   "note": "Similarity-aware scoring; non-text data."
+  },
+  {
+   "citation": "P18 Valles, E., & Rosso, P. (2011). Detection of near-duplicate user generated contents: The SMS spam collection. SMUC '11, 27-34. ACM.",
+   "doi_or_url": "https://doi.org/10.1145/2065023.2065031",
+   "access_level": "abstract_only",
+   "claims_affected": "C1 construct, 1-NN interpretation",
+   "note": "Spam SMS are near-duplicates 'mostly created from templates'; near-duplicate clustering used as a filter."
+  },
+  {
+   "citation": "P19 Coskun, B., & Giura, P. (2012). Mitigating SMS spam by online detection of repetitive near-duplicate messages. IEEE ICC 2012, 999-1004.",
+   "doi_or_url": "https://doi.org/10.1109/ICC.2012.6363989",
+   "access_level": "abstract_only",
+   "claims_affected": "C1 construct, 1-NN interpretation",
+   "note": "Near-duplicate signatures as a deployed spam defence."
+  },
+  {
+   "citation": "P20 Gomez Hidalgo, J. M., Almeida, T. A., & Yamakami, A. (2012). On the validity of a new SMS spam collection. ICMLA 2012, 240-245. IEEE.",
+   "doi_or_url": "https://doi.org/10.1109/ICMLA.2012.211",
+   "access_level": "abstract_only",
+   "claims_affected": "C1 (benchmark duplicate audit)",
+   "note": "Duplicate and near-duplicate audit of a spam benchmark to protect evaluation validity (2012)."
+  },
+  {
+   "citation": "P21 Bhattarai, N., & Parajuli, S. (2026). sms-smishing-leakage-audit [GitHub repository].",
+   "doi_or_url": "https://github.com/B-Nischal/sms-smishing-leakage-audit",
+   "access_level": "code_or_data_archive_only (README); grey",
+   "claims_affected": "C1 (exact vs template)",
+   "note": "189 of 1,672 test messages (11.3%) verbatim in training after normalisation; TF-IDF cosine 0.85 or above clusters; locked grouped test."
+  },
+  {
+   "citation": "P22 fardinkamal62 (2026). bangla-sms-fraud-reeval [GitHub repository].",
+   "doi_or_url": "https://github.com/fardinkamal62/bangla-sms-fraud-reeval",
+   "access_level": "code_or_data_archive_only (README); grey",
+   "claims_affected": "C1 revised (cluster-level inference)",
+   "note": "42.7% of rows in near-duplicate clusters; grouped CV costs about 1 F1 point; cluster bootstrap over near-duplicate groups."
+  },
+  {
+   "citation": "P23 aminyvri (2026). Textaudit [GitHub repository].",
+   "doi_or_url": "https://github.com/aminyvri/Textaudit",
+   "access_level": "code_or_data_archive_only (README); grey",
+   "claims_affected": "C3 similarity axis, 1-NN",
+   "note": "Per-test-document maximum TF-IDF cosine to training, flagged at 0.80/0.90/0.95: same operationalisation as R2's exposure flag."
+  },
+  {
+   "citation": "P24 Motavali, B. (2024). Written by one: Common authorship features of fake job posts. CLIN 34 abstract, Leiden.",
+   "doi_or_url": "https://hielkemuizelaar.github.io/clin34_site/abstracts/written-by-one-common-authorship-features-of-fake-job-posts.html",
+   "access_level": "abstract_only; peer review unclear",
+   "claims_affected": "v1 'campaign' construct (supports R-e2)",
+   "note": "Shared-authorship hypothesis for EMSCAD fraud postings via authorship-attribution features; no cluster measurement."
+  }
+ ],
+ "pivots": [
+  {
+   "name": "EMSCAD benchmark-validity audit centred on a human evidence census",
+   "description": "Make C2 the core: a double, blind census of human-observable textual evidence on EMSCAD fraud and legitimate postings, with a 'no textual evidence' category, gated by G1. C1 becomes a replication backbone (a published design applied to EMSCAD) and H3.1 a descriptive estimate. Originality is claimed only for the object (job postings), never the method.",
+   "assessment": "Most defensible remaining contribution, but narrow. Method precedents: P06, P13. Significance is threatened by P10, and feasibility depends on G1 (kappa lower bound). Unread works (Lee & Cho, Wang POM, Jobu body, Sun article) could still pre-empt the EMSCAD slice.",
+   "evidence_level": "partly-verified",
+   "closest_prior_art": "P06 Caselli 2020; P13 SpaPhish 2026; L011 Naude 2023; L030 Sun 2026; L084 Zeng 2026"
+  },
+  {
+   "name": "Job-posting contrast set with benign look-alikes (C4 as centre)",
+   "description": "Handwritten pairs that insert scam content into legitimate postings, plus paired benign look-alikes. Detectors trained on EMSCAD are scored by false-flip rate. Linear models first; Transformers only in a later phase.",
+   "assessment": "On prior art it is no worse than C1/C3: a domain transfer of a known design, with no job-posting instance found (weak absence). The barrier is feasibility, since natural pairs are rare (10 of 866; naude_types.md section 4) and items must be written. It cannot be tested in Phase 0.",
+   "evidence_level": "partly-verified",
+   "closest_prior_art": "L203 SITO; L085 Bharat-Scam-X; N06 Gupta 2026; L205 HateCheck; L065 Gardner 2020"
+  },
+  {
+   "name": "Cross-corpus heterogeneity of sensitivity to near-duplicate removal",
+   "description": "Run the same fixed-test purge / size-matched control / similarity-matched control design on EMSCAD, the SMS Spam Collection, a phishing corpus and an abuse benchmark. Explain why EMSCAD shows a large effect while P01, P02 and P15 report nulls or small effects, using corpus properties such as template share, cluster size distribution and exact-duplicate share. Light CPU, linear models only.",
+   "assessment": "The method is incremental. The novelty would be the explanatory comparison. Cheap, and it turns pre-empting works into comparison points. The nulls come from an abstract (P01) and a page summary (P02), so they must be read in full first.",
+   "evidence_level": "partly-verified",
+   "closest_prior_art": "P01 Li 2026; P02 Panda 2026; P15 Patel 2026; N34 leakcheck; N33 Larson & Leach 2026"
+  },
+  {
+   "name": "Lookup vs learned detection on template-novel splits",
+   "description": "Test whether a learned linear detector adds anything beyond near-duplicate lookup when whole lexical similarity clusters are held out, and whether lookup is the stronger deployable baseline when templates recur over time.",
+   "assessment": "This reframes the 1-NN observation as a deployment question rather than an inflation claim. No job-posting instance was found, but P04, P19 and P22 cover close ground. EMSCAD has no timestamps for a temporal split, so the design is speculative.",
+   "evidence_level": "conjecture",
+   "closest_prior_art": "P04 Kambhatla 2023; P19 Coskun & Giura 2012; P18 Valles & Rosso 2011; P22 bangla-sms-fraud-reeval; L209 Xiao 2026"
+  }
+ ],
+ "search_log": [
+  "arXiv API: abs:\"near-duplicate\" AND (phishing OR spam OR smishing OR scam OR fraud) -> 3 (none pre-empting)",
+  "arXiv API: abs:(train AND test AND overlap) AND (phishing OR spam OR scam) -> 4",
+  "arXiv API: abs:\"data leakage\" AND (phishing OR spam OR smishing) -> 1",
+  "arXiv API: abs:duplicates AND abs:\"fake review\" -> 0",
+  "arXiv API: abs:\"train-test overlap\" AND classification -> 1",
+  "arXiv API: abs:\"nearest neighbor\" AND \"text classification\" AND memorization -> 0",
+  "arXiv API: abs:kNN AND \"fine-tuned\" AND \"text classification\" AND baseline -> 0",
+  "arXiv API: abs:\"nearest neighbour\" AND (spam OR phishing OR scam OR fraud) -> 6 (none relevant)",
+  "arXiv API: ti:contamination AND \"text classification\" -> 1",
+  "arXiv API: abs:\"similarity to training\" AND classification AND performance -> 16 (P05; P17)",
+  "arXiv API: abs:\"train-test similarity\" -> 2 (P05)",
+  "arXiv API: abs:\"test-train similarity\" -> 0",
+  "arXiv API: abs:scam AND abs:rationale -> 3 (SCRIPTMIND, ScamWeb=N42, elder-scam SLM; no job-posting evidence census)",
+  "arXiv API: abs:scam AND \"red flags\" AND annotat* -> 0",
+  "arXiv API: abs:phishing AND cues AND annotated -> 6 (P14)",
+  "arXiv API: ti:\"Near-Duplicate Overlap\" -> 0; abs:\"matched training substitution\" -> 0; au:Zehao_Li AND abs:SMS -> 0 (P01 not on arXiv)",
+  "arXiv API: abs:\"job posting\" AND counterfactual -> 1 (not a contrast set); abs:job AND scam AND \"contrast set\" -> 0",
+  "arXiv API: abs:job AND (fraudulent OR scam) AND \"near-duplicate\" -> 0",
+  "arXiv API: abs:(scam OR phishing OR spam) AND kNN AND TF-IDF AND leakage -> 0",
+  "arXiv API: abs:implicit AND scam AND annotat* -> 0",
+  "OpenAlex title_and_abstract.search:(phishing OR spam OR smishing) AND (near-duplicate OR \"data leakage\" OR \"train-test overlap\" OR deduplication) -> 336 (screened: P01, P03, P18, P19)",
+  "OpenAlex title_and_abstract.search:(\"fake review\" OR \"opinion spam\" OR \"deceptive review\") AND (near-duplicate OR duplicates OR leakage OR overlap) -> 53 (no fixed-test purge design)",
+  "OpenAlex title_and_abstract.search:\"matched training substitution\" -> 1 (P01)",
+  "OpenAlex title_and_abstract.search:(\"fixed test set\" OR \"fixed test\") AND (overlap OR near-duplicate OR duplicate) AND (spam OR phishing OR scam OR fraud OR fake) -> 0",
+  "OpenAlex author A5158238702 works -> 2; author+title filter -> HTTP 400",
+  "OpenAlex search \"SMS spam filtering: Methods and data\" -> 176 (Delany 2012, no abstract; not added)",
+  "OpenAlex search \"On the validity of a new SMS spam collection\" -> 3494 (P20)",
+  "OpenAlex (\"nearest neighbor\" OR kNN) AND (\"train-test overlap\" OR \"train-evaluation overlap\" OR \"data leakage\") AND (text OR NLP OR language) -> 15 (none relevant beyond P04)",
+  "OpenAlex (scam OR phishing OR fraud OR spam) AND (rationale OR \"evidence spans\" OR highlighted) AND (annotated OR annotators OR \"human annotation\") -> 69 (P13; no job-posting census)",
+  "OpenAlex (phishing OR scam OR smishing) AND (cues OR indicators) AND (inter-rater OR inter-annotator OR kappa OR Krippendorff) -> 4 (P14 and its Zenodo deposit)",
+  "OpenAlex title verification searches: Caselli -> 1831 (P06); Latent Hatred -> 943 (P07); Ott 2011 -> 951 (P10); Arango -> 5178 (P09); Wiegand -> 9549 (P08); Phish Scale -> 8796 (P11); Kambhatla -> 66376 (P04); CLIP train-test similarity -> 7671 (P05); Gzip vs BoW -> 209 (P16); Spanish phishing dataset -> 67 (P13); Jindal & Liu -> 1268 (not found by title; already L095); PhishGlobe -> 366 (not found)",
+  "Crossref works/<doi>: P01, P07, P11, P18, P20 confirmed; 7 DOIs HTTP 429 (OpenAlex used)",
+  "DataCite dois/10.5281/zenodo.22854012 -> 1 (P02)",
+  "Semantic Scholar paper/search \"near-duplicate train test overlap spam phishing detection\" -> 22 (top hit P01)",
+  "Semantic Scholar paper/search \"PhishGlobe leakage-controlled multilingual phishing\" -> paper not found",
+  "Semantic Scholar paper/search x4 (\"near-duplicate train test leakage phishing detection\"; \"fake job posting nearest neighbor duplicate\"; \"train-test similarity stratified evaluation text classification\"; \"scam message explanation rationale human annotation dataset\") -> HTTP 429, no results",
+  "WebSearch (extended) \"phishing email dataset duplicates train test leakage inflated accuracy deduplication benchmark study\" -> 9 links (P03)",
+  "WebSearch (standard) \"SMS spam collection near-duplicate messages train test split inflated performance deduplicated evaluation\" -> 10 links (P02, P18, P20)",
+  "WebSearch (standard) \"nearest neighbour baseline matches fine-tuned transformer text classification random split train-test duplicates gzip kNN critique\" -> 10 links (P16)",
+  "WebSearch (standard) \"Delany Buckley Greene 2012 'SMS spam filtering: methods and data' duplicates near-duplicate messages removed optimistic evaluation\" -> 10 links (full text blocked; not added)",
+  "WebSearch (standard) \"fake job postings EMSCAD KNN k-nearest neighbors accuracy comparison SVM logistic regression results\" -> 10 links (accuracy only; no 1-NN AP on EMSCAD)",
+  "WebSearch (extended) \"text classifier performance stratified by similarity to nearest training example bins near-duplicate test items accuracy drops low-similarity\" -> 10 links (P17)",
+  "WebSearch (extended) \"phishing emails human-annotated cues dataset 'no cues' category inter-annotator agreement detector performance by cue presence\" -> 9 links (no direct match)",
+  "WebSearch (extended) \"scam OR fraud OR phishing text dataset human-annotated rationales highlighted evidence spans explanation benchmark annotators agreement\" -> 9 links (only L087, N42, L268)",
+  "WebSearch (standard) \"'no red flags' OR 'no indicators' category annotation scam messages human coders proportion of scams without textual cues\" -> 10 links (none academic)",
+  "WebSearch (standard) \"audit train-test duplicates text classification benchmarks AG News Yelp IMDB overlap near-duplicates inflated accuracy study\" -> 10 links (general flags only)",
+  "WebSearch (standard) \"Ott 2011 finding deceptive opinion spam human judges chance accuracy classifier 90% humans cannot detect cues\" -> 10 links (P10)",
+  "WebSearch (standard) \"implicit versus explicit hate speech annotated classifier recall much lower on implicit examples stratified evaluation human-annotated explicitness\" -> 10 links (P06, P07)",
+  "WebSearch (standard) \"'nearest neighbor' lookup baseline training set nearly matches fine-tuned model test performance explained by train-test overlap NLP paper\" -> 10 links (P04)",
+  "WebSearch (extended) \"fake job postings near-duplicate templates TF-IDF cosine nearest neighbour lookup baseline performance EMSCAD GitHub kaggle\" -> 10 links (all already in inventory)",
+  "WebSearch (extended) \"fraudulent job postings that copy legitimate job ads with minimal edits cloned job posting impersonation detection paired dataset 2026\" -> 9 links (no job contrast set)",
+  "WebSearch (standard) \"counterfactual fake job posting detection LLM-generated variants of real job ads minimal edit scam insertion benchmark\" -> 10 links (only L207, N63, N64)",
+  "WebSearch (standard) Indonesian query on fake-job fact-check analysis (turnbackhoax, company clarification, verification sources, 2025-2026) -> 15 links (fact-check pages only)",
+  "WebSearch (standard) \"implicit abuse examples classified correctly only because of author or topic overlap between train and test, item-level analysis explicitness by overlap\" -> 10 links (P15 via ACL author page; P08)",
+  "GitHub search/repositories \"near-duplicate leakage spam OR phishing OR scam\" -> 56 (P23; generic audit labs)",
+  "GitHub search/repositories \"EMSCAD leakage\" -> 2 (known); \"EMSCAD near-duplicate\" -> 0; \"fake job near-duplicate\" -> 0; \"fake job postings leakage\" -> 3 (known); \"job scam leakage\" -> 1 (known)",
+  "GitHub search/repositories \"phishing near-duplicate leakage\" -> 1; \"spam near-duplicate leakage\" -> 0; \"smishing leakage\" -> 2 (P21, P22); \"scam detection near-duplicate\" -> 0",
+  "GitHub search/code \"EMSCAD nearest neighbor\" -> 38 (P24 CLIN 34 abstract); \"fake_job_postings\" \"NearestNeighbors\" -> 0",
+  "Hugging Face datasets: scam rationale / scam explanation / phishing explanation / fake job contrast / job scam counterfactual / emscad dedup / emscad near-duplicate / fake job leakage -> 0 each; job-scam -> 10 (all known); emscad, smishing-leakage, scam-rationale, phishing-rationale -> 0; full-text \"near-duplicate leakage job\", \"EMSCAD duplicates\" -> 0",
+  "WebFetch: MDPI Future Internet 18(12) 653 (ok, P03); IJERT ?p=56286 (ok, P02); core.ac.uk Delany 2012 (403); aclanthology.org/people/dhruv-patel (ok, P15)",
+  "Failed: TU Dublin Delany PDF (bot page), CORE 403, GitHub repos API 403 (search API ok), Zenodo API non-JSON (DataCite used), PhishGlobe README empty",
+  "Read-only Phase 0 checks: controlled_experiment.md sections 5 and 7; replication_report.md sections 0, 3, 5, 8; power_sim.json A.strata; naude_types.md section 4; matriks-prior-art.md summary and section (c); revisi-konstruk-dan-statistik.md sections 0, 1.1-1.4",
+  "Output: wrote docs/research/job-scam-novelty/v2/data/inventory-addendum-g0-part3.json (24 works P01-P24). Read-only import of tools/build_addendum.py: validate_work rejects P ids; with X ids 0 errors and 0 duplicates vs inventory and parts 1-2",
+  "Coverage limits: Garuda, SINTA, Google Scholar unreachable (inherited); ScienceDirect 403 for Jobu body; Wang et al. POM abstract-only; IEEE Xplore/ACM DL full texts of P01, P09, P18-P20 not read"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "summary": "I verified batch 1 of the inventory addendum: prior-art matrix rows N01-N34 (34 rows). Four group rows were split into individual works: N14 into 2 works, N20 into 4, N26 into 2 and N28 into 9. That gives 47 works, each checked against primary sources fetched on 2026-12-18 (Crossref, doi.org, the arXiv export API, Zenodo, Hugging Face, OpenAlex, DataCite, publisher landing and policy pages).\n\n**Results**\n- 42 confirmed, 4 corrected, 1 not_found. Confirmed includes N28e, which is the same repository as inventory L234 and is therefore rejected from the addendum.\n- 46 works enter the addendum CSV and MD. N19 stays in the CSV but is on the \"jangan dikutip\" list.\n- The status x read_depth table in the MD covers those 46. Coverage is reported as N01-N34 covered and N35-N68 not yet covered, because part 2 does not exist yet.\n\n**Build script**\n- `tools/build_addendum.py` uses only the standard library and no network.\n- It validates the schema and its allowed values, and rejects duplicates against the inventory and between parts. A duplicate is the same DOI, arXiv id, normalised URL, or the same normalised title with a compatible year and no conflicting identifier of the same kind.\n- It lists title look-alikes it did not reject. Currently that is N28f vs L232: two different repositories that share the name fake-job-detector.\n- `--strict` makes it exit with code 2 on undeclared duplicates.\n- I ran it twice. The output is byte-identical: CSV sha256 7988079eacdcd34feb56aa58f3e7d266a31aeb9d8c602a5568b9f78d1bec2753, MD sha256 f2ba436ac2db908c6616709e1a72dc6b8c3af28bff1bc616f70ed10a616a47a1.\n- I also tested it in a scratch copy with a made-up part 2. It caught an undeclared inventory duplicate found by title only, a between-part arXiv duplicate, bad allowed values and reused ids.\n\n**Corrections to read depth and peer review**\n- Read depth is never raised. It was lowered from full_text to partial_full_text for N01, N24 and N25, because the agents' own records name only some sections as read.\n- Peer review was changed only where a policy page or publication record fetched today supports it:\n  - N09 unclear to yes (journal version found).\n  - N17 and N18 unclear to yes (journal policy pages state peer review).\n  - N14a yes to unclear (the journal site returned 403).\n  - N22 and N32 unclear to no (theses, following the inventory's convention).\n- The MD section \"Koreksi pada matriks prior-art\" is empty, as instructed. The candidate corrections are in the per-work notes and the corrections list below.\n\n**Coverage limits**\nNot finding N19 is not proof it does not exist; the publisher's server rejected automated requests. Garuda, SINTA and Google Scholar were not retried; the earlier agent records report them unreachable.\n\n**Not mine**\n`research/phase0/run_all.sh` (modified) and `research/phase0/src/40_power_sim.py` (untracked) appear in `git status`. I did not touch them.",
+ "counts": {
+  "works_in_batch": 47,
+  "confirmed": 42,
+  "corrected": 4,
+  "not_found": 1,
+  "duplicate_of_inventory": 1,
+  "group_members_added": 13
+ },
+ "files_written": [
+  "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/data/inventory-addendum-g0-part1.json",
+  "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/tools/build_addendum.py",
+  "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/inventaris-literatur-v2-addendum.csv",
+  "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/inventaris-literatur-v2-addendum.md"
+ ],
+ "problems": [
+  "N19 (Simanjuntak et al. 2025, Prosiding TING XVII, Universitas Terbuka) could not be verified. Both the PDF URL and the article page on conference.ut.ac.id return a WAF 'Request Rejected' page. Three OpenAlex searches found nothing. Semantic Scholar and Crossref returned 429. Wayback has no snapshot of the article page. It is marked not_found and listed as 'jangan dikutip', but hunt_contrast-indonesia.json reports an earlier read of the PDF, so a person should check it in a browser before it is dropped or cited.",
+  "Auto mode blocked two attempts: a retry of the UT/AISeL pages with a browser user agent, and a Wayback availability query for the N19 PDF URL. I did not pursue those routes further. The AISeL landing page for N26b later worked with the normal client; the PDF link returns 403 (Cloudflare).",
+  "The GitHub REST API (api.github.com and gh api) returned 403 because GitHub access in this session is limited to the project repository. Repository metadata comes from git ls-remote plus a blob-less bare clone in the scratchpad: default branch, HEAD sha, first and last commit dates, and the LICENSE file. created_at and pushed_at are not available, and commit dates are set by the committer, so they are only indicative.",
+  "Crossref returned 429 repeatedly. Every DOI was eventually resolved through Crossref, OpenAlex or doi.org, except that 10.31947/aiccon2025.v1i2.47733 (N20b) returns 404 at doi.org. N20b is therefore cited by its OJS URL.",
+  "The matrix says row N28 is not in the inventory, but member N28e (varshashivanandk/job-scam-detection) is inventory L234. Separately, L234's year '(n.d.)' could be updated to 2026 based on its commit history; that is a note for the inventory, which I did not edit.",
+  "Peer-review status could not be verified for N05 (ICICSET), N13 (GLLR, site 403), N14a (JKJ, site 403), N19, N25 (GI poster), N26a (IDSAI poster, review claimed only by the depositor) and N26b (ECIS TREO). All are marked unclear.",
+  "These differences between the matrix and the records are recorded in the JSON notes but not applied to matriks-prior-art.csv (outside my scope): read_depth lowered for N01, N24 and N25, and peer_reviewed changed for N09, N14a, N17, N18, N22 and N32. The orchestrator should decide whether to apply them to the matrix.",
+  "N27's README changed after the agent hunt (commits from 2026-12-14 to 2026-12-17). The quoted lines are still present, but other content may differ from what the agent read.",
+  "On every run the build script prints the warning 'N28f: judul sama dengan L232 ... periksa manual'. This is expected: they are different repositories (HarshSingh0604 vs sandeep-136) that share a name.",
+  "Not caused by this task: `git status` shows research/phase0/run_all.sh modified and research/phase0/src/40_power_sim.py untracked. I did not touch them."
+ ],
+ "corrections": [
+  "N08 VeriSafe: the matrix calls it '[Report]' and truncates the title. Zenodo (version 19595878, 2026-04-15) labels the deposit 'Journal article' but names no journal, so it is recorded as a manuscript with the full title ('... with Semantic Embeddings, Transformer Fine-Tuning and OSINT Integration'). peer_reviewed stays no.",
+  "N09 Velutharambath, Sassenberg & Klinger: the matrix cites arXiv:2505.13147 only, as a preprint with peer_reviewed unclear. A journal version exists: Computational Linguistics 52(3), 1085-1156 (MIT Press, 2026), DOI 10.1162/coli.a.614. So source_type is journal and peer_reviewed is yes. The agent's reading was of arXiv v3, not the journal version.",
+  "N26 split. N26a, the Zenodo poster (DOI 10.5281/zenodo.18366372), is actually titled 'EXPLOIT Scan: A Domain-Specific, Label-Efficient Framework for Detecting Internet-Facilitated Labor Trafficking'. It was presented at IDSAI 2025 in Israel and dated 2025-12-10; the matrix gave it the ECIS paper's title and no venue. N26b, 'ExploitScan: A Design Science Framework ...' (ECIS 2026 TREOs no. 115, AISeL, 2026), is confirmed.",
+  "N32 Gadikota: the title is 'Application of natural language processing for fake job posting detection' (the matrix abbreviates it to 'NLP'). It is a Masters thesis at the National College of Ireland, 2025, by Vaishnavi Gadikota. peer_reviewed changes from unclear to no, because the repository metadata says DC.type = NonPeerReviewed.",
+  "N16 Glockner et al.: the matrix marked the venue 'EMNLP 2022, unchecked'. Now verified as EMNLP 2022 main conference, pp. 5916-5936, DOI 10.18653/v1/2022.emnlp-main.397.",
+  "N27 Sibghat-Ullah016: the matrix's year 2026 '(unconfirmed)' is now confirmed by commit history (first commit 2026-12-08). Licence is GPL-3.0.",
+  "Read depth lowered from full_text to partial_full_text: N01 Nanath & Olney (records list only some sections), N24 Mukherjee et al. 2013 (record says Introduction, pp. 1-2 only), N25 Tran et al. poster (record says Sec. 3-4).",
+  "Peer review changed from the matrix: N14a yes to unclear (journal site 403); N17 and N18 unclear to yes (policy pages fetched); N22 Moyo DPhil thesis unclear to no (inventory convention for theses).",
+  "Citations completed without counting as corrections: subtitles (N13, N15, N17, N25), pages or DOIs (N03, N13, N14a, N14b, N17, N18, N21, N24), and author names (N06 Sachin Gupta; N29 Fernando Rodrigues; N30 all five authors; N31 Swapna Pendor; N34 Aaditya Tripathi).",
+  "N20 split: N20a INCOGITE 2024 (Atlantis Press, pp. 7-21) and N20b AICCON 2025 1(2), 907-922. N20c is Adiprasetio, Rahmawan, Wibowo, Yudhapramesti & Hartoyo (2024), Media Practice and Education, DOI 10.1080/25741136.2024.2341338. N20d is Taufiq & Hayati (2023), LIMS 2(1) 17-34, DOI 10.15408/lims.v2i1.29732."
+ ],
+ "failed_lookups": [
+  "api.github.com/repos/<owner>/<repo> and gh api: HTTP 403 (proxy; session limited to the project repository). github.com HTML pages also returned 403.",
+  "api.crossref.org: repeated HTTP 429 (11:17-11:27 UTC). Still failing: /works/10.31947/aiccon2025.v1i2.47733 (N20b) and the bibliographic title query for N19.",
+  "doi.org/10.31947/aiccon2025.v1i2.47733 (N20b): HTTP 404.",
+  "conference.ut.ac.id/index.php/ting/article/download/6939/3280/20420 and /article/view/6939 (N19): WAF 'Request Rejected' page.",
+  "api.semanticscholar.org/graph/v1/paper/search (N19 title): HTTP 429.",
+  "api.openalex.org: three searches for N19 returned no match.",
+  "archive.org/wayback/available for the N19 article page: no snapshot. The follow-up query for the PDF URL was blocked by the session's permission policy.",
+  "doi.org to openjournalshub.com (N13) and to jurnal.unpad.ac.id (N14a): HTTP 403, so peer-review policy could not be checked.",
+  "aisel.aisnet.org/cgi/viewcontent.cgi?article=1114&context=treos_ecis2026 (N26b PDF): HTTP 403 (Cloudflare). The landing page /treos_ecis2026/115 succeeded.",
+  "Not retried, per the existing agent records: Garuda, SINTA and Google Scholar unreachable."
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "lens": "VALIDITY, FEASIBILITY AND STATISTICS (empirical premise of C1 after NEXT-NEAREST; construct validity of human-observable textual evidence; identifiability and power of C3; statistical consistency of revisi-konstruk-dan-statistik.md and power_sim; external validity; thesis-scale feasibility; reproducibility). Paths are relative to the repository root unless absolute. Abbreviations: PS = research/phase0/results/power_sim.{md,json}; R2 = research/phase0/results/controlled_experiment.md; R4 = research/phase0/results/replication_report.md; R3 = research/phase0/results/reviewer_probes.md; R5 = research/phase0/results/naude_types.md; REV = docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md; MPA = docs/research/job-scam-novelty/v2/matriks-prior-art.md; AR/x = docs/research/job-scam-novelty/v2/data/g0-agent-records/x.json; V1R = docs/research/job-scam-novelty/v2/data/v1-review-records.json. My own read-only checks trained no model and labelled no posting. They used saved R2 artifacts and scores only. Scripts are in /tmp/claude-0/s/256286909263/scratchpad/g0/synth/validity_lens/tools/ and outputs in /tmp/claude-0/s/256286909263/scratchpad/g0/synth/validity_lens/out/checks1-4.json (not committed). I made no external network requests.",
+ "claim_verdicts": [
+  {
+   "claim": "C1 as in v1: fixed TEST plus near-duplicate purge of the training rows, net of a size-matched control, with the exact-duplicate share separated",
+   "verdict": "incremental. The premise is valid as an estimate on EMSCAD with linear models. Reading the effect as specific to near-duplicates is invalid without a similarity-matched control.",
+   "strongest_evidence_for": "R2 §1: delta_leak_R(0.8) AP +0.0757, NB 95% [+0.0547, +0.0967]; recall at FPR 1% +0.110 [+0.076, +0.143]; positive in 30/30 partitions. R4 §1-2: the clean-room rerun is byte-identical, and an independent re-implementation gives +0.0749 [+0.0539, +0.0959]. R2 §3: per-class control counts match in 1190/1190 cases, so class composition is controlled. Threshold-free metrics carry the effect, so it is not a threshold artefact (R2 §11). The sign holds for M2-M4, for tau 0.6-0.95 and for the char5 definition (R2 §6.2, §7). The exact-duplicate share is reported separately: 0.32 of the AP drop (R2 §6.1). Label noise cannot produce the effect. There are 0 mixed-label exact-duplicate groups (my checks1.json). Only about 10 of 866 fraud rows have a legitimate neighbour at cosine >= 0.8 (R5 §4), and such cross-label neighbours would pull the contrast toward 0, not inflate it.",
+   "strongest_evidence_against": "R4 §3 (NEXT-NEAREST): about 45% of the net contrast is generic. Removing the same number of TEST-similar rows below 0.8 costs +0.034 AP [+0.022, +0.045]. The specific remainder is +0.041 [+0.013, +0.069]; it is exploratory, partly post hoc, about 1.4 times the MDE, and from one model family. PS §A2 (post hoc): within each training-similarity bin, recall is almost the same under FULL, PURGED and CONTROL-R (maximum range 0.050), which is consistent with graded dependence on similarity. Cluster-level SE is 2.12 times the NB SE; the combined CI is [0.028, 0.122] (PS §B global_cluster_bootstrap 'delta_leak_R|ap'). The exact-duplicate share is not net of training-set size: it is 0.019 AP when class counts are equalised (R2 §6.5). Neither FULL nor PURGED describes deployment. In a split blocked by job_id (train on the first 70%, test on the last 15%; that job_id tracks time is unverified), 38.6% of TEST fraud still has a training neighbour at >= 0.8, and 39.8% of all fraud rows have an earlier-job_id neighbour (checks1.json). Grey work already reports the drop on EMSCAD (MPA §(c) C1: N39, L253, L209).",
+   "confidence": "high"
+  },
+  {
+   "claim": "C1 as revised (REV §3.1): H1.1, the near-duplicate-specific component M(NEXT-NEAREST) - M(PURGED), is confirmatory on new models; H1.2 is estimation on EMSCAD with linear models; H1.3 is an invariance prediction",
+   "verdict": "incremental. H1.1 does not discriminate between the competing explanations and should not be primary. H1.3, the discriminating test, cannot be tested in Phase 0 and its power is not established.",
+   "strongest_evidence_for": "REV §0.1 and §3.0 correctly reclassify the EMSCAD-linear results as estimation, which matches R4 §5-6. The components are separated with an explicit arithmetic identity (REV §2.7). The MDEs are reported honestly: specific component 0.039 AP with NB alone, 0.089 combined; power at the SESOI is 0.57 (PS §B decomposition_next_nearest.table.ap).",
+   "strongest_evidence_against": "NEXT-NEAREST removes rows that are less similar to TEST than the rows PURGED removes: on average down to cosine 0.50 (legitimate) and 0.24 (fraud) (R4 §3). Under the graded-similarity reading of PS §A2, NN - PURGED > 0 is predicted whether or not near-duplicates matter in their own right. A 'supported' H1.1 therefore cannot separate the two explanations. Only H1.3/L1 can, and its power is marked [BELUM] (REV §4 table). The cluster SE of the specific component is borrowed from the net-of-random ratio (PS §B cluster_se_assumption). Under the cluster bootstrap, the exposed share of TEST fraud has SD 0.0396 (checks4.json). The approximate composition term of the cluster SE is 0.0139 for the specific recall contrast against 0.0084 for the net-of-random one, because the specific contrast has opposite-sign effects on exposed (+0.226) and unexposed (-0.124) items. The borrowed ratio is therefore not shown to be conservative; L2 is needed. For encoders, VAL drives early stopping and model selection, not only thresholds. R2 §6.4 shows that leaky VAL overstates PURGED by +0.037 F1, and H1.1 does not specify a VAL regime that mirrors TEST.",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C2 as in v1: double-blind 'text-decidability' annotation; H2 pi0 > 0.5 on both the strict and the loose band; gate kappa_hat >= 0.60",
+   "verdict": "infeasible as specified",
+   "strongest_evidence_for": "A double, independent human-human annotation of every EMSCAD fraud posting with a 'no textual evidence' category was not found (MPA §(c) C2; evidence of absence is weak).",
+   "strongest_evidence_against": "PS §C, census, rho 0.9, pi0 = 0.7: the v1 rule gives P(supported) 0.000 at kappa 0.27, 0.097 at 0.45 and 0.828 at 0.6. PS §D: the kappa_hat >= 0.60 gate passes with probability 0.48-0.50 at a true kappa of 0.6 (n 100-200), a coin flip. 'Decidability' is not a property that annotation can measure (R-e).",
+   "confidence": "high"
+  },
+  {
+   "claim": "C2 as revised (REV §2.2, §3.2): human-observable textual evidence; G1 gate on the kappa lower bound (>= 0.40); H2.1 pi0 > 0.5; H2.2 specificity against legitimate postings",
+   "verdict": "untestable in Phase 0. Feasibility risk is high, and H2.1 has weak construct validity.",
+   "strongest_evidence_for": "The definitions are operational (spans, frozen categories, evidence by absence kept separate). G1 has better operating characteristics than v1's gate: at n = 150 and true kappa 0.6, P(pass) is 0.869-0.897 (PS §D). A census at kappa >= 0.6 has half-width 0.041-0.054 (PS §C).",
+   "strongest_evidence_against": "No source reports human-human agreement for this construct. The priors from analogous tasks are low or not comparable: Moyo, kappa 0.27, then 0.03 in a second round (AR/hunt_human-evidence finds[3], partial_full_text); Sun et al., per-flag kappa 0.308-0.922, one human against GPT-4o on 50 postings, not human-human (AR/residual_B items[1], code_or_data_archive_only); ViReCAX 0.6/0.59, coefficient unconfirmed, and its annotators used off-text verification (AR/read_virecax annotation_process); SCAMBENCH, only 6 double-coded items (AR/read_scambench); Naude, no agreement reported, and 11 near-identical release groups carry different types (R5 §8 item 5). At a true kappa of 0.5, G1 passes only 0.41-0.42; at 0.4 or below, at most 0.06 (PS §D). pi0 depends on the codebook: an LLM fired 0 flags on 15/556 fraud postings (2.7%; AR/residual_B items[1]), while reviewer regexes find no cue in 68.0-78.8% (R3 RP98, SENSITIVE). Excluding evidence by absence moves pi0 a lot, because 67.8% of fraud rows have an empty company profile against 16.0% of legitimate rows (R5 §6). REV §3.2 calls the test against 0.5 'conservative under symmetric error'. That cannot be checked without a gold standard. Plausible asymmetric under-calling of evidence biases pi0 upward, toward the hypothesis. E = 0 also mixes three things: fraud that is not visible in the text, label noise (no EMSCAD label-noise audit was found: AR/hunt_human-evidence conclusion), and anonymised spans. For H2.2, the regex-proxy difference is about 0.058 (R3 RP71: 226/866 vs 3,460/17,014), below the MDE80 of 0.088-0.102 (PS §F).",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C3 as in v1: recall x (evidence present/absent) x (near-duplicate in training present/absent), with the interaction as the headline contribution",
+   "verdict": "invalid: the interaction is not identified as specified",
+   "strongest_evidence_for": "A 2x2 cross with human evidence labels per item was not found by search (MPA §(c) C3; evidence of absence rated medium).",
+   "strongest_evidence_against": "Ceiling: recall of exposed items is 0.991 under FULL and 0.980 under CONTROL-R (PS §A3). The risk-difference interaction is therefore close to the conditional evidence gap (REV §1.3), and on the logit scale it is dominated by behaviour near the ceiling. Exposure is a coarse binary cut of a continuous, condition-specific covariate (R4 §3; PS §A2), and 21.6% of items change stratum between partitions (PS §A3). MDE80 for the interaction is 0.179-0.197 even with perfect labels (PS E.mde); H3.2 has MDE80 > 0.30.",
+   "confidence": "high"
+  },
+  {
+   "claim": "C3 as revised (REV §3.3, H3.1): recall(E=1) - recall(E=0) among FULL observations with s_FULL < 0.3",
+   "verdict": "infeasible as a confirmatory test; keep it descriptive",
+   "strongest_evidence_for": "With linear models it needs no new training, because the scores are saved (REV §5). The simulation is calibrated on the real item and cluster structure, and the linearised SE agrees with the bootstrap (ratio 1.005, PS §E).",
+   "strongest_evidence_against": "MDE80 is 0.172-0.281 (PS E.mde) against a SESOI of 0.10; power at the SESOI is 0.18-0.39 (REV §3.3). The low stratum is confounded by residual similarity. Recall is 0.411, 0.800 and 0.933 in the s bins [0,0.1), [0.1,0.2) and [0.2,0.3) (PS §A2), and Spearman(s, detected) within the stratum is 0.48. Text length is not associated with detection there (Spearman -0.035; recall by word-count tercile 0.695 / 0.691 / 0.629; checks2.json). Simulation part E draws E independently of s within the stratum (src/40_power_sim.py, one_scenario), so it does not model this confounding. A regex cue proxy (the R3 cue_py five-family set; not human labels) shows the problem. Its prevalence varies across the s bins (0.227 / 0.151 / 0.360). The crude proxy gap is 0.053, and 0.033 after adjusting for s bins. Only 48 of the 287 low-stratum items carry a cue (checks3.json). If human-observable textual evidence behaves anything like the proxy, the effect lies far below the MDE. The type I error is also mislabelled (see must_fix).",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C4 (v1 Module A; revised H4.1/H4.2): hand-written contrast set with benign look-alikes, net false-flip rate",
+   "verdict": "untestable in Phase 0. It has the best internal validity of the five claims, but its informative arms need encoders or LLMs.",
+   "strongest_evidence_for": "It is a paired intervention with a benign control, so the contrast is causal by design. Precision is adequate: 450 variants give a half-width of 0.022-0.029 at p = 0.05, and 0/150 events give an upper bound of 0.024 (PS §F). Phase 0 supplies a mechanism. Detection follows training similarity (PS §A2), a 1-NN lookup reaches AP 0.930 against 0.941 for M1 under FULL (R2 §11), and the pilot payload probe flipped 0-1 of 200 postings (reproduced; R3, list of pilot numbers). Minimal-edit scam copies of legitimate postings should therefore evade lexical detectors. This is the user's counterfactual concern in a form that can be measured.",
+   "strongest_evidence_against": "The positives are written by the author, so the construct is the author's idea of scam content and ecological validity is weak. The TF-IDF result is almost known in advance (0-1/200), so the informative arms are encoders, which are not trained in Phase 0, and LLMs, which cost money. Writing is assumed to take 100-150 hours (REV §5, unmeasured), and the ICC is unknown (PS §F). The originality is a domain transfer (MPA, status summary).",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C5 (v1 Module B; revised H5.1): Indonesian fact-checks where falsity is established off-text, with no human-observable textual evidence, share > 0.5",
+   "verdict": "not significant as a test (the sampling frame is selected on the outcome); untestable in Phase 0",
+   "strongest_evidence_for": "The data exist and the counts reproduce: 254 job items (R3 RP51), and precision can be computed (RP61; PS §F).",
+   "strongest_evidence_against": "The fact-check frame selects items that an official denial can debunk: 81.1% rest on an official clarification and 73.6% use impersonation wording (RP55). H5.1 is therefore close to true by construction. The text is the fact-checker's narrative: 27.2% open with a paraphrase and 42.9% contain fact-checker meta words; only 142 look verbatim and 106 of those have at least 30 words (RP52); the median is 52 words (RP57). E would be judged on mediated text. No detector transfer is tested. The licence comes only from the uploader's card ('license: mit'); Mafindo/TurnBackHoax reuse terms were not found (results/rp26_external.json licence_note). Population and period differ from EMSCAD: Indonesian, 2020-2024.",
+   "confidence": "medium"
+  }
+ ],
+ "assumption_challenges": [
+  {
+   "assumption": "F1 (v1 ranking and the judge's rough score 6.6)",
+   "verdict": "weakened",
+   "evidence": "The 6.6 for the combined project was explicitly not adversarially reviewed (V1R judge.recommended; v1 02, 'Putusan atas Gagasan Counterfactual'). The underlying candidate scored 6.43 with data_availability 7 and compute_feasibility 9 (V1R judge.scores[0]). These components price neither the human annotation labour nor its reliability risk. That labour is 13-27 h of pilot plus 68-135 h of main annotation, plus adjudication, under REV §5's stated assumptions. The risk is that the kappa priors are 0.03-0.31 for analogous tasks, which give P(G1 pass) of at most 0.06 (PS §D). The C3 core is not identified (see C3 verdicts). Re-scored on Phase 0 evidence, the combined project's originality and feasibility are lower than v1 assumed."
+  },
+  {
+   "assumption": "F2 (v1 demotion of Counterfactual Job Scam Detection)",
+   "verdict": "weakened",
+   "evidence": "The demotion holds for a benchmark of natural clones on EMSCAD. About 10 of 866 fraud rows have a legitimate neighbour at >= 0.8 (R5 §4; v1 pilot), there are 0 mixed-label exact-duplicate groups (checks1.json), and contact fields are hashed. It does not hold for counterfactuals as a research direction. Phase 0 shows lexical detectors behave like nearest-neighbour similarity lookups (R2 §11: 1-NN AP 0.930 vs M1 0.941; PS §A2). That predicts minimal-edit copies of legitimate postings will be missed. The pilot payload probe flipped 0-1 of 200 (reproduced, R3). C4, the constructed counterfactual, has the cleanest causal design of the five claims (see C4)."
+  },
+  {
+   "assumption": "F3 ('text-decidability' as the central construct; Modules A/B)",
+   "verdict": "refuted",
+   "evidence": "Refuted for the construct. Annotation cannot establish that a posting is decidable from text. v1's H2 decision rule is infeasible: P(supported) is 0.000-0.097 for kappa 0.27-0.45 at pi0 0.7 (PS §C), and the kappa_hat >= 0.6 gate is a coin flip at a true kappa of 0.6 (PS §D). For the modules the verdict is weaker: Module A survives as C4, the strongest of the five claims on internal validity. Module B (C5) is weakened, because its sampling frame is selected on the outcome (R3 RP55) and its texts are mediated (R3 RP52/RP57)."
+  },
+  {
+   "assumption": "F4 (review recommendations R-a..R-f, especially R-e and the originality of C3's interaction)",
+   "verdict": "weakened",
+   "evidence": "R-d was useful but incomplete. Random controls do not match similarity to TEST, and R4 §3 shows that about 45% of the net contrast is generic. R-e1 (human-observable textual evidence) is more honest than 'text-decidability', but its reliability is unproven and pi0 depends on the codebook (see C2 revised). R-e2 (lexical similarity cluster) holds as a resampling unit. Fraud clusters are near-cliques: the 5% quantile of the minimum pairwise cosine is 0.790 and none has a pair below 0.6 (PS §A1). Single linkage does chain legitimate rows: a 199-row component has minimum cosine 0.467 and 52.6% of its pairs below 0.8 (PS §A1). It is invalid as an actor or campaign unit, and the 352 vs 306 fraud-cluster count is not usable as an inference (R4 §5). R-e3 still overstates specificity: 'dependence of detection on training similarity' fits the evidence better (PS §A2; R4 §3). The claim that C3's interaction is the original contribution is refuted: ceiling, interaction MDE80 0.179-0.197 with perfect labels (PS E.mde; REV §1.3)."
+  },
+  {
+   "assumption": "F5 (a): 'no claim is fully pre-empted'",
+   "verdict": "cannot-tell",
+   "evidence": "This lens cannot add coverage. Garuda, SINTA and Google Scholar were unreachable. ScienceDirect returned 403 for the body of the Jobu journal article. Wang et al. (POM) and Lee & Cho were read as abstracts only. MPA rates the evidence of absence as weak for C1, C2, C4 and C5 and medium for C3 (MPA, 'Ringkasan status per klaim')."
+  },
+  {
+   "assumption": "F5 (b): 'C1 survives only as a specific combination; reviewers are likely to call it incremental (>50%)'",
+   "verdict": "upheld",
+   "evidence": "The evidence strengthens it. Removing the next-nearest rows reproduces about half the net contrast (R4 §3), and the exploratory profile in PS §A2 suggests graded similarity explains the remainder. Grey EMSCAD work already reports the direction of the drop (MPA §(c) C1: N39, L253, L209, L232/L233). The 10-15% chance that an exact peer-reviewed match exists is an agent's subjective estimate, not evidence; this lens neither confirms nor uses it."
+  },
+  {
+   "assumption": "F5 (c): 'C3's 2x2 cross not found (medium evidence)'",
+   "verdict": "weakened",
+   "evidence": "It may be true as a statement about the search. It is not an argument for originality, because the 2x2 is not identified at this data's ceiling (PS §A3: exposed recall 0.991) and is underpowered (PS E.mde). 'Not found' therefore cannot carry the contribution."
+  },
+  {
+   "assumption": "F6 (that the R2 plan was confirmatory and the robustness checks independent)",
+   "verdict": "upheld",
+   "evidence": "R4 §5: the v1 review records already held the reviewer's CONTROL - PURGED result at tau 0.8 (0.079 PR-AUC; 0.099 F1) before the plan was written. v1 02, candidate 2, publishes 0.099 +/- 0.021 F1. The 'absent' region needed an SD below 0.0087 AP (R2 plan §7; R4 §6), so the rule could only return supported, inconclusive or reversed. The robustness checks share partitions, TEST sets and nested purge sets: word12 and char5 contrasts correlate at 0.94, and EQUALISED is the primary contrast with one draw (R4 §6, §5). An addition: the revised design also inherits choices made after seeing results. The PS §A2 profile and the s < 0.3 cut were chosen after the recall profile was seen (PS 'Assumptions'), and NEXT-NEAREST was partly post hoc (R4 §3). Every C1 statement about EMSCAD with linear models is estimation, as REV §3.0 says."
+  },
+  {
+   "assumption": "Other (O1): the EMSCAD fraud label and its collection are homogeneous, so 'no textual evidence' can be read as fraud that is not visible in the text",
+   "verdict": "weakened",
+   "evidence": "The fraud rate by job_id decile ranges from 0.0045 to 0.1874; 335 of 866 fraud rows fall in the last decile (R3 RP35, REPRODUCED; per-decile counts in checks1.json: 38, 78, 72, 152, 79, 42, 47, 15, 8, 335). This points to batch-wise collection. The labels come from the platform's own records, not from the text (Vidros et al., cited in v1 02 candidate 1). No label-noise audit was found (AR/hunt_human-evidence conclusion). In C2, E = 0 therefore confounds fraud that is not visible in the text with label noise or provenance artefacts."
+  },
+  {
+   "assumption": "Other (O2): the reported type I error in PS §E and REV §3.3 is at its nominal level",
+   "verdict": "refuted",
+   "evidence": "PS §E reports P(lower 95% bound > 0) under theta = 0 as the 'type I error at nominal 0.05'. That rejection rate is one-sided, with nominal level 0.025. Adding p_reversed from PS E.main gives the two-sided rates. H3.1: mean 0.054, max 0.078, about nominal (Monte Carlo SE about 0.01). H3.P: mean 0.078, max 0.108. H3.2: mean 0.092, max 0.148. H3.P and H3.2 are therefore anti-conservative. REV §3.3 repeats the mislabel ('Galat tipe I pada alpha 0,05: 0,014-0,046')."
+  },
+  {
+   "assumption": "Other (O3): power_sim is reproducible and correctly coded",
+   "verdict": "upheld",
+   "evidence": "I reran src/40_power_sim.py with its outputs redirected to scratch; it took 4 min 22 s. The JSON and Markdown are byte-identical to results/power_sim.json (sha256 62a869f9...df4f) and results/power_sim.md (01fa23c5...d761). Code review found no errors in the weighted AP and recall at FPR, the kappa-accuracy inversion (correct for conditionally independent symmetric raters), the Fleiss-Cohen-Everitt variance, the TOST margin formula, the cluster-robust difference SE, or the NB factor. The only error found is the type I labelling (O2). The cluster SE for NEXT-NEAREST is an assumption that the script itself flags."
+  }
+ ],
+ "recommended_decision": "REVISE",
+ "decision_rationale": "The empirical premise of C1 is robust. Removing TEST-similar training rows lowers TF-IDF performance well beyond random removal (R2 §1; R4 §1-2: byte-identical and independently re-implemented), and neither class composition, cross-label near-duplicates, label noise among exact duplicates nor threshold policy explains it (R2 §3, §11; checks1.json). After NEXT-NEAREST, what it supports is graded dependence of detection on training similarity. Near-duplicates are the extreme of that dependence; nothing shows they are special (R4 §3; PS §A2). That makes C1 a rigorous but incremental estimate. The revised confirmatory primary H1.1 does not discriminate between the explanations, and the discriminating test H1.3 has no power analysis yet.\n\nThe human-evidence programme (C2/C3) has no reliability evidence for its own construct, and the priors from analogous tasks are low. If the true kappa is 0.4 or below, G1 almost never passes (PS §D). pi0 depends on the codebook and on how evidence by absence is handled. Its 'conservative' test against 0.5 cannot be verified. C3 is not identified at the ceiling, and as H3.1 it is underpowered (MDE80 0.17-0.28) and confounded by residual similarity (checks2/3.json).\n\nC4 has the best internal validity and serves the user's counterfactual priority, but its informative arms need encoders or LLMs. C5 is close to true by construction because of how its sampling frame is selected.\n\nThis is not a NO-GO, because cheap steps that would settle the main uncertainties exist before thesis-scale commitment:\n- the L1 graded-removal experiment with a frozen invariance prediction (linear, CPU only);\n- the G1 pilot of about 200 texts;\n- a small C4 pilot.\n\nIt is not a GO, because the present design centres claims whose primary tests are non-diagnostic (H1.1), likely infeasible (G1, H2.1, H3.1) or uninformative (H5.1).\n\nPhase 1 feasibility at thesis scale, by REV §5's stated and unmeasured assumptions: 13-27 h pilot, 68-135 h main annotation plus adjudication, 100-150 h of C4 writing and 42 h of C5 coding, about 223-354 person-hours in total. It also needs at least two independent annotators who are not the researcher (V1 K13). Encoder compute is unmeasured: Phase 0 had no GPU (results/environment.json), and v1's 80-120 T4-hour figure is an unreproduced reviewer estimate that cannot be used. A thesis can carry C1 (estimation) plus one of C4 or a G1-gated C2. It cannot carry all five claims plus three encoders.",
+ "must_fix": [
+  "Correct the type I statements in PS §E and REV §3.3. The reported 0.014-0.046 is P(lower 95% bound > 0), whose nominal level is one-sided 0.025. The two-sided rates from PS E.main are H3.1 mean 0.054 (max 0.078), H3.P mean 0.078 (max 0.108), H3.2 mean 0.092 (max 0.148). H3.P and H3.2 need bootstrap or permutation calibration before any inferential use.",
+  "C1: H1.1 (NEXT-NEAREST - PURGED > 0) is expected to be positive under graded similarity alone (R4 §3: the removal sets differ in similarity; PS §A2). Do not make it the confirmatory primary. Make the invariance test H1.3/L1 the pre-registered discriminating test, compute its power, and freeze the predictions r_hat(c) with a sha256 hash before running. Save NEXT-NEAREST scores so that the cluster SE is computed rather than borrowed (PS §B assumption).",
+  "C1 on encoders: specify a VAL regime that mirrors TEST for early stopping and model selection, not only for thresholds (R2 §6.4: leaky VAL overstates PURGED by +0.037 F1). Use PURGED-TV-like VAL purging with a matched control. Measure the GPU budget in a pilot; no Phase 0 number exists for it.",
+  "C3/H3.1: adjust for continuous training similarity within the s < 0.3 stratum (recall 0.411 / 0.800 / 0.933 across s bins, PS §A2; Spearman 0.48, checks2.json). Re-simulate power with E correlated with s, which part_e of src/40_power_sim.py does not model. Unless the recomputed power reaches 0.8 for a plausible effect, label H3.1 descriptive, not confirmatory.",
+  "C2/H2.1: pi0 depends on the codebook (LLM 0-flag 2.7% vs regex 'no cue' 68.0-78.8%; empty profile 67.8% of fraud). Pre-register pi0 under at least two codebook breadths and with and without evidence by absence. Drop the claim that the test against 0.5 is conservative unless a reference subset can estimate sensitivity and specificity. Report E = 0 as an upper bound on fraud not visible in the text, because it also contains label noise and anonymised spans.",
+  "Run G1 first and pre-commit to its consequence. If the one-sided lower bound of kappa is below 0.40 after one codebook revision, the human-observable-evidence direction (C2, C3, and C5's coder kappa) is NO-GO. Measure the annotation rate in G1; the 2-4 min/text figure is an assumption.",
+  "Do not present EQUALISED, other tau values, M2-M4, char5 or CONTROL-N/M as independent confirmations (R4 §5-6). Do not call the R2 primary blind-confirmatory (R4 §5).",
+  "C5: restrict to verbatim items of at least 30 words (106; half-width 0.094 at p = 0.5, PS §F) and reframe as a descriptive case study. State that the fact-check frame is selected on the off-text verification route (R3 RP55).",
+  "Reproducibility: results/MANIFEST.sha256 (33 entries, all of which verify) does not cover power_sim.json or power_sim.md; regenerate it. RP49 depends on a live endpoint (R4 §7.5). The dataset is verified only against the Kaggle release (README, 'Data provenance'). The Naude release has no licence file, so its labels cannot be redistributed (R5 §1, §8.6). The Mafindo 'MIT' licence is the uploader's declaration (rp26_external.json). r2_rerun_check.json is not regenerated by run_all.sh (R4 §7.7)."
+ ],
+ "pivots": [
+  {
+   "name": "Graded-similarity C1 (L1 with invariance as the primary test)",
+   "description": "Graded removal (PURGED, NEXT-NEAREST and CONTROL-R for tau 0.3-0.7) on the 30 R2 partitions. Before running, freeze a recall prediction for each condition, built from that condition's distribution of training similarity and the FULL recall-by-similarity curve. Then test the observed minus predicted difference by TOST with a cluster bootstrap. Report the result as 'dependence of detection on training similarity', with near-duplicates as its extreme. Only after this, run one encoder (the app's BERT) with VAL purged to mirror TEST.",
+   "assessment": "Linear runs only, CPU, comparable in cost to R2 and R4 (REV §3.7). It decides what C1 means, unlike H1.1. Its originality is incremental: a careful replication with a sharper estimand. It is well suited to a thesis chapter.",
+   "closest_prior_art": "Lewis et al. 2021 (L165), Elangovan et al. 2021 (L164), Xiao et al. Zenodo (L209), sandeep-136 (L232), getSTEAV (L233) (MPA §(c) C1)",
+   "evidence_level": "partly-verified"
+  },
+  {
+   "name": "Counterfactual contrast set as the centre (C4), motivated by the similarity mechanism",
+   "description": "Hand-written minimal-edit scam insertions into legitimate postings, paired with benign look-alikes by the same author, seeds resampled. The hypothesis comes from Phase 0: detectors whose scores follow similarity to training data will inherit the legitimate posting's similarity and miss the edit. Evaluate TF-IDF, the app's BERT/ALBERT/RoBERTa and a keyword baseline. An LLM arm only if budget allows.",
+   "assessment": "It serves the user's stated priority, and its causal design is the cleanest of the five claims. Its precision is adequate (PS §F). Its risks are the synthetic positives and the near-certain TF-IDF result. The informative arms need encoder training, and the writing effort (100-150 h, assumption) must be piloted.",
+   "closest_prior_art": "Bharat-Scam-X, RFC-Bench, SITO, HateCheck, Gardner et al. 2020 contrast sets (v1 02 candidate 3; MPA §(c) C4)",
+   "evidence_level": "partly-verified"
+  },
+  {
+   "name": "G1-first gated measurement",
+   "description": "Before committing to C2 or C3, run only the G1 pilot: 150 fraud texts, one per lexical similarity cluster, plus 50 legitimate texts, two external annotators, frozen codebook, measured minutes per text. Pre-commit to NO-GO for the human-observable-evidence direction if the one-sided lower bound of kappa is below 0.40 after one revision.",
+   "assessment": "It costs about 13-27 annotator-hours under REV §5's assumption. Both its outcomes inform the decision. Given the priors (kappa 0.03-0.31 in analogous tasks), failure is a real possibility and should be planned for.",
+   "closest_prior_art": "Moyo 2024 (N22), ViReCAX (L244), Sun et al. 2026 replication package (L030)",
+   "evidence_level": "conjecture"
+  },
+  {
+   "name": "EMSCAD provenance and label audit as a validity chapter",
+   "description": "Document the batch structure along job_id (fraud rate per decile 0.0045-0.1874; 335/866 fraud in the last decile). Measure exposure under splits blocked by job_id (38.6% of TEST fraud keeps a neighbour at >= 0.8). Inspect the roughly 10 cross-label near-duplicate pairs. Use these facts to bound what any 'no textual evidence' share can mean.",
+   "assessment": "Cheap, CPU only, and it addresses a confound that every EMSCAD claim shares. That job_id tracks time is unverified, so it can only bound interpretations, not establish them.",
+   "closest_prior_art": "None found as a label-noise audit (AR/hunt_human-evidence conclusion); Vidros et al. 2017 (dataset paper)",
+   "evidence_level": "partly-verified"
+  }
+ ],
+ "search_log": [
+  "No external search or network request was made by this lens. All evidence comes from committed files, agent records and local read-only computation.",
+  "Read: R2 plan and results, R4 replication report, PS (md and json), REV, R3 (RP35-RP61, RP71-RP98), R5 §1/§6/§8, MPA status summary and §(c) C1-C3, v1 02, V1R judge, AR/hunt_human-evidence (finds[3], conclusion), AR/residual_B items[1], AR/read_virecax, AR/read_scambench, AR/read_naude, results/data_provenance.json (Kaggle declares CC0), results/environment.json (gpu none).",
+  "Rerun of src/40_power_sim.py via /tmp/claude-0/s/256286909263/scratchpad/g0/synth/validity_lens/tools/rerun_power_sim.py, outputs redirected to /tmp/claude-0/s/256286909263/scratchpad/g0/synth/validity_lens/rerun/: 4 min 22 s, exit 0. The JSON and Markdown are byte-identical to results/power_sim.{json,md} (cmp; sha256 62a869f9.../01fa23c5...).",
+  "sha256sum -c results/MANIFEST.sha256: all 33 entries OK; power_sim.json and power_sim.md are not listed.",
+  "checks1.py (out/checks1.json): job_id is sorted 1..17,880; fraud per decile 38/78/72/152/79/42/47/15/8/335; split blocked by job_id: TEST fraud exposure at >= 0.8 is 0.386 (342 fraud), against 0.462 for random partition 42; 39.8% of fraud rows have an earlier-job_id neighbour at >= 0.8; 0 mixed-label exact-duplicate groups; 28 fraud and 129 legitimate rows have fewer than 50 words.",
+  "checks2.py (out/checks2.json): low stratum (s < 0.3): 1,029 observations, recall 0.6715, 90.7% empty profile; within the stratum, recall by word-count tercile 0.695/0.691/0.629, Spearman(words, detected) -0.035, Spearman(s, detected) 0.482. The [0, 0.1) bin: recall 0.411.",
+  "checks3.py (out/checks3.json): regex proxy, the R3 cue_py broad set (not human labels). Low stratum: cue share 0.217 (48 of 287 items); by s bin, cue share 0.227/0.151/0.360 and recall 0.411/0.800/0.933; proxy gap 0.053 crude, 0.033 after s-bin adjustment.",
+  "checks4.py (out/checks4.json): global cluster bootstrap (B = 2000) of the exposed share of TEST fraud: mean 0.499, SD 0.0396. Approximate composition term of the cluster SE: net-of-random recall 0.0084, specific 0.0139, generic 0.0054.",
+  "Checked from PS json: gate operating characteristics (D table), H3.1 MDE (E.mde), and two-sided null rejection rates (E.main: power_a05 + p_reversed at theta = 0)."
+ ]
+}

@@ -1,0 +1,1032 @@
+{
+  "batch": 2,
+  "verified_on": "2026-12-18",
+  "method": "Cakupan: semua baris matriks-prior-art.csv ber-id N35-N68, ditambah dua karya yang disebut rekaman agen G0 tetapi tidak menjadi entri tersendiri di inventaris maupun matriks (X01 tesis BRAC prekursor Jobu dkk., X02 paket replikasi publik Sun dkk.; keduanya hanya disebut di dalam sitasi baris L028 dan L030). Baris kelompok (N41, N62, N65) dipecah menjadi karya individual yang dinamai rekaman agen (residual_B.json); untuk N65, nama repositori akun yang hanya disebut namanya diambil dari Hub API, dan sekitar 30 model tanpa nama tidak dicatat. Langkah per karya sama dengan bagian 1: (1) cek duplikat terhadap inventaris-literatur-v2.csv berdasarkan DOI, id arXiv, URL yang dinormalkan dan judul yang dinormalkan; (2) verifikasi keberadaan dan metadata dari sumber primer yang diambil pada 2026-12-18 (api.crossref.org, api.openalex.org, export.arxiv.org, halaman prosiding NeurIPS, OpenReview API, OpenML API, zenodo.org/api, huggingface.co/api, hdl.handle.net/api dan DSpace REST BRAC, halaman landing penerbit; untuk repositori GitHub: GitHub search API plus git ls-remote dan klon bare tanpa blob, karena api.github.com/repos memberi HTTP 403); (3) status: confirmed bila semua unsur yang ditulis matriks cocok dengan sumber primer (melengkapi penulis, anak judul, halaman atau DOI yang hilang tidak dihitung sebagai koreksi; untuk repositori dan kartu, nama repositori dihitung sebagai judul), corrected bila ada unsur yang ditulis matriks bertentangan dengan sumber primer (judul deskriptif atau terpotong yang bukan judul karya, penulis, tahun, venue, jenis dokumen, pengenal), not_found bila tidak dapat diverifikasi setelah sedikitnya dua penelusuran independen; (4) kedalaman baca disalin dari matriks dan rekaman agen, tidak dinaikkan, dan diturunkan bila deskripsi rekaman agen sendiri hanya menyebut bagian tertentu atau pencarian kata kunci; halaman 1-2 PDF yang dibaca hari ini untuk N54 dan N66 hanya dipakai untuk verifikasi bibliografis; (5) telaah sejawat: yes bila venue diterbitkan penerbit/himpunan dengan telaah baku (ACM, IEEE, ACL, Springer, Taylor & Francis, NeurIPS) atau halaman kebijakan jurnal yang diambil hari ini menyatakan proses telaah sejawat; unclear untuk jurnal yang hanya menyatakan diri 'peer-reviewed' di halaman pemasaran bersama janji penerbitan cepat (IJRASET, IJARSCT), jurnal yang hanya dikenal dari metadata unggahan Zenodo (IJERT, Bodhivruksha, International Journal of Advanced AI Research) dan ISJEM/IJSSMT yang situsnya tidak dapat diambil, sejalan dengan konvensi inventaris v2 untuk IJERT/IJCRT; no untuk preprint, deposit Zenodo tanpa jurnal, repositori kode, kartu Hugging Face, entri OpenML dan tesis. Telaah per artikel tidak pernah diverifikasi. Koreksi matriks: setiap sitasi berstatus corrected dari bagian 1 dan bagian 2 diterapkan pada kolom citation (dan doi_or_url untuk N09) di matriks-prior-art.csv; matriks-prior-art.md tidak memuat teks sitasi baris-baris itu sehingga tidak disunting. Respons mentah disimpan sementara di scratchpad sesi dan tidak dilestarikan; URL tiap pengambilan dicatat di verification_sources.",
+  "failed_lookups": [
+    "api.github.com/repos/<owner>/<repo> dan gh api: HTTP 403 ('GitHub access to this repository is not enabled for this session'). Diganti GitHub search API tanpa autentikasi (api.github.com/search/repositories?q=repo:...), yang memberi created_at, pushed_at, lisensi dan cabang bawaan, ditambah git ls-remote dan klon bare tanpa blob.",
+    "api.crossref.org: 36 jawaban HTTP 429 antara 11:44 dan 12:03 UTC, juga lewat negosiasi konten doi.org (dialihkan ke api.crossref.org). Setiap DOI diulang dengan jeda 7-30 detik sampai berhasil; semua 15 DOI Crossref batch ini akhirnya terambil (terakhir N68 pada 12:03:51 UTC). OpenAlex diambil untuk semua DOI sebagai pembanding.",
+    "api.semanticscholar.org/graph/v1/paper/arXiv:<id> untuk N35, N38, N41d, N43: HTTP 429; diganti halaman prosiding, OpenAlex dan OpenReview.",
+    "isjem.com (halaman unduh N50 dan beranda): halaman Cloudflare 'Just a moment...' HTTP 403; nama jurnal yang tercetak pada artikel N50 tidak dapat dicek.",
+    "www.ijraset.com/peer-review-policy: HTTP 404; beranda IJRASET berhasil diambil.",
+    "journal.lps2h.com/cendekia/article/view/1533-1548 (tujuan DOI N59): HTTP 404; halaman About jurnal berhasil diambil.",
+    "www.usenix.org/conference/usenixsecurity27/fall-accepted-papers (N43): HTTP 404; penerimaan SCAMBRIDGE di USENIX Security 2027 tidak dapat dikonfirmasi dari venue.",
+    "Tidak dicoba: halaman ijert.org (N53), situs Bodhivruksha Journal (N55) dan International Journal of Advanced AI Research (N54); kebijakan telaah ketiganya tidak diperiksa.",
+    "Batas cakupan yang diwarisi dari rekaman agen G0 dan tidak dicoba ulang: Garuda, SINTA dan Google Scholar tidak terjangkau; ScienceDirect 403 untuk badan jurnal Jobu; Wang dkk. (POM) hanya abstrak."
+  ],
+  "works": [
+    {
+      "id": "N35",
+      "matrix_id": "N35",
+      "citation": "Feldman, V., & Zhang, C. (2020). What neural networks memorize and why: Discovering the long tail via influence estimation. In Advances in Neural Information Processing Systems 33 (NeurIPS 2020) (pp. 2881-2891). Preprint: arXiv:2008.03703.",
+      "doi_url": "https://proceedings.neurips.cc/paper/2020/hash/1e14bfe2714193e7af5abc64ecbd6b46-Abstract.html ; https://arxiv.org/abs/2008.03703",
+      "year": 2020,
+      "source_type": "conference",
+      "peer_reviewed": "yes",
+      "status": "confirmed",
+      "read_depth": "partial_full_text",
+      "verification_sources": [
+        "https://export.arxiv.org/api/query?id_list=2008.03703,2410.19364,2111.02705,2605.10616,2612.01254,2612.26774&max_results=10",
+        "https://proceedings.neurips.cc/paper/2020/hash/1e14bfe2714193e7af5abc64ecbd6b46-Abstract.html",
+        "https://api.openalex.org/works?search=What%20Neural%20Networks%20Memorize%20and%20Why%20Discovering%20the%20Long%20Tail&mailto=research@example.org"
+      ],
+      "note": "Halaman prosiding NeurIPS (citation_*): Advances in Neural Information Processing Systems 33, hlm. 2881-2891, dua penulis cocok; arXiv API: v1 2020-08-09, tanpa journal_ref. OpenAlex menggabungkan versi arXiv dan prosiding. Kedalaman baca disalin dari matriks: hunt_leakage-dedup.json membaca teks PDF arXiv bagian 1 saja. Telaah sejawat: konferensi utama NeurIPS; proses telaah per makalah tidak diperiksa.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N36",
+      "matrix_id": "N36",
+      "citation": "Allamanis, M. (2019). The adverse effects of code duplication in machine learning models of code. In Proceedings of the 2019 ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software (Onward! '19) (pp. 143-153). ACM. Preprint: arXiv:1812.06469.",
+      "doi_url": "https://doi.org/10.1145/3359591.3359735 ; https://arxiv.org/abs/1812.06469",
+      "year": 2019,
+      "source_type": "conference",
+      "peer_reviewed": "yes",
+      "status": "confirmed",
+      "read_depth": "partial_full_text",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.1145/3359591.3359735?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.1145/3359591.3359735?mailto=research@example.org"
+      ],
+      "note": "Crossref: proceedings-article ACM, Onward! 2019 (SPLASH '19, Athens), hlm. 143-153, terbit 2019-10-23; halaman ditambahkan. OpenAlex mencatat salinan arXiv 1812.06469, id yang juga dibaca hunt_leakage-dedup.json. Kedalaman baca disalin dari matriks: agen membaca abstrak, bagian 2 dan Tabel 1 versi arXiv. Telaah sejawat: prosiding simposium ACM SIGPLAN; proses telaah per makalah tidak diperiksa.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N37",
+      "matrix_id": "N37",
+      "citation": "Barz, B., & Denzler, J. (2020). Do we train on test data? Purging CIFAR of near-duplicates. Journal of Imaging, 6(6), 41.",
+      "doi_url": "https://doi.org/10.3390/jimaging6060041",
+      "year": 2020,
+      "source_type": "journal",
+      "peer_reviewed": "yes",
+      "status": "confirmed",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.openalex.org/works/doi:10.3390/jimaging6060041?mailto=research@example.org",
+        "https://api.crossref.org/works/10.3390/jimaging6060041?mailto=research@example.org",
+        "https://www.mdpi.com/journal/jimaging/about"
+      ],
+      "note": "Crossref (diperoleh setelah enam jawaban HTTP 429): Journal of Imaging 6(6), artikel 41, MDPI, daring 2020-06-02, dua penulis cocok; OpenAlex juga mencatat salinan arXiv 1902.00423 dan PMC8321059. Kedalaman baca: abstrak OpenAlex; PDF arXiv diunduh agen tetapi tidak dianalisis (hunt_leakage-dedup.json). Telaah sejawat: halaman Aims & Scope jurnal yang diambil hari ini menyebut 'peer-reviewed journal'; telaah per artikel tidak dapat diverifikasi.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N38",
+      "matrix_id": "N38",
+      "citation": "Liu, G., Caragea, D., Ou, X., & Roy, S. (2024). The impact of train-test leakage on machine learning-based Android malware detection [Preprint]. arXiv:2410.19364.",
+      "doi_url": "https://arxiv.org/abs/2410.19364",
+      "year": 2024,
+      "source_type": "preprint",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "partial_full_text",
+      "verification_sources": [
+        "https://export.arxiv.org/api/query?id_list=2008.03703,2410.19364,2111.02705,2605.10616,2612.01254,2612.26774&max_results=10",
+        "https://api.openalex.org/works?search=Impact%20of%20Train-Test%20Leakage%20on%20Machine%20Learning-based%20Android%20Malware%20Detection&mailto=research@example.org"
+      ],
+      "note": "arXiv API: v1 2024-10-25, v2 2025-07-29, cs.CR, empat penulis cocok, tanpa journal_ref atau DOI terbitan; pencarian judul di OpenAlex hanya menemukan versi arXiv. Kedalaman baca disalin dari matriks: hunt_leakage-dedup.json membaca abstrak dan bagian I-IV. Telaah sejawat: no, preprint arXiv tanpa versi terbitan yang ditemukan.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N39",
+      "matrix_id": "N39",
+      "citation": "Al Rifai, J., Avvakumova, K., Ghrayeb, M., Puente Cavazos, D., & Zhao, A. (2026). fraud-job-postings-detection: Detecting fraudulent job postings using text analytics [GitHub repository cudapuca0/fraud-job-postings-detection; unreviewed student group project, INSY 669/670]. https://github.com/cudapuca0/fraud-job-postings-detection",
+      "doi_url": "https://github.com/cudapuca0/fraud-job-postings-detection",
+      "year": 2026,
+      "source_type": "code_repository",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "code_or_data_archive_only",
+      "verification_sources": [
+        "https://api.github.com/search/repositories?q=repo:cudapuca0/fraud-job-postings-detection",
+        "https://github.com/cudapuca0/fraud-job-postings-detection"
+      ],
+      "note": "git ls-remote dan klon bare tanpa blob (git clone --bare --filter=blob:none) pada 2026-12-18; created_at, pushed_at, lisensi dan cabang bawaan dari GitHub search API (api.github.com/search/repositories?q=repo:...), karena api.github.com/repos memberi HTTP 403: dibuat 2026-11-27T17:50:05Z, push terakhir 2026-12-08T19:52:12Z, cabang main, HEAD 18bc7da221dde05895aca1c9680db7b56654f513 (komit 2026-12-08T14:52:09-05:00), 13 komit sejak 2026-11-27, tanpa lisensi (API: null; tidak ada berkas LICENSE di akar). Judul README 'Detecting Fraudulent Job Postings Using Text Analytics' dan lima nama mahasiswa cocok dengan matriks. Lima dari 13 komit tercatat atas nama penulis 'Claude' (dikerjakan dengan bantuan asisten AI); ini metadata git, bukan pernyataan README. Tidak ada push setelah rekaman residual_B.json. Telaah sejawat: no, repositori kode publik tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N40",
+      "matrix_id": "N40",
+      "citation": "iammarsaeed. (2026). emscad-fraud-detection: Leakage-free evaluation of fraudulent job-advertisement classifiers on EMSCAD [GitHub repository; analysis code and results for a manuscript not yet published]. https://github.com/iammarsaeed/emscad-fraud-detection",
+      "doi_url": "https://github.com/iammarsaeed/emscad-fraud-detection",
+      "year": 2026,
+      "source_type": "code_repository",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "code_or_data_archive_only",
+      "verification_sources": [
+        "https://api.github.com/search/repositories?q=repo:iammarsaeed/emscad-fraud-detection",
+        "https://github.com/iammarsaeed/emscad-fraud-detection"
+      ],
+      "note": "git ls-remote dan klon bare tanpa blob (git clone --bare --filter=blob:none) pada 2026-12-18; created_at, pushed_at, lisensi dan cabang bawaan dari GitHub search API (api.github.com/search/repositories?q=repo:...), karena api.github.com/repos memberi HTTP 403: dibuat 2026-11-14T21:28:35Z, push terakhir 2026-11-14T21:36:39Z, cabang main, HEAD a2316c770cff7a40b18f4fbcf9d1e4084403d876, 2 komit, lisensi MIT (pemegang hak cipta 'The authors'). Anak judul matriks sama dengan deskripsi GitHub; judul README 'Leakage-free detection of fraudulent job advertisements (EMSCAD)'. README masih menyatakan sitasi naskah 'will be added here once it is published'; naskahnya tidak dicari ulang. Telaah sejawat: no, repositori kode publik tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N41a",
+      "matrix_id": "N41",
+      "citation": "Shi, X., Mueller, J., Erickson, N., Li, M., & Smola, A. J. (2021). Benchmarking multimodal AutoML for tabular data with text fields. Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks, 1. Preprint: arXiv:2111.02705.",
+      "doi_url": "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/9bf31c7ff062936a96d3c8bd1f8f2ff3-Abstract-round2.html ; https://arxiv.org/abs/2111.02705",
+      "year": 2021,
+      "source_type": "conference",
+      "peer_reviewed": "yes",
+      "status": "confirmed",
+      "read_depth": "partial_full_text",
+      "verification_sources": [
+        "https://export.arxiv.org/api/query?id_list=2008.03703,2410.19364,2111.02705,2605.10616,2612.01254,2612.26774&max_results=10",
+        "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/9bf31c7ff062936a96d3c8bd1f8f2ff3-Abstract-round2.html"
+      ],
+      "note": "Baris kelompok N41 dipecah menjadi lima karya yang dinamai residual_B.json (N41a-N41e); ini karya utama. Halaman prosiding NeurIPS Datasets and Benchmarks (citation_*): volume 1, 2021-12-06, round 2; arXiv v1 2021-11-04 dengan komentar yang sama. Kedalaman baca: matriks menulis full_text, tetapi residual_B.json hanya menyebut Tabel 2, bagian 3 dan datasheet Lampiran C, sehingga dicatat partial_full_text. Telaah sejawat: trek NeurIPS Datasets and Benchmarks; proses telaah per makalah tidak diperiksa.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N41b",
+      "matrix_id": "N41",
+      "citation": "Shi, X., Mueller, J., Erickson, N., Li, M., & Smola, A. J. (2025). fake_job_postings2 (Version 1) [Data set; OpenML upload by I. Campero Jurado of the Shi et al. 2021 benchmark table]. OpenML. https://www.openml.org/d/46655",
+      "doi_url": "https://www.openml.org/d/46655",
+      "year": 2025,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://www.openml.org/api/v1/json/data/46655"
+      ],
+      "note": "Anggota N41. OpenML API: data id 46655, nama fake_job_postings2, versi 1, status active, unggah 2025-02-19, creator Shi dkk., contributor Israel Campero Jurado, licence 'Kaggle', target 'fraudulent', md5 80f28af7c3569233f4b8b9012c2c245b; deskripsi menyebut asal EMSCAD (Kaggle shivamb) dan makalah Shi dkk. Kedalaman baca: hanya deskripsi API (residual_B.json); berkas data tidak dibaca. Kesetaraan dengan EMSCAD yang dideduplikasi eksak pada 5 kolom adalah hitungan agen residual_B, bukan pernyataan OpenML. Telaah sejawat: no, entri dataset OpenML.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N41c",
+      "matrix_id": "N41",
+      "citation": "james-burton. (2023). fake_job_postings2 [Data set]. Hugging Face. https://huggingface.co/datasets/james-burton/fake_job_postings2",
+      "doi_url": "https://huggingface.co/datasets/james-burton/fake_job_postings2",
+      "year": 2023,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://huggingface.co/api/datasets/james-burton/fake_job_postings2"
+      ],
+      "note": "Anggota N41. Hub API: dibuat 2023-04-27T12:21:30Z, revisi 932910661f1fb318a27580be9a652479ba7a094d, tanpa lisensi tercatat, kartu kosong ('More Information needed'), berkas parquet train/validation/test. Kedalaman baca: residual_B.json hanya mengambil jumlah baris dari datasets-server. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N41d",
+      "matrix_id": "N41",
+      "citation": "Arazi, A., Shapira, E., Grunblat, S., Ventura, M., Hoffer, E., Blayer, G., Holzmüller, D., Purucker, L., Varoquaux, G., Hutter, F., & Reichart, R. (2026). MulTaBench: Benchmarking multimodal tabular learning with text and image. NeurIPS 2026 Evaluations and Datasets Track (spotlight). Preprint: arXiv:2605.10616.",
+      "doi_url": "https://arxiv.org/abs/2605.10616 ; https://openreview.net/forum?id=yOd4AxlEbb",
+      "year": 2026,
+      "source_type": "conference",
+      "peer_reviewed": "yes",
+      "status": "confirmed",
+      "read_depth": "partial_full_text",
+      "verification_sources": [
+        "https://export.arxiv.org/api/query?id_list=2008.03703,2410.19364,2111.02705,2605.10616,2612.01254,2612.26774&max_results=10",
+        "https://api2.openreview.net/notes/search?term=MulTaBench&type=terms&content=all&source=forum&limit=5",
+        "https://api.openalex.org/works?search=MulTaBench%20Benchmarking%20Multimodal%20Tabular%20Learning&mailto=research@example.org"
+      ],
+      "note": "Anggota N41. arXiv API: v4 2026-11-25, 11 penulis, komentar 'Accepted to NeurIPS 2026 (Spotlight)'. OpenReview: forum yOd4AxlEbb, venue 'NeurIPS 2026 Evaluations and Datasets Track spotlight'; versi lebih awal sebagai poster workshop FMSD @ ICML 2026. Halaman prosiding NeurIPS 2026 belum diperiksa. Kedalaman baca: residual_B.json membaca PDF v4 lewat pdftotext dan grep, dicatat partial_full_text. Telaah sejawat: diterima di trek NeurIPS 2026 menurut OpenReview; telaah per makalah tidak diperiksa.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N41e",
+      "matrix_id": "N41",
+      "citation": "multabench. (2026). core-text-cls-fake-job-posting [Data set; part of MulTaBench]. Hugging Face. https://huggingface.co/datasets/multabench/core-text-cls-fake-job-posting",
+      "doi_url": "https://huggingface.co/datasets/multabench/core-text-cls-fake-job-posting",
+      "year": 2026,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://huggingface.co/api/datasets/multabench/core-text-cls-fake-job-posting"
+      ],
+      "note": "Anggota N41. Hub API: dibuat 2026-10-01T18:12:18Z, diubah 2026-10-17T09:16:37Z, revisi 5e9b376cdc42b2a54ec7023a8dd70069059c888e, tag arxiv:2605.10616, kartu 'BIN_TEXT_FAKE_JOB_POSTING, Part of MulTaBench'. Kedalaman baca: residual_B.json mencatat tanggal pembuatan; tidak tercatat bahwa kartu ini dibaca, sehingga metadata_only. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N42",
+      "matrix_id": "N42",
+      "citation": "Wang, Z., Li, N., Chen, Z., Feng, Y., & Wu, S. (2026). ScamWeb: A multimodal benchmark for grounded understanding of cyber-enabled fraud webpages [Preprint]. arXiv:2612.01254.",
+      "doi_url": "https://arxiv.org/abs/2612.01254",
+      "year": 2026,
+      "source_type": "preprint",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "partial_full_text",
+      "verification_sources": [
+        "https://export.arxiv.org/api/query?id_list=2008.03703,2410.19364,2111.02705,2605.10616,2612.01254,2612.26774&max_results=10",
+        "https://api.openalex.org/works?search=ScamWeb%20Multimodal%20Benchmark%20Cyber-enabled%20Fraud%20Webpages&mailto=research@example.org"
+      ],
+      "note": "arXiv API: v1 2026-12-01, cs.CR, komentar '17 pages, including supplementary material', tanpa journal_ref. Matriks tidak menyebut penulis; lima penulis ditambahkan dari arXiv (bukan koreksi). Kedalaman baca: matriks menulis full_text, tetapi residual_B.json hanya menyebut bagian anotasi dan grep kata kunci, sehingga dicatat partial_full_text. Telaah sejawat: no, preprint arXiv.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N43",
+      "matrix_id": "N43",
+      "citation": "Wang, Z., Zhang, Y., Yang, X., Lee, D., & Yang, Y. (2026). SCAMBRIDGE: Bridging language models and humans in scam detection through psychological techniques [Preprint]. arXiv:2612.26774.",
+      "doi_url": "https://arxiv.org/abs/2612.26774",
+      "year": 2026,
+      "source_type": "preprint",
+      "peer_reviewed": "unclear",
+      "status": "corrected",
+      "read_depth": "partial_full_text",
+      "verification_sources": [
+        "https://export.arxiv.org/api/query?id_list=2008.03703,2410.19364,2111.02705,2605.10616,2612.01254,2612.26774&max_results=10",
+        "https://api.openalex.org/works?search=SCAMBRIDGE%20Bridging%20Language%20Models%20and%20Humans%20in%20Scam%20Detection&mailto=research@example.org",
+        "https://www.usenix.org/conference/usenixsecurity27/fall-accepted-papers"
+      ],
+      "note": "Koreksi kecil: matriks menulis penulis pertama 'Wang, Z. E.'; arXiv dan OpenAlex mencatat 'Zhiqi Wang' tanpa inisial tengah (inisial E tampaknya diambil dari nama akun GitHub ZhiqiEliWang di residual_B.json). Lima penulis dari arXiv. arXiv API: v1 2026-12-16, cs.CR, komentar 'To appear in USENIX Security 2027'. OpenAlex juga mencatat artefak Zenodo 10.5281/zenodo.25133879 oleh penulis yang sama (tidak ditambahkan sebagai karya terpisah). Kedalaman baca: matriks menulis 'full_text (abstract + grep)', dicatat partial_full_text. Telaah sejawat: unclear; versi yang dikutip adalah preprint, dan klaim penerimaan USENIX Security 2027 hanya dari komentar penulis (halaman daftar makalah USENIX yang dicoba memberi HTTP 404).",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N44",
+      "matrix_id": "N44",
+      "citation": "Tahir, M. D. (2026). fake-job-posting-detection: Fake job posting detection: a corrected evaluation with baselines and transformers [GitHub repository ibnetahirr/fake-job-posting-detection; corrected re-implementation of the article recorded as inventory L135]. https://github.com/ibnetahirr/fake-job-posting-detection",
+      "doi_url": "https://github.com/ibnetahirr/fake-job-posting-detection",
+      "year": 2026,
+      "source_type": "code_repository",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "code_or_data_archive_only",
+      "verification_sources": [
+        "https://api.github.com/search/repositories?q=repo:ibnetahirr/fake-job-posting-detection",
+        "https://github.com/ibnetahirr/fake-job-posting-detection",
+        "https://api.openalex.org/works/doi:10.54660/ijaiet.2026.7.2.90-99?mailto=research@example.org"
+      ],
+      "note": "git ls-remote dan klon bare tanpa blob (git clone --bare --filter=blob:none) pada 2026-12-18; created_at, pushed_at, lisensi dan cabang bawaan dari GitHub search API (api.github.com/search/repositories?q=repo:...), karena api.github.com/repos memberi HTTP 403: dibuat 2026-12-10T20:53:59Z, push terakhir 2026-12-10T20:59:01Z, cabang main, HEAD cbdee20bab67caf0a10e2384712f03ed98f66ea2, 1 komit, lisensi MIT (pemegang hak cipta Muhammad Dawood Tahir). Judul lengkap diambil dari CITATION.cff (date-released 2026-12-10); matriks memakai nama repositori dan anak judul singkat. CITATION.cff merujuk artikel DOI 10.54660/IJAIET.2026.7.2.90-99, sama dengan L135. Catatan untuk inventaris: L135 ditulis 'Dawood, M., Arslan, T. M., ...', OpenAlex mencatat 'Muhammad Dawood; Tahir Muhammad Arslan; ...', sedangkan CITATION.cff menulis penulis artikel 'Tahir, Muhammad Dawood'; urutan nama penulis L135 tidak diselesaikan di sini dan L135 tidak diubah. Telaah sejawat: no, repositori kode publik tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N45",
+      "matrix_id": "N45",
+      "citation": "Akki-Maharaj. (2026). Fake-Job-Detection: Fake job posting detection (rebuild) [GitHub repository]. https://github.com/Akki-Maharaj/Fake-Job-Detection",
+      "doi_url": "https://github.com/Akki-Maharaj/Fake-Job-Detection",
+      "year": 2026,
+      "source_type": "code_repository",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "code_or_data_archive_only",
+      "verification_sources": [
+        "https://api.github.com/search/repositories?q=repo:Akki-Maharaj/Fake-Job-Detection",
+        "https://github.com/Akki-Maharaj/Fake-Job-Detection"
+      ],
+      "note": "git ls-remote dan klon bare tanpa blob (git clone --bare --filter=blob:none) pada 2026-12-18; created_at, pushed_at, lisensi dan cabang bawaan dari GitHub search API (api.github.com/search/repositories?q=repo:...), karena api.github.com/repos memberi HTTP 403: dibuat 2026-09-18T05:59:36Z, push terakhir 2026-09-18T07:57:06Z, cabang main, HEAD 93d8aa20c462d3e0c32c678cbe640f17710ef430, 3 komit (komit pertama 2026-09-17), tanpa lisensi. Judul README 'Fake Job Posting Detection'; README menyebut proyek ini 'a rebuild of the original notebook-based project' dengan tautan ke URL repositori yang sama. Nama penulis komit adalah placeholder 'Your Name', sehingga hanya nama akun yang dapat dikutip. Telaah sejawat: no, repositori kode publik tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N46",
+      "matrix_id": "N46",
+      "citation": "Phan, T. N., Phan, N. H., Phan, D. H., & Vu, T. D. (2025). Detecting and warning duplicate job postings on job portals. In Artificial Intelligence and Soft Computing (ICAISC 2024), Lecture Notes in Computer Science (pp. 209-221). Springer.",
+      "doi_url": "https://doi.org/10.1007/978-3-031-84353-2_18",
+      "year": 2025,
+      "source_type": "conference",
+      "peer_reviewed": "yes",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.1007/978-3-031-84353-2_18?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.1007/978-3-031-84353-2_18?mailto=research@example.org",
+        "https://link.springer.com/chapter/10.1007/978-3-031-84353-2_18"
+      ],
+      "note": "Crossref dan halaman Springer: bab buku 'Artificial Intelligence and Soft Computing' (LNCS, konferensi ICAISC), hlm. 209-221, daring 2025-02-17; judul cocok. Urutan nama: Crossref dan Springer mendaftarkan nama keluarga sebagai Ngoc, Huan, Hung dan Diep (sitasi penerbit: 'Ngoc, P. T., Huan, P. N., Hung, P. D., & Diep, V. T.'), sedangkan matriks memakai urutan nama Vietnam (Phan, Vu). Orang yang ditunjuk sama, jadi tidak dihitung sebagai koreksi; untuk pencocokan indeks pakai bentuk penerbit. Telaah sejawat: prosiding konferensi Springer LNCS; proses telaah per makalah tidak diperiksa.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N47",
+      "matrix_id": "N47",
+      "citation": "Thivaios, G., Zervas, P., & Tzimas, G. (2025). LLM-driven evaluation of text embedding similarities for job posting deduplication [Preprint]. Preprints.org.",
+      "doi_url": "https://doi.org/10.20944/preprints202506.1143.v1",
+      "year": 2025,
+      "source_type": "preprint",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.20944/preprints202506.1143.v1?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.20944/preprints202506.1143.v1?mailto=research@example.org"
+      ],
+      "note": "Crossref: posted-content subtipe preprint, MDPI AG (Preprints.org), 2025-06-13, tiga penulis cocok; inisial ditambahkan. Telaah sejawat: no, preprint.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N48",
+      "matrix_id": "N48",
+      "citation": "Kumar, V., Iqbal, M., Gupta, H. K., Kushwaha, A., Mittal, M., & Tyagi, G. (2026). Fake job posting detection using an attention-enhanced xLSTM architecture. In 2026 4th International Conference on Networks and Cryptology (NETCRYPT) (pp. 1219-1225). IEEE.",
+      "doi_url": "https://doi.org/10.1109/netcrypt70801.2026.11822302",
+      "year": 2026,
+      "source_type": "conference",
+      "peer_reviewed": "yes",
+      "status": "corrected",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.1109/netcrypt70801.2026.11822302?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.1109/netcrypt70801.2026.11822302?mailto=research@example.org"
+      ],
+      "note": "Koreksi: matriks menulis judul deskriptif 'Attention-xLSTM fake job detection'. Crossref: judul 'Fake Job Posting Detection Using an Attention-Enhanced XLSTM Architecture', enam penulis, NETCRYPT 2026 ke-4 (New Delhi), hlm. 1219-1225, Oktober 2026. Telaah sejawat: prosiding konferensi IEEE; proses telaah per makalah tidak diperiksa.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N49",
+      "matrix_id": "N49",
+      "citation": "Venkata Sai Tharun Kumar Reddy, A., Ramineni, K., Shailaja, K., & Vishnu Murthy, G. (2026). Detection of fraudulent recruitment using transformer-based deep learning. In T. Ali, R. K. Solanki, & N. Naik (Eds.), Engineering intelligence: Advancement in data analytics and management (pp. 449-452). CRC Press.",
+      "doi_url": "https://doi.org/10.1201/9781042054305-124",
+      "year": 2026,
+      "source_type": "conference",
+      "peer_reviewed": "unclear",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.1201/9781042054305-124?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.1201/9781042054305-124?mailto=research@example.org",
+        "https://doi.org/10.1201/9781042054305-124",
+        "https://www.taylorfrancis.com/books/9781042054305"
+      ],
+      "note": "Koreksi: matriks menulis judul deskriptif 'Transformer + SMOTE + focal loss on EMSCAD' dan jenis 'other'. Crossref: bab buku 'Engineering Intelligence', CRC Press, hlm. 449-452, 2026-11-23, empat penulis (nama keluarga penulis pertama dicatat Crossref sebagai 'Venkata Sai Tharun Kumar Reddy'). Halaman buku Taylor & Francis: 'Engineering Intelligence: Advancement in Data Analytics and Management', prosiding Second International Conference on Engineering Data Analytics, editedCollection; nama editor dari URL kanonis halaman itu. Jenis sumber menjadi conference (bab prosiding). Telaah sejawat: halaman buku tidak menyatakan proses telaah, sehingga unclear.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N50",
+      "matrix_id": "N50",
+      "citation": "Harshitha, K., Manisha, K., Vaishnavi, V. S., Sanjana, V., & Shailaja, T. (2026). Fake job posting detection system using multi-agent AI, large language models, and machine learning. International Journal of Science, Strategic Management and Technology, 2(12), 1-9.",
+      "doi_url": "https://doi.org/10.55041/isjem08807",
+      "year": 2026,
+      "source_type": "journal",
+      "peer_reviewed": "unclear",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.55041/isjem08807?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.55041/isjem08807?mailto=research@example.org",
+        "https://doi.org/10.55041/isjem08807",
+        "https://isjem.com/download/fake-job-posting-detection-system-using-multi-agent-ai-large-language-models-and-machine-learning/",
+        "https://isjem.com/"
+      ],
+      "note": "Koreksi: matriks menulis judul deskriptif 'Multi-agent LLM + rules for fake job detection' dan venue 'ISJEM'. Crossref (penerbit Edtech Publishers (OPC) Private Limited): judul di atas, container 'International Journal of Science, Strategic Management and Technology', ISSN 3108-1762, 2(12), hlm. 1-9, daring 2026-12-11. DOI ini mengarah ke isjem.com (sufiks 'isjem'), dan situs itu mengembalikan halaman Cloudflare HTTP 403, jadi nama jurnal yang tercetak pada artikel tidak dapat dicek; sitasi mengikuti Crossref. Telaah sejawat: unclear; tidak ada halaman kebijakan yang dapat diambil, dan konvensi inventaris v2 mencatat jurnal sejenis (IJERT, IJCRT) sebagai unclear.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N51",
+      "matrix_id": "N51",
+      "citation": "Radhika, Ch., Kurna, S., Vodnala, S., & Reddy, A. S. (2026). Fake job detection using hybrid machine learning and explainable risk analysis. International Journal for Research in Applied Science and Engineering Technology, 14(10), 75-83.",
+      "doi_url": "https://doi.org/10.22214/ijraset.2026.85010",
+      "year": 2026,
+      "source_type": "journal",
+      "peer_reviewed": "unclear",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.22214/ijraset.2026.85010?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.22214/ijraset.2026.85010?mailto=research@example.org",
+        "https://doi.org/10.22214/ijraset.2026.85010",
+        "https://www.ijraset.com/best-journal/fake-job-detection-using-hybrid-machine-learning-and-explainable-risk-analysis",
+        "https://www.ijraset.com/",
+        "https://www.ijraset.com/peer-review-policy"
+      ],
+      "note": "Koreksi: matriks menyingkat judul menjadi 'Fake job detection'. Crossref: judul lengkap, empat penulis, IJRASET 14(10), hlm. 75-83, ISSN 2321-9653, daring 2026-10-31. Halaman landing DOI langsung menyajikan PDF 11 halaman; PDF itu tidak dibaca. Telaah sejawat: unclear. Yang dapat diverifikasi hanya pernyataan beranda IJRASET ('peer-reviewed', 'UGC CARE recognized') bersama janji 'Notification of Acceptance: Within 48 Hours' dan 'Peer Review report within 48 Hours'; halaman kebijakan telaah yang dicoba memberi HTTP 404.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N52",
+      "matrix_id": "N52",
+      "citation": "Kaur, H., & Chandan, S. (2026). Fake job detection through email using machine learning and deep learning. International Journal of Advanced Research in Science, Communication and Technology, Article 41344, 380.",
+      "doi_url": "https://doi.org/10.48175/ijarsct-41344",
+      "year": 2026,
+      "source_type": "journal",
+      "peer_reviewed": "unclear",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.48175/ijarsct-41344?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.48175/ijarsct-41344?mailto=research@example.org",
+        "https://doi.org/10.48175/ijarsct-41344",
+        "https://ijarsct.co.in/"
+      ],
+      "note": "Koreksi: matriks menyingkat judul menjadi 'Fake job detection'. Crossref (penerbit Naksh Solutions, ISSN 2581-9429): judul lengkap, daring 2026-12-03, nomor artikel 41344, halaman '380', tanpa volume dan nomor; kedua nama penulis terdaftar sebagai satu penulis 'Harpreet Kaur and Dr. Shveti Chandan', dipisah di sini. DOI mengarah langsung ke PDF (tidak dibaca). Telaah sejawat: unclear. Beranda IJARSCT menyebut diri 'Double Blind Peer-Reviewed Referred Journal' dan juga 'Fast Publication' dengan alur kirim-diterima-bayar-terbit; telaah yang sebenarnya tidak dapat diverifikasi.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N53",
+      "matrix_id": "N53",
+      "citation": "Sandhya, C., & Bharathi, G. R. (2026). AI-driven fake job & scam detection system. International Journal of Engineering Research & Technology, 14 (CONFLUENCE - 2026), IJERTCONV14IS110005. Zenodo.",
+      "doi_url": "https://doi.org/10.5281/zenodo.25033879 ; https://www.ijert.org/ai-driven-fake-job-scam-detection-system-ijertconv14is110005",
+      "year": 2026,
+      "source_type": "journal",
+      "peer_reviewed": "unclear",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://zenodo.org/api/records/25033879"
+      ],
+      "note": "Koreksi: matriks menulis judul 'JobShield AI (EMSCAD, RF + rules)' dan jenis preprint. Rekaman Zenodo (DOI konsep 25033879, versi 25033880, tipe 'Journal article', terbit 2026-11-20, dibuat 2026-12-10, CC BY-NC 4.0): judul 'AI-Driven Fake Job & Scam Detection System', pembuat 'C Sandhya' dan 'Bharathi GR' (St Francis College, Bengaluru), jurnal IJERT volume 14, terbitan 'CONFLUENCE - 2026', relasi isIdenticalTo ke halaman ijert.org (tidak diambil). Nama 'JobShield AI' tidak ada di metadata. Urutan nama penulis India ditafsirkan dari bentuk tercetak; inisial dapat berbeda di naskah. Kedalaman baca: matriks menulis abstrak dan halaman pertama; hari ini hanya metadata Zenodo dibaca, tanpa kenaikan, dan kategori dicatat abstract_only. Telaah sejawat: unclear, mengikuti konvensi inventaris v2 untuk IJERT (L045).",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N54",
+      "matrix_id": "N54",
+      "citation": "Karnewar, S., & Sai Priya, S. (2026). AI approaches to recruitment fraud identification. International Journal of Advanced AI Research, 1(1), AIR-26V1I103. Zenodo.",
+      "doi_url": "https://doi.org/10.5281/zenodo.25285785",
+      "year": 2026,
+      "source_type": "journal",
+      "peer_reviewed": "unclear",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://zenodo.org/api/records/25285785",
+        "https://zenodo.org/records/25285786/files/AIR-26V1I103.pdf?download=1"
+      ],
+      "note": "Koreksi: matriks tidak menyebut penulis dan mencatat jenis preprint. Rekaman Zenodo (DOI konsep 25285785, versi 25285786, terbit 2026-12-16, CC BY 4.0) bertipe 'Publication' dengan pembuat 'International Journal of Advanced AI Research' dan jurnal 1(1). Halaman 1 PDF yang dibaca hari ini untuk verifikasi bibliografis: penulis 'SMITHA KARNEWAR' dan 'S. SAI PRIYA' (M.Tech, Mother Theressa College of Engineering and Technology, Peddapalli), 'Inaugural Edition, April-June 2026', dengan 'ISSN: APPLIED' (ISSN belum terbit). Kedalaman baca tetap abstract_only. Telaah sejawat: unclear; tidak ada keterangan telaah yang dapat diverifikasi untuk jurnal edisi perdana ini.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N55",
+      "matrix_id": "N55",
+      "citation": "Zope, P. A., & Kamble, S. (2026). An explainable AI framework for detecting fraudulent internship and job offers. Bodhivruksha Journal of Diverse Discipline, 2(5). Zenodo.",
+      "doi_url": "https://doi.org/10.5281/zenodo.23768427",
+      "year": 2026,
+      "source_type": "journal",
+      "peer_reviewed": "unclear",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://zenodo.org/api/records/23768427"
+      ],
+      "note": "Koreksi: matriks menulis judul deskriptif 'XAI review (internships)' dan jenis preprint. Rekaman Zenodo (DOI konsep 23768427, versi 23768428, tipe 'Journal article', terbit 2026-10-29, CC BY 4.0): judul di atas, pembuat 'Priti Anil Zope' dan 'Prof. Swarupa Kamble', jurnal 'BODHIVRUKSHA JOURNAL OF DIVERSE DISCIPLINE' 2(5), berkas BJDD-2026-00148.pdf. Deskripsi Zenodo menyebut 'presents a study on an explainable ...'; apakah karya ini tinjauan (kolom dataset matriks: 'review') tidak diperiksa. Telaah sejawat: unclear; jurnal hanya dikenal dari metadata unggahan.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N56",
+      "matrix_id": "N56",
+      "citation": "A, V. S., V, P., & R, N. P. (2026). VeriHire: A secure professional networking platform with AI-based job fraud detection [Report]. Zenodo.",
+      "doi_url": "https://doi.org/10.5281/zenodo.23320941",
+      "year": 2026,
+      "source_type": "preprint",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://zenodo.org/api/records/23320941"
+      ],
+      "note": "Rekaman Zenodo (DOI konsep 23320941, versi 23320942, tipe 'Report', terbit 2026-10-12, CC BY 4.0): anak judul dan tiga pembuat ditambahkan ('A, Vignesh Saurav', 'V, Pulipandi', 'R, Naveen Prasath'; inisial ditulis seperti di Zenodo). Berkas bernama 'VeriHire_Journal_Paper.pdf', tetapi tidak ada jurnal yang disebut. Telaah sejawat: no, deposit Zenodo; Zenodo tidak menelaah isi.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N57",
+      "matrix_id": "N57",
+      "citation": "SS, A. N. S., R, J., & S, Y. (2026). InternHub: A resume-driven internship & job recommendation framework with integrated scam screening, application tracking and carrer & skill gap analytics. International Journal for Research in Applied Science and Engineering Technology, 14(10), 1862-1872.",
+      "doi_url": "https://doi.org/10.22214/ijraset.2026.85463",
+      "year": 2026,
+      "source_type": "journal",
+      "peer_reviewed": "unclear",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.22214/ijraset.2026.85463?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.22214/ijraset.2026.85463?mailto=research@example.org",
+        "https://www.ijraset.com/"
+      ],
+      "note": "Koreksi: matriks tidak menyebut penulis dan menulis anak judul deskriptif 'Rule-based trust score with cross-API dedup'. Crossref: judul lengkap (ejaan 'Carrer' sesuai sumber), tiga penulis (family/given Crossref: SS/Aaksath Nithil Saam, R/Jayabalajivel, S/Yoheswari; sapaan Mr./Mrs. dibuang), IJRASET 14(10), hlm. 1862-1872, daring 2026-10-31. Telaah sejawat: unclear, alasan sama dengan N51.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N58",
+      "matrix_id": "N58",
+      "citation": "Liu, M., & Smith, B. D. (2026). Staging trust: How recruitment fraud perpetrators in China manipulate victims through dramaturgical performance. Deviant Behavior. Advance online publication.",
+      "doi_url": "https://doi.org/10.1080/01639625.2026.2771952",
+      "year": 2026,
+      "source_type": "journal",
+      "peer_reviewed": "yes",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.1080/01639625.2026.2771952?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.1080/01639625.2026.2771952?mailto=research@example.org"
+      ],
+      "note": "Koreksi: matriks menulis judul deskriptif 'Qualitative three-stage trust-manipulation framework of Chinese recruitment fraud'. Crossref: judul di atas, dua penulis, Deviant Behavior (Taylor & Francis), daring 2026-12-10, hlm. 1-21, belum ada volume. Telaah sejawat: jurnal Taylor & Francis.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N59",
+      "matrix_id": "N59",
+      "citation": "Triana, D., Azzahra, N., Lyansyah, H., Siregar, M. R., & Sinurat, A. V. Y. (2026). Viktimisasi part-time job scam di Indonesia: Analisis hukum pidana dan space transition theory. Cendekia: Jurnal Hukum, Sosial dan Humaniora, 4(4).",
+      "doi_url": "https://doi.org/10.70193/cendekia.v4i4.346",
+      "year": 2026,
+      "source_type": "journal",
+      "peer_reviewed": "yes",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.openalex.org/works/doi:10.70193/cendekia.v4i4.346?mailto=research@example.org",
+        "https://api.crossref.org/works/10.70193/cendekia.v4i4.346?mailto=research@example.org",
+        "https://doi.org/10.70193/cendekia.v4i4.346",
+        "https://journal.lps2h.com/cendekia/article/view/1533-1548",
+        "https://journal.lps2h.com/cendekia/about"
+      ],
+      "note": "Koreksi: matriks menulis judul deskriptif bahasa Inggris 'Normative legal analysis of Indonesian part-time job scams'. Crossref (diperoleh setelah lima jawaban HTTP 429) dan OpenAlex: judul di atas, lima penulis (Crossref menyimpan tiap nama utuh tanpa pemisahan nama keluarga), Cendekia: Jurnal Hukum, Sosial dan Humaniora 4(4), ISSN 2985-9174, daring 2026-10-25, penerbit Sekolah Tinggi Ilmu Hukum Al-Banna; halaman tidak tercatat. URL tujuan DOI (journal.lps2h.com/.../view/1533-1548) memberi HTTP 404, sehingga halaman artikel tidak dapat dicek. Telaah sejawat: halaman About jurnal yang diambil hari ini menyatakan double-blind peer review oleh dua penelaah; telaah per artikel tidak dapat diverifikasi (matriks: unclear).",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N60",
+      "matrix_id": "N60",
+      "citation": "Li, J., Li, Y., Han, H., & Lu, X. (2021). Exploratory methods for imbalanced data classification in online recruitment fraud detection: A comparative analysis. In 2021 4th International Conference on Computing and Big Data (ICCBD 2021) (pp. 75-81). ACM.",
+      "doi_url": "https://doi.org/10.1145/3507524.3507537",
+      "year": 2021,
+      "source_type": "conference",
+      "peer_reviewed": "yes",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.1145/3507524.3507537?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.1145/3507524.3507537?mailto=research@example.org"
+      ],
+      "note": "Koreksi: matriks menulis judul deskriptif 'EMSCAD imbalance/embedding study'. Crossref: judul di atas, empat penulis (Crossref 'Lu, Xin'; OpenAlex 'Xin Biao Lu'), ICCBD 2021 ke-4 (Wuhan), hlm. 75-81, terbit cetak 2021-11-27, daring 2022-03-08. Telaah sejawat: prosiding konferensi ACM; proses telaah per makalah tidak diperiksa.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N61",
+      "matrix_id": "N61",
+      "citation": "Umah, B., Gupta, D., & Venugopalan, M. (2024). Investigating fake job descriptions with TF-IDF and word embeddings. In 2024 15th International Conference on Computing Communication and Networking Technologies (ICCCNT) (pp. 1-6). IEEE.",
+      "doi_url": "https://doi.org/10.1109/icccnt61001.2024.10725356",
+      "year": 2024,
+      "source_type": "conference",
+      "peer_reviewed": "yes",
+      "status": "corrected",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.crossref.org/works/10.1109/icccnt61001.2024.10725356?mailto=research@example.org",
+        "https://api.openalex.org/works/doi:10.1109/icccnt61001.2024.10725356?mailto=research@example.org"
+      ],
+      "note": "Koreksi: matriks menulis judul deskriptif 'EMSCAD fraudulent job description study'. Crossref: judul di atas, tiga penulis, ICCCNT 2024 ke-15 (Kamand), hlm. 1-6, 2024-06-24. Telaah sejawat: prosiding konferensi IEEE; proses telaah per makalah tidak diperiksa.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N62a",
+      "matrix_id": "N62",
+      "citation": "gplsi. (2025). fake_job_postings_balanced_va [Data set; manually translated Valencian balanced subset of EMSCAD]. Hugging Face. https://huggingface.co/datasets/gplsi/fake_job_postings_balanced_va",
+      "doi_url": "https://huggingface.co/datasets/gplsi/fake_job_postings_balanced_va",
+      "year": 2025,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "code_or_data_archive_only",
+      "verification_sources": [
+        "https://huggingface.co/api/datasets/gplsi/fake_job_postings_balanced_va"
+      ],
+      "note": "Baris N62 dipecah menjadi versi Valencia (N62a) dan Inggris (N62b). Hub API: dibuat 2025-10-17T07:57:10Z, diubah 2025-12-19T12:50:22Z, revisi 52a52bc0c86dc4a29f8165619c9ea3e1364d6267, lisensi CC BY 4.0; kartu menyebut 'manually translated and balanced Valencian version' dari dataset Kaggle. Kedalaman baca: kartu dikutip di residual_B.json. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N62b",
+      "matrix_id": "N62",
+      "citation": "gplsi. (2025). fake_job_postings_balanced_en [Data set; balanced English subset of EMSCAD]. Hugging Face. https://huggingface.co/datasets/gplsi/fake_job_postings_balanced_en",
+      "doi_url": "https://huggingface.co/datasets/gplsi/fake_job_postings_balanced_en",
+      "year": 2025,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://huggingface.co/api/datasets/gplsi/fake_job_postings_balanced_en"
+      ],
+      "note": "Anggota N62. Hub API: dibuat 2025-10-17T08:04:48Z, diubah 2025-12-19T12:50:07Z, revisi 1973102aeabe205188908bd6f94585242a801bef, lisensi CC BY 4.0; awal kartu: 'a balanced English version of the original Fake Job Postings dataset from Kaggle' (versi ini bukan terjemahan). Kedalaman baca: residual_B.json hanya mengutip kartu _va, jadi kartu _en dicatat metadata_only. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N63",
+      "matrix_id": "N63",
+      "citation": "akshujey. (2026). Internship-Job-Scam-Dataset [Data set; apparent copy of agnialf/Internship-Job-Scam-Dataset (inventory L202)]. Hugging Face. https://huggingface.co/datasets/akshujey/Internship-Job-Scam-Dataset",
+      "doi_url": "https://huggingface.co/datasets/akshujey/Internship-Job-Scam-Dataset",
+      "year": 2026,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "code_or_data_archive_only",
+      "verification_sources": [
+        "https://huggingface.co/api/datasets/akshujey/Internship-Job-Scam-Dataset"
+      ],
+      "note": "Hub API: dibuat 2026-08-23T10:44:42Z, revisi d8f242cc1edfca7c57ed3aa3dcc3a76bd58fa9f8, tanpa lisensi tercatat, satu berkas CSV, kategori ukuran n<1K. Bukan duplikat L202: nama dataset sama, pemilik dan URL berbeda (lihat daftar kemiripan judul). Penilaian 'apparent copy' berasal dari residual_B.json dan tidak diperiksa ulang. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N64",
+      "matrix_id": "N64",
+      "citation": "sohaibdevv. (2026). Tech-Job-Scams-and-Predatory-Recruitment: Tech job scams & predatory recruitment tactics [Data set; synthetic]. Hugging Face. https://huggingface.co/datasets/sohaibdevv/Tech-Job-Scams-and-Predatory-Recruitment",
+      "doi_url": "https://huggingface.co/datasets/sohaibdevv/Tech-Job-Scams-and-Predatory-Recruitment",
+      "year": 2026,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "code_or_data_archive_only",
+      "verification_sources": [
+        "https://huggingface.co/api/datasets/sohaibdevv/Tech-Job-Scams-and-Predatory-Recruitment"
+      ],
+      "note": "Hub API: dibuat 2026-05-31T16:46:59Z, revisi d4f0514233df24ab804436a4dc83224261706dad, lisensi CC BY 4.0, bahasa en; judul kartu 'Tech Job Scams & Predatory Recruitment Tactics', deskripsi 'An adversarial dataset containing 1,000 distinct communication strings'. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N65a",
+      "matrix_id": "N65",
+      "citation": "serenityyyyy. (2026). fake_job_postings_balanced_en [Data set; copy of gplsi/fake_job_postings_balanced_en]. Hugging Face. https://huggingface.co/datasets/serenityyyyy/fake_job_postings_balanced_en",
+      "doi_url": "https://huggingface.co/datasets/serenityyyyy/fake_job_postings_balanced_en",
+      "year": 2026,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://huggingface.co/api/datasets/serenityyyyy/fake_job_postings_balanced_en"
+      ],
+      "note": "Baris kelompok N65 dipecah per repositori yang dinamai residual_B.json (N65a-N65g). Sekitar 30 model 'fake job' lain yang disebut rekaman tanpa nama tidak dicatat satu per satu. Hub API: dibuat 2026-03-29T16:59:39Z, revisi e1c13f53c6260ee80b2094f44ea3d343d441bf65, lisensi CC BY 4.0; awal kartu sama dengan gplsi/fake_job_postings_balanced_en (N62b). Kedalaman baca: rekaman hanya menyebut 'copy', dicatat metadata_only. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N65b",
+      "matrix_id": "N65",
+      "citation": "Fernandosr85. (2026). adaption-job-scam-detection [Data set; instruction pairs prepared with the Adaption Adaptive Data platform]. Hugging Face. https://huggingface.co/datasets/Fernandosr85/adaption-job-scam-detection",
+      "doi_url": "https://huggingface.co/datasets/Fernandosr85/adaption-job-scam-detection",
+      "year": 2026,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "code_or_data_archive_only",
+      "verification_sources": [
+        "https://huggingface.co/api/datasets/Fernandosr85/adaption-job-scam-detection"
+      ],
+      "note": "Baris kelompok N65 dipecah per repositori yang dinamai residual_B.json (N65a-N65g). Sekitar 30 model 'fake job' lain yang disebut rekaman tanpa nama tidak dicatat satu per satu. Hub API: dibuat 2026-07-22T04:43:53Z, revisi 9034d0ec2560d0ea7710c441a53ec58ca36ca0c7, lisensi tidak diisi, pretty_name 'adaption-job_scam_detection'; kartu menyebut 'remastered version prepared using Adaption's Adaptive Data platform'. Bukan duplikat N29 (model adapter Fernandosr85, bagian 1). Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N65c",
+      "matrix_id": "N65",
+      "citation": "elnemer7. (2026). ElNeMeR-Employment-Scholarship-Scam-ONNX [Hugging Face model; ONNX]. https://huggingface.co/elnemer7/ElNeMeR-Employment-Scholarship-Scam-ONNX",
+      "doi_url": "https://huggingface.co/elnemer7/ElNeMeR-Employment-Scholarship-Scam-ONNX",
+      "year": 2026,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://huggingface.co/api/models/elnemer7/ElNeMeR-Employment-Scholarship-Scam-ONNX"
+      ],
+      "note": "Baris kelompok N65 dipecah per repositori yang dinamai residual_B.json (N65a-N65g). Sekitar 30 model 'fake job' lain yang disebut rekaman tanpa nama tidak dicatat satu per satu. Hub API: dibuat 2026-11-25T03:56:29Z, diubah 2026-11-27T04:46:14Z, revisi 47acfc689e6d8a058364a8dd7f8d8e052525b859, lisensi MIT, berkas onnx/model.onnx. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N65d",
+      "matrix_id": "N65",
+      "citation": "RaidahAhmed. (2026). fake-job-detector-distilbert [Hugging Face model; fine-tuned distilbert-base-uncased]. https://huggingface.co/RaidahAhmed/fake-job-detector-distilbert",
+      "doi_url": "https://huggingface.co/RaidahAhmed/fake-job-detector-distilbert",
+      "year": 2026,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://huggingface.co/api/models/RaidahAhmed/fake-job-detector-distilbert"
+      ],
+      "note": "Baris kelompok N65 dipecah per repositori yang dinamai residual_B.json (N65a-N65g). Sekitar 30 model 'fake job' lain yang disebut rekaman tanpa nama tidak dicatat satu per satu. Nama repositori dari Hub API (rekaman hanya menyebut akun RaidahAhmed dengan tanggal 2026-12-12). Hub API: dibuat 2026-12-12T12:12:46Z, revisi 85b15781df51cc511e9ee76f1a7938ad9a642f45, model dasar distilbert-base-uncased, tanpa lisensi tercatat. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N65e",
+      "matrix_id": "N65",
+      "citation": "ksakshi123. (2026). fake-job-distilbert [Hugging Face model; no model card]. https://huggingface.co/ksakshi123/fake-job-distilbert",
+      "doi_url": "https://huggingface.co/ksakshi123/fake-job-distilbert",
+      "year": 2026,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://huggingface.co/api/models/ksakshi123/fake-job-distilbert"
+      ],
+      "note": "Baris kelompok N65 dipecah per repositori yang dinamai residual_B.json (N65a-N65g). Sekitar 30 model 'fake job' lain yang disebut rekaman tanpa nama tidak dicatat satu per satu. Nama repositori dari Hub API (rekaman hanya menyebut akun). Hub API: dibuat 2026-11-19T18:11:35Z, revisi 23a2136566bdc3fb89d40e37242ac330197c04a4, tanpa README dan tanpa lisensi; ada bobot model (model.safetensors). Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N65f",
+      "matrix_id": "N65",
+      "citation": "tmarkspengler. (2025). distilbert-job-fraud-detector [Hugging Face model; template card, tokenizer files only]. https://huggingface.co/tmarkspengler/distilbert-job-fraud-detector",
+      "doi_url": "https://huggingface.co/tmarkspengler/distilbert-job-fraud-detector",
+      "year": 2025,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://huggingface.co/api/models/tmarkspengler/distilbert-job-fraud-detector"
+      ],
+      "note": "Baris kelompok N65 dipecah per repositori yang dinamai residual_B.json (N65a-N65g). Sekitar 30 model 'fake job' lain yang disebut rekaman tanpa nama tidak dicatat satu per satu. Rekaman hanya menyebut akun tmarkspengler (2025-12-12); Hub API menunjukkan dua model akun ini dengan nama 'job-fraud', dicatat sebagai N65f dan N65g. Hub API: dibuat 2025-12-12T01:15:31Z, revisi 1fbd0899d3c98f95c7ba5fca3fc9dfdbaa0c5a1d; hanya README dan berkas tokenizer, tanpa bobot model; tag arxiv:1910.09700 khas templat kartu bawaan. Nama akun dan tanggalnya mungkin terkait L102 (Spengler dkk. 2025, proyek kelas CSCI 5541), tetapi kaitan itu tidak diverifikasi. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N65g",
+      "matrix_id": "N65",
+      "citation": "tmarkspengler. (2025). roberta-job-fraud-detector [Hugging Face model; template card, tokenizer files only]. https://huggingface.co/tmarkspengler/roberta-job-fraud-detector",
+      "doi_url": "https://huggingface.co/tmarkspengler/roberta-job-fraud-detector",
+      "year": 2025,
+      "source_type": "dataset_or_model_card",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://huggingface.co/api/models/tmarkspengler/roberta-job-fraud-detector"
+      ],
+      "note": "Baris kelompok N65 dipecah per repositori yang dinamai residual_B.json (N65a-N65g). Sekitar 30 model 'fake job' lain yang disebut rekaman tanpa nama tidak dicatat satu per satu. Hub API: dibuat 2025-12-12T01:15:58Z, revisi e498ea97d37f1214cb4cb8d140da4b192462af50; hanya README dan berkas tokenizer, tanpa bobot model. Lihat N65f untuk kemungkinan kaitan dengan L102 (tidak diverifikasi). Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N66",
+      "matrix_id": "N66",
+      "citation": "Rathi, M., & Nair, P. S. (2026). Explainable hybrid machine learning framework for detecting fraudulent job listings using SHAP-based interpretability [Preprint]. Research Square.",
+      "doi_url": "https://doi.org/10.21203/rs.3.rs-9693806/v1 ; https://www.researchsquare.com/article/rs-9693806",
+      "year": 2026,
+      "source_type": "preprint",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "partial_full_text",
+      "verification_sources": [
+        "https://api.openalex.org/works/doi:10.21203/rs.3.rs-9693806/v1?mailto=research@example.org",
+        "https://api.openalex.org/works?search=Explainable%20Hybrid%20Machine%20Learning%20Framework%20Detecting%20Fraudulent%20Job%20Listings%20SHAP&mailto=research@example.org",
+        "https://www.researchsquare.com/article/rs-9693806/v1",
+        "https://www.researchsquare.com/article/rs-9693806/latest.pdf"
+      ],
+      "note": "Research Square: diunggah 2026-05-14, status 'posted', tanpa versi terbitan (vorDoi kosong), jalur preprint biasa (bukan In Review); DOI 10.21203/rs.3.rs-9693806/v1 ditambahkan. Metadata Research Square dan OpenAlex hanya mencatat Manish Rathi; baris penulis naskah (halaman 2 PDF, dibaca hari ini hanya untuk verifikasi bibliografis) menyebut Manish Rathi dan Dr. Prabha S Nair, Noida Institute of Engineering and Technology, sehingga 'Rathi & Nair' di matriks cocok. Kedalaman baca: matriks menulis 'full_text (downloaded and grepped)'; residual_A.json hanya mencari kata kunci, sehingga dicatat partial_full_text. Telaah sejawat: no, preprint.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N67",
+      "matrix_id": "N67",
+      "citation": "samaardeepsingh1806. (2026). Fake-Job-Detection-and-Duplicate-Aware-Evaluation: Fake job advertisement detection using machine learning and duplicate-aware evaluation of EMSCAD dataset [GitHub repository]. https://github.com/samaardeepsingh1806/Fake-Job-Detection-and-Duplicate-Aware-Evaluation",
+      "doi_url": "https://github.com/samaardeepsingh1806/Fake-Job-Detection-and-Duplicate-Aware-Evaluation",
+      "year": 2026,
+      "source_type": "code_repository",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "metadata_only",
+      "verification_sources": [
+        "https://api.github.com/search/repositories?q=repo:samaardeepsingh1806/Fake-Job-Detection-and-Duplicate-Aware-Evaluation",
+        "https://github.com/samaardeepsingh1806/Fake-Job-Detection-and-Duplicate-Aware-Evaluation"
+      ],
+      "note": "git ls-remote dan klon bare tanpa blob (git clone --bare --filter=blob:none) pada 2026-12-18; created_at, pushed_at, lisensi dan cabang bawaan dari GitHub search API (api.github.com/search/repositories?q=repo:...), karena api.github.com/repos memberi HTTP 403: dibuat 2026-11-23T05:33:01Z, push terakhir 2026-11-23T05:33:56Z, cabang main, HEAD 3fa601d12512a159d95760f398ff811168165efe, 1 komit (penulis komit 'ssamardeep989-cmyk'), tanpa lisensi; anak judul dari deskripsi GitHub. Pohon akar hanya berisi satu notebook ('EMSCAD_Duplicate_Aware_Evaluation (2).ipynb') dan JD-project.zip, tanpa README. Isinya tetap belum dibuka (metadata_only), sehingga risiko C1 yang ditandai read_xiao.json butir 6 belum tertutup. Bukan L238 (karya spam botnet dengan frasa 'Duplicate-aware'). Telaah sejawat: no, repositori kode publik tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "N68",
+      "matrix_id": "N68",
+      "citation": "Lee, K., Ippolito, D., Nystrom, A., Zhang, C., Eck, D., Callison-Burch, C., & Carlini, N. (2022). Deduplicating training data makes language models better. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 8424-8445). Association for Computational Linguistics.",
+      "doi_url": "https://doi.org/10.18653/v1/2022.acl-long.577",
+      "year": 2022,
+      "source_type": "conference",
+      "peer_reviewed": "yes",
+      "status": "confirmed",
+      "read_depth": "abstract_only",
+      "verification_sources": [
+        "https://api.openalex.org/works/doi:10.18653/v1/2022.acl-long.577?mailto=research@example.org",
+        "https://api.crossref.org/works/10.18653/v1/2022.acl-long.577?mailto=research@example.org"
+      ],
+      "note": "Crossref (diperoleh setelah enam jawaban HTTP 429) dan OpenAlex: tujuh penulis (matriks: 'Lee, K., et al.'), Proceedings of the 60th Annual Meeting of the ACL (Volume 1: Long Papers), Dublin, hlm. 8424-8445; penulis dan halaman ditambahkan. Kedalaman baca: pemeriksaan tingkat abstrak di dalam baris Chun & To (hunt_leakage-dedup.json). Telaah sejawat: konferensi utama ACL.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "X01",
+      "matrix_id": null,
+      "source_records": [
+        "residual_A.json",
+        "read_jobu.json"
+      ],
+      "citation": "Jobu, R. A., Baral, A., Rahman, S. M. S., & Raj, M. E. H. (2025). An explainable, cost-aware hybrid framework for fraudulent online job posting detection [Bachelor's thesis, BRAC University]. BRAC University Institutional Repository. https://hdl.handle.net/10361/31836",
+      "doi_url": "https://hdl.handle.net/10361/31836",
+      "year": 2025,
+      "source_type": "thesis",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "partial_full_text",
+      "verification_sources": [
+        "https://hdl.handle.net/api/handles/10361/31836",
+        "https://dspace.bracu.ac.bd/server/api/core/items/63739e4d-89e3-498f-951f-f45b3733ca91"
+      ],
+      "note": "Tesis S1 prekursor L028 (Jobu dkk. 2026, Array), selama ini hanya disebut di dalam sitasi baris matriks L028. Handle API: 10361/31836 -> dspace.bracu.ac.bd/handle/10361/31836. DSpace REST (item 63739e4d-89e3-498f-951f-f45b3733ca91): judul sama dengan L028, empat penulis (Jobu, Baral, Rahman, Raj), pembimbing Mushfique Nasir Probor (penulis keempat versi jurnal), dc.date.issued 2025-04-01, diunggah 2026-11-28, 63 halaman, BSc Computer Science and Engineering, Student Works, lisensi CC BY-NC-ND 4.0. Ko-pembimbing yang disebut residual_A.json dari PDF tidak tercatat di metadata DSpace. Bukan duplikat L028: jenis karya, tahun dan penulis keempat berbeda. Kedalaman baca: residual_A.json membaca PDF (MD5 cocok dengan DSpace) pada bagian yang relevan saja (abstrak, 4.3, Tabel 5.1, 5.5.3, 5.5.5, 5.6.2, bab 6, Lampiran B.3), dicatat partial_full_text; matriks L028 menulis 'read in full'. Telaah sejawat: no, tesis (konvensi inventaris v2).",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    },
+    {
+      "id": "X02",
+      "matrix_id": null,
+      "source_records": [
+        "residual_B.json",
+        "read_sun.json"
+      ],
+      "citation": "AnonymousAuthor333. (2026). EMSCAD-Fraud-Detection-Replication [GitHub repository; public replication package attributed to Sun et al. (2026, inventory L030) by content match]. https://github.com/AnonymousAuthor333/EMSCAD-Fraud-Detection-Replication",
+      "doi_url": "https://github.com/AnonymousAuthor333/EMSCAD-Fraud-Detection-Replication",
+      "year": 2026,
+      "source_type": "code_repository",
+      "peer_reviewed": "no",
+      "status": "confirmed",
+      "read_depth": "code_or_data_archive_only",
+      "verification_sources": [
+        "https://api.github.com/search/repositories?q=repo:AnonymousAuthor333/EMSCAD-Fraud-Detection-Replication",
+        "https://github.com/AnonymousAuthor333/EMSCAD-Fraud-Detection-Replication"
+      ],
+      "note": "Paket replikasi yang residual_B.json temukan untuk L030 (Sun dkk. 2026, J. Crim. Justice); read_sun.json tidak menemukannya. Selama ini hanya disebut di dalam sitasi baris matriks L030. git ls-remote dan klon bare tanpa blob (git clone --bare --filter=blob:none) pada 2026-12-18; created_at, pushed_at, lisensi dan cabang bawaan dari GitHub search API (api.github.com/search/repositories?q=repo:...), karena api.github.com/repos memberi HTTP 403: dibuat 2026-06-11T20:25:18Z, push terakhir 2026-06-19T00:27:07Z (cocok dengan residual_B.json), cabang main, HEAD 1356e4bc5e31c7e0e0b3bdb19a9310c72a9f28e7 (komit 2026-06-18T19:27:06-05:00), 10 komit, semuanya atas nama AnonymousAuthor333, tanpa lisensi. Judul README sama dengan nama repositori. Atribusi ke Sun dkk. adalah inferensi residual_B.json dari kecocokan isi, bukan pernyataan penulis; repositori tidak menyebut nama penulis. Bukan duplikat L030 (artikel jurnal). Telaah sejawat: no, repositori kode publik tanpa proses telaah.",
+      "verified_on": "2026-12-18",
+      "duplicate_of": null
+    }
+  ],
+  "matrix_corrections": [
+    {
+      "matrix_id": "N43",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Wang, Z. E., et al. (2026). SCAMBRIDGE: Bridging language models and humans in scam detection through psychological techniques. arXiv:2612.26774.",
+      "new": "Wang, Z., Zhang, Y., Yang, X., Lee, D., & Yang, Y. (2026). SCAMBRIDGE: Bridging language models and humans in scam detection through psychological techniques [Preprint]. arXiv:2612.26774.",
+      "basis": "status corrected di bagian 2 (N43); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N48",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Kumar et al. (2026). Attention-xLSTM fake job detection. NETCRYPT 2026 (IEEE).",
+      "new": "Kumar, V., Iqbal, M., Gupta, H. K., Kushwaha, A., Mittal, M., & Tyagi, G. (2026). Fake job posting detection using an attention-enhanced xLSTM architecture. In 2026 4th International Conference on Networks and Cryptology (NETCRYPT) (pp. 1219-1225). IEEE.",
+      "basis": "status corrected di bagian 2 (N48); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N49",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Reddy et al. (2026). Transformer + SMOTE + focal loss on EMSCAD [CRC Press chapter].",
+      "new": "Venkata Sai Tharun Kumar Reddy, A., Ramineni, K., Shailaja, K., & Vishnu Murthy, G. (2026). Detection of fraudulent recruitment using transformer-based deep learning. In T. Ali, R. K. Solanki, & N. Naik (Eds.), Engineering intelligence: Advancement in data analytics and management (pp. 449-452). CRC Press.",
+      "basis": "status corrected di bagian 2 (N49); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N50",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Harshitha et al. (2026). Multi-agent LLM + rules for fake job detection. ISJEM.",
+      "new": "Harshitha, K., Manisha, K., Vaishnavi, V. S., Sanjana, V., & Shailaja, T. (2026). Fake job posting detection system using multi-agent AI, large language models, and machine learning. International Journal of Science, Strategic Management and Technology, 2(12), 1-9.",
+      "basis": "status corrected di bagian 2 (N50); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N51",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Radhika et al. (2026). Fake job detection. IJRASET.",
+      "new": "Radhika, Ch., Kurna, S., Vodnala, S., & Reddy, A. S. (2026). Fake job detection using hybrid machine learning and explainable risk analysis. International Journal for Research in Applied Science and Engineering Technology, 14(10), 75-83.",
+      "basis": "status corrected di bagian 2 (N51); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N52",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Kaur & Chandan (2026). Fake job detection. IJARSCT.",
+      "new": "Kaur, H., & Chandan, S. (2026). Fake job detection through email using machine learning and deep learning. International Journal of Advanced Research in Science, Communication and Technology, Article 41344, 380.",
+      "basis": "status corrected di bagian 2 (N52); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N53",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Sandhya & Bharathi (2026). JobShield AI (EMSCAD, RF + rules). Zenodo.",
+      "new": "Sandhya, C., & Bharathi, G. R. (2026). AI-driven fake job & scam detection system. International Journal of Engineering Research & Technology, 14 (CONFLUENCE - 2026), IJERTCONV14IS110005. Zenodo.",
+      "basis": "status corrected di bagian 2 (N53); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N54",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "AI approaches to recruitment fraud identification (2026-12-16). Zenodo.",
+      "new": "Karnewar, S., & Sai Priya, S. (2026). AI approaches to recruitment fraud identification. International Journal of Advanced AI Research, 1(1), AIR-26V1I103. Zenodo.",
+      "basis": "status corrected di bagian 2 (N54); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N55",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Zope & Kamble (2026). XAI review (internships). Zenodo.",
+      "new": "Zope, P. A., & Kamble, S. (2026). An explainable AI framework for detecting fraudulent internship and job offers. Bodhivruksha Journal of Diverse Discipline, 2(5). Zenodo.",
+      "basis": "status corrected di bagian 2 (N55); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N57",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "InternHub (2026). Rule-based trust score with cross-API dedup. IJRASET.",
+      "new": "SS, A. N. S., R, J., & S, Y. (2026). InternHub: A resume-driven internship & job recommendation framework with integrated scam screening, application tracking and carrer & skill gap analytics. International Journal for Research in Applied Science and Engineering Technology, 14(10), 1862-1872.",
+      "basis": "status corrected di bagian 2 (N57); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N58",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Liu & Smith (2026). Qualitative three-stage trust-manipulation framework of Chinese recruitment fraud. Deviant Behavior.",
+      "new": "Liu, M., & Smith, B. D. (2026). Staging trust: How recruitment fraud perpetrators in China manipulate victims through dramaturgical performance. Deviant Behavior. Advance online publication.",
+      "basis": "status corrected di bagian 2 (N58); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N59",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Triana et al. (2026). Normative legal analysis of Indonesian part-time job scams. Cendekia.",
+      "new": "Triana, D., Azzahra, N., Lyansyah, H., Siregar, M. R., & Sinurat, A. V. Y. (2026). Viktimisasi part-time job scam di Indonesia: Analisis hukum pidana dan space transition theory. Cendekia: Jurnal Hukum, Sosial dan Humaniora, 4(4).",
+      "basis": "status corrected di bagian 2 (N59); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N60",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Li et al. (2021). EMSCAD imbalance/embedding study. ICCBD 2021 (ACM).",
+      "new": "Li, J., Li, Y., Han, H., & Lu, X. (2021). Exploratory methods for imbalanced data classification in online recruitment fraud detection: A comparative analysis. In 2021 4th International Conference on Computing and Big Data (ICCBD 2021) (pp. 75-81). ACM.",
+      "basis": "status corrected di bagian 2 (N60); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N61",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Umah et al. (2024). EMSCAD fraudulent job description study. ICCCNT 2024 (IEEE).",
+      "new": "Umah, B., Gupta, D., & Venugopalan, M. (2024). Investigating fake job descriptions with TF-IDF and word embeddings. In 2024 15th International Conference on Computing Communication and Networking Technologies (ICCCNT) (pp. 1-6). IEEE.",
+      "basis": "status corrected di bagian 2 (N61); kolom lain tidak diubah"
+    },
+    {
+      "matrix_id": "N08",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Prusty, S., Nayak, K. K., Sahu, D., Raulo, L. K., & Biswal, D. (2026). VeriSafe: A multi-modal job fraud detection framework [Report]. Zenodo.",
+      "new": "Prusty, S., Nayak, K. K., Sahu, D., Raulo, L. K., & Biswal, D. (2026). VeriSafe: A multi-modal job fraud detection framework with semantic embeddings, transformer fine-tuning and OSINT integration [Manuscript]. Zenodo.",
+      "basis": "status corrected di bagian 1 (N08: deskriptor [Report] dan judul terpotong)"
+    },
+    {
+      "matrix_id": "N09",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Velutharambath, A., Sassenberg, K., & Klinger, R. (2025/2026). What if deception cannot be detected? A cross-linguistic study on the limits of deception detection from text. arXiv:2505.13147.",
+      "new": "Velutharambath, A., Sassenberg, K., & Klinger, R. (2026). What if deception cannot be detected? A cross-linguistic study on the limits of deception detection from text. Computational Linguistics, 52(3), 1085-1156. Preprint: arXiv:2505.13147.",
+      "basis": "status corrected di bagian 1 (N09: versi terbitan Computational Linguistics 52(3)); kolom source_type dan peer_reviewed matriks tidak diubah, nilai terverifikasi ada di adendum"
+    },
+    {
+      "matrix_id": "N26",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Pradhan, R., & Shehory, O. M. (2025/2026). EXPLOIT Scan / ExploitScan: A design science framework for detecting internet-facilitated labor trafficking. Zenodo poster; ECIS 2026 TREOS.",
+      "new": "Pradhan, R., & Shehory, O. (2025). EXPLOIT Scan: A domain-specific, label-efficient framework for detecting internet-facilitated labor trafficking [Conference poster]. Fifth Israeli Data Science and AI Initiative Conference (IDSAI 2025), Israel. Zenodo; Pradhan, R., & Shehory, O. (2026). ExploitScan: A design science framework for detecting internet-facilitated labor trafficking. ECIS 2026 TREOs, 115. AIS Electronic Library.",
+      "basis": "status corrected di bagian 1 (N26a: poster diberi judul makalah ECIS, venue tidak disebut); inisial 'O. M.' menjadi 'O.' mengikuti rekaman Zenodo ('Shehory, Onn', dicek ulang hari ini lewat https://zenodo.org/api/records/18366372) dan sitasi N26b bagian 1 dari halaman AISeL"
+    },
+    {
+      "matrix_id": "N32",
+      "file": "matriks-prior-art.csv",
+      "field": "citation",
+      "old": "Gadikota (2025). Application of NLP for fake job posting detection [MSc dissertation, National College of Ireland].",
+      "new": "Gadikota, V. (2025). Application of natural language processing for fake job posting detection [Master's thesis, National College of Ireland]. NORMA@NCI Library. https://norma.ncirl.ie/9858/",
+      "basis": "status corrected di bagian 1 (N32: judul disingkat, 'MSc dissertation')"
+    },
+    {
+      "matrix_id": "N09",
+      "file": "matriks-prior-art.csv",
+      "field": "doi_or_url",
+      "old": "https://arxiv.org/abs/2505.13147",
+      "new": "https://doi.org/10.1162/coli.a.614 ; https://arxiv.org/abs/2505.13147",
+      "basis": "status corrected di bagian 1 (N09): DOI versi terbitan ditambahkan di depan arXiv"
+    }
+  ]
+}

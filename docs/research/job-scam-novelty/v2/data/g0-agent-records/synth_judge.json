@@ -1,0 +1,137 @@
+{
+ "decision": "REVISE",
+ "one_line": "REVISE: the empirical premise (EMSCAD detection depends strongly on training similarity) is reproduced, but the only core claim that might pass the originality test is C2 in narrow form, and it still depends on four unread texts and on unproven annotator agreement. A bounded, no-cost revision must meet the G0b exit criteria first, or the verdict defaults to NO-GO.",
+ "criteria": [
+  {
+   "id": "G1",
+   "verdict": "partial",
+   "evidence": "C1's design is already published in peer-reviewed form for SMS spam. P01 Li 2026 (I checked the abstract via OpenAlex for DOI 10.1109/ISPDS72500.2026.11808894): fixed 2,064-message test set, training arms with identical size and class counts, 5,159 deduplicated messages, TF-IDF, correction for 18 comparisons. Grey precedents are N33 and N34. The EMSCAD effect is already reported in L084, L209, L253 and N39 (MPA §(c) C1). P05 is a precedent for similarity-matched pruning (ADD3). C3's structure is already published: P08 at dataset level, plus L165 and L232, and partly P06. C2's construct is published in abusive-language work (P06 §4.1; I read the PDF) and in P13 (ADD3, abstract only). Only the EMSCAD slice of C2 is not found pre-empted (MPA §(c) C2). Gap: the Jobu body, Lee & Cho, Wang POM and the Sun article are unread (MPA §(d) rows 1-4)."
+  },
+  {
+   "id": "G2",
+   "verdict": "partial",
+   "evidence": "C1 only re-measures a known effect, and the purge did not change the mean AP order of the linear models: FULL 0.9407/0.9325/0.9300/0.9210 and PURGED 0.8529/0.8428/0.8340/0.8109 for M1/M3/M4/M2 (R2 §5). C3 adds nothing at the 0.991 recall ceiling (PS §A3). C2 with H2.2 (specificity) could matter: cue families are as common or more common in legitimate postings, 6.8% fraud vs 11.3% legitimate (R3 RP74), and urgency 89/866 vs 2,222/17,014 (RP71). This bears on how red-flag explanations are built, including src/models/heuristics.py. The main threat is P10: absence of human-observable evidence does not mean absence of a machine-usable signal (ADD3 P10)."
+  },
+  {
+   "id": "G3",
+   "verdict": "pass",
+   "evidence": "The revised premise passes. Primary contrast +0.0757 AP, NB [+0.0547, +0.0967], 30/30 partitions > 0 (R2 §1). The clean-room rerun was byte-identical, and an independent re-implementation gave +0.0749 (R4 §1-2). The R4 correction is incorporated: generic +0.034 and specific +0.041 [+0.013, +0.069] (R4 §3; REV §0), and within each similarity bin the conditions differ by at most 0.050 (PS §A2). The v1 premise for the C3 interaction is refuted by the ceiling: exposed recall 0.991 (PS §A3). A near-duplicate-specific effect is not established: combined CI [-0.021, +0.103] (PS §B)."
+  },
+  {
+   "id": "G4",
+   "verdict": "partial",
+   "evidence": "There is no human-human agreement evidence for this construct. Priors are Moyo 0.27 then 0.03, and Sun 0.31-0.92 for one human vs GPT-4o (MPA §(c) C2). P06's 0.61 came from author-annotators in the first round, and 0.86 only after discussion (my PDF read). At n=150 the G1 gate passes with probability 0.41-0.42 if true kappa is 0.5, and at most 0.06 if it is 0.4 (PS §D). Labour estimates are assumptions: 13-27 h pilot and 68-135 h main annotation, with at least 2 external annotators (REV §5). Licences: EMSCAD is a Kaggle mirror with a CC0 declaration (DP), Naude has no licence file (R5 §1), and the Mafindo MIT tag comes from the uploader (RP26). Phase 0 ran with no GPU (ENV), so encoder compute is unmeasured."
+  },
+  {
+   "id": "G5",
+   "verdict": "fail",
+   "evidence": "These failures can be fixed by a bounded revision. H1.1 does not discriminate, because the two removal sets differ in similarity (R4 §3; PS §A2). H1.3 has no power analysis yet (REV §4 [BELUM]). H3.1 has MDE80 0.172-0.281 against a SESOI of 0.10 (PS §E), and the low-similarity stratum is confounded by residual similarity: recall 0.411/0.800/0.933 across the s bins (PS §A2). The type I rates are mislabelled. The reported 0.014-0.046 is one-sided. The two-sided rates I recomputed from power_sim.json E.main are: H3.1 mean 0.054, max 0.078; H3.P 0.078/0.108; H3.2 0.091/0.148. The cluster SE for NEXT-NEAREST is an assumption (PS §B). What is good: the G1 gate's operating characteristics (PS §D), and H2.2 MDE80 0.077-0.102 (PS §F)."
+  },
+  {
+   "id": "G6",
+   "verdict": "pass",
+   "evidence": "R1: 415 JSON values, 0 mismatch; 3 v1 prose errors explained. R3: 80/9/10, with NOT-REPRODUCIBLE items excluded. R4: byte-identical. Minor open issues, none critical: MANIFEST has 33 entries that all verify, but power_sim.* is not listed (I ran the check); the type I label; RP49 depends on a live endpoint; r2_rerun_check.json is not regenerated (R4 §7). Panel numbers that are not reproduced were excluded: thesis artifacts, validity-lens scratch checks, and significance-lens partition derivations."
+  }
+ ],
+ "component_decisions": [
+  {
+   "component": "C1 as novelty claim (fixed test + purge net of size-matched control + exact share)",
+   "decision": "NO-GO",
+   "reason": "The design is already published in peer-reviewed form (P01, abstract verified), with grey precedents N33 and N34. The EMSCAD effect is already reported (L084, L209, L253, N39). P05 covers the similarity-matched control."
+  },
+  {
+   "component": "C1 as estimation backbone (dependence of detection on training similarity, EMSCAD-linear)",
+   "decision": "REVISE: keep as a non-novel replication and descriptive chapter",
+   "reason": "The effect is robust and reproduced (R2 §1; R4 §1-3). The near-duplicate-specific headline is removed because its combined CI contains 0 (PS §B). L1 and L2 (REV §3.7) decide whether the specific component has any content."
+  },
+  {
+   "component": "C2 (double, independent, blind coding of human-observable textual evidence in EMSCAD fraud, with a 'no evidence' category and H2.2 specificity on legitimate postings)",
+   "decision": "REVISE: sole candidate core, conditional",
+   "reason": "It is the only claim no panel rated incremental. The construct is published in other domains (P06, P13), so the novelty lies only in the object. Conditions: RV1 novelty closure, H2.2 made co-primary, and the G1 pilot with a pre-committed NO-GO if the one-sided kappa lower bound is below 0.40."
+  },
+  {
+   "component": "C3 2x2 interaction as contribution",
+   "decision": "NO-GO",
+   "reason": "The structure is pre-empted (P08, L165, partly P06). It is not identified at the 0.991 ceiling (PS §A3), and interaction MDE80 is 0.179-0.197 even with perfect labels (PS §E)."
+  },
+  {
+   "component": "C3 as H3.1",
+   "decision": "Demoted to descriptive unless re-simulation shows power >= 0.8",
+   "reason": "MDE80 is 0.172-0.281 against a SESOI of 0.10. The low stratum is confounded by residual similarity (PS §A2), and Part E does not model correlation between evidence and similarity."
+  },
+  {
+   "component": "C4 hand-written contrast set (the user's counterfactual priority)",
+   "decision": "DEFER: optional module after an encoder baseline exists; the user may choose it as the centre",
+   "reason": "It is a domain transfer, so no worse on originality than C2, and it has the cleanest causal design. But its informative arms need encoders or LLMs, because TF-IDF flips only 0-1 of 200 (PM payload). The 100-150 h of writing is an assumption (REV §5). Natural pairs exist in only 10 of 866 fraud rows (R5 §4)."
+  },
+  {
+   "component": "C5 Indonesian fact-checks",
+   "decision": "NO-GO as a confirmatory test; optional descriptive case study, deferred",
+   "reason": "The sampling frame is selected on the outcome (81.1% rest on official clarification; RP55). The texts are mediated: 106-142 verbatim, median 52 words (RP52, RP57). The licence is unconfirmed (RP26)."
+  },
+  {
+   "component": "Pivot A: similarity-aware re-evaluation of the thesis's BERT/ALBERT/RoBERTa",
+   "decision": "Not a core; allowed as a thesis chapter after approval for Transformer training",
+   "reason": "G1 incremental (L209, L253, L227, P01, P04). Encoder MDE80 is 0.041-0.082 AP against a SESOI of 0.03 (PS §B). Only partly verified."
+  },
+  {
+   "component": "Pivot B: cross-corpus heterogeneity of sensitivity to near-duplicate removal",
+   "decision": "Not yet verified; fallback, desk assessment in RV6",
+   "reason": "P01 reports a null on SMS spam (-0.62 to -0.02 macro-F1 points), while EMSCAD shows a large effect (R2 §1). Explaining the difference might be original but is unchecked, and licences for the other corpora are unknown."
+  },
+  {
+   "component": "Pivot C: counterfactual relocated to Indonesian impersonation verification",
+   "decision": "Not yet verified; deferred",
+   "reason": "73.6% of debunks use impersonation wording (RP55), but the data are small and mediated, the licence is unclear, and Garuda/SINTA were unreachable."
+  },
+  {
+   "component": "Pivot D: 'reading EMSCAD scores' note",
+   "decision": "Allowed as a by-product, not a G1-passing contribution",
+   "reason": "Verified descriptive results: 1-NN 0.9300 vs M1 0.9407 (R2 §5); residual after exact dedup +0.060 AP (R2 §6.1). It is incremental relative to P04 and L164."
+  }
+ ],
+ "rationale": "G3 and G6 pass. The core premise, that detection on EMSCAD depends strongly and gradually on training similarity, is reproduced byte-identically, independently re-implemented, and has the R4 corrections incorporated. G1 is partial. The C1 design is pre-empted in peer-reviewed work (I verified P01's abstract). The C3 interaction is pre-empted structurally and is not identified at the ceiling. C4 and C5 are domain transfers or near-tautological. Only C2, a double-blind census of human-observable textual evidence on EMSCAD, survives, and only narrowly: its construct exists in abusive-language work (P06, which I read) and phishing (P13), and four decisive texts are unread. G2 and G4 are partial, and G5 fails as specified but is fixable on CPU. A bounded revision cannot create originality. It can settle whether C2's slice is pre-empted, remove all novelty language, and repair the statistics. So the REVISE carries hard NO-GO triggers: any pre-emption of C2's EMSCAD slice, a user requirement for methodological novelty, unmet exit criteria (the default outcome), and later a pilot kappa lower bound below 0.40. I verified the panel claims selectively and corrected two. P06's Table 7 is a 3-class implicit/explicit classifier, not detector recall by evidence class. P06's kappa 0.61 comes from author-annotators. Panel numbers not reproduced in results/ were excluded. The criteria were set after the Phase 0 results were known, so this decision is a reasoned judgement, not a confirmatory test.",
+ "next_steps": [
+  "Orchestrator: commit the G0 artefacts (keputusan-g0.md, REV, power_sim.*, addendum parts 1-3). Map part3 P ids to X ids, run build_addendum.py --strict, and regenerate MANIFEST so it includes power_sim.* (RV4).",
+  "RV2: rewrite the claims with P01, P04, P05, P06, P08, P10, P13, N33, N34, L084, L165 and L209 cited. A grep for 'first'/'pertama'/'protokol baru'/'interaksi orisinal'/'text-decidability' in claim sentences must return 0. RV3(a): fix the type I labelling in 40_power_sim.py and REV.",
+  "RV1: novelty closure. Read the Jobu Array 101191 body, Lee & Cho 2025, Wang POM 2026, the Sun 2026 article and P01's full text (paywalled ones through the user's library access, no purchase). Search for the Xiao manuscript by title and ORCID, and open N67. Record each as a read_*.json with a C2 verdict.",
+  "RV3(b)-(d): freeze the L1 invariance predictions with sha256, then run L1 and L2 on CPU, saving NEXT-NEAREST scores so the cluster SE is computed directly. Re-simulate H3.1 with evidence correlated with s. Compute pi0 under two or more codebook breadths. Optional: re-score surviving thesis predictions.csv by training-similarity bin, with no model run.",
+  "RV5: on paper only, write the G1 pilot protocol (150 fraud + 50 legitimate texts, 2 external annotators plus an adjudicator), freeze a hashed codebook draft, write the pre-committed NO-GO rule, and draw up the licence plan.",
+  "RV6: desk assessment of pivot B (read the full texts of P01, P02 and P15; check corpus licences).",
+  "RV7: user decisions on (a) whether methodological novelty is required (if yes, NO-GO), (b) whether the centre is C2 or C4, and (c) approval of the G1 pilot.",
+  "G0b: an independent adversarial re-review against the exit criteria. Passing allows only the G1 pilot, which becomes a further gate before main annotation or encoder training."
+ ],
+ "needs_user_approval": [
+  "Any human annotation: the G1 pilot, the main census, C5 coding, and writing C4 contrast items",
+  "Recruiting or paying annotators, and any spending (fees, GPU rental, article purchases, paid APIs)",
+  "Transformer training or inference, including re-evaluating the thesis's BERT/ALBERT/RoBERTa and the C4 encoder arms, even on free GPU quotas",
+  "Any LLM API call (e.g. the C4 H4.2 LLM arm)",
+  "Contacting third parties on the user's behalf (Naude et al. for the licence, Mafindo, authors of unread works)",
+  "Choosing C4 (counterfactual) instead of C2 as the Phase 1 centre",
+  "Declaring whether the thesis or publication goal requires methodological novelty (a yes means NO-GO)",
+  "Any publication or submission decision"
+ ],
+ "dissent": "All four panels recommended REVISE. I did not adopt that by default; I re-scored each criterion myself.\n\n- **Prior-art killer.** Its conditional NO-GO (if methodological novelty is required) is adopted as an explicit trigger (RV7a). G1 as defined does not require method novelty, and domain resources do get published at realistic venues: P13 appeared in Data in Brief.\n- **Choice of core.** The steelman's encoder-centred S* (rated low-confidence by the steelman itself) and the significance lens's 'reading EMSCAD scores' core are both incremental. They are kept as non-novel thesis chapters (pivots A and D). C2 was chosen as the candidate core because no panel rated it incremental.\n- **F2.** The panels split 2-2; my verdict is that the demotion is partly upheld. Natural-pair feasibility rules C4 out as a headline, but originality does not rank it below C1 or C3, so the choice of centre is left to the user.\n- **C2 feasibility.** The validity lens's high-risk view is adopted through a pilot gate with a locked NO-GO. Neither the 0.03-0.31 priors (not human-human on this construct) nor P06's 0.61 (author-annotators, first round, my PDF read) counts as evidence of feasibility.\n- **P06 Table 7.** The prior-art killer described it as detector recall by evidence class. That is corrected: it is a 3-class implicit/explicit classifier. The C3 NO-GO still rests on P08 and the ceiling.\n- **REV §0 'C1 GO as estimation'.** Read as permission to report a non-novel replication, not as a GO for a contribution.\n- **Excluded numbers.** Not used because they are not reproduced in results/: the thesis artifact metrics, the significance lens's partition derivations, the validity lens's scratch checks, and the '10-15%' estimate.",
+ "limitations": [
+  "Search coverage: Garuda, SINTA and Google Scholar were unreachable; ScienceDirect returned 403 for the Jobu body; Wang POM is abstract-only; Semantic Scholar was rate-limited; IEEE/ACM full texts (including P01) were not read; Lee & Cho and the Sun article are unread; the Xiao manuscript was not found. Not finding prior art is not proof of absence.",
+  "My own primary-source verification covered only P01's abstract (OpenAlex) and P06's PDF. The other works in ADD3 (P04, P05, P08, P10, P13, etc.) were used at their recorded read depth without re-verification.",
+  "Unblinded pre-specification: the R2 plan was not blind (R4 §5), and the G0 criteria were set after the Phase 0 results were known. The PS §A2 curve and the s < 0.3 cut are post hoc.",
+  "One model family: TF-IDF linear models, logistic regression, char n-grams and a 1-NN lookup, with no GPU (ENV). Encoder and paraphrase behaviour is unknown. The NEXT-NEAREST cluster SE is scaled, not computed. The evidence labels in the C2/C3 power analysis are simulated.",
+  "EMSCAD era: Workable postings from 2012-2014 (Vidros et al. 2017 as cited in v1 01), with no dates (so no temporal split) and batch structure by job_id (335/866 fraud rows in the last decile; RP35). The dataset is verified only against the Kaggle release.",
+  "One judge decided, working from panel reports, with criteria framed by the same orchestrator. Independence is deferred to the G0b re-review."
+ ],
+ "files_written": [
+  "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md"
+ ],
+ "exit_criteria_or_conditions": [
+  "Default rule: if any mandatory exit criterion is unmet at G0b, the verdict is NO-GO for this direction, and pivot B or D is assessed as its replacement.",
+  "RV1: every unread work (Jobu body, Lee & Cho, Wang POM, Sun article, P01 full text, Xiao manuscript search, N67) has a read_*.json with its access level and a C2 verdict. There is no 'preempts' for C2's EMSCAD slice (otherwise NO-GO). If (a)-(d) stay inaccessible, the user accepts that risk in writing and G1 can be rated no higher than partial.",
+  "RV2: the claim document cites P01, P04, P05, P06, P08, P10, P13, N33, N34, L084, L165 and L209 and states the coverage limits. A grep of claim sentences finds 0 occurrences of 'first'/'pertama'/'protokol baru'/'interaksi orisinal'/'text-decidability' outside v1 quotes.",
+  "RV3: the L1 prediction hash is committed before the L1 results exist, and the L1/L2 outputs are in research/phase0/results and in MANIFEST. Every retained confirmatory hypothesis has MDE80 <= its SESOI or is relabelled descriptive. The REV consistency table has no [BELUM] in retained confirmatory rows, except kappa and rate cells explicitly marked as pilot-determined. The two-sided type I rates are reported.",
+  "RV4: build_addendum.py --strict exits with 0, and sha256sum -c MANIFEST.sha256 is OK for every file in results/ (including power_sim.*).",
+  "RV5: a hashed G1 pilot protocol and codebook are committed, with the locked rule that a one-sided 95% kappa lower bound below 0.40 after one codebook revision means NO-GO for C2, C3 and C5's coder kappa. The user confirms in writing that at least 2 annotators who are not the researcher are available, the budget (zero or an approved amount), and the licence route.",
+  "RV6: a G1-G6 desk table for pivot B, with the verification level of each cell.",
+  "RV7: the user answers in writing whether methodological novelty is required (yes means NO-GO), whether the centre is C2 or C4, and whether the G1 pilot is approved.",
+  "G0b pass: an independent adversarial reviewer rates G1 pass or partial with a minor named gap, and G4 and G5 pass except for the kappa that the pilot sets. Passing allows only the G1 pilot."
+ ]
+}

@@ -1,0 +1,589 @@
+{
+ "batch": 3,
+ "verified_on": "2026-12-18",
+ "method": "Bagian 3, lensa panel G0 'prior-art killer'. Cakupan: karya BARU yang ditemukan oleh penelusuran baru lensa ini (bukan baris matriks), diberi id P01, P02, ... dengan matrix_id null. Setiap karya dicek tidak ada di inventaris-literatur-v2.csv, inventaris-literatur-v2-addendum.csv, matriks-prior-art.csv, bagian 1-2 dan rekaman agen G0/v1 (pencocokan DOI/arXiv/URL dan judul ternormalisasi). Verifikasi bibliografis dari sumber primer yang diambil 2026-12-18 (api.crossref.org, api.openalex.org, export.arxiv.org, api.datacite.org, aclanthology.org, GitHub search API, raw.githubusercontent.com, git ls-remote, halaman penerbit). Status: confirmed bila metadata cocok antar sumber primer. Kedalaman baca adalah yang benar-benar dicapai lensa ini; 'partial_full_text' untuk P02 dan P03 berarti halaman artikel dibaca lewat ringkasan WebFetch, bukan PDF, sehingga angka yang dikutip di catatan harus dicek ulang sebelum dipakai sebagai bukti. Telaah sejawat mengikuti konvensi bagian 1-2 (yes untuk ACL, ACM, IEEE, Elsevier, OUP, ICLR, MDPI seperti L084/L100; unclear untuk IJERT, SCITEPRESS dan abstrak konferensi; no untuk preprint dan repositori). Catatan teknis: tools/build_addendum.py versi saat ini hanya menerima id N.. (baris matriks) dan X.. (karya di luar matriks) sehingga id P.. akan ditolak validasinya sampai skrip diperluas atau id dipetakan ke X..; berkas ini mengikuti penamaan P.. sesuai tugas. Kolom tambahan 'search_log' di tingkat atas berisi kueri lensa ini dan jumlah hasilnya; skrip mengabaikannya.",
+ "failed_lookups": [
+  "api.crossref.org: HTTP 429 untuk 10.3390/fi18120653, 10.18653/v1/2023.findings-acl.183, 10.18653/v1/N19-1060, 10.1145/3331184.3331262, 10.5220/0014462000004052, 10.1016/j.dib.2026.112890, 10.1109/ICC.2012.6363989; diganti OpenAlex (dan ACL Anthology untuk karya ACL). Crossref 404 untuk DOI Zenodo P02 (normal untuk DOI DataCite); diganti api.datacite.org.",
+  "api.semanticscholar.org/graph/v1/paper/search: satu kueri berhasil (22 hasil); empat kueri berikutnya HTTP 429 setelah tiga percobaan.",
+  "api.github.com/repos/<owner>/<repo>: HTTP 403 (akses API sesi terikat ke repositori proyek); search/repositories dan search/code berhasil; tanggal repositori diambil dari hasil search API dan HEAD dari git ls-remote.",
+  "Delany, Buckley & Greene (2012), Expert Systems with Applications 39(10), doi:10.1016/j.eswa.2012.02.053: PDF repositori TU Dublin (arrow.tudublin.ie) mengembalikan HTML, CORE 403. Klaim bahwa karya ini menyebut duplikat sebagai sumber estimasi optimistis hanya diketahui dari kutipan di P02; tidak diverifikasi, sehingga karya ini tidak dimasukkan.",
+  "PhishGlobe (github.com/dipkhastagir/PhishGlobe, deskripsi menyebut ACM NSysS '26): README kosong; makalah tidak ditemukan di OpenAlex maupun Semantic Scholar; tidak dimasukkan.",
+  "Zenodo API records/22854012: respons pengalihan, bukan JSON; metadata P02 diambil dari DataCite.",
+  "IEEE Xplore (badan naskah P01, P19, P20), ACM DL (P09, P18), Elsevier (P13), OUP (P11): tidak dicoba; karya-karya itu dicatat abstract_only.",
+  "Batas cakupan yang diwarisi dan tidak dicoba ulang: Garuda, SINTA dan Google Scholar tidak terjangkau; ScienceDirect 403 untuk badan jurnal Jobu; Wang dkk. (POM) hanya abstrak."
+ ],
+ "works": [
+  {
+   "id": "P01",
+   "matrix_id": null,
+   "citation": "Li, Z. (2026). Near-duplicate overlap and text robustness in SMS spam detection. In 2026 7th International Conference on Information Science, Parallel and Distributed Systems (ISPDS) (pp. 195-198). IEEE.",
+   "doi_url": "https://doi.org/10.1109/ISPDS72500.2026.11808894",
+   "year": 2026,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1109/ispds72500.2026.11808894?mailto=research@example.org",
+    "https://api.openalex.org/works/doi:10.1109/ispds72500.2026.11808894?mailto=research@example.org",
+    "https://api.semanticscholar.org/graph/v1/paper/search?query=near-duplicate+train+test+overlap+spam+phishing+detection&limit=20&fields=title,year,venue,externalIds"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Crossref: satu penulis (Northeastern University), prosiding ISPDS 2026 (Shanghai, Oktober 2026), hlm. 195-198; Semantic Scholar CorpusId 296809346; OpenAlex: abstrak, tanpa PDF terbuka. Abstrak (dikutip): 'We separate these effects using matched training substitution on 5,159 deduplicated messages. Both training arms have identical sizes and class counts and share a fixed 2,064-message test set'; fitur TF-IDF kata/karakter; 'Group-paired permutation tests detect no primary effect after correction for 18 comparisons'; efek tumpang-tindih bergantung pada regularisasi. Dampak (lensa prior-art): desain inti C1 (satu test set tetap, lengan latih berukuran dan berkomposisi kelas sama yang berbeda hanya dalam tumpang-tindih near-duplicate, dedup eksak lebih dulu, model linear TF-IDF, koreksi multiplisitas) sudah terbit dengan telaah sejawat untuk teks spam/scam SMS. C1 tinggal sebagai penerapan pada EMSCAD; hasil nol di sini juga menunjukkan bahwa besar sensitivitas terhadap penghapusan near-duplicate bergantung korpus. Badan naskah (IEEE Xplore) tidak dibaca. Telaah sejawat: prosiding IEEE; proses per makalah tidak diperiksa. Tidak ada di inventaris v2, adendum, maupun matriks.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P02",
+   "matrix_id": null,
+   "citation": "Panda, R. (2026). Deployment-oriented evaluation of lightweight SMS spam filters: False-alarm guarantees, adaptive evasion and shortcut side-effects. International Journal of Engineering Research & Technology, 15(09), IJERTV15IS090399.",
+   "doi_url": "https://doi.org/10.5281/zenodo.22854012 ; https://www.ijert.org/?p=56286",
+   "year": 2026,
+   "source_type": "journal",
+   "peer_reviewed": "unclear",
+   "status": "confirmed",
+   "read_depth": "partial_full_text",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.datacite.org/dois/10.5281/zenodo.22854012",
+    "https://doi.org/10.5281/zenodo.22854012",
+    "https://www.ijert.org/?p=56286"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "DataCite: penulis Rounak Panda, penerbit IJERT.ORG, terbit 2026-09-20, judul cocok. Isi dibaca lewat ringkasan WebFetch atas halaman artikel IJERT (bukan PDF); angka berikut berasal dari ringkasan itu dan belum dicek di PDF: SMS Spam Collection v.1 setelah dedup eksak 5.171 pesan (653 spam); kunci templat (huruf kecil, URL jadi token, digit jadi 0) memberi 56 near-duplicate tingkat templat di antara spam; split acak 70/30 (20 seed) vs StratifiedGroupKFold atas kunci templat; 11,8% spam uji berbagi templat dengan data latih pada split acak; selisih recall acak vs berkelompok paling banyak 0,63 poin, tidak signifikan; kesimpulan penulis: kebocoran templat 'is not a material bias on this corpus'. Tidak ada pembersihan data latih dengan test tetap dan tidak ada kontrol seukuran. Dampak: komponen C1 'porsi eksak dipisahkan dari near-duplicate' dan audit kebocoran templat sudah ada untuk benchmark scam/spam teks; juga contoh hasil nol yang membatasi generalisasi temuan EMSCAD. Telaah sejawat: unclear (IJERT, konvensi inventaris v2).",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P03",
+   "matrix_id": null,
+   "citation": "Craven, B., Chano, M., & Hayajneh, T. (2026). Reassessing machine learning for phishing email detection: Data leakage, cross-dataset performance, and false positives. Future Internet, 18(12), 653.",
+   "doi_url": "https://doi.org/10.3390/fi18120653",
+   "year": 2026,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "partial_full_text",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://www.mdpi.com/1999-5903/18/12/653",
+    "https://api.openalex.org/works/doi:10.3390/fi18120653?mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "OpenAlex: tiga penulis, Future Internet 18(12), artikel 653, terbit 2026-11-26. Isi dibaca lewat ringkasan WebFetch halaman MDPI (HTML teks penuh), bukan PDF. Duplikat hanya eksak (normalisasi lalu SHA-256); penulis menyatakan prosedurnya 'does not remove all paraphrases, shared templates, or correlated messages from the same campaign'; split asli memuat 419 pesan uji (6,81%) yang teksnya sama dengan data latih; model dilatih ulang pada partisi baru tanpa duplikat; tidak ada test tetap lintas lengan, tidak ada kontrol seukuran, tidak ada kinerja per kemiripan latih. FPR pada set tantangan eksternal melebihi batas validasi 1% pada 15 dari 16 setelan. Dampak: audit duplikat eksak + penilaian ulang pada korpus phishing terbit telaah sejawat (C1, komponen eksak); hanya bagian near-duplicate dan kontrol C1 yang tidak tercakup. Telaah sejawat: jurnal MDPI, diperlakukan 'yes' seperti L084/L100 di inventaris v2; per artikel tidak diperiksa.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P04",
+   "matrix_id": null,
+   "citation": "Kambhatla, G., Nguyen, T., & Choi, E. (2023). Quantifying train-evaluation overlap with nearest neighbors. In Findings of the Association for Computational Linguistics: ACL 2023 (pp. 2905-2920). Association for Computational Linguistics.",
+   "doi_url": "https://doi.org/10.18653/v1/2023.findings-acl.183",
+   "year": 2023,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "partial_full_text",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.openalex.org/works/doi:10.18653/v1/2023.findings-acl.183?mailto=research@example.org",
+    "https://aclanthology.org/2023.findings-acl.183.pdf"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "PDF ACL Anthology dibaca: abstrak, bagian 1-2 dan 4.3. Metode: untuk tiap contoh evaluasi dicari contoh latih terdekat, lalu labelnya disalin sebagai baseline (11 set data klasifikasi dan QA menurut ringkasan hasil penelusuran; jumlah itu belum dicek di PDF); metrik InsSim; usul memecah set evaluasi menjadi subset sulit/mudah menurut tetangga terdekat. Temuan (dikutip): 'In nearly every setting, we show that copying labels from the nearest train example alone achieve a competitive baseline'; tumpang-tindih lebih besar pada data yang dikumpulkan alami (ulasan, konten pengguna) daripada data sintetis/adversarial. Dampak: pengamatan deskriptif R2 bahwa lookup 1-NN mencapai AP 0,930 lawan 0,941 untuk SVM linear pada FULL (controlled_experiment.md bagian 5 dan 7; R4 bagian 8) adalah contoh fenomena yang sudah terbit secara umum, bukan temuan baru; stratifikasi evaluasi menurut kemiripan ke data latih (sumbu kemiripan C3) juga sudah diusulkan di sini dan di Elangovan dkk. 2021 (L164). Untuk EMSCAD sendiri tidak ditemukan laporan AP 1-NN (bukti ketiadaan lemah). Telaah sejawat: Findings of ACL.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P05",
+   "matrix_id": null,
+   "citation": "Mayilvahanan, P., Wiedemer, T., Rusak, E., Bethge, M., & Brendel, W. (2024). Does CLIP's generalization performance mainly stem from high train-test similarity? In The Twelfth International Conference on Learning Representations (ICLR 2024). Preprint: arXiv:2310.09562.",
+   "doi_url": "https://arxiv.org/abs/2310.09562",
+   "year": 2024,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://export.arxiv.org/api/query?id_list=2612.26974,2612.13187,2511.21448,2307.15002,2310.09562&max_results=50",
+    "https://api.openalex.org/works?search=Does%20CLIP%27s%20Generalization%20Performance%20Mainly%20Stem%20from%20High%20Train-Test%20Similarity&mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "arXiv API: lima penulis, komentar 'ICLR 2024 camera-ready version'; OpenAlex: venue International Conference on Learning Representations, 2024. Abstrak: CLIP dilatih ulang pada potongan LAION yang dipangkas agar kemiripan latih-uji menyamai ImageNet ('pruned LAION splits that replicate ImageNet's train-test similarity'); kinerja turun pada sebagian benchmark tetapi tetap tinggi. Dampak: kontrol yang dipadankan kemiripan (similarity-matched pruning) dengan pelatihan ulang, yang di Fase 0 muncul sebagai probe NEXT-NEAREST R4 dan varian padanan-distribusi di revisi-konstruk §1.1 R-d, sudah merupakan desain terbit (domain visi-bahasa). Revisi C1 yang menambah kontrol semacam itu tetap inkremental. Badan naskah tidak dibaca. Telaah sejawat: konferensi utama ICLR; per makalah tidak diperiksa.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P06",
+   "matrix_id": null,
+   "citation": "Caselli, T., Basile, V., Mitrović, J., Kartoziya, I., & Granitzer, M. (2020). I feel offended, don't be abusive! Implicit/explicit messages in offensive and abusive language. In Proceedings of the Twelfth Language Resources and Evaluation Conference (LREC 2020) (pp. 6193-6202). European Language Resources Association.",
+   "doi_url": "https://aclanthology.org/2020.lrec-1.760/",
+   "year": 2020,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "partial_full_text",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://aclanthology.org/2020.lrec-1.760/",
+    "https://aclanthology.org/2020.lrec-1.760.pdf",
+    "https://api.openalex.org/works?search=I%20Feel%20Offended%2C%20Don%27t%20Be%20Abusive%21%20Implicit%2FExplicit%20Messages%20in%20Offensive%20and%20Abusive%20Language&mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "PDF ACL Anthology dibaca (bagian 3-5, Tabel 4 dan 7, studi kesepakatan). Pedoman anotasi (dikutip): 'Explicit (abuse): it always has a surface evidence of abuse'; 'Implicit (abuse): it does not have any surface evidence, abuse can only be suggested or inferred'; kelas ketiga 'Not (abusive)'. Kesepakatan: 100 pesan, tiga anotator, Fleiss kappa 0,61 pada putaran pertama; 0,86 pada lapisan AbuseEval. Di data latih OffensEval lebih dari 65% pesan ofensif memuat setidaknya satu token yang eksplisit ofensif. BERT pada AbuseEval: recall kelas IMP 0,098 lawan EXP 0,509 (Tabel 7). Dampak: konstruk C2/R-e1 (ada/tidaknya bukti permukaan yang dapat diamati manusia, dengan kategori 'tanpa bukti permukaan', anotasi multi-anotator dengan kappa) dan sumbu bukti C3 (kinerja detektor menurut ada/tidaknya bukti permukaan) sudah terbit di ranah bahasa abusif sejak 2020. C2 dan sumbu bukti C3 tinggal sebagai transfer domain ke lowongan/EMSCAD; kappa 0,61 juga menjadi pembanding kelayakan G1 yang lebih optimistis daripada Moyo (N22). Telaah sejawat: LREC (ELRA), konferensi bertelaah; per makalah tidak diperiksa.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P07",
+   "matrix_id": null,
+   "citation": "ElSherief, M., Ziems, C., Muchlinski, D., Anupindi, V., Seybolt, J., De Choudhury, M., & Yang, D. (2021). Latent hatred: A benchmark for understanding implicit hate speech. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (pp. 345-363). Association for Computational Linguistics.",
+   "doi_url": "https://doi.org/10.18653/v1/2021.emnlp-main.29",
+   "year": 2021,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.18653/v1/2021.emnlp-main.29?mailto=research@example.org",
+    "https://api.openalex.org/works/doi:10.18653/v1/2021.emnlp-main.29?mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Crossref: tujuh penulis, EMNLP 2021, hlm. 345-363. Abstrak: taksonomi ujaran kebencian implisit dan korpus berlabel halus per pesan beserta implikasinya; analisis baseline deteksi pada pesan implisit. Dampak: preseden kedua (setelah P06) untuk anotasi manusia tentang ada/tidaknya isyarat eksplisit di permukaan teks dan untuk menguji detektor pada butir tanpa isyarat eksplisit; memperkuat penilaian bahwa C2 dan sumbu bukti C3 adalah transfer domain. Rincian kesepakatan dan angka recall tidak dibaca. Telaah sejawat: EMNLP (ACL).",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P08",
+   "matrix_id": null,
+   "citation": "Wiegand, M., Ruppenhofer, J., & Kleinbauer, T. (2019). Detection of abusive language: The problem of biased datasets. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (pp. 602-608). Association for Computational Linguistics.",
+   "doi_url": "https://doi.org/10.18653/v1/N19-1060",
+   "year": 2019,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "partial_full_text",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.openalex.org/works/doi:10.18653/v1/N19-1060?mailto=research@example.org",
+    "https://aclanthology.org/N19-1060.pdf"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "PDF dibaca sebagian (bagian tentang abuse eksplisit/implisit, bias topik, bias penulis, klasifikasi lintas-domain; Tabel 1 dan 5). Abstrak: 'Datasets with a higher proportion of implicit abuse are more affected than datasets with a lower proportion.' Proporsi abuse eksplisit diperkirakan dengan leksikon kata abusif (bukan anotasi manusia; penulis menyebutnya batas bawah). Teks (dikutip): implisit 'may be classified correctly just because biased words such as football or sport occur'; bias penulis: hampir semua tweet rasis di satu dataset berasal dari satu penulis. Dampak: hipotesis inti interaksi C3 (butir tanpa isyarat eksplisit terdeteksi karena artefak data seperti tumpang-tindih topik/penulis, sehingga paling terpukul ketika artefak dihapus) sudah terbit pada tingkat dataset untuk bahasa abusif. C3 versi item-level dengan label bukti manusia dan paparan near-duplicate tinggal sebagai penghalusan inkremental. Telaah sejawat: NAACL-HLT (ACL).",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P09",
+   "matrix_id": null,
+   "citation": "Arango, A., Pérez Pérez, J. E., & Poblete, B. (2019). Hate speech detection is not as easy as you may think: A closer look at model validation. In Proceedings of the 42nd International ACM SIGIR Conference on Research and Development in Information Retrieval (pp. 45-54). ACM.",
+   "doi_url": "https://doi.org/10.1145/3331184.3331262",
+   "year": 2019,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.openalex.org/works/doi:10.1145/3331184.3331262?mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "OpenAlex: tiga penulis, SIGIR 2019, hlm. 45-54; versi diperluas di Information Systems (2020, doi:10.1016/j.is.2020.101584, tidak diverifikasi terpisah). Abstrak: klaim kinerja state-of-the-art 'have become significantly overestimated'; masalahnya 'mostly related to data overfitting and sampling issues'. Menurut P15 (Patel 2026, bagian Related Work yang dibaca), Arango dkk. (versi 2020) menunjukkan kebocoran karena sebagian besar satu korpus populer ditulis segelintir pengguna yang muncul di latih dan uji. Dampak: penilaian ulang setelah memutus tumpang-tindih latih-uji pada korpus teks berbahaya sudah terbit sejak 2019 (komponen 'kebocoran ada; skor acak > berkelompok' C1). Badan naskah tidak dibaca. Telaah sejawat: ACM SIGIR.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P10",
+   "matrix_id": null,
+   "citation": "Ott, M., Choi, Y., Cardie, C., & Hancock, J. T. (2011). Finding deceptive opinion spam by any stretch of the imagination. In Proceedings of the 49th Annual Meeting of the Association for Computational Linguistics: Human Language Technologies (pp. 309-319). Association for Computational Linguistics.",
+   "doi_url": "https://aclanthology.org/P11-1032/ ; https://arxiv.org/abs/1107.4557",
+   "year": 2011,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "partial_full_text",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://aclanthology.org/P11-1032/",
+    "https://aclanthology.org/P11-1032.pdf",
+    "https://export.arxiv.org/api/query?id_list=1107.4557&max_results=50"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "ACL Anthology: ACL-HLT 2011, Portland, hlm. 309-319; arXiv journal_ref sama. PDF dibaca pada bagian evaluasi manusia: tiga juri manusia pada 160 opini; uji binomial dua sisi gagal menolak kinerja setingkat kebetulan untuk dua juri (p = 0,003; 0,10; 0,48); semua juri mengalami truth-bias; Fleiss kappa antarjuri 0,11; pengklasifikasi otomatis hampir 90% akurat. Dampak: bantahan konstruk untuk C2/C3: tidak adanya bukti tekstual yang dapat diamati manusia tidak berarti tidak ada sinyal yang dapat dipakai detektor; teks penipuan dapat dideteksi mesin lewat isyarat yang tidak tampak bagi pembaca manusia. Interpretasi C3 'recall rendah pada butir tanpa bukti = deteksi bertumpu pada kemiripan' karenanya tidak dapat disimpulkan dari label manusia saja. Kappa 0,11 juga peringatan kelayakan bagi penilaian manusia atas teks penipuan. Telaah sejawat: ACL.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P11",
+   "matrix_id": null,
+   "citation": "Steves, M. P., Greene, K. K., & Theofanos, M. F. (2020). Categorizing human phishing difficulty: A Phish Scale. Journal of Cybersecurity, 6(1), tyaa009.",
+   "doi_url": "https://doi.org/10.1093/cybsec/tyaa009",
+   "year": 2020,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1093/cybsec/tyaa009?mailto=research@example.org",
+    "https://api.openalex.org/works/doi:10.1093/cybsec/tyaa009?mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Crossref: tiga penulis, Journal of Cybersecurity 6(1), nomor artikel tyaa009, 2020. Abstrak: skala kesulitan phishing berbasis 'past research in phishing cues and user context', diterapkan pada data latihan phishing perusahaan. Dampak: preseden lama untuk penilaian manusia yang terstruktur atas isyarat yang dapat diamati di teks pesan penipuan (C2, sebagai metode), dikaitkan dengan kinerja deteksi manusia (bukan detektor mesin). Tidak memotong C2 versi EMSCAD; menambah bukti bahwa kodebuku isyarat penipuan bukan hal baru. Badan naskah tidak dibaca. Telaah sejawat: jurnal OUP.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P12",
+   "matrix_id": null,
+   "citation": "Skorin, A., Pinacho-Davidson, P., & Gutiérrez, F. (2026). Automating the NIST Phish Scale with language models: A reduced metric for threat analysis and red team operations. In Proceedings of the 18th International Conference on Agents and Artificial Intelligence (ICAART 2026). SCITEPRESS.",
+   "doi_url": "https://doi.org/10.5220/0014462000004052",
+   "year": 2026,
+   "source_type": "conference",
+   "peer_reviewed": "unclear",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.openalex.org/works/doi:10.5220/0014462000004052?mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "OpenAlex: tiga penulis, ICAART 2026 (OpenAlex mencatat hlm. 3660-3667; nomor edisi '18th' disimpulkan dari tahun, tidak diverifikasi). Abstrak: penerapan manual Phish Scale 'exhibits variability across evaluators'; dataset beranotasi manual; evaluasi pada ham, hard ham, phishing generik dan spear phishing buatan LLM; 'consistent patterns in cue categories and detection difficulty'. Dampak: (i) anotasi isyarat pada pesan sah dan sulit-sah (setara 'koding posting sah untuk spesifisitas' H2.2) sudah dipraktikkan di phishing; (ii) variabilitas antarpenilai pada isyarat penipuan sekali lagi menjadi risiko G1. Telaah sejawat: unclear (SCITEPRESS, kebijakan tidak diperiksa).",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P13",
+   "matrix_id": null,
+   "citation": "Bustio-Martínez, L., Fuentes-Fuentes, V., Agudelo Fuentes, L. F., Herrera-Semenets, V., Llanes, D., Trujillo-Fernández, F. A., Cardeña-Matamoros, C. A., Betancourt-Moreno, C. F., Molano-Jiménez, A. G., & van den Berg, J. (2026). Spanish phishing and legitimate email dataset with technical and psychological annotations. Data in Brief, 67, 112890.",
+   "doi_url": "https://doi.org/10.1016/j.dib.2026.112890",
+   "year": 2026,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.openalex.org/works/doi:10.1016/j.dib.2026.112890?mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "OpenAlex: sepuluh penulis, Data in Brief vol. 67, artikel 112890, terbit 2026-06-04 (jenis data-paper); dataset SpaPhish di Mendeley Data (doi:10.17632/hz2d6gz7pc.5, tidak dibuka). Abstrak: 1.395 surel Spanyol (731 phishing, 664 sah); 'Three independent annotators performed a triple-blind protocol, assigning binary presence labels (0/1) for five dimensions' persuasi, dengan justifikasi singkat dan label konsensus. Dampak: anotasi buta multi-anotator tentang ada/tidaknya isyarat pada pesan penipuan DAN pesan sah (spesifisitas), sehingga keadaan 'tanpa isyarat' muncul secara alami, sudah terbit untuk phishing. C2 kehilangan kebaruan metode; yang tersisa adalah objek (lowongan EMSCAD) dan kategori bukti. Statistik kesepakatan tidak dibaca. Telaah sejawat: Elsevier (Data in Brief).",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P14",
+   "matrix_id": null,
+   "citation": "Desolda, G., Esposito, A., Greco, F., & Tucci, C. (2026). A dataset of phishing and legitimate emails with human classification judgments and psychometric profiles [Preprint]. arXiv:2612.13187.",
+   "doi_url": "https://arxiv.org/abs/2612.13187",
+   "year": 2026,
+   "source_type": "preprint",
+   "peer_reviewed": "no",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://export.arxiv.org/api/query?id_list=2612.26974,2612.13187,2511.21448,2307.15002,2310.09562&max_results=50",
+    "https://api.openalex.org/works?filter=title_and_abstract.search:(phishing%20OR%20scam%20OR%20smishing)%20AND%20(cues%20OR%20indicators)%20AND%20(%22inter-rater%22%20OR%20%22inter-annotator%22%20OR%20kappa%20OR%20%22Krippendorff%22)&mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "arXiv API: empat penulis, v1 2026-12-08. Abstrak: 36 surel (18 phishing, 18 sah) dengan '27 content and presentation cues directly coded during corpus preparation', 23 deskriptor semantik kontekstual (tiga bacaan LLM per surel; keandalan antarpenilai dinilai terpisah untuk deskriptor ini), dan 6.479 penilaian klasifikasi dari 541 peserta. Stimulus dirancang peneliti, bukan teks alami. Dampak kecil: menautkan isyarat terkode dengan akurasi deteksi manusia (bukan detektor mesin); relevan sebagai analog sumbu bukti C3 dan pembanding desain C2. Deposit data terkait di Zenodo (doi:10.5281/zenodo.24687525) tidak dibuka. Telaah sejawat: preprint.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P15",
+   "matrix_id": null,
+   "citation": "Patel, D. (2026). Fifty tokens of signal: A cross-dataset audit of overlap, shortcuts, and label divergence in online-abuse benchmarks. In Proceedings of the 10th Workshop on Online Abuse and Harms (WOAH 2026) (pp. 307-321). Association for Computational Linguistics.",
+   "doi_url": "https://doi.org/10.18653/2026.woah-1.27 ; https://aclanthology.org/2026.woah-1.27/",
+   "year": 2026,
+   "source_type": "workshop",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "partial_full_text",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://aclanthology.org/people/dhruv-patel/",
+    "https://aclanthology.org/2026.woah-1.27/",
+    "https://aclanthology.org/2026.woah-1.27.pdf"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "ACL Anthology: penulis tunggal, WOAH 2026 (Budapest, Oktober 2026), hlm. 307-321, DOI 10.18653/2026.woah-1.27. Dibaca: abstrak, pengantar, metode kebocoran. Lima benchmark abusif (109.698 posting); near-duplicate dengan MinHash/Jaccard; untuk tiap test set ditandai butir yang duplikat eksak atau near-duplicate data latih lalu macro-F1 penuh dibandingkan dengan macro-F1 tanpa butir bocor (penghapusan sisi uji, tanpa pelatihan ulang). Abstrak: 'train/test near-duplicate leakage, though common (up to 9.8% of test items), barely changes macro-F1' untuk TF-IDF LR dan distilBERT. Dampak: audit kebocoran near-duplicate pada benchmark klasifikasi teks berbahaya adalah praktik terbit; bersama P01 dan P02 menunjukkan hasil nol di korpus lain, sehingga besar efek EMSCAD (R2) adalah sifat korpus, bukan temuan metodologis umum. Telaah sejawat: workshop ACL.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P16",
+   "matrix_id": null,
+   "citation": "Opitz, J. (2023). Gzip versus bag-of-words for text classification [Preprint]. arXiv:2307.15002.",
+   "doi_url": "https://arxiv.org/abs/2307.15002",
+   "year": 2023,
+   "source_type": "preprint",
+   "peer_reviewed": "no",
+   "status": "confirmed",
+   "read_depth": "partial_full_text",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://export.arxiv.org/api/query?id_list=2612.26974,2612.13187,2511.21448,2307.15002,2310.09562&max_results=50",
+    "https://arxiv.org/pdf/2307.15002v5"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "arXiv API: v1 2023-07-27, versi 5 dibaca (teks PDF diekstraksi; bagian hasil dan lampiran). KNN dengan jarak bag-of-words 'can even be competitive with BERT' pada banyak set data; skor KNN pada makalah gzip asli optimistis karena pemecahan seri memakai label benar; pada DengueFilipino 'testing and training data are identical'. Dampak: konteks untuk pengamatan R2 (lookup 1-NN hampir menyamai SVM pada FULL): baseline tetangga terdekat yang kompetitif adalah fenomena umum yang sebagian dijelaskan tumpang-tindih latih-uji. Tidak menyangkut scam/lowongan. Versi terbit telaah sejawat tidak ditemukan di OpenAlex. Telaah sejawat: preprint.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P17",
+   "matrix_id": null,
+   "citation": "Balouchzahi, F., Sidorov, G., & Batyrshin, I. (2026). Similarity weighted F1: How similarity between objects affects model evaluation [Preprint]. arXiv:2612.26974.",
+   "doi_url": "https://arxiv.org/abs/2612.26974",
+   "year": 2026,
+   "source_type": "preprint",
+   "peer_reviewed": "no",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://export.arxiv.org/api/query?id_list=2612.26974,2612.13187,2511.21448,2307.15002,2310.09562&max_results=50"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "arXiv API: tiga penulis, v1 2026-12-16. Abstrak: bobot tiap butir uji turun menurut jumlah butir serupa; pada enam test set yang sebagian mengulang data latih, akurasi berbeda 2,5-10 poin dari akurasi pada kasus baru, dan pembobotan menghapus 14-78% selisih itu pada lima set; diuji pada data sintetis, tabular dan citra (bukan teks). Dampak kecil: alternatif terbit (pracetak) untuk melaporkan kinerja yang sadar-kemiripan, relevan dengan unit analisis klaster kemiripan leksikal di revisi-konstruk §3.0. Telaah sejawat: preprint.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P18",
+   "matrix_id": null,
+   "citation": "Vallés, E., & Rosso, P. (2011). Detection of near-duplicate user generated contents: The SMS spam collection. In Proceedings of the 3rd International Workshop on Search and Mining User-Generated Contents (SMUC '11) (pp. 27-34). ACM.",
+   "doi_url": "https://doi.org/10.1145/2065023.2065031",
+   "year": 2011,
+   "source_type": "workshop",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1145/2065023.2065031?mailto=research@example.org",
+    "https://api.openalex.org/works/doi:10.1145/2065023.2065031?mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Crossref: dua penulis, SMUC 2011 (ACM), hlm. 27-34. Abstrak: pesan spam SMS 'can be viewed as near-duplicate texts because mostly created from templates'; alat deteksi plagiarisme dan klasterisasi CLUTO dipakai sebagai filter spam pada SMS Spam Collection. Dampak: (i) bahwa teks scam/spam membentuk klaster near-duplicate dari templat sudah diketahui sejak 2011, sehingga deskripsi klaster kemiripan leksikal EMSCAD bukan temuan; (ii) bantahan konstruk C1: pencocokan near-duplicate adalah mekanisme deteksi spam yang sah, jadi sensitivitas terhadap penghapusan near-duplicate dapat mencerminkan kemampuan yang berguna saat penerapan (templat dipakai ulang), bukan semata artefak evaluasi. Badan naskah tidak dibaca. Telaah sejawat: workshop ACM.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P19",
+   "matrix_id": null,
+   "citation": "Coşkun, B., & Giura, P. (2012). Mitigating SMS spam by online detection of repetitive near-duplicate messages. In 2012 IEEE International Conference on Communications (ICC) (pp. 999-1004). IEEE.",
+   "doi_url": "https://doi.org/10.1109/ICC.2012.6363989",
+   "year": 2012,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.openalex.org/works/doi:10.1109/ICC.2012.6363989?mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "OpenAlex: dua penulis, IEEE ICC 2012, hlm. 999-1004 (Crossref 429 saat dicek). Abstrak: deteksi spam SMS berbasis jaringan dengan 'robust text signatures to identify similar messages that are sent excessively', tahan terhadap modifikasi kecil. Dampak: sama dengan P18 butir (ii): deteksi berbasis near-duplicate adalah strategi anti-spam yang sudah mapan dan diterapkan; tafsiran R2 bahwa kinerja FULL 'dapat diperoleh dengan mencari posting latih paling mirip' perlu dibingkai sebagai sifat dari mana sinyal deteksi berasal, bukan otomatis sebagai inflasi. Badan naskah tidak dibaca. Telaah sejawat: IEEE.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P20",
+   "matrix_id": null,
+   "citation": "Gómez Hidalgo, J. M., Almeida, T. A., & Yamakami, A. (2012). On the validity of a new SMS spam collection. In 2012 11th International Conference on Machine Learning and Applications (ICMLA) (pp. 240-245). IEEE.",
+   "doi_url": "https://doi.org/10.1109/ICMLA.2012.211",
+   "year": 2012,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1109/ICMLA.2012.211?mailto=research@example.org",
+    "https://api.openalex.org/works/doi:10.1109/ICMLA.2012.211?mailto=research@example.org"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Crossref: tiga penulis, ICMLA 2012, hlm. 240-245. Abstrak: analisis duplikat dan near-duplicate pada SMS Spam Collection karena duplikat 'may ease the task of learning SMS spam classifiers and, hence, it could compromise the evaluation of methods'; kesimpulan: prosedur pengumpulan 'does not lead to near-duplicates'. P02 dan repositori P22 kemudian melaporkan near-duplicate tingkat templat pada korpus yang sama dengan definisi lebih longgar. Dampak: audit near-duplicate atas benchmark scam/spam untuk melindungi validitas evaluasi sudah ada sejak 2012; komponen 'audit duplikat benchmark' C1 bukan baru. Telaah sejawat: IEEE.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P21",
+   "matrix_id": null,
+   "citation": "Bhattarai, N., & Parajuli, S. (2026). sms-smishing-leakage-audit: Auditing data leakage in SMS spam benchmarks and evaluating lightweight structural-semantic models for spam and smishing detection [GitHub repository]. https://github.com/B-Nischal/sms-smishing-leakage-audit",
+   "doi_url": "https://github.com/B-Nischal/sms-smishing-leakage-audit",
+   "year": 2026,
+   "source_type": "code_repository",
+   "peer_reviewed": "no",
+   "status": "confirmed",
+   "read_depth": "code_or_data_archive_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.github.com/search/repositories?q=smishing+leakage",
+    "https://raw.githubusercontent.com/B-Nischal/sms-smishing-leakage-audit/HEAD/README.md",
+    "https://github.com/B-Nischal/sms-smishing-leakage-audit"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "GitHub search API: dibuat 2026-12-11, push terakhir 2026-12-12, tanpa lisensi; git ls-remote HEAD 4b0d611. README dibaca (penulis: University of South Dakota; repositori untuk makalah yang belum ditemukan terbit). Isi README: SMS Spam Collection memuat 403 duplikat eksak; setelah normalisasi digit/URL, '189 of 1,672 test messages (11.3%) and 26.3% of test spam appear verbatim in the training set' pada split acak 70/30; klaster templat TF-IDF kosinus >= 0,85 dipakai untuk StratifiedGroupKFold dengan test terkunci 1.026 pesan. Tidak ada pembersihan data latih dengan test tetap dan kontrol seukuran. Dampak: audit kebocoran templat dan pemisahan eksak/templat pada benchmark scam SMS (komponen C1) sudah tersedia publik. Literatur grey.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P22",
+   "matrix_id": null,
+   "citation": "fardinkamal62. (2026). bangla-sms-fraud-reeval: Leak-free re-evaluation of Bangla SMS fraud detection [GitHub repository]. https://github.com/fardinkamal62/bangla-sms-fraud-reeval",
+   "doi_url": "https://github.com/fardinkamal62/bangla-sms-fraud-reeval",
+   "year": 2026,
+   "source_type": "code_repository",
+   "peer_reviewed": "no",
+   "status": "confirmed",
+   "read_depth": "code_or_data_archive_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.github.com/search/repositories?q=smishing+leakage",
+    "https://raw.githubusercontent.com/fardinkamal62/bangla-sms-fraud-reeval/HEAD/README.md",
+    "https://github.com/fardinkamal62/bangla-sms-fraud-reeval"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "GitHub search API: dibuat 2026-10-21, push terakhir 2026-10-22, tanpa lisensi; git ls-remote HEAD 4959314. README dibaca. Audit near-duplicate atas 20.776 SMS penipuan Bangla: klaster union-find dari kecocokan eksak, kunci templat dan kosinus karakter 3-5 gram >= 0,8; '42.7% of rows sit in near-duplicate clusters'; StratifiedGroupKFold per klaster; biaya CV berkelompok ('honest (grouped) CV') menurut README '~1 F1 point'; 'Cluster bootstrap over near-duplicate groups (2,000 resamples)' untuk IK selisih model. Dampak: (i) komponen C1 'skor acak > berkelompok' dan (ii) inferensi dengan bootstrap klaster near-duplicate (diusulkan revisi-konstruk §3.0 sebagai perbaikan R-f) sudah dipraktikkan untuk teks penipuan. Literatur grey; akun tanpa nama asli.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P23",
+   "matrix_id": null,
+   "citation": "aminyvri. (2026). Textaudit: Auditing text-classification benchmarks: preprocessing choices, near-duplicate leakage and label noise [GitHub repository]. https://github.com/aminyvri/Textaudit",
+   "doi_url": "https://github.com/aminyvri/Textaudit",
+   "year": 2026,
+   "source_type": "code_repository",
+   "peer_reviewed": "no",
+   "status": "confirmed",
+   "read_depth": "code_or_data_archive_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.github.com/search/repositories?q=near-duplicate+leakage+spam+OR+phishing+OR+scam",
+    "https://api.github.com/search/repositories?q=user:aminyvri",
+    "https://raw.githubusercontent.com/aminyvri/Textaudit/HEAD/README.md"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "GitHub search API: dibuat 2026-10-22, push terakhir 2026-11-05; git ls-remote HEAD a4d439f. README dibaca: untuk tiap dokumen uji dihitung 'the cosine similarity of its TF-IDF vector to the most similar training document. Documents above a threshold (0.80, 0.90, 0.95) are flagged', lalu skor butir bertanda dibandingkan dengan sisanya; korpus yang diaudit adalah 20 Newsgroups. Dampak kecil: operasionalisasi paparan R2 (kosinus TF-IDF maksimum ke data latih, ambang 0,8, kinerja butir terekspos vs tidak) adalah analisis siap pakai dalam alat audit generik; tidak memotong klaim EMSCAD. Literatur grey.",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  },
+  {
+   "id": "P24",
+   "matrix_id": null,
+   "citation": "Motavali, B. (2024, August 30). Written by one: Common authorship features of fake job posts [Conference abstract]. 34th Meeting of Computational Linguistics in The Netherlands (CLIN 34), Leiden University, Leiden, The Netherlands.",
+   "doi_url": "https://hielkemuizelaar.github.io/clin34_site/abstracts/written-by-one-common-authorship-features-of-fake-job-posts.html",
+   "year": 2024,
+   "source_type": "other",
+   "peer_reviewed": "unclear",
+   "status": "confirmed",
+   "read_depth": "abstract_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.github.com/search/code?q=EMSCAD+nearest+neighbor",
+    "https://raw.githubusercontent.com/hielkemuizelaar/clin34_site/HEAD/abstracts/written-by-one-common-authorship-features-of-fake-job-posts.html",
+    "https://hielkemuizelaar.github.io/clin34_site/"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Ditemukan lewat GitHub code search; abstrak dibaca dari sumber situs CLIN 34 dan halaman situs hidup (CLIN 34 diadakan 30 Agustus 2024 di Leiden menurut beranda situs). Penulis Radboud University. Abstrak: menyelidiki apakah posting lowongan palsu EMSCAD 'share commonalities in language usage, potentially indicating the same authorship' memakai fitur atribusi kepengarangan (leksikal dan sintaksis) sebagai masukan beberapa pengklasifikasi (Naive Bayes, Random Forest, SVM, regresi logistik, K-Nearest Neighbors, Decision Tree); kesimpulan abstrak: fitur itu meningkatkan kinerja model. Dampak: ide v1 bahwa fraud EMSCAD membentuk kelompok satu-pelaku ('kampanye') pernah diajukan untuk EMSCAD (tanpa pengukuran klaster); mendukung keputusan R-e2 untuk tidak menafsirkan klaster kemiripan leksikal sebagai pelaku. Status telaah: unclear (abstrak konferensi, tanpa prosiding yang terverifikasi).",
+   "source_records": [
+    "g0-panel-prior-art-killer"
+   ]
+  }
+ ],
+ "search_log": [
+  "arXiv API: abs:\"near-duplicate\" AND (phishing OR spam OR smishing OR scam OR fraud) -> 3 (none pre-empting)",
+  "arXiv API: abs:(train AND test AND overlap) AND (phishing OR spam OR scam) -> 4",
+  "arXiv API: abs:\"data leakage\" AND (phishing OR spam OR smishing) -> 1",
+  "arXiv API: abs:duplicates AND abs:\"fake review\" -> 0",
+  "arXiv API: abs:\"train-test overlap\" AND classification -> 1",
+  "arXiv API: abs:\"nearest neighbor\" AND \"text classification\" AND memorization -> 0",
+  "arXiv API: abs:kNN AND \"fine-tuned\" AND \"text classification\" AND baseline -> 0",
+  "arXiv API: abs:\"nearest neighbour\" AND (spam OR phishing OR scam OR fraud) -> 6 (none relevant)",
+  "arXiv API: ti:contamination AND \"text classification\" -> 1",
+  "arXiv API: abs:\"similarity to training\" AND classification AND performance -> 16 (P05 CLIP train-test similarity; P17 similarity-weighted F1)",
+  "arXiv API: abs:\"train-test similarity\" -> 2 (P05)",
+  "arXiv API: abs:\"test-train similarity\" -> 0",
+  "arXiv API: abs:scam AND abs:rationale -> 3 (SCRIPTMIND, ScamWeb=N42, elder-scam SLM; no human evidence census of job postings)",
+  "arXiv API: abs:scam AND \"red flags\" AND annotat* -> 0",
+  "arXiv API: abs:phishing AND cues AND annotated -> 6 (P14 Desolda 2612.13187)",
+  "arXiv API: ti:\"Near-Duplicate Overlap\" -> 0; abs:\"matched training substitution\" -> 0; au:Zehao_Li AND abs:SMS -> 0 (P01 is not on arXiv)",
+  "arXiv API: abs:\"job posting\" AND counterfactual -> 1 (not a contrast set); abs:job AND scam AND \"contrast set\" -> 0",
+  "arXiv API: abs:job AND (fraudulent OR scam) AND \"near-duplicate\" -> 0",
+  "arXiv API: abs:(scam OR phishing OR spam) AND kNN AND TF-IDF AND leakage -> 0",
+  "arXiv API: abs:implicit AND scam AND annotat* -> 0",
+  "OpenAlex filter title_and_abstract.search:(phishing OR spam OR smishing) AND (near-duplicate OR \"data leakage\" OR \"train-test overlap\" OR deduplication) -> 336 (screened top results: P01 Li 2026, P03 Craven 2026, P19 Coskun 2012, P18 Valles 2011)",
+  "OpenAlex filter title_and_abstract.search:(\"fake review\" OR \"opinion spam\" OR \"deceptive review\") AND (near-duplicate OR duplicates OR leakage OR overlap) -> 53 (no fixed-test purge design found)",
+  "OpenAlex filter title_and_abstract.search:\"matched training substitution\" -> 1 (P01)",
+  "OpenAlex filter title_and_abstract.search:(\"fixed test set\" OR \"fixed test\") AND (overlap OR near-duplicate OR duplicate) AND (spam OR phishing OR scam OR fraud OR fake) -> 0",
+  "OpenAlex author A5158238702 (Zehao Li) works -> 2; author+title filter -> HTTP 400",
+  "OpenAlex search \"SMS spam filtering: Methods and data\" -> 176 (Delany 2012 ESWA, no abstract; not added, claim unverified)",
+  "OpenAlex search \"On the validity of a new SMS spam collection\" -> 3494 (P20 hit)",
+  "OpenAlex filter (\"nearest neighbor\" OR kNN) AND (\"train-test overlap\" OR \"train-evaluation overlap\" OR \"data leakage\") AND (text OR NLP OR language) -> 15 (none relevant beyond P04)",
+  "OpenAlex filter (scam OR phishing OR fraud OR spam) AND (rationale OR \"evidence spans\" OR highlighted) AND (annotated OR annotators OR \"human annotation\") -> 69 (P13 SpaPhish; no job-posting evidence census)",
+  "OpenAlex filter (phishing OR scam OR smishing) AND (cues OR indicators) AND (inter-rater OR inter-annotator OR kappa OR Krippendorff) -> 4 (P14 and its Zenodo deposit)",
+  "OpenAlex title searches used for verification: Caselli 2020 -> 1831 (hit P06); Latent Hatred -> 943 (hit P07); Ott 2011 -> 951 (hit P10); Arango 2019 -> 5178 (hit P09); Wiegand 2019 -> 9549 (hit P08); Phish Scale -> 8796 (hit P11); Kambhatla 2023 -> 66376 (hit P04); CLIP train-test similarity -> 7671 (hit P05); Gzip vs bag-of-words -> 209 (hit P16); Spanish phishing dataset -> 67 (hit P13); Jindal & Liu opinion spam -> 1268 (not found by title; already L095); leakage-controlled multilingual phishing (PhishGlobe) -> 366 (not found)",
+  "Crossref works/<doi> lookups: P01, P07, P11, P18, P20 confirmed; seven other DOIs HTTP 429 (OpenAlex used)",
+  "DataCite dois/10.5281/zenodo.22854012 -> 1 (P02 metadata)",
+  "Semantic Scholar graph/v1/paper/search \"near-duplicate train test overlap spam phishing detection\" -> 22 (top hit P01 Li 2026)",
+  "Semantic Scholar graph/v1/paper/search \"PhishGlobe leakage-controlled multilingual phishing\" -> PhishGlobe paper not found",
+  "Semantic Scholar graph/v1/paper/search x4 (\"near-duplicate train test leakage phishing detection\"; \"fake job posting nearest neighbor duplicate\"; \"train-test similarity stratified evaluation text classification\"; \"scam message explanation rationale human annotation dataset\") -> HTTP 429 after 3 attempts each, no results",
+  "WebSearch (extended) \"phishing email dataset duplicates train test leakage inflated accuracy deduplication benchmark study\" -> 9 links (P03 Craven 2026)",
+  "WebSearch (standard) \"SMS spam collection near-duplicate messages train test split inflated performance deduplicated evaluation\" -> 10 links (P02, P18, P20)",
+  "WebSearch (standard) \"nearest neighbour baseline matches fine-tuned transformer text classification random split train-test duplicates gzip kNN critique\" -> 10 links (P16 Opitz)",
+  "WebSearch (standard) \"Delany Buckley Greene 2012 \"SMS spam filtering: methods and data\" duplicates near-duplicate messages removed optimistic evaluation\" -> 10 links (full text blocked; not added)",
+  "WebSearch (standard) \"fake job postings EMSCAD KNN k-nearest neighbors accuracy comparison SVM logistic regression results\" -> 10 links (KNN reported as accuracy only; no 1-NN AP on EMSCAD)",
+  "WebSearch (extended) \"text classifier performance stratified by similarity to nearest training example bins near-duplicate test items accuracy drops low-similarity\" -> 10 links (P17)",
+  "WebSearch (extended) \"phishing emails human-annotated cues dataset \"no cues\" category inter-annotator agreement detector performance by cue presence\" -> 9 links (no direct match)",
+  "WebSearch (extended) \"scam OR fraud OR phishing text dataset human-annotated rationales highlighted evidence spans explanation benchmark annotators agreement\" -> 9 links (only known works: L087, N42, L268)",
+  "WebSearch (standard) \"\"no red flags\" OR \"no indicators\" category annotation scam messages human coders proportion of scams without textual cues\" -> 10 links (none academic)",
+  "WebSearch (standard) \"audit train-test duplicates text classification benchmarks AG News Yelp IMDB overlap near-duplicates inflated accuracy study\" -> 10 links (general flags only)",
+  "WebSearch (standard) \"Ott 2011 finding deceptive opinion spam human judges chance accuracy classifier 90% humans cannot detect cues\" -> 10 links (P10)",
+  "WebSearch (standard) \"implicit versus explicit hate speech annotated classifier recall much lower on implicit examples stratified evaluation human-annotated explicitness\" -> 10 links (P06, P07)",
+  "WebSearch (standard) \"\"nearest neighbor\" lookup baseline training set nearly matches fine-tuned model test performance explained by train-test overlap NLP paper\" -> 10 links (P04 Kambhatla)",
+  "WebSearch (extended) \"fake job postings near-duplicate templates TF-IDF cosine nearest neighbour lookup baseline performance EMSCAD GitHub kaggle\" -> 10 links (all already in inventory (e.g. Veridyx, L209, L232))",
+  "WebSearch (extended) \"fraudulent job postings that copy legitimate job ads with minimal edits cloned job posting impersonation detection paired dataset 2026\" -> 9 links (no job-posting contrast set found)",
+  "WebSearch (standard) \"counterfactual fake job posting detection LLM-generated variants of real job ads minimal edit scam insertion benchmark\" -> 10 links (only known L207/N63/N64)",
+  "WebSearch (standard) \"analisis cek fakta hoaks lowongan kerja palsu turnbackhoax klarifikasi perusahaan sumber verifikasi penelitian 2025 2026\" -> 15 links (fact-check pages only; no academic study)",
+  "WebSearch (standard) \"implicit abuse examples classified correctly only because of author or topic overlap between train and test, item-level analysis explicitness by overlap\" -> 10 links (P15 via ACL author page; P08)",
+  "GitHub search/repositories \"near-duplicate leakage spam OR phishing OR scam\" -> 56 (P23 Textaudit; generic near-dup audit labs)",
+  "GitHub search/repositories \"EMSCAD leakage\" -> 2 (known); \"EMSCAD near-duplicate\" -> 0; \"fake job near-duplicate\" -> 0; \"fake job postings leakage\" -> 3 (known); \"job scam leakage\" -> 1 (known)",
+  "GitHub search/repositories \"phishing near-duplicate leakage\" -> 1; \"spam near-duplicate leakage\" -> 0; \"smishing leakage\" -> 2 (P21, P22); \"scam detection near-duplicate\" -> 0",
+  "GitHub search/code \"EMSCAD nearest neighbor\" -> 38 (P24 CLIN 34 abstract); \"fake_job_postings\" \"NearestNeighbors\" -> 0",
+  "Hugging Face datasets search: scam rationale / scam explanation / phishing explanation / fake job contrast / job scam counterfactual / emscad dedup / emscad near-duplicate / fake job leakage -> 0 each; job-scam -> 10 (all already in inventory/matrix); emscad, smishing-leakage, scam-rationale, phishing-rationale -> 0; full-text \"near-duplicate leakage job\", \"EMSCAD duplicates\" -> 0",
+  "WebFetch: mdpi.com Future Internet 18(12) 653 (ok, P03); ijert.org ?p=56286 (ok, P02); core.ac.uk Delany 2012 (403); aclanthology.org/people/dhruv-patel (ok, P15)",
+  "Read-only checks of Phase 0 files: research/phase0/results/controlled_experiment.md sections 5 and 7 (M1 vs M4 AP per condition); replication_report.md sections 0, 3, 5, 8; power_sim.json key A.strata",
+  "Coverage limits: Garuda, SINTA and Google Scholar unreachable (inherited); ScienceDirect 403 for Jobu body; Wang et al. POM abstract-only; IEEE Xplore/ACM DL full texts of P01, P09, P18-P20 not read; Semantic Scholar rate-limited after one query"
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "lens": "SIGNIFICANCE (\"so what?\"). I assume every claim C1-C5 is novel and ask whether confirming it would matter to four audiences: (a) researchers building job-scam detectors, (b) platforms and practitioners, (c) evaluation practice, (d) thesis examiners and reviewers at realistic venues. I weigh each claim against what is already known and against the size of model differences in the EMSCAD literature. I also ask whether EMSCAD still represents current scams, and I take this repository's BERT/ALBERT/RoBERTa thesis as the user context. Every number cites a committed file and section/key, or a primary source with the access level I actually reached. Where I derived a number from committed result files, I give the file and column and label it exploratory. Coverage limits apply throughout: Garuda, SINTA and Google Scholar were unreachable, ScienceDirect returned 403 for the Jobu journal body, and Wang et al. (POM) is abstract-only. Not finding prior art is not proof that none exists.",
+ "claim_verdicts": [
+  {
+   "claim": "C1 as in v1: a leakage-controlled backbone (fixed TEST, near-duplicate purge of training, size-matched control, exact-duplicate share separated) for TF-IDF and the repository's BERT/ALBERT/RoBERTa on EMSCAD",
+   "verdict": "incremental for the field; significant only as a thesis chapter about how this repository's own results should be read",
+   "strongest_evidence_for": "The corrected effect is large next to the model gaps the field reports. M1 FULL->PURGED is -0.088 AP. Net of random removal it is +0.076 AP (NB [+0.055, +0.097]; cluster percentile [0.036, 0.120]). Sources: research/phase0/results/controlled_experiment.md sections 1 and 6.1; power_sim.md section B 'global cluster bootstrap'. Model gaps in accessible sources, for comparison: (1) this repository's own thesis run (artifacts/summary/mean_std_by_model.csv; README 'Mean Test Metrics Across 3 Seeds'; not reproduced in Phase 0): PR-AUC (average_precision_score) BERT 0.9232, RoBERTa 0.9106, ALBERT 0.9007, TF-IDF+LinearSVM 0.9449. So BERT-RoBERTa is 0.013, BERT-ALBERT 0.023 and LinearSVM-BERT 0.022, with seed SDs of 0.021-0.025. In artifacts/summary/significance_tests.csv, BERT vs RoBERTa at seed 42 is +0.0127 [-0.013, +0.038], p 0.296. (2) Naude et al. 2023 (full text, read_naude.json key_results): weighted F1 TF-IDF+SVM 0.868, XLNet 0.839, RoBERTa 0.806, BERT 0.780, on about 300 test rows with no CIs. (3) Xiao et al. Zenodo archive (code/data archive, read_xiao.json key_results): BERT-TextCNN 79.49+/-2.20, BERT-CLS 80.47+/-3.22, RoBERTa-TextCNN 81.57+/-5.11 F1; under the cluster bootstrap no between-model difference excludes zero; Linear SVM random vs cluster split 93.10 vs 80.80. (4) Vidros et al. 2017 (full page fetched this session, https://www.mdpi.com/1999-5903/9/1/6): bag-of-words RF 0.912 vs NB 0.863 F-measure; ruleset RF = J48 0.906. The FULL->PURGED drop is therefore about 4-7 times the between-transformer gaps in this thesis. Exact-dedup alone leaves +0.060 AP of the drop (controlled_experiment.md 6.1, delta_exactT_to_purged). That message bears directly on users of the exact-deduplicated EMSCAD in circulation (Shi et al. 2021 fake_job_postings2, matrix N41) and of DIFrauD.",
+   "strongest_evidence_against": "(1) The phenomenon is already public. On EMSCAD: veridyx +0.047 PR-AUC naive vs grouped; jobsjis 0.950 -> 0.886 -> 0.663; Carpio AP 0.87 -> 0.72; sandeep-136 recall 0.789 vs 0.655; cudapuca0 0.97 -> 0.68 (hunt_leakage-dedup.json finds; matrix C1 table). Peer-reviewed: Zeng et al. 2026 (matrix L084, full text). In general ML: Allamanis 2019, inflation 'up to 100%' (arXiv 1812.06469 abstract, re-read this session); Barz & Denzler 2020, 3.3% and 10% of CIFAR test images have training duplicates (MDPI full page fetched this session); Lee et al. 2022, overlap 'affects over 4% of the validation set of standard datasets' (arXiv 2107.06499 abstract, re-read). (2) A shift that hits all models equally cannot reorder them. Mean AP order M1 > M3 > M4 > M2 is identical under FULL (0.9407/0.9325/0.9300/0.9210) and PURGED (0.8529/0.8428/0.8340/0.8109) (controlled_experiment.md section 5). Barz & Denzler report the same pattern: 'The ranking of the architectures did not change on CIFAR-100', and only one swap on CIFAR-10. (3) Grey sources that ran DistilBERT under grouped splits found it no better than TF-IDF: jobsjis 0.652 vs LR 0.663; veridyx 0.745 vs TF-IDF-LR 0.858 (hunt_leakage-dedup.json). So the hoped-for result that transformers overtake lexical models after the purge has weak prior support. (4) EMSCAD covers 2012-2014 Workable postings from English-speaking countries (Vidros 2017, fetched), so the result says little about current scams.",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C1 as revised: an estimate on EMSCAD-linear, decomposed into total / size / generic TEST-similarity / near-duplicate-specific parts, with graded dependence on training similarity",
+   "verdict": "not significant as a near-duplicate headline; moderately significant as guidance on how to read EMSCAD scores",
+   "strongest_evidence_for": "The graded result changes how any EMSCAD random-split score should be read. (1) Within training-similarity bins, recall at FPR 1% is almost the same under FULL, PURGED and CONTROL-R; the largest range is 0.050 (power_sim.md A2, exploratory). The conditions differ in how many items they leave in low-similarity bins. (2) A 1-NN lookup reaches AP 0.930 against M1's 0.941 under FULL, and 0.834 against 0.853 under PURGED (controlled_experiment.md section 5, M4 rows). R4 section 8 rates the FULL value 'usable as evidence (descriptive)'. Most of the performance reported on EMSCAD is therefore reachable by retrieving the most similar training posting. (3) Most TEST fraud items sit at the ceiling: exposed items have recall 0.991 (65.3 per partition) and mid-similarity items 0.972 (30.4). The low-similarity stratum (34.3 items per partition) has recall 0.671 and carries almost all the discrimination (power_sim.md A3). One TEST fraud item equals 0.0077 recall (replication_report.md section 6). My own exploratory derivation from controlled_experiment_long.csv.gz (metric 'ap', partition means over draws) points the same way: single-split rankings are unstable. M4 beats M1 in 9 of 30 FULL partitions, and the sign of M1-M4 differs between FULL and PURGED in 12 of 30 (0.40). These are cheap, actionable points for evaluation practice.",
+   "strongest_evidence_against": "The near-duplicate-specific component is +0.041 AP (NB [+0.013, +0.069]) but [-0.021, +0.103] with the combined SE, so its interval contains 0 (replication_report.md section 3; power_sim.md section B decomposition table). That combined SE rests on an assumed scale (power_sim.md section B). The component is about 1.4 times the NB MDE (replication_report.md section 6). It cannot change any published ranking: a ranking changes only through a model x purge interaction. In Phase 0 those interactions widened gaps and never reversed the mean order: M1-M2 goes from +0.020 to +0.042 AP (controlled_experiment.md section 5). My derivation from controlled_experiment_long.csv.gz gives an M1-M2 interaction of -0.022 AP (SD 0.008) and no sign change in any of 30 partitions. The revision itself concedes that 'specific' only means 'attached to the most similar rows' (revisi-konstruk-dan-statistik.md 1.2(c)). Similarity-stratified evaluation is an established idea (Elangovan et al. 2021, matrix L164; Lewis et al. 2021, matrix L165).",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C2 (v1 and revised): double-blind human annotation of human-observable textual evidence, with a 'no textual evidence' category, plus specificity against legitimate postings (H2.2)",
+   "verdict": "potentially the most significant claim, but only if G1 agreement is reached; its significance depends on specificity (H2.2), not prevalence alone",
+   "strongest_evidence_for": "If a large share of EMSCAD fraud has no human-observable textual evidence, much of the EMSCAD literature is measuring provenance or templates rather than scam content. That matters to researchers and to explanation features. EMSCAD labels came from 'suspicious client activity, false contact or company information, candidate complaints' (Vidros 2017, fetched). The reproduced regex cues are weakly specific: any of five families matches 226/866 fraud vs 3,460/17,014 legitimate rows. Urgency matches 89/866 fraud vs 2,222/17,014 legitimate, and ID/bank 20/866 vs 944/17,014, both more frequent in legitimate rows (reviewer_probes.md RP71, REPRODUCED). This repository's app shows regex 'red flags' of the same kinds (bank/payment, urgency, guaranteed income) next to the transformer verdict (src/models/heuristics.py). A human-validated specificity result would bear directly on whether those flags mislead users.",
+   "strongest_evidence_against": "The 'text is not enough' thesis is already stated informally (Fernandosr85, matrix N29) and is implied by Vidros's off-text labelling. Naude et al. already typed all 866 frauds (matrix L011). Agreement may fail: Moyo 2024 reports kappa 0.27 then 0.03 (hunt_human-evidence.json finds[3]). At kappa 0.27-0.31 the estimate of pi0 is biased by about +/-0.05 toward 0.5 and coverage falls to 0.34-0.54 (power_sim.md section C; revisi-konstruk-dan-statistik.md 0.3). A result like 'pi0 is about 0.7 with poor agreement' is publishable mainly at interdisciplinary venues of the kind where Naude (AI & Society) and Nanath & Olney (JJIMEI) appeared. It costs about 68-135 annotator-hours (revisi-konstruk-dan-statistik.md section 5).",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C3 (v1 2x2 interaction of recall x evidence x near-duplicate exposure; revised as H3.1, the evidence gap in the low-similarity stratum)",
+   "verdict": "interaction not significant (degenerate at the ceiling); H3.1 marginal and underpowered",
+   "strongest_evidence_for": "H3.1 asks whether detectors find new-template fraud only when it carries textual evidence. That is the practically relevant question, and the persistent EMSCAD difficulty sits in the low-similarity stratum (recall 0.671; power_sim.md A3).",
+   "strongest_evidence_against": "Exposed recall under FULL is 0.991 (power_sim.md A3), so the interaction effectively equals the evidence gap in the low stratum. Interaction MDE80 is 0.179-0.197 against 0.172-0.195 for H3.1 at kappa 1 (power_sim.md section E; revisi-konstruk-dan-statistik.md 1.3). The low stratum holds only 281 texts in 270 clusters. MDE80 is 0.17-0.28 depending on kappa, and a 'no effect' result is practically unreachable (P <= 0.022). Analogue designs exist (Lewis 2021, L165; sandeep-136, L232; SCAMBENCH, L133). Confirming the cross would not change what any of the four audiences does.",
+   "confidence": "high"
+  },
+  {
+   "claim": "C4: hand-written contrast set inserting scam content into legitimate postings, with benign look-alikes and false-flip rate as the outcome",
+   "verdict": "low-to-moderate significance (domain transfer); significant for this app only if G2 shows the repository's transformers behave differently from TF-IDF",
+   "strongest_evidence_for": "The reproduced pilot shows that TF-IDF+LinearSVC does not react to inserted scam content: 0 flips out of 200 for fee, messaging-app and bank/ID payloads (pilot_reproduction.md; reviewer_probes.md table rows 'payload insertion', exact). That tells practitioners that an EMSCAD-trained detector does not encode scam semantics. A false-flip rate on benign look-alikes would bear directly on this app's users.",
+   "strongest_evidence_against": "The design pattern is published (SITO L203, Bharat-Scam-X L085, cycloevan L207, Xu et al. N10), and 'LLMs over-flag benign cues' is not new (matrix C4). All positives are synthetic, written by the authors. The G2 gate (transformer/LLM probe) is untested. Writing takes about 100-150 hours (revisi-konstruk-dan-statistik.md section 5).",
+   "confidence": "medium"
+  },
+  {
+   "claim": "C5: Indonesian fact-checked job scams, measuring how often falsity is established off-text",
+   "verdict": "low scientific significance (likely unsurprising) but high practical significance for Indonesian users of a text-only detector like this app",
+   "strongest_evidence_for": "Regex heuristics on Mafindo (reproduced) show that 81.1% of debunks rest on an official clarification or channel, 73.2% say the organisation denies the posting, and 73.6% use impersonation wording (reviewer_probes.md RP55). Only 18.9% mention a fee (RP56); narratives have a median of 52 words against 349 for EMSCAD (RP57); 22.0% are task or part-time style (RP58). The fraud Indonesian users actually meet is mostly impersonation of real employers, which is the real-world form of the user's 'copy of a real posting' concern. It is decided by reference to official channels, not by the text.",
+   "strongest_evidence_against": "The figures are regex heuristics, not human coding. The precedent method exists (Rodriguez-Fernandez et al. 2026, 52.6% organisational denials, matrix N15; Glockner et al. 2022, N16). The matrix itself judges the result 'likely unsurprising'. Only 106-142 items have verbatim text (RP52), so the half-width is 0.081-0.094 (revisi-konstruk-dan-statistik.md 3.5). Garuda and SINTA were unreachable, so an Indonesian precedent cannot be excluded.",
+   "confidence": "medium"
+  },
+  {
+   "claim": "Implied claim: Phase 0 results would change how published EMSCAD model comparisons rank models",
+   "verdict": "not supported",
+   "strongest_evidence_for": "Purging roughly doubles the linear between-model gaps (M1-M2 from 0.020 to 0.042 AP; controlled_experiment.md section 5). So random splits compress differences toward the ceiling.",
+   "strongest_evidence_against": "There is no mean-rank reversal among M1-M4 (controlled_experiment.md section 5). Barz & Denzler report preserved rankings (fetched). Between-transformer gaps in this thesis are within about one seed SD and not significant to begin with (artifacts/summary/significance_tests.csv). Encoder MDE80 for the purge components is 0.041-0.082 AP at 3x5-fold, NB only (power_sim.md B 'Encoder planning'). An interaction capable of reordering BERT/ALBERT/RoBERTa (gaps of 0.01-0.02) is below what any affordable design can detect.",
+   "confidence": "medium"
+  }
+ ],
+ "assumption_challenges": [
+  {
+   "assumption": "F1: v1 ranking and the judge's rough score of 6.6",
+   "verdict": "weakened",
+   "evidence": "The 6.6 is an unreviewed judgement (README v1 'Skor Kandidat'; v1-review-records.json judge.recommended: 'has not been through adversarial review'). The judge gave the audit form 6.5 for significance. Part of that rationale was 'how recall depends on that' (judge.scores[0].rationale), which Phase 0 shows is degenerate at the ceiling (power_sim.md A3/E). Another part, 'would also explain the thesis result that TF-IDF matches BERT', cannot be tested without transformers. Moreover, grey grouped-split results (jobsjis, veridyx; hunt_leakage-dedup.json) and Xiao (read_xiao.json) show the lexical >= transformer pattern persisting without near-duplicates, so near-duplicates cannot be the whole explanation. The judge put the top three within noise. Significance for the combined project should be scored lower than 6.5. No numeric v1 score should be carried forward as evidence."
+  },
+  {
+   "assumption": "F2: v1 demotion of Counterfactual Job Scam Detection",
+   "verdict": "upheld",
+   "evidence": "The text-only, EMSCAD-based form of the idea lacks the material it needs. Only 10 of 866 fraud rows have a legitimate neighbour at cosine >= 0.8 (revisi-konstruk-dan-statistik.md 1.4 F2, citing R5). Even 'corporate identity theft' rows have a legitimate lexical neighbour in only 3 of 234 cases (naude_types.md Summary). The documented edits (contact or link changes; IC3 2022, FTC 2023 per 01-tinjauan-literatur.md section 4) are off-text or hashed. Growth is in message-initiated task scams: 38.8% of sampled job-scam reports in H1 2024 against 0.6% in 2021, and first contact is 'an unexpected text or WhatsApp message' (FTC Data Spotlight, fetched this session). One caveat: the demotion should not be read as 'the threat is insignificant'. In Indonesian fact-checks, impersonation of real employers dominates (RP55: 73.6% impersonation wording, 81.1% official-channel clarification). The user's priority stays highly significant in practice once restated as reference-based verification of impersonation, not as a text classifier on EMSCAD."
+  },
+  {
+   "assumption": "F3: 'text-decidability' as the central construct, plus Modules A/B",
+   "verdict": "weakened",
+   "evidence": "The construct's significance rests entirely on C2's measured prevalence and specificity. The C3 cross adds nothing at the ceiling (power_sim.md E). Module A is a domain transfer with low-to-moderate significance (matrix C4). Module B carries practical rather than scientific significance (matrix C5 'likely unsurprising'). The revised construct (human-observable textual evidence) is more honest but no more significant. Its value comes only if specificity (H2.2) is measured and tied to explanation features such as src/models/heuristics.py."
+  },
+  {
+   "assumption": "F4: review recommendations R-a..R-f, especially the R-e construct replacements and 'C3's interaction is the original contribution'",
+   "verdict": "weakened",
+   "evidence": "Keep the R-e vocabulary changes. But even 'sensitivity to near-duplicate removal net of random removal' overstates specificity, because about half of it is generic TEST-similarity (replication_report.md section 3). From a significance standpoint the near-duplicate label should be demoted further, to 'dependence on training similarity'. The idea that the C3 interaction is the original contribution is refuted on significance grounds: even if original, it has no information content beyond the low-stratum evidence gap (power_sim.md E; revisi-konstruk-dan-statistik.md 1.3). The R-d controlled experiment was worth doing. Its significance lies in what it says about reading EMSCAD scores (1-NN, graded dependence, exact-dedup residual), not in confirming a near-duplicate effect."
+  },
+  {
+   "assumption": "F5: prior-art conclusions (no claim pre-empted; C1 survives as a combination with a 10-15% chance of an exact match and >50% chance reviewers call it incremental; C3 2x2 not found)",
+   "verdict": "weakened",
+   "evidence": "'No claim pre-empted' is upheld only as a statement about the searches, with the stated coverage limits. Pre-emption does not decide significance, though. Assuming C1 is novel, the general ML literature (Allamanis; Barz & Denzler; Lee et al.; Elangovan; Lewis) plus at least six EMSCAD grey sources and Zeng 2026 (matrix C1 table) make 'incremental' close to certain for C1 alone, not merely >50%. The 10-15% figure is a subjective agent estimate with no evidential basis. 'C3 2x2 not found' is upheld as a search statement, but the cross has low significance."
+  },
+  {
+   "assumption": "F6: R2 plan as a confirmatory pre-specification, and robustness checks as independent confirmations",
+   "verdict": "refuted",
+   "evidence": "R4 shows the plan was not blind: the v1 review records already contained CONTROL - PURGED 0.079 PR-AUC (replication_report.md section 5). Robustness variants share partitions and features: word12 vs char5 correlate at 0.94, and EQUALISED is the same contrast (replication_report.md section 6). The significance consequence is that Phase 0 C1 can only be sold as an estimate on one dataset and one model family, which lowers its weight with reviewers further."
+  },
+  {
+   "assumption": "Other: EMSCAD is a representative test bed for current job scams",
+   "verdict": "refuted",
+   "evidence": "Vidros et al. 2017 (fetched): Workable ATS ads published 2012-2014, only English-speaking countries, top fraud countries US/AU/UK/CA. The release has no posting dates, so no temporal split is possible (controlled_experiment.md 'What the data do NOT show'). Current threat: FTC 2024 reports task scams at 38.8% of sampled job-scam reports in H1 2024, about 20,000 reports in H1 2024 against about 5,000 in all of 2023, and first contact by text or WhatsApp. Indonesia: Mafindo job debunks have a median of 52 words, 73.6% impersonation wording and 22.0% task or part-time style (RP55, RP57, RP58). EMSCAD findings therefore matter for the benchmark and its literature, not for the current threat or for this app's likely users."
+  }
+ ],
+ "recommended_decision": "REVISE",
+ "decision_rationale": "Seen through the significance lens, the evidence does not support GO for the v1/v2 project as framed. It also does not justify NO-GO, because one core is cheap, real, and directly relevant to this user's thesis.\n\n(1) What would matter if confirmed. The C1 estimate is large next to every model gap I could verify. FULL->PURGED is -0.088 AP and net-of-random is +0.076 AP (controlled_experiment.md sections 1 and 6.1). For comparison, this repository's BERT/RoBERTa/ALBERT PR-AUC gaps are 0.013-0.023 with seed SD of about 0.02, and TF-IDF+LinearSVM at 0.945 leads BERT by 0.022 (artifacts/summary/mean_std_by_model.csv; not reproduced in Phase 0). Naude's transformer spread is 0.026 weighted F1 (read_naude.json). Xiao finds no between-model difference that excludes zero (read_xiao.json). The 1-NN lookup reaches 0.930 AP against 0.941 for M1 (controlled_experiment.md section 5). So reading an EMSCAD random-split score as 'model quality' is largely reading retrieval of similar postings. That message is the one significant, actionable output for evaluation practice and for thesis examiners. Under a random split, the user's fine-tuned transformers sit in the same AP range as a nearest-neighbour lookup (different partitions; indicative only).\n\n(2) What would not matter. The near-duplicate-specific component (+0.041 AP, combined-SE CI [-0.021, +0.103]; power_sim.md section B) cannot reorder published rankings. In Phase 0 the purge left the mean order M1 > M3 > M4 > M2 unchanged and only widened the gaps. Barz & Denzler found rankings preserved on CIFAR. Between-transformer differences of 0.01-0.02 are below the encoder MDE of 0.041-0.082 AP (power_sim.md B, encoder planning). The C3 interaction is degenerate at the 0.991 ceiling. EMSCAD is 2012-2014 Workable data from English-speaking countries, while current growth is in message-initiated task scams (FTC 2024) and Indonesian impersonation hoaxes (RP55). The phenomenon itself is already well documented in grey literature and in general ML.\n\n(3) Realistic venues. These are journals and workshops where the closest prior art appeared, by scope: Information (MDPI; Zeng 2026), Array (Jobu 2026), Future Internet (Vidros 2017), IEEE Access, AI & Society (Naude 2023, for C2), LREC-COLING-style resource tracks (DIFrauD), and the Insights from Negative Results in NLP workshop (site header says co-located with NAACL, June 2027; page header only). A security or fraud venue such as APWG eCrime fits poorly, because EMSCAD is dated (scope known from a search snippet only). SINTA-ranked Indonesian journals suit C5; ranks could not be verified because SINTA was unreachable. ACL/EMNLP main tracks are not realistic, as v1 also concluded.\n\n(4) The REVISE direction.\n- Make the core a short, honest evaluation-practice contribution: a 1-NN baseline, recall as a function of training similarity, the exact-dedup residual (+0.060 AP after exact dedup; controlled_experiment.md 6.1), cluster-level CIs, and the repository's transformers in Phase 1 with no ranking claims.\n- Treat C2 with H2.2 specificity, gated by G1, as the only potentially high-significance scientific claim, and link it to the app's red-flag heuristics.\n- Re-express the user's counterfactual priority as Indonesian impersonation and reference verification (C5 extended), where practical significance is high.\n- Drop C3 and the 'near-duplicate-specific' headline.\nIf G1 fails and the transformer Phase 1 shows the same pattern as the linear models, what remains is a thesis chapter and a workshop note, not a journal-grade contribution. The user should be told that plainly.",
+ "must_fix": [
+  "Remove the near-duplicate-specific component (+0.041 AP) from any headline or abstract. Its combined-SE CI is [-0.021, +0.103] (power_sim.md section B). It cannot change any ranking, and the purge in Phase 0 only widened gaps (controlled_experiment.md section 5). Report it as exploratory.",
+  "Reframe C1's significance as 'how to read EMSCAD scores'. Report the 1-NN lookup baseline (AP 0.930 vs 0.941 FULL; 0.834 vs 0.853 PURGED), recall by training-similarity bin (power_sim.md A2), the small effective set of non-ceiling TEST fraud items (about 34 per partition; power_sim.md A3), and the residual after exact dedup (+0.060 AP; controlled_experiment.md 6.1). Address that last point explicitly to users of fake_job_postings2 (Shi et al. 2021) and DIFrauD.",
+  "Do not claim, or pre-register as confirmatory, any change in the BERT/ALBERT/RoBERTa ranking under purge. Gaps of 0.01-0.02 AP are below the encoder MDE of 0.041-0.082 AP (power_sim.md B, encoder planning). If transformers are run, state in advance that between-model interactions are descriptive.",
+  "Put the 1-NN lookup and TF-IDF baselines next to every transformer number in the thesis-linked work. State that this repository's own transformer PR-AUCs (artifacts/summary/mean_std_by_model.csv) were not reproduced in Phase 0.",
+  "Drop the C3 interaction as a contribution. Keep H3.1 only if G1 passes, and report its MDE of 0.17-0.28 (power_sim.md E).",
+  "Make H2.2 (specificity against legitimate postings) co-primary with pi0 in C2, because significance depends on whether evidence discriminates. RP71 (reproduced) shows urgency and ID/bank cues are more frequent in legitimate rows. Tie the result to the app's red-flag heuristics (src/models/heuristics.py) as an application of the finding.",
+  "Add an explicit representativeness statement wherever C1-C3 are framed. EMSCAD is 2012-2014 Workable data from English-speaking countries with no dates (Vidros 2017). The current threat is message-initiated task scams (FTC 2024 Data Spotlight) and, in Indonesia, impersonation (RP55). Make no claim about current scams.",
+  "Replace the v1 score of 6.6 and the significance score of 6.5 with a qualitative statement. The 'how recall depends on evidence' and 'explains TF-IDF matches BERT' rationales are degenerate or untestable at Phase 0.",
+  "If the user's counterfactual priority is kept, restate it as reference-based verification of impersonation on Indonesian fact-checks, not as an EMSCAD text-only benchmark. Cite RP55, RP59 and RP60, and Park et al. 2017 as the structural precedent.",
+  "Name venues by scope only. Do not state SINTA or Scopus tiers, which were unverifiable (SINTA unreachable). Do not cite N19 (not_found in the addendum), L063 or L258."
+ ],
+ "new_prior_art": [
+  {
+   "citation": "Barz, B., & Denzler, J. (2020). Do we train on test data? Purging CIFAR of near-duplicates. Journal of Imaging, 6(6), 41.",
+   "doi_or_url": "https://doi.org/10.3390/jimaging6060041 (read at https://www.mdpi.com/2313-433X/6/6/41)",
+   "access_level": "full_text (publisher HTML via a summarising fetch tool; quotes as returned by the tool). This upgrades matrix N37, which is abstract_only.",
+   "claims_affected": "C1 significance",
+   "note": "Already in the matrix and addendum (N37); not a new work. The results add the significance point: 'The ranking of the architectures did not change on CIFAR-100', with only one swap on CIFAR-10. Error rose 0.41 pp (CIFAR-10) and 2.73 pp (CIFAR-100). This supports the expectation that near-duplicate removal lowers levels but rarely reorders models. Design differs from C1: the test set is repaired and training is fixed."
+  },
+  {
+   "citation": "Vidros, S., Kolias, C., Kambourakis, G., & Akoglu, L. (2017). Automatic detection of online recruitment frauds: Characteristics, methods, and a public dataset. Future Internet, 9(1), 6.",
+   "doi_or_url": "https://doi.org/10.3390/fi9010006 (read at https://www.mdpi.com/1999-5903/9/1/6)",
+   "access_level": "full_text (publisher HTML via a summarising fetch tool)",
+   "claims_affected": "C1, C2, representativeness",
+   "note": "Already in v1. Re-verified this session: ads published 2012-2014; English-speaking countries only; labels assigned by Workable staff from client activity, false contact or company information and complaints; the authors acknowledge duplicates because 'scammers often repost the same ad' and skipped them in a balanced 900-ad subset (10-fold CV; BoW RF 0.912 vs NB 0.863 F-measure)."
+  },
+  {
+   "citation": "Federal Trade Commission (2024, December 12). Paying to get paid: Gamified job scams drive record losses. FTC Data Spotlight.",
+   "doi_or_url": "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2024/12/paying-get-paid-gamified-job-scams-drive-record-losses",
+   "access_level": "full_text (page fetched this session)",
+   "claims_affected": "representativeness of EMSCAD; F2",
+   "note": "Already in the inventory (L107); re-verified. Task scams were 38.8% of a random sample of 500 job-scam reports in H1 2024 (5.6% in 2023, 1.6% in 2022, 0.6% in 2021, none in 2020). About 20,000 reports in H1 2024 against about 5,000 in all of 2023. Reported losses: $90M (2020) to $286M (2023). The scam 'typically starts with an unexpected text or WhatsApp message'."
+  },
+  {
+   "citation": "Allamanis, M. (2019). The adverse effects of code duplication in machine learning models of code. Onward! 2019.",
+   "doi_or_url": "https://arxiv.org/abs/1812.06469",
+   "access_level": "abstract_only (this session; the matrix records partial_full_text from an earlier agent)",
+   "claims_affected": "C1 significance",
+   "note": "Abstract re-read: metrics are 'sometimes inflated by up to 100%' on duplicated vs de-duplicated code corpora. Matrix N36."
+  },
+  {
+   "citation": "Lee, K., Ippolito, D., Nystrom, A., Zhang, C., Eck, D., Callison-Burch, C., & Carlini, N. (2022). Deduplicating training data makes language models better. ACL 2022.",
+   "doi_or_url": "https://arxiv.org/abs/2107.06499",
+   "access_level": "abstract_only",
+   "claims_affected": "C1 significance",
+   "note": "Abstract re-read: train-test overlap 'affects over 4% of the validation set of standard datasets'. Matrix N68."
+  },
+  {
+   "citation": "Workshop on Insights from Negative Results in NLP (venue page).",
+   "doi_or_url": "https://insights-workshop.github.io/",
+   "access_level": "metadata_only (page header; the CFP page returned 404)",
+   "claims_affected": "venue realism for C1 as an evaluation note",
+   "note": "The header states it is co-located with NAACL, San Francisco, 2 June 2027. Scope text was not retrieved."
+  },
+  {
+   "citation": "APWG Symposium on Electronic Crime Research (eCrime) 2026, Lisbon, 2-6 November 2026.",
+   "doi_or_url": "https://apwg.org/events/ecrime2026",
+   "access_level": "snippet_only (search results; the page itself was not opened)",
+   "claims_affected": "venue realism (security/fraud venue)",
+   "note": "The search snippet describes a focus on cybercrime causing financial loss. Fit for a dated-benchmark audit is weak. Unverified beyond the snippet."
+  }
+ ],
+ "pivots": [
+  {
+   "name": "P1. Similarity-controlled re-evaluation of this repository's BERT/ALBERT/RoBERTa vs TF-IDF and a 1-NN lookup on EMSCAD",
+   "description": "Run FULL / CONTROL-R / NEXT-NEAREST / PURGED, plus recall by training-similarity bin, for the repository's three transformers, TF-IDF+LinearSVC and 1-NN. The aim is to state how much of each model's random-split score is retrieval of similar postings. No ranking claims below the MDE.",
+   "assessment": "Highest significance for the thesis: it answers the question an examiner will ask about the reported PR-AUC of 0.90-0.92. For the field it is incremental. Grey grouped-split results already show DistilBERT not beating TF-IDF (jobsjis, veridyx), and the Xiao archive covers deep models under cluster splits on a merged corpus. It needs GPU training (outside Phase 0). Encoder MDE is 0.041-0.082 AP for the components, NB only (power_sim.md B). Plausible venues: Information, Array, IEEE Access, or a thesis chapter.",
+   "closest_prior_art": "Xiao et al. Zenodo archive (L209); jobsjis (L253); veridyx (L227); Zeng et al. 2026 (L084)",
+   "evidence_level": "partly-verified"
+  },
+  {
+   "name": "P2. 'Reading EMSCAD scores' evaluation note (Phase 0 data only)",
+   "description": "A short paper or note on reading EMSCAD scores. Contents: a 1-NN baseline at AP 0.930 against 0.941; graded dependence with near-identical within-bin recall across conditions; about 34 non-ceiling fraud items per test split; exact dedup leaving +0.060 AP; NB vs cluster-level SE (2.1 times); unstable single-split rankings.",
+   "assessment": "Cheap, since almost all numbers are already in research/phase0/results, and actionable for evaluation practice. The risk is being judged incremental against grey literature and general ML. Best fit is a negative-results or evaluation workshop (e.g. Insights, NAACL 2027 per its site header) or a short journal paper. Modest significance, but a high ratio of significance to cost.",
+   "closest_prior_art": "Elangovan et al. 2021 (L164); Barz & Denzler 2020 (N37); sandeep-136 (L232); cudapuca0 (N39)",
+   "evidence_level": "verified"
+  },
+  {
+   "name": "P3. Red-flag validity audit (C2 with H2.2 specificity) tied to explanation features",
+   "description": "Double-blind human coding of human-observable textual evidence in fraud and matched legitimate EMSCAD texts. The analysis would estimate prevalence and specificity, then evaluate whether heuristic red flags of the kind shown by this app's src/models/heuristics.py discriminate fraud.",
+   "assessment": "Potentially the most significant for researchers and practitioners. It speaks to whether EMSCAD detectors and their explanations reflect scam content. RP71 already hints that some cue families are more frequent in legitimate posts. It depends on G1 agreement (Moyo kappa 0.27/0.03 warns of failure) and costs about 68-135 annotator-hours. Venues: interdisciplinary journals like those of Naude (AI & Society) or Nanath & Olney (JJIMEI).",
+   "closest_prior_art": "Naude et al. 2023 (L011); Sun et al. 2026 replication package (L030); SCAMBENCH (L133); Moyo 2024 (N22)",
+   "evidence_level": "partly-verified"
+  },
+  {
+   "name": "P4. Indonesian impersonation verification: the user's counterfactual priority, relocated",
+   "description": "Code Mafindo/TurnBackHoax job debunks for how falsity was established (employer denial, official channel, text cues). For items with a retrievable official post, test whether a reference check (does the official channel carry this vacancy?) decides cases a text classifier cannot.",
+   "assessment": "High practical significance in Indonesia and for this app's likely users. It matches the documented real form of 'fakes that copy real employers' (RP55: 73.6% impersonation wording; RP59: official channels are mostly social media at 67.7%). Scientific significance is moderate and the data are small (106-142 verbatim items; RP52). Official-post retrieval is the hard part. Venues: SINTA-ranked journals (unverified) or regional NLP and communication venues; precedent Rodriguez-Fernandez et al. 2026.",
+   "closest_prior_art": "Rodriguez-Fernandez et al. 2026 (N15); Glockner et al. 2022 (N16); Park et al. 2017 (rental-ad clones, v1); umn-cyber/mafindo-2024 (L249)",
+   "evidence_level": "partly-verified"
+  },
+  {
+   "name": "P5. Message-initiated task-scam detection",
+   "description": "Detect job and task scams in recruiter-style messages (WhatsApp/Telegram/SMS) rather than in job-board postings.",
+   "assessment": "The most significant for the current threat: FTC reports 38.8% of sampled job-scam reports in H1 2024 were task scams, starting with a text or WhatsApp message. Infeasible at thesis scale without new data collection and ethics approval. There is no public corpus pairing scam and legitimate recruiter messages (v1 gap 12, absence of corpus 'medium'). SCAMBENCH's 566 BBB messages and hobby HF sets (JobKavach, N12) are the nearest resources.",
+   "closest_prior_art": "SCAMBENCH (L133); JobKavach (N12); FBI IC3 PSA 2024 (v1 inventory)",
+   "evidence_level": "conjecture"
+  },
+  {
+   "name": "P6. Contrast-set probe of the repository's transformers (C4, narrowed to the G2 gate)",
+   "description": "A small hand-written insertion set with benign look-alikes, run first as the G2 probe (about 200 insertions) on BERT/ALBERT/RoBERTa and TF-IDF.",
+   "assessment": "Significant for this app only if the transformers react differently from TF-IDF (0/200 flips; pilot reproduced). Otherwise it adds one table to P1/P3. It is a domain transfer with established design precedent, so field-level significance is low-to-moderate.",
+   "closest_prior_art": "SITO (L203); Bharat-Scam-X (L085); cycloevan (L207); Gardner et al. 2020 (L065)",
+   "evidence_level": "partly-verified"
+  }
+ ],
+ "search_log": [
+  "Read the committed files: research/phase0/results/replication_report.md (R4), controlled_experiment.md (R2), power_sim.md (sections A-B), pilot_reproduction.md (summary), naude_types.md (summary), reviewer_probes.md (RP49-RP62, RP71, RP98); docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md (sections 0-1, 2.7, 3.1, 3.4-3.7, 4-6), matriks-prior-art.md (all), inventaris-literatur-v2-addendum.md (header, plus CSV lookups for N19/N33/N35/N36/N37/N41/N68); v1 README.md, 02-evaluasi-kandidat-novelty.md, 01-tinjauan-literatur.md sections 1, 2 and 4, 03-rancangan-penelitian.md 'Target Publikasi'; agent records read_jobu/read_xiao/read_naude/read_sun/read_wang (key_results, dedup), hunt_* conclusions and C1 finds; v1-review-records.json judge.",
+  "Read the user-context files: README.md (thesis results), artifacts/summary/mean_std_by_model.csv and significance_tests.csv (not reproduced in Phase 0), src/models/heuristics.py (the app's red flags); grepped research_pipeline.ipynb to confirm PR-AUC = average_precision_score.",
+  "Ran an exploratory, read-only derivation on research/phase0/results/controlled_experiment_long.csv.gz: metric 'ap' and 'rec_fpr1', mean over draws per partition x model x base condition; per-partition model rank orders and paired gaps M1-M2, M1-M4, M4-M2, M1-M3, M3-M4 under FULL / CONTROL-R@0.8 / PURGED@0.8. Results quoted in claim_verdicts (e.g. M1-M2 AP gap +0.0197 -> +0.0420, interaction -0.0223 SD 0.0082, sign never changes; M1-M4 sign differs FULL vs PURGED in 12/30 partitions).",
+  "WebFetch FTC Data Spotlight 2024-12 (full page): task-scam shares, losses, first contact by text/WhatsApp.",
+  "WebFetch https://www.mdpi.com/2313-433X/6/6/41 (Barz & Denzler, full text HTML): near-duplicate shares, error increase, ranking preserved.",
+  "WebFetch https://arxiv.org/abs/1812.06469 (Allamanis abstract) and https://arxiv.org/abs/2107.06499 (Lee et al. 2022 abstract).",
+  "WebFetch https://www.mdpi.com/1999-5903/9/1/6 (Vidros 2017 full HTML): period, geography, labelling, duplicates, classifier table.",
+  "WebSearch 'fake job postings EMSCAD BERT RoBERTa DistilBERT comparison F1 arXiv': no accessible primary side-by-side transformer comparison found beyond the sources already in the records; none used as evidence.",
+  "WebFetch insights-workshop.github.io (header only; CFP URL 404). WebSearch for APWG eCrime 2026 scope (snippets only).",
+  "Coverage limits: Garuda, SINTA and Google Scholar unreachable; ScienceDirect 403 for the Jobu journal body; Wang et al. POM abstract-only; venue tiers (Scopus/SINTA) not verified."
+ ]
+}
