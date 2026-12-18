@@ -27,7 +27,7 @@ Tidak ada klaim yang ditandai `preempts` oleh rekaman mana pun. Ini **bukan** bu
 3. **Deduplikasi** dilakukan menurut DOI, URL, lalu judul.
    - Karya berjudul sama digabung. Contoh: jurnal Array, preprint SSRN, dan tesis BRAC Jobu dkk. menjadi satu baris L028. Artikel Sun dkk. dan paket replikasinya menjadi satu baris L030, dengan atribusi paket yang disimpulkan.
    - Butir kelompok di residual B dipecah per karya bila tiap karya punya DOI atau URL sendiri (N48–N61, N62–N64).
-   - Hanya dua baris kelompok yang tetap: N28 (sembilan repositori EMSCAD yang hanya menerapkan protokol) dan N65 (salinan dan model HF tanpa isi relevan).
+   - Hanya dua baris kelompok yang tetap: N28 (sembilan entri EMSCAD yang hanya menerapkan protokol: delapan repositori GitHub dan satu model HF; model HF N28b berasal dari repositori N28d, jadi proyeknya delapan) dan N65 (salinan dan model HF tanpa isi relevan).
    - Pemeriksaan otomatis memastikan tidak ada URL ganda antarbaris.
 4. **ID.** `Lnnn` adalah ID inventaris v2 bila karya itu ada di inventaris (39 baris). `Nnn` adalah ID baru untuk karya di luar inventaris (68 baris). Nomor `N` ditetapkan saat penyusunan dan tidak berurutan rapat.
 5. **Literatur grey diperlakukan sebagai prior art** untuk kebaruan: repositori GitHub, kartu model/dataset HF, Zenodo, dan arXiv. Statusnya ditandai di kolom `peer_reviewed`:
@@ -193,7 +193,7 @@ Singkatan:
 - **Jobu dkk. (L028).** Versi jurnal memakai "corrected, deduplicated evaluation split". Badan jurnal belum terbaca. Tesis prekursornya tidak melakukan dedup teks ("none found").
 - **Shi dkk. 2021 (N41).** fake_job_postings2 adalah EMSCAD yang dideduplikasi eksak pada 5 kolom, dan sudah dipakai sejak 2021 (OpenML 46655, MulTaBench) tanpa pengukuran efeknya.
 - **Metode di domain lain.**
-  - Larson & Leach 2026 (N33) dan leakcheck (N34): test tetap + *purged training* + kontrol acak seukuran (leakcheck juga menyamakan komposisi kelas, termasuk pada SMS spam).
+  - Larson & Leach 2026 (N33): test tetap + *purged training* + kontrol acak seukuran. leakcheck (N34): test tetap + *purged training*; kontrol acak seukuran dan sekomposisi kelasnya (E10) diterapkan pada **test set**, bukan pada data latih (`experiments/e9_controls.py`, `docs/FINDINGS.md` §26; koreksi verifikasi ulang 2026-12-18, `data/g0-agent-records/verify_new-prior-art.json`).
   - Feldman & Zhang 2020 (N35): logika kontrol subset acak seukuran.
   - Allamanis 2019 (N36), Elangovan dkk. 2021 (L164), Lewis dkk. 2021 (L165), Kapoor & Narayanan 2023 (L167), dan Chun & To 2026 (L235): desain asli vs dedup-near vs grup pada domain misinformasi.
 
@@ -205,8 +205,8 @@ Singkatan:
 | Efek dedup-eksak saja pada EMSCAD | L253, N40 (test berbeda, satu model); mungkin L028 versi jurnal (belum terbaca) |
 | Test tetap + *purged training* | L209 (berangkat dari split yang sudah disjoint; korpus gabungan) |
 | Evaluasi sisi uji per keberadaan *near-twin* | L232, L233 |
-| Kontrol acak seukuran (dan sekomposisi kelas) | N33, N34, N35, semuanya di luar teks lowongan |
-| Dedup/grouping sebagai praktik rutin | N28 (9 repo), N44, L243, N08, N30, N31, L115, N41 |
+| Kontrol acak seukuran (dan sekomposisi kelas) pada data latih | N33, N35, P01 (spam SMS; ditemukan panel G0), semuanya di luar teks lowongan. N34 menerapkan kontrol seukuran pada test set, bukan data latih (koreksi 2026-12-18). |
+| Dedup/grouping sebagai praktik rutin | N28 (9 entri, 8 proyek), N44, L243, N08, N30, N31, L115, N41 |
 | Preskripsi "kelompokkan near-duplicate sebelum split" | L032 (Rahman, tanpa pengukuran) |
 
 **Yang belum ditemukan terbit**, sejauh penelusuran:
@@ -303,12 +303,13 @@ Klaim ini bergantung pada C2, sehingga tidak dapat dijalankan pada Fase 0.
 - **SITO (L203).** 171 kontras suntingan-minimal yang tidak berbahaya + 624 *hard negative*, termasuk kategori rekrutmen *money-mule*. Positif palsu terkonsentrasi pada kontras (5,8%).
 - **Bharat-Scam-X (L085).** 143 pasangan suntingan-minimal pembalik label. Model n-gram menandai 50,7% advisori asli sebagai serangan.
 - **cycloevan (L207).** Uji *false alarm* pada 40 teks lowongan sah yang membingungkan (Korea, dibuat oleh LLM): LLM 67,5%, encoder 22,5%.
-- **Xu dkk. 2026 (N10).** LLM berlebihan menandai interaksi pencarian kerja yang sah ketika isyarat permukaan scam muncul.
+- **Xu dkk. 2026 (N10).** LLM berlebihan menandai interaksi pencarian kerja yang sah (probe tambahan 100 kasus, hanya 20 kasus sah; Tabel 14). Penulis secara eksplisit tidak membuat klaim isyarat permukaan untuk domain kerja (koreksi verifikasi ulang 2026-12-18, `data/g0-agent-records/verify_eponyms-sample.json`).
 - **Gupta 2026 (N06).** FPR sebagai *endpoint* primer pada SMS finansial, termasuk 72 item scam yang diubah menjadi aman.
 - **MechScam (N11)** memakai istilah *benign look-alikes*. **Zeng dkk. (L084)** melaporkan FPR benign dan *append attack*.
 - **SCAMBENCH (L133)** melakukan rewrite ke arah sebaliknya (scam → scam yang lebih tersamar).
 - **Tesis Jobu (L028)** menyebut posting evasif sebagai *future work*.
 - **Asal metode** (inventaris v1, tidak dinilai ulang oleh G0): Gardner dkk. 2020, *contrast sets* (L065, https://doi.org/10.18653/v1/2020.findings-emnlp.117), dan HateCheck (L205, https://doi.org/10.18653/v1/2021.acl-long.4).
+- **RFC-Bench (L094; ACL 2026 *long*, https://doi.org/10.18653/v1/2026.acl-long.492).** Tolok ukur deteksi kontrafaktual berpasangan (masukan asli lawan terperturbasi) di ranah keuangan. Ada di inventaris v2 tetapi terlewat dari matriks ini; abstraknya diverifikasi lewat OpenAlex oleh peninjau adversarial 2026-12-18 (`data/g0-agent-records/verify_adversary-against-harshness.json`). Ini preseden desain terdekat dengan telaah sejawat untuk C4, dan sekaligus bukti bahwa tolok ukur kontrafaktual khusus ranah diterima di venue utama. Status C4 tidak berubah: transfer domain, belum ter-*pre-empt* untuk posting lowongan.
 
 **Yang sudah terbit:**
 

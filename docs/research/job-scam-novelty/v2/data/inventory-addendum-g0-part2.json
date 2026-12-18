@@ -102,7 +102,7 @@
         "https://api.github.com/search/repositories?q=repo:cudapuca0/fraud-job-postings-detection",
         "https://github.com/cudapuca0/fraud-job-postings-detection"
       ],
-      "note": "git ls-remote dan klon bare tanpa blob (git clone --bare --filter=blob:none) pada 2026-12-18; created_at, pushed_at, lisensi dan cabang bawaan dari GitHub search API (api.github.com/search/repositories?q=repo:...), karena api.github.com/repos memberi HTTP 403: dibuat 2026-11-27T17:50:05Z, push terakhir 2026-12-08T19:52:12Z, cabang main, HEAD 18bc7da221dde05895aca1c9680db7b56654f513 (komit 2026-12-08T14:52:09-05:00), 13 komit sejak 2026-11-27, tanpa lisensi (API: null; tidak ada berkas LICENSE di akar). Judul README 'Detecting Fraudulent Job Postings Using Text Analytics' dan lima nama mahasiswa cocok dengan matriks. Lima dari 13 komit tercatat atas nama penulis 'Claude' (dikerjakan dengan bantuan asisten AI); ini metadata git, bukan pernyataan README. Tidak ada push setelah rekaman residual_B.json. Telaah sejawat: no, repositori kode publik tanpa proses telaah.",
+      "note": "git ls-remote dan klon bare tanpa blob (git clone --bare --filter=blob:none) pada 2026-12-18; created_at, pushed_at, lisensi dan cabang bawaan dari GitHub search API (api.github.com/search/repositories?q=repo:...), karena api.github.com/repos memberi HTTP 403: dibuat 2026-11-27T17:50:05Z, push terakhir 2026-12-08T19:52:12Z, cabang main, HEAD 18bc7da221dde05895aca1c9680db7b56654f513 (komit 2026-12-08T14:52:09-05:00), 13 komit sejak 2026-11-27, tanpa lisensi (API: null; tidak ada berkas LICENSE di akar). Judul README 'Detecting Fraudulent Job Postings Using Text Analytics' dan lima nama mahasiswa cocok dengan matriks. Lima dari 13 komit tercatat atas nama penulis 'Claude' (dikerjakan dengan bantuan asisten AI); ini metadata git, bukan pernyataan README. Tidak ada push setelah rekaman residual_B.json. Telaah sejawat: no, repositori kode publik tanpa proses telaah. Catatan 2026-12-18 (verify_eponyms-sample.json): tidak diverifikasi ulang secara independen, karena github.com memberi HTTP 403 melalui proksi sesi verifikasi.",
       "verified_on": "2026-12-18",
       "duplicate_of": null
     },
@@ -427,7 +427,7 @@
     {
       "id": "N53",
       "matrix_id": "N53",
-      "citation": "Sandhya, C., & Bharathi, G. R. (2026). AI-driven fake job & scam detection system. International Journal of Engineering Research & Technology, 14 (CONFLUENCE - 2026), IJERTCONV14IS110005. Zenodo.",
+      "citation": "Sandhya, C., & Bharathi, G. R. (2026). AI-driven fake job & scam detection system. International Journal of Engineering Research & Technology, 14(11) (CONFLUENCE - 2026), IJERTCONV14IS110005. Zenodo.",
       "doi_url": "https://doi.org/10.5281/zenodo.25033879 ; https://www.ijert.org/ai-driven-fake-job-scam-detection-system-ijertconv14is110005",
       "year": 2026,
       "source_type": "journal",
@@ -437,7 +437,7 @@
       "verification_sources": [
         "https://zenodo.org/api/records/25033879"
       ],
-      "note": "Koreksi: matriks menulis judul 'JobShield AI (EMSCAD, RF + rules)' dan jenis preprint. Rekaman Zenodo (DOI konsep 25033879, versi 25033880, tipe 'Journal article', terbit 2026-11-20, dibuat 2026-12-10, CC BY-NC 4.0): judul 'AI-Driven Fake Job & Scam Detection System', pembuat 'C Sandhya' dan 'Bharathi GR' (St Francis College, Bengaluru), jurnal IJERT volume 14, terbitan 'CONFLUENCE - 2026', relasi isIdenticalTo ke halaman ijert.org (tidak diambil). Nama 'JobShield AI' tidak ada di metadata. Urutan nama penulis India ditafsirkan dari bentuk tercetak; inisial dapat berbeda di naskah. Kedalaman baca: matriks menulis abstrak dan halaman pertama; hari ini hanya metadata Zenodo dibaca, tanpa kenaikan, dan kategori dicatat abstract_only. Telaah sejawat: unclear, mengikuti konvensi inventaris v2 untuk IJERT (L045).",
+      "note": "Koreksi: matriks menulis judul 'JobShield AI (EMSCAD, RF + rules)' dan jenis preprint. Rekaman Zenodo (DOI konsep 25033879, versi 25033880, tipe 'Journal article', terbit 2026-11-20, dibuat 2026-12-10, CC BY-NC 4.0): judul 'AI-Driven Fake Job & Scam Detection System', pembuat 'C Sandhya' dan 'Bharathi GR' (St Francis College, Bengaluru), jurnal IJERT volume 14, terbitan 'CONFLUENCE - 2026', relasi isIdenticalTo ke halaman ijert.org (tidak diambil). Deskripsi DataCite/Zenodo memuat 'Job Shield AI' dan abstrak IJERT memuat 'JobShield AI' (koreksi 2026-12-18, verify_eponyms-sample.json; pernyataan sebelumnya bahwa nama itu tidak ada di metadata keliru). Urutan nama penulis India ditafsirkan dari bentuk tercetak; inisial dapat berbeda di naskah. Kedalaman baca: matriks menulis abstrak dan halaman pertama; hari ini hanya metadata Zenodo dibaca, tanpa kenaikan, dan kategori dicatat abstract_only. Telaah sejawat: unclear, mengikuti konvensi inventaris v2 untuk IJERT (L045). Koreksi 2026-12-18 (verify_eponyms-sample.json): halaman IJERT memberi Volume 14, Issue 11, CONFLUENCE - 2026, Paper ID IJERTCONV14IS110005.",
       "verified_on": "2026-12-18",
       "duplicate_of": null
     },
@@ -641,7 +641,7 @@
     {
       "id": "N64",
       "matrix_id": "N64",
-      "citation": "sohaibdevv. (2026). Tech-Job-Scams-and-Predatory-Recruitment: Tech job scams & predatory recruitment tactics [Data set; synthetic]. Hugging Face. https://huggingface.co/datasets/sohaibdevv/Tech-Job-Scams-and-Predatory-Recruitment",
+      "citation": "sohaibdevv. (2026). Tech-Job-Scams-and-Predatory-Recruitment: Tech job scams & predatory recruitment tactics [Data set]. Hugging Face. https://huggingface.co/datasets/sohaibdevv/Tech-Job-Scams-and-Predatory-Recruitment",
       "doi_url": "https://huggingface.co/datasets/sohaibdevv/Tech-Job-Scams-and-Predatory-Recruitment",
       "year": 2026,
       "source_type": "dataset_or_model_card",
@@ -651,7 +651,7 @@
       "verification_sources": [
         "https://huggingface.co/api/datasets/sohaibdevv/Tech-Job-Scams-and-Predatory-Recruitment"
       ],
-      "note": "Hub API: dibuat 2026-05-31T16:46:59Z, revisi d4f0514233df24ab804436a4dc83224261706dad, lisensi CC BY 4.0, bahasa en; judul kartu 'Tech Job Scams & Predatory Recruitment Tactics', deskripsi 'An adversarial dataset containing 1,000 distinct communication strings'. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah.",
+      "note": "Hub API: dibuat 2026-05-31T16:46:59Z, revisi d4f0514233df24ab804436a4dc83224261706dad, lisensi CC BY 4.0, bahasa en; judul kartu 'Tech Job Scams & Predatory Recruitment Tactics', deskripsi 'An adversarial dataset containing 1,000 distinct communication strings'. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah. Koreksi 2026-12-18 (verify_eponyms-sample.json): label 'synthetic' dihapus dari sitasi karena kartu dataset tidak menyatakannya; kartu hanya menyebut data memodelkan 'deceptive recruitment loops'.",
       "verified_on": "2026-12-18",
       "duplicate_of": null
     },

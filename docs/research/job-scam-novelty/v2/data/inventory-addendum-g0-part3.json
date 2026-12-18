@@ -137,7 +137,7 @@
     "https://api.openalex.org/works?search=I%20Feel%20Offended%2C%20Don%27t%20Be%20Abusive%21%20Implicit%2FExplicit%20Messages%20in%20Offensive%20and%20Abusive%20Language&mailto=research@example.org"
    ],
    "verified_on": "2026-12-18",
-   "note": "PDF ACL Anthology dibaca (bagian 3-5, Tabel 4 dan 7, studi kesepakatan). Pedoman anotasi (dikutip): 'Explicit (abuse): it always has a surface evidence of abuse'; 'Implicit (abuse): it does not have any surface evidence, abuse can only be suggested or inferred'; kelas ketiga 'Not (abusive)'. Kesepakatan: 100 pesan, tiga anotator, Fleiss kappa 0,61 pada putaran pertama; 0,86 pada lapisan AbuseEval. Di data latih OffensEval lebih dari 65% pesan ofensif memuat setidaknya satu token yang eksplisit ofensif. BERT pada AbuseEval: recall kelas IMP 0,098 lawan EXP 0,509 (Tabel 7). Dampak: konstruk C2/R-e1 (ada/tidaknya bukti permukaan yang dapat diamati manusia, dengan kategori 'tanpa bukti permukaan', anotasi multi-anotator dengan kappa) dan sumbu bukti C3 (kinerja detektor menurut ada/tidaknya bukti permukaan) sudah terbit di ranah bahasa abusif sejak 2020. C2 dan sumbu bukti C3 tinggal sebagai transfer domain ke lowongan/EMSCAD; kappa 0,61 juga menjadi pembanding kelayakan G1 yang lebih optimistis daripada Moyo (N22). Telaah sejawat: LREC (ELRA), konferensi bertelaah; per makalah tidak diperiksa.",
+   "note": "PDF ACL Anthology dibaca (bagian 3-5, Tabel 4 dan 7, studi kesepakatan). Pedoman anotasi (dikutip): 'Explicit (abuse): it always has a surface evidence of abuse'; 'Implicit (abuse): it does not have any surface evidence, abuse can only be suggested or inferred'; kelas ketiga 'Not (abusive)'. Kesepakatan: 100 pesan, tiga anotator, Fleiss kappa 0,61 pada putaran pertama; 0,86 pada putaran kedua atas 100 pesan yang sama setelah diskusi; ketiga anotator adalah penulis makalah (catatan kaki 16). Di data latih OffensEval lebih dari 65% pesan ofensif memuat setidaknya satu token yang eksplisit ofensif. BERT pada AbuseEval: recall kelas IMP 0,098 lawan EXP 0,509 (Tabel 7). Dampak: konstruk C2/R-e1 (ada/tidaknya bukti permukaan yang dapat diamati manusia, dengan kategori 'tanpa bukti permukaan', anotasi multi-anotator dengan kappa) dan sumbu bukti C3 (kinerja detektor menurut ada/tidaknya bukti permukaan) sudah terbit di ranah bahasa abusif sejak 2020. C2 dan sumbu bukti C3 tinggal sebagai transfer domain ke lowongan/EMSCAD; kappa 0,61 juga menjadi pembanding kelayakan G1 yang lebih optimistis daripada Moyo (N22). Telaah sejawat: LREC (ELRA), konferensi bertelaah; per makalah tidak diperiksa. Koreksi verifikasi ulang independen 2026-12-18 (rekaman g0-agent-records/verify_new-prior-art.json): (i) angka 0,86 bukan kesepakatan pada lapisan AbuseEval melainkan putaran kedua setelah diskusi; (ii) Tabel 7 adalah klasifikasi tiga kelas (NOTABU/IMP/EXP), bukan recall detektor menurut kelas bukti; (iii) abuse implisit masih dapat disimpulkan dari teks, sedangkan kategori BTDM 'tanpa bukti tekstual' tidak, jadi konstruk P06 hanya analog dengan BTDM, bukan konstruk yang sama.",
    "source_records": [
     "g0-panel-prior-art-killer"
    ]
@@ -187,19 +187,20 @@
   {
    "id": "P09",
    "matrix_id": null,
-   "citation": "Arango, A., Pérez Pérez, J. E., & Poblete, B. (2019). Hate speech detection is not as easy as you may think: A closer look at model validation. In Proceedings of the 42nd International ACM SIGIR Conference on Research and Development in Information Retrieval (pp. 45-54). ACM.",
+   "citation": "Arango, A., Pérez, J., & Poblete, B. (2019). Hate speech detection is not as easy as you may think: A closer look at model validation. In Proceedings of the 42nd International ACM SIGIR Conference on Research and Development in Information Retrieval (pp. 45-54). ACM.",
    "doi_url": "https://doi.org/10.1145/3331184.3331262",
    "year": 2019,
    "source_type": "conference",
    "peer_reviewed": "yes",
-   "status": "confirmed",
+   "status": "corrected",
    "read_depth": "abstract_only",
    "duplicate_of": null,
    "verification_sources": [
+    "https://api.crossref.org/works/10.1145/3331184.3331262",
     "https://api.openalex.org/works/doi:10.1145/3331184.3331262?mailto=research@example.org"
    ],
    "verified_on": "2026-12-18",
-   "note": "OpenAlex: tiga penulis, SIGIR 2019, hlm. 45-54; versi diperluas di Information Systems (2020, doi:10.1016/j.is.2020.101584, tidak diverifikasi terpisah). Abstrak: klaim kinerja state-of-the-art 'have become significantly overestimated'; masalahnya 'mostly related to data overfitting and sampling issues'. Menurut P15 (Patel 2026, bagian Related Work yang dibaca), Arango dkk. (versi 2020) menunjukkan kebocoran karena sebagian besar satu korpus populer ditulis segelintir pengguna yang muncul di latih dan uji. Dampak: penilaian ulang setelah memutus tumpang-tindih latih-uji pada korpus teks berbahaya sudah terbit sejak 2019 (komponen 'kebocoran ada; skor acak > berkelompok' C1). Badan naskah tidak dibaca. Telaah sejawat: ACM SIGIR.",
+   "note": "OpenAlex: tiga penulis, SIGIR 2019, hlm. 45-54; versi diperluas di Information Systems (2020, doi:10.1016/j.is.2020.101584, tidak diverifikasi terpisah). Abstrak: klaim kinerja state-of-the-art 'have become significantly overestimated'; masalahnya 'mostly related to data overfitting and sampling issues'. Menurut P15 (Patel 2026, bagian Related Work yang dibaca), Arango dkk. (versi 2020) menunjukkan kebocoran karena sebagian besar satu korpus populer ditulis segelintir pengguna yang muncul di latih dan uji. Dampak: penilaian ulang setelah memutus tumpang-tindih latih-uji pada korpus teks berbahaya sudah terbit sejak 2019 (komponen 'kebocoran ada; skor acak > berkelompok' C1). Badan naskah tidak dibaca. Telaah sejawat: ACM SIGIR. Koreksi 2026-12-18 (verify_new-prior-art.json; Crossref): penulis kedua 'Pérez, J.' (Jorge Pérez); 'Pérez Pérez, J. E.' adalah nama tampilan disambiguasi OpenAlex, bukan byline.",
    "source_records": [
     "g0-panel-prior-art-killer"
    ]
@@ -250,7 +251,7 @@
   {
    "id": "P12",
    "matrix_id": null,
-   "citation": "Skorin, A., Pinacho-Davidson, P., & Gutiérrez, F. (2026). Automating the NIST Phish Scale with language models: A reduced metric for threat analysis and red team operations. In Proceedings of the 18th International Conference on Agents and Artificial Intelligence (ICAART 2026). SCITEPRESS.",
+   "citation": "Skorin, A., Pinacho-Davidson, P., & Gutiérrez, F. (2026). Automating the NIST Phish Scale with language models: A reduced metric for threat analysis and red team operations. In Proceedings of the 18th International Conference on Agents and Artificial Intelligence (ICAART 2026) (pp. 3660-3667). SCITEPRESS.",
    "doi_url": "https://doi.org/10.5220/0014462000004052",
    "year": 2026,
    "source_type": "conference",
@@ -259,10 +260,11 @@
    "read_depth": "abstract_only",
    "duplicate_of": null,
    "verification_sources": [
+    "https://api.crossref.org/works/10.5220/0014462000004052",
     "https://api.openalex.org/works/doi:10.5220/0014462000004052?mailto=research@example.org"
    ],
    "verified_on": "2026-12-18",
-   "note": "OpenAlex: tiga penulis, ICAART 2026 (OpenAlex mencatat hlm. 3660-3667; nomor edisi '18th' disimpulkan dari tahun, tidak diverifikasi). Abstrak: penerapan manual Phish Scale 'exhibits variability across evaluators'; dataset beranotasi manual; evaluasi pada ham, hard ham, phishing generik dan spear phishing buatan LLM; 'consistent patterns in cue categories and detection difficulty'. Dampak: (i) anotasi isyarat pada pesan sah dan sulit-sah (setara 'koding posting sah untuk spesifisitas' H2.2) sudah dipraktikkan di phishing; (ii) variabilitas antarpenilai pada isyarat penipuan sekali lagi menjadi risiko G1. Telaah sejawat: unclear (SCITEPRESS, kebijakan tidak diperiksa).",
+   "note": "OpenAlex: tiga penulis, ICAART 2026 (OpenAlex mencatat hlm. 3660-3667; nomor edisi '18th' disimpulkan dari tahun, tidak diverifikasi). Abstrak: penerapan manual Phish Scale 'exhibits variability across evaluators'; dataset beranotasi manual; evaluasi pada ham, hard ham, phishing generik dan spear phishing buatan LLM; 'consistent patterns in cue categories and detection difficulty'. Dampak: (i) anotasi isyarat pada pesan sah dan sulit-sah (setara 'koding posting sah untuk spesifisitas' H2.2) sudah dipraktikkan di phishing; (ii) variabilitas antarpenilai pada isyarat penipuan sekali lagi menjadi risiko G1. Telaah sejawat: unclear (SCITEPRESS, kebijakan tidak diperiksa). Verifikasi 2026-12-18 (verify_new-prior-art.json; Crossref): container-title 'Proceedings of the 18th International Conference on Agents and Artificial Intelligence', hlm. 3660-3667; nomor edisi '18th' kini terverifikasi.",
    "source_records": [
     "g0-panel-prior-art-killer"
    ]
@@ -270,19 +272,20 @@
   {
    "id": "P13",
    "matrix_id": null,
-   "citation": "Bustio-Martínez, L., Fuentes-Fuentes, V., Agudelo Fuentes, L. F., Herrera-Semenets, V., Llanes, D., Trujillo-Fernández, F. A., Cardeña-Matamoros, C. A., Betancourt-Moreno, C. F., Molano-Jiménez, A. G., & van den Berg, J. (2026). Spanish phishing and legitimate email dataset with technical and psychological annotations. Data in Brief, 67, 112890.",
+   "citation": "Bustio-Martínez, L., Fuentes-Fuentes, V. I., Agudelo Fuentes, L. F., Herrera-Semenets, V., Llanes-Guilarte, D., Trujillo-Fernández, F. A., Cardeña-Matamoros, A. C., Betancourt-Moreno, C. F., Molano-Jiménez, A. G., & van den Berg, J. (2026). Spanish phishing and legitimate email dataset with technical and psychological annotations. Data in Brief, 67, 112890.",
    "doi_url": "https://doi.org/10.1016/j.dib.2026.112890",
    "year": 2026,
    "source_type": "journal",
    "peer_reviewed": "yes",
-   "status": "confirmed",
+   "status": "corrected",
    "read_depth": "abstract_only",
    "duplicate_of": null,
    "verification_sources": [
+    "https://api.crossref.org/works/10.1016/j.dib.2026.112890",
     "https://api.openalex.org/works/doi:10.1016/j.dib.2026.112890?mailto=research@example.org"
    ],
    "verified_on": "2026-12-18",
-   "note": "OpenAlex: sepuluh penulis, Data in Brief vol. 67, artikel 112890, terbit 2026-06-04 (jenis data-paper); dataset SpaPhish di Mendeley Data (doi:10.17632/hz2d6gz7pc.5, tidak dibuka). Abstrak: 1.395 surel Spanyol (731 phishing, 664 sah); 'Three independent annotators performed a triple-blind protocol, assigning binary presence labels (0/1) for five dimensions' persuasi, dengan justifikasi singkat dan label konsensus. Dampak: anotasi buta multi-anotator tentang ada/tidaknya isyarat pada pesan penipuan DAN pesan sah (spesifisitas), sehingga keadaan 'tanpa isyarat' muncul secara alami, sudah terbit untuk phishing. C2 kehilangan kebaruan metode; yang tersisa adalah objek (lowongan EMSCAD) dan kategori bukti. Statistik kesepakatan tidak dibaca. Telaah sejawat: Elsevier (Data in Brief).",
+   "note": "OpenAlex: sepuluh penulis, Data in Brief vol. 67, artikel 112890, terbit 2026-06-04 (jenis data-paper); dataset SpaPhish di Mendeley Data (doi:10.17632/hz2d6gz7pc.5, tidak dibuka). Abstrak: 1.395 surel Spanyol (731 phishing, 664 sah); 'Three independent annotators performed a triple-blind protocol, assigning binary presence labels (0/1) for five dimensions' persuasi, dengan justifikasi singkat dan label konsensus. Dampak: anotasi buta multi-anotator tentang ada/tidaknya isyarat pada pesan penipuan DAN pesan sah (spesifisitas), sehingga keadaan 'tanpa isyarat' muncul secara alami, sudah terbit untuk phishing. C2 kehilangan kebaruan metode; yang tersisa adalah objek (lowongan EMSCAD) dan kategori bukti. Statistik kesepakatan tidak dibaca. Telaah sejawat: Elsevier (Data in Brief). Koreksi 2026-12-18 (verify_new-prior-art.json; Crossref): bentuk nama 'Fuentes-Fuentes, Viviana Inés', 'Llanes-Guilarte, Darián', 'Cardeña-Matamoros, Antonio Carlos'; terbitan cetak 2026-08. Catatan isi: konstruk P13 adalah prinsip persuasi (lima dimensi Ferreira), bukan bukti kepalsuan; P13 mendukung preseden *metode* (koding buta multi-anotator atas isyarat pada pesan penipuan dan pesan sah), bukan pernyataan bahwa konstruk BTDM sudah terbit.",
    "source_records": [
     "g0-panel-prior-art-killer"
    ]
@@ -346,7 +349,7 @@
     "https://arxiv.org/pdf/2307.15002v5"
    ],
    "verified_on": "2026-12-18",
-   "note": "arXiv API: v1 2023-07-27, versi 5 dibaca (teks PDF diekstraksi; bagian hasil dan lampiran). KNN dengan jarak bag-of-words 'can even be competitive with BERT' pada banyak set data; skor KNN pada makalah gzip asli optimistis karena pemecahan seri memakai label benar; pada DengueFilipino 'testing and training data are identical'. Dampak: konteks untuk pengamatan R2 (lookup 1-NN hampir menyamai SVM pada FULL): baseline tetangga terdekat yang kompetitif adalah fenomena umum yang sebagian dijelaskan tumpang-tindih latih-uji. Tidak menyangkut scam/lowongan. Versi terbit telaah sejawat tidak ditemukan di OpenAlex. Telaah sejawat: preprint.",
+   "note": "arXiv API: v1 2023-07-27, versi 5 dibaca (teks PDF diekstraksi; bagian hasil dan lampiran). kutipan 'can even be competitive with BERT' merujuk ke BowTrain (pengklasifikasi bag-of-words terlatih), bukan ke KNN; 1-NN dengan jarak bag-of-words (BowDist-1) rata-rata 0,765 lawan BERT 0,881 (Tabel 1, pemecahan seri realistis) dan hanya mendekati atau melampaui BERT pada sebagian set data; skor KNN pada makalah gzip asli optimistis karena pemecahan seri memakai label benar; pada DengueFilipino 'testing and training data are identical'. Dampak: konteks untuk pengamatan R2 (lookup 1-NN hampir menyamai SVM pada FULL): baseline tetangga terdekat yang kompetitif adalah fenomena umum yang sebagian dijelaskan tumpang-tindih latih-uji. Tidak menyangkut scam/lowongan. Versi terbit telaah sejawat tidak ditemukan di OpenAlex. Telaah sejawat: preprint. Koreksi 2026-12-18 (verify_new-prior-art.json): karakterisasi 'KNN kompetitif dengan BERT' pada versi catatan sebelumnya keliru; pengamatan 1-NN pada R2 hanya bertumpu pada P04.",
    "source_records": [
     "g0-panel-prior-art-killer"
    ]
@@ -428,7 +431,7 @@
     "https://api.openalex.org/works/doi:10.1109/ICMLA.2012.211?mailto=research@example.org"
    ],
    "verified_on": "2026-12-18",
-   "note": "Crossref: tiga penulis, ICMLA 2012, hlm. 240-245. Abstrak: analisis duplikat dan near-duplicate pada SMS Spam Collection karena duplikat 'may ease the task of learning SMS spam classifiers and, hence, it could compromise the evaluation of methods'; kesimpulan: prosedur pengumpulan 'does not lead to near-duplicates'. P02 dan repositori P22 kemudian melaporkan near-duplicate tingkat templat pada korpus yang sama dengan definisi lebih longgar. Dampak: audit near-duplicate atas benchmark scam/spam untuk melindungi validitas evaluasi sudah ada sejak 2012; komponen 'audit duplikat benchmark' C1 bukan baru. Telaah sejawat: IEEE.",
+   "note": "Crossref: tiga penulis, ICMLA 2012, hlm. 240-245. Abstrak: analisis duplikat dan near-duplicate pada SMS Spam Collection karena duplikat 'may ease the task of learning SMS spam classifiers and, hence, it could compromise the evaluation of methods'; kesimpulan: prosedur pengumpulan 'does not lead to near-duplicates'. P02 dan repositori P21 kemudian melaporkan near-duplicate tingkat templat pada korpus yang sama dengan definisi lebih longgar. Dampak: audit near-duplicate atas benchmark scam/spam untuk melindungi validitas evaluasi sudah ada sejak 2012; komponen 'audit duplikat benchmark' C1 bukan baru. Telaah sejawat: IEEE. Koreksi 2026-12-18 (verify_new-prior-art.json): rujukan silang sebelumnya menyebut P22 (korpus Bangla); yang dimaksud P21.",
    "source_records": [
     "g0-panel-prior-art-killer"
    ]
@@ -458,12 +461,12 @@
   {
    "id": "P22",
    "matrix_id": null,
-   "citation": "fardinkamal62. (2026). bangla-sms-fraud-reeval: Leak-free re-evaluation of Bangla SMS fraud detection [GitHub repository]. https://github.com/fardinkamal62/bangla-sms-fraud-reeval",
+   "citation": "Kamal, F. (2026). bangla-sms-fraud-reeval: An honest re-evaluation of Bangla SMS fraud detection (Version 0.1.0) [Computer software]. GitHub. https://github.com/fardinkamal62/bangla-sms-fraud-reeval",
    "doi_url": "https://github.com/fardinkamal62/bangla-sms-fraud-reeval",
    "year": 2026,
    "source_type": "code_repository",
    "peer_reviewed": "no",
-   "status": "confirmed",
+   "status": "corrected",
    "read_depth": "code_or_data_archive_only",
    "duplicate_of": null,
    "verification_sources": [
@@ -472,7 +475,7 @@
     "https://github.com/fardinkamal62/bangla-sms-fraud-reeval"
    ],
    "verified_on": "2026-12-18",
-   "note": "GitHub search API: dibuat 2026-10-21, push terakhir 2026-10-22, tanpa lisensi; git ls-remote HEAD 4959314. README dibaca. Audit near-duplicate atas 20.776 SMS penipuan Bangla: klaster union-find dari kecocokan eksak, kunci templat dan kosinus karakter 3-5 gram >= 0,8; '42.7% of rows sit in near-duplicate clusters'; StratifiedGroupKFold per klaster; biaya CV berkelompok ('honest (grouped) CV') menurut README '~1 F1 point'; 'Cluster bootstrap over near-duplicate groups (2,000 resamples)' untuk IK selisih model. Dampak: (i) komponen C1 'skor acak > berkelompok' dan (ii) inferensi dengan bootstrap klaster near-duplicate (diusulkan revisi-konstruk §3.0 sebagai perbaikan R-f) sudah dipraktikkan untuk teks penipuan. Literatur grey; akun tanpa nama asli.",
+   "note": "GitHub search API: dibuat 2026-10-21, push terakhir 2026-10-22, tanpa lisensi; git ls-remote HEAD 4959314. README dibaca. Audit near-duplicate atas 20.776 SMS penipuan Bangla: klaster union-find dari kecocokan eksak, kunci templat dan kosinus karakter 3-5 gram >= 0,8; '42.7% of rows sit in near-duplicate clusters'; StratifiedGroupKFold per klaster; biaya CV berkelompok ('honest (grouped) CV') menurut README '~1 F1 point'; 'Cluster bootstrap over near-duplicate groups (2,000 resamples)' untuk IK selisih model. Dampak: (i) komponen C1 'skor acak > berkelompok' dan (ii) inferensi dengan bootstrap klaster near-duplicate (diusulkan revisi-konstruk §3.0 sebagai perbaikan R-f) sudah dipraktikkan untuk teks penipuan. Literatur grey. Koreksi 2026-12-18 (verify_new-prior-art.json; CITATION.cff dan penulis git pada HEAD 4959314): penulis Fardin Kamal, judul 'An honest re-evaluation of Bangla SMS fraud detection', versi 0.1.0 (2026-10-22); pernyataan 'akun tanpa nama asli' keliru.",
    "source_records": [
     "g0-panel-prior-art-killer"
    ]
@@ -503,20 +506,21 @@
    "id": "P24",
    "matrix_id": null,
    "citation": "Motavali, B. (2024, August 30). Written by one: Common authorship features of fake job posts [Conference abstract]. 34th Meeting of Computational Linguistics in The Netherlands (CLIN 34), Leiden University, Leiden, The Netherlands.",
-   "doi_url": "https://hielkemuizelaar.github.io/clin34_site/abstracts/written-by-one-common-authorship-features-of-fake-job-posts.html",
+   "doi_url": "https://hielkemuizelaar.github.io/clin34_site/abstracts/written-by-one-common-authorship-features-of-fake-job-posts/",
    "year": 2024,
    "source_type": "other",
    "peer_reviewed": "unclear",
-   "status": "confirmed",
+   "status": "corrected",
    "read_depth": "abstract_only",
    "duplicate_of": null,
    "verification_sources": [
     "https://api.github.com/search/code?q=EMSCAD+nearest+neighbor",
-    "https://raw.githubusercontent.com/hielkemuizelaar/clin34_site/HEAD/abstracts/written-by-one-common-authorship-features-of-fake-job-posts.html",
-    "https://hielkemuizelaar.github.io/clin34_site/"
+    "https://hielkemuizelaar.github.io/clin34_site/",
+    "https://hielkemuizelaar.github.io/clin34_site/abstracts/written-by-one-common-authorship-features-of-fake-job-posts/",
+    "https://raw.githubusercontent.com/hielkemuizelaar/clin34_site/HEAD/abstracts/written-by-one-common-authorship-features-of-fake-job-posts.html"
    ],
    "verified_on": "2026-12-18",
-   "note": "Ditemukan lewat GitHub code search; abstrak dibaca dari sumber situs CLIN 34 dan halaman situs hidup (CLIN 34 diadakan 30 Agustus 2024 di Leiden menurut beranda situs). Penulis Radboud University. Abstrak: menyelidiki apakah posting lowongan palsu EMSCAD 'share commonalities in language usage, potentially indicating the same authorship' memakai fitur atribusi kepengarangan (leksikal dan sintaksis) sebagai masukan beberapa pengklasifikasi (Naive Bayes, Random Forest, SVM, regresi logistik, K-Nearest Neighbors, Decision Tree); kesimpulan abstrak: fitur itu meningkatkan kinerja model. Dampak: ide v1 bahwa fraud EMSCAD membentuk kelompok satu-pelaku ('kampanye') pernah diajukan untuk EMSCAD (tanpa pengukuran klaster); mendukung keputusan R-e2 untuk tidak menafsirkan klaster kemiripan leksikal sebagai pelaku. Status telaah: unclear (abstrak konferensi, tanpa prosiding yang terverifikasi).",
+   "note": "Ditemukan lewat GitHub code search; abstrak dibaca dari sumber situs CLIN 34 dan halaman situs hidup (CLIN 34 diadakan 30 Agustus 2024 di Leiden menurut beranda situs). Penulis Radboud University. Abstrak: menyelidiki apakah posting lowongan palsu EMSCAD 'share commonalities in language usage, potentially indicating the same authorship' memakai fitur atribusi kepengarangan (leksikal dan sintaksis) sebagai masukan beberapa pengklasifikasi (Naive Bayes, Random Forest, SVM, regresi logistik, K-Nearest Neighbors, Decision Tree); kesimpulan abstrak: fitur itu meningkatkan kinerja model. Dampak: ide v1 bahwa fraud EMSCAD membentuk kelompok satu-pelaku ('kampanye') pernah diajukan untuk EMSCAD (tanpa pengukuran klaster); mendukung keputusan R-e2 untuk tidak menafsirkan klaster kemiripan leksikal sebagai pelaku. Status telaah: unclear (abstrak konferensi, tanpa prosiding yang terverifikasi). Koreksi 2026-12-18 (verify_new-prior-art.json): URL berakhiran .html kini 404; URL yang berlaku adalah bentuk direktori.",
    "source_records": [
     "g0-panel-prior-art-killer"
    ]

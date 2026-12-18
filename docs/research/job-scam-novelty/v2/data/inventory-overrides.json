@@ -251,6 +251,13 @@
    "note": "URL repositori kembali HTTP 468 (penolakan bot) lewat curl dan WebFetch; penelusuran web atas judul persis tidak menemukan rekaman itu; penelusuran judul di OpenAlex tidak mengembalikan karya yang cocok. Rekaman mungkin ada, tetapi tidak dapat dikonfirmasi dari lingkungan ini; perlu dicek manual di peramban sebelum disitasi.",
    "source": "repository.unsri.ac.id, penelusuran web, OpenAlex",
    "status": "not_found"
+  },
+  "doi:10.1177/10591478261457242": {
+   "citation": "Wang, T., Xu, D. J., Siau, K. L., & Zhang, Z. (2026). Fighting against recruitment scams: Theory-driven supervised learning and empirical analysis for digital fraudulent recruitment posting behavior. Production and Operations Management, 36(1), 143-163. https://doi.org/10.1177/10591478261457242",
+   "date": "2026-12-18",
+   "note": "Crossref dan OpenAlex (diambil ulang 2026-12-18 oleh orkestrator dan oleh agen verifikasi ulang, rekaman g0-agent-records/verify_eponyms-sample.json): Production and Operations Management 36(1), hlm. 143-163, terbit daring 2026-07-22, edisi cetak Januari 2027. Sitasi v1 belum memuat volume, nomor dan halaman; temuan sampel audit inventaris (putusan minor) kini diterapkan.",
+   "source": "Crossref API, OpenAlex API",
+   "status": "confirmed"
   }
  },
  "sample_check": {

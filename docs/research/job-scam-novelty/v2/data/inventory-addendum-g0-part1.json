@@ -641,7 +641,7 @@
         "https://huggingface.co/1Mood/jobguard-models/raw/main/README.md"
       ],
       "verified_on": "2026-12-18",
-      "note": "Baris kelompok N28 dipecah per repositori. Hub API: dibuat 2026-11-29T10:16:23Z, diubah 2026-11-30T08:01:36Z, revisi 4c8e02ed1ee5f83eeff223e56e7c6d210579c1a6, lisensi MIT, model dasar distilbert-base-uncased. Kalimat protokol yang dikutip hunt_leakage-dedup.json masih ada di kartu. Kedalaman baca partial_full_text disalin dari matriks: hunt_leakage-dedup.json membaca README mentah dan hanya mencari baris protokol. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah."
+      "note": "Baris kelompok N28 dipecah per repositori. Hub API: dibuat 2026-11-29T10:16:23Z, diubah 2026-11-30T08:01:36Z, revisi 4c8e02ed1ee5f83eeff223e56e7c6d210579c1a6, lisensi MIT, model dasar distilbert-base-uncased. Kalimat protokol yang dikutip hunt_leakage-dedup.json masih ada di kartu. Kedalaman baca partial_full_text disalin dari matriks: hunt_leakage-dedup.json membaca README mentah dan hanya mencari baris protokol. Telaah sejawat: no, kartu Hugging Face tanpa proses telaah. Catatan 2026-12-18 (verify_eponyms-sample.json): kartu model menyebut model berasal dari BerkeArdaTurk21/jobguard (N28d), sehingga hitungan 'sembilan repositori' pada baris kelompok N28 menghitung satu proyek dua kali."
     },
     {
       "id": "N28c",
@@ -743,7 +743,7 @@
         "https://github.com/janvi2108/JobShield-AI"
       ],
       "verified_on": "2026-12-18",
-      "note": "Baris kelompok N28 dipecah per repositori. git ls-remote dan klon bare tanpa blob (git clone --bare --filter=blob:none) pada 2026-12-18: cabang bawaan main, HEAD 4349cf2e631f46432d4828e9c0f2f709e0609826 (komit 2026-11-10T16:14:34+05:30); komit pertama 2026-10-13; 5 komit; tidak ada berkas LICENSE di akar. created_at/pushed_at GitHub tidak dapat diambil (API 403); tanggal komit ditetapkan oleh pembuat komit dan hanya indikatif. hunt_leakage-dedup.json tidak mengutip baris protokol dari repositori ini. Kedalaman baca partial_full_text disalin dari matriks: hunt_leakage-dedup.json membaca README mentah dan hanya mencari baris protokol. Telaah sejawat: no, repositori kode publik tanpa proses telaah."
+      "note": "Baris kelompok N28 dipecah per repositori. git ls-remote dan klon bare tanpa blob (git clone --bare --filter=blob:none) pada 2026-12-18: cabang bawaan main, HEAD 4349cf2e631f46432d4828e9c0f2f709e0609826 (komit 2026-11-10T16:14:34+05:30); komit pertama 2026-10-13; 5 komit; tidak ada berkas LICENSE di akar. created_at/pushed_at GitHub tidak dapat diambil (API 403); tanggal komit ditetapkan oleh pembuat komit dan hanya indikatif. hunt_leakage-dedup.json tidak mengutip baris protokol dari repositori ini. Kedalaman baca partial_full_text disalin dari matriks: hunt_leakage-dedup.json membaca README mentah dan hanya mencari baris protokol. Telaah sejawat: no, repositori kode publik tanpa proses telaah. Catatan 2026-12-18 (verify_eponyms-sample.json): tidak diverifikasi ulang secara independen, karena github.com memberi HTTP 403 melalui proksi sesi verifikasi. Keanggotaannya di kelompok N28 juga tidak didukung kutipan protokol di rekaman agen."
     },
     {
       "id": "N28i",

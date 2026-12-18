@@ -875,11 +875,15 @@ def write_md(works, audit, overrides, clusters):
     out.append("### 3. Pemeriksaan ulang bibliografis")
     out.append("")
     rev = [w for w in works if w["reverified"]]
+    audit_date = overrides.get("audit_date", "-")
+    later = [w for w in rev if w["reverif"].get("date", audit_date) != audit_date]
     out.append("Diperiksa ulang pada %s terhadap Crossref (lewat doi.org), DataCite, API arXiv, "
                "OpenAlex atau URL stabilnya: (a) keempat karya `not_found`; (b) dua karya di balik "
                "baris `tidak diperiksa`; (c) tiga karya yang salah satu pengenalnya tidak pernah "
-               "diverifikasi; (d) sampel acak dari karya `confirmed`. Hasil (a)-(c), %d karya:" % (
-                   overrides.get("audit_date", "-"), len(rev)))
+               "diverifikasi; (d) sampel acak dari karya `confirmed`. Hasil (a)-(c), %d karya%s:" % (
+                   audit_date, len(rev) - len(later),
+                   "" if not later else (", ditambah %d koreksi sitasi lanjutan sesudah tanggal audit (%s)"
+                                         % (len(later), ", ".join(w["id"] for w in later)))))
     out.append("")
     out.extend(md_table(
         ["id", "Pengenal", "Status v1", "Status v2", "Sumber pembanding", "Temuan"],

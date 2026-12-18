@@ -28,7 +28,8 @@ Batch file layout:
     the matrix use ids X01, X02, ... with matrix_id null and may name the agent
     records they come from in an optional "source_records" list (used for the
     search-angle column). New works found by a G0 panel lens (not matrix rows)
-    use ids P01, P02, ... and are treated exactly like X works.
+    use ids P01, P02, ... and statistical-method references cited by eponym use
+    ids M01, M02, ...; both are treated exactly like X works.
 
 Coverage rule: every N id of the matrix must appear exactly once, either as one
 work with id == matrix_id or as split group members (N41a, N41b, ...), never both.
@@ -204,8 +205,8 @@ def id_key(identifier):
 
 
 def is_extra(work):
-    """A work outside the matrix (id X01, X02, ... or panel id P01, P02, ...)."""
-    return bool(re.match(r"[XP]\d{2,}$", str(work.get("id", ""))))
+    """A work outside the matrix (id X01, ..., panel id P01, ..., or method reference M01, ...)."""
+    return bool(re.match(r"[XPM]\d{2,}$", str(work.get("id", ""))))
 
 
 def coverage_problems(parts, matrix_n):
@@ -267,7 +268,7 @@ def validate_work(work, label, errors):
             errors.append("%s: %s=%r tidak dikenal" % (label, key, work[key]))
     if is_extra(work):
         if work["matrix_id"] is not None:
-            errors.append("%s: karya X/P (di luar matriks) harus ber-matrix_id null" % label)
+            errors.append("%s: karya X/P/M (di luar matriks) harus ber-matrix_id null" % label)
         records = work.get("source_records", [])
         if not isinstance(records, list) or any(not isinstance(r, str) for r in records):
             errors.append("%s: source_records harus daftar nama berkas" % label)
@@ -571,7 +572,8 @@ def write_md(parts, accepted, rejected, clashes, inventory, matrix):
         out.append("- `matriks-prior-art.csv` tidak ditemukan; cakupan tidak dapat diperiksa.")
     if extras:
         out.append("- Karya di luar matriks (id X: disebut rekaman agen G0; id P: ditemukan panel G0; "
-                   "keduanya bukan entri tersendiri di inventaris maupun matriks): %d (%s)."
+                   "id M: referensi metode statistik eponim; ketiganya bukan entri tersendiri di "
+                   "inventaris maupun matriks): %d (%s)."
                    % (len(extras), ", ".join(w["id"] for w in extras)))
     out.append("- Masuk adendum: %d karya. Ditolak sebagai duplikat: %d karya."
                % (len(accepted), len(rejected)))

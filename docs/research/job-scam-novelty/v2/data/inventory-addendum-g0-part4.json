@@ -1,0 +1,322 @@
+{
+ "batch": 4,
+ "verified_on": "2026-12-18",
+ "method": "Bagian 4, verifikasi ulang independen pasca-sintesis G0 (2026-12-18). Isi: (1) referensi metode statistik yang dikutip menurut nama penemunya (eponim) di dokumen v2 dan research/phase0 tetapi tidak punya entri inventaris; diberi id M01, M02, ... (matrix_id null), diverifikasi dari rekaman Crossref/OpenAlex yang diambil agen verifikasi (rekaman g0-agent-records/verify_eponyms-sample.json). Spearman 1904 tidak dimasukkan: angka Spearman hanya muncul di daftar angka yang sengaja tidak dipakai, dan rentang halamannya tidak lengkap di kedua rekaman. (2) Koreksi matriks prior-art dari verifikasi ulang karya prior-art (rekaman verify_new-prior-art.json dan verify_eponyms-sample.json), dicatat di matrix_corrections.",
+ "failed_lookups": [
+  "www.jstor.org/stable/4615733 (Holm 1979): halaman tantangan JavaScript; nomor terbitan dan id JSTOR tidak diverifikasi.",
+  "link.springer.com (Bouckaert & Frank 2004): halaman tantangan klien; nomor volume LNCS dan nama acara PAKDD tidak diverifikasi."
+ ],
+ "works": [
+  {
+   "id": "M01",
+   "matrix_id": null,
+   "citation": "Nadeau, C., & Bengio, Y. (2003). Inference for the generalization error. Machine Learning, 52(3), 239-281. https://doi.org/10.1023/A:1024068626366",
+   "doi_url": "https://doi.org/10.1023/A:1024068626366",
+   "year": 2003,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1023/A:1024068626366"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Nadeau & Bengio 2003 (corrected resampled t / NB interval)). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: journal-article, Springer, Machine Learning 52(3):239-281, issued 2003-09. Used in REV lines 35-36, 362, 687; laporan-revisi-g0.md line 269; controlled_experiment.md lines 20 and 394; power_sim_old.md line 83. No inventory entry. Usage is consistent with the method: factor 1/30 + 2,682/9,450.4 recomputes to 0.3171, matching the 0.317 in laporan line 269. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M02",
+   "matrix_id": null,
+   "citation": "Bouckaert, R. R., & Frank, E. (2004). Evaluating the replicability of significance tests for comparing learning algorithms. In H. Dai, R. Srikant, & C. Zhang (Eds.), Advances in knowledge discovery and data mining (Lecture Notes in Computer Science, pp. 3-12). Springer. https://doi.org/10.1007/978-3-540-24775-3_3",
+   "doi_url": "https://doi.org/10.1007/978-3-540-24775-3_3",
+   "year": 2004,
+   "source_type": "conference",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1007/978-3-540-24775-3_3",
+    "https://api.crossref.org/works/10.1007/b97861",
+    "https://api.openalex.org/works/doi:10.1007/978-3-540-24775-3_3",
+    "https://link.springer.com/chapter/10.1007/978-3-540-24775-3_3"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Bouckaert & Frank 2004 (corrected repeated k-fold CV test)). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: book-chapter, pp. 3-12, Springer Berlin Heidelberg, LNCS (ISSN 0302-9743). The parent book 10.1007/b97861 lists editors Dai, Srikant and Zhang. OpenAlex types it as conference-paper. The LNCS volume number (commonly 3056) and the PAKDD 2004 event name are NOT in either fetched record, and the Springer landing page returned a JS 'Client Challenge', so both are left out as unverified. Used only in power_sim_old.md line 100 (encoder planning). Usage checked in research/phase0/src/40_power_sim.py lines 618-624: runs = 5 and 15 (= k x r) and factor 1/runs + 0.25, df = runs - 1. That is the Bouckaert-Frank form 1/(k*r) + n2/n1, so the attribution is correct. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M03",
+   "matrix_id": null,
+   "citation": "Fleiss, J. L., Cohen, J., & Everitt, B. S. (1969). Large sample standard errors of kappa and weighted kappa. Psychological Bulletin, 72(5), 323-327. https://doi.org/10.1037/h0028106",
+   "doi_url": "https://doi.org/10.1037/h0028106",
+   "year": 1969,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1037/h0028106"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Fleiss, Cohen & Everitt 1969 (large-sample SE of kappa)). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: APA, Psychological Bulletin 72(5):323-327, 1969-11. Used in REV line 419 (one-sided 95% lower bound of kappa >= 0.40) and power_sim_old.md line 237. No inventory entry. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M04",
+   "matrix_id": null,
+   "citation": "Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika, 26(4), 404-413. https://doi.org/10.1093/biomet/26.4.404",
+   "doi_url": "https://doi.org/10.1093/biomet/26.4.404",
+   "year": 1934,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1093/biomet/26.4.404"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Clopper & Pearson 1934 (exact binomial interval)). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: OUP, Biometrika 26(4):404-413, 1934. Used in REV lines 598, 604, 698 and power_sim_old.md line 556. The REV value checks out: the 97.5% upper bound for 0 events in 150 recomputes as 1 - 0.025^(1/150) = 0.0243, matching the stated 0.024. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M05",
+   "matrix_id": null,
+   "citation": "Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. Journal of the American Statistical Association, 22(158), 209-212. https://doi.org/10.1080/01621459.1927.10502953",
+   "doi_url": "https://doi.org/10.1080/01621459.1927.10502953",
+   "year": 1927,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1080/01621459.1927.10502953"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Wilson 1927 (score interval)). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: JASA 22(158):209-212, 1927-06. Used in REV lines 603, 629, 699 and power_sim_old.md line 541. Recomputed half-widths match: p=0.05 gives 0.0292 (n=225) and 0.0224 (n=375), against REV's 0.022-0.029; p=0.5 gives 0.0610 (n=254) and 0.0935 (n=106), against REV's 0.061 and 0.094. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M06",
+   "matrix_id": null,
+   "citation": "Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6, 65-70.",
+   "doi_url": "https://openalex.org/W2121044470",
+   "year": 1979,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.openalex.org/works?search=A%20simple%20sequentially%20rejective%20multiple%20test%20procedure&filter=publication_year:1979&per-page=5",
+    "https://api.openalex.org/works/W2121044470",
+    "https://api.crossref.org/works?query.bibliographic=Holm+1979+A+simple+sequentially+rejective+multiple+test+procedure+Scandinavian+Journal+of+Statistics&rows=5"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Holm 1979 (sequentially rejective multiple test)). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Confirmed from OpenAlex W2121044470: Sture Holm, Scandinavian Journal of Statistics (ISSN 0303-6898), vol 6, pp. 65-70, 1979. The issue number (commonly cited as 2) is null in OpenAlex, so it is left out as unverified. The JSTOR stable URL returned a JS 'Client Challenge' page, so the JSTOR id 4615733 is also unverified. Crossref has no DOI for this work (the query matched only Holland & Copenhaver 1987). Used in REV lines 406, 491, 567, 609, 645, 656 and table rows 687-697; controlled_experiment.md line 182; replication_report.md. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M07",
+   "matrix_id": null,
+   "citation": "Gwet, K. L. (2008). Computing inter-rater reliability and its variance in the presence of high agreement. British Journal of Mathematical and Statistical Psychology, 61(1), 29-48. https://doi.org/10.1348/000711006X126600",
+   "doi_url": "https://doi.org/10.1348/000711006X126600",
+   "year": 2008,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1348/000711006X126600"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Gwet 2008 (AC1)). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: Wiley, BJMSP 61(1):29-48, published-print 2008-05 (online 2010-12-24). Used in REV lines 169, 248, 419. No inventory entry. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M08",
+   "matrix_id": null,
+   "citation": "Byrt, T., Bishop, J., & Carlin, J. B. (1993). Bias, prevalence and kappa. Journal of Clinical Epidemiology, 46(5), 423-429. https://doi.org/10.1016/0895-4356(93)90018-V",
+   "doi_url": "https://doi.org/10.1016/0895-4356(93)90018-V",
+   "year": 1993,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1016/0895-4356(93)90018-V"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Byrt, Bishop & Carlin 1993 (PABAK)). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: Elsevier, J Clin Epidemiol 46(5):423-429, 1993-05. Used in REV lines 169, 248, 419 (PABAK). No inventory entry. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M09",
+   "matrix_id": null,
+   "citation": "Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37-46. https://doi.org/10.1177/001316446002000104",
+   "doi_url": "https://doi.org/10.1177/001316446002000104",
+   "year": 1960,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1177/001316446002000104"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Cohen 1960 (Cohen's kappa) [additional]). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: SAGE, EPM 20(1):37-46, 1960-04. Referenced as 'κ Cohen' in REV line 248 and as Cohen's kappa in power_sim_old.md line 594 (used to solve annotator accuracy); also mentioned once in daftar-perubahan.md. No inventory entry. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M10",
+   "matrix_id": null,
+   "citation": "Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters. Psychological Bulletin, 76(5), 378-382. https://doi.org/10.1037/h0031619",
+   "doi_url": "https://doi.org/10.1037/h0031619",
+   "year": 1971,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1037/h0031619"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Fleiss 1971 (Fleiss' kappa, many raters) [additional]). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: APA, Psychological Bulletin 76(5):378-382, 1971-11. 'Fleiss kappa' appears in keputusan-g0.md line 92 (P06: 0.61 and 0.86) and laporan-revisi-g0.md line 136 (P10: 0.11). Both are statistics reported by other papers, so a methods citation is optional. No inventory entry. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M11",
+   "matrix_id": null,
+   "citation": "Schuirmann, D. J. (1987). A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability. Journal of Pharmacokinetics and Biopharmaceutics, 15(6), 657-680. https://doi.org/10.1007/BF01068419",
+   "doi_url": "https://doi.org/10.1007/BF01068419",
+   "year": 1987,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1007/BF01068419"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Schuirmann 1987 (TOST equivalence test) [additional]). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: Springer, J Pharmacokinet Biopharm 15(6):657-680, 1987-12. The method is named but not eponymous: TOST appears in REV lines 668 and 689 and in the power_sim_old.md 'TOST margin' columns (line 87), with no reference and no inventory entry. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M12",
+   "matrix_id": null,
+   "citation": "Berger, R. L. (1982). Multiparameter hypothesis testing and acceptance sampling. Technometrics, 24(4), 295-300. https://doi.org/10.1080/00401706.1982.10487790",
+   "doi_url": "https://doi.org/10.1080/00401706.1982.10487790",
+   "year": 1982,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1080/00401706.1982.10487790"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Berger 1982 (intersection-union test) [additional]). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: Technometrics 24(4):295-300, 1982-11. The method is named but not eponymous: the intersection-union rule (IUT) appears in controlled_experiment.md line 14, laporan-revisi-g0.md line 269 and REV line 687, with no reference and no inventory entry. That this paper is the canonical IUT reference is my attribution; the fetched record confirms only the bibliographic data. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M13",
+   "matrix_id": null,
+   "citation": "Efron, B. (1979). Bootstrap methods: Another look at the jackknife. The Annals of Statistics, 7(1), 1-26. https://doi.org/10.1214/aos/1176344552",
+   "doi_url": "https://doi.org/10.1214/aos/1176344552",
+   "year": 1979,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1214/aos/1176344552"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Efron 1979 (bootstrap) [additional]). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: IMS, Ann. Statist. 7(1):1-26, 1979. The docs never name Efron. They rely heavily on cluster and seed bootstraps (REV lines 274, 362, 389-398, 442, 483, 517, 586; PS §B), and the only bootstrap 'precedent' cited is P22, a GitHub repository (laporan line 407). Efron 1979 covers the generic bootstrap only; no cluster-bootstrap methods reference was verified here. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  },
+  {
+   "id": "M14",
+   "matrix_id": null,
+   "citation": "Jaccard, P. (1912). The distribution of the flora in the alpine zone. New Phytologist, 11(2), 37-50. https://doi.org/10.1111/j.1469-8137.1912.tb05611.x",
+   "doi_url": "https://doi.org/10.1111/j.1469-8137.1912.tb05611.x",
+   "year": 1912,
+   "source_type": "journal",
+   "peer_reviewed": "yes",
+   "status": "confirmed",
+   "read_depth": "metadata_only",
+   "duplicate_of": null,
+   "verification_sources": [
+    "https://api.crossref.org/works/10.1111/j.1469-8137.1912.tb05611.x"
+   ],
+   "verified_on": "2026-12-18",
+   "note": "Referensi metode statistik yang dipakai dokumen v2 dan research/phase0 tanpa entri inventaris (Jaccard 1912 (Jaccard similarity) [additional]). Diverifikasi bibliografis oleh agen verifikasi ulang 2026-12-18 (data/g0-agent-records/verify_eponyms-sample.json). Crossref: Wiley, New Phytologist 11(2):37-50, 1912-02. Jaccard >= 0.5 is used for the R5 EMSCAD-to-Naudé mapping (laporan-revisi-g0.md line 349; naude_types.md, 10 mentions). The earlier 1901 French original has no DOI and was not verified. Kedalaman baca: metadata saja; isi metode tidak dibaca ulang.",
+   "source_records": [
+    "verify_eponyms-sample.json"
+   ]
+  }
+ ],
+ "matrix_corrections": [
+  {
+   "matrix_id": "N34",
+   "file": "matriks-prior-art.csv",
+   "field": "size_matched_control",
+   "old": "yes",
+   "new": "no",
+   "basis": "verify_new-prior-art.json: kontrol acak seukuran dan sekomposisi kelas leakcheck (E10) diterapkan pada test set (experiments/e9_controls.py membangun masker acak atas y_test; docs/FINDINGS.md §26), bukan pada data latih."
+  },
+  {
+   "matrix_id": "N34",
+   "file": "matriks-prior-art.md",
+   "field": "text",
+   "old": "Larson & Leach 2026 (N33) dan leakcheck (N34): test tetap + *purged training* + kontrol acak seukuran (leakcheck juga menyamakan komposisi kelas, termasuk pada SMS spam).",
+   "new": "leakcheck (N34): test tetap + *purged training*; kontrol acak seukuran dan sekomposisi kelasnya (E10) diterapkan pada **test set**",
+   "basis": "verify_new-prior-art.json (sama dengan koreksi CSV di atas)."
+  },
+  {
+   "matrix_id": "N10",
+   "file": "matriks-prior-art.md",
+   "field": "text",
+   "old": "LLM berlebihan menandai interaksi pencarian kerja yang sah ketika isyarat permukaan scam muncul.",
+   "new": "Penulis secara eksplisit tidak membuat klaim isyarat permukaan untuk domain kerja",
+   "basis": "verify_eponyms-sample.json: probe kerja 100 kasus (80 scam, 20 sah; Tabel 10 dan 14) mendukung penandaan berlebihan pada kasus sah, tetapi penulis menolak membuat klaim isyarat permukaan untuk domain kerja."
+  }
+ ]
+}
