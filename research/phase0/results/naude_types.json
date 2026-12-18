@@ -1,0 +1,4358 @@
+{
+ "label": "EXPLORATORY",
+ "source": {
+  "doi": "10.1007/s00146-022-01469-0",
+  "repository": "https://github.com/fjtrepo/fraudulentjobtypes.git",
+  "commit": "566f4c3d7f07beb0b59507c9792f96fe86c3aca4",
+  "csv_sha256": "d63a0a3a821819943ce455249c7fe300a62ff39608468532dce59a0db3b8cf04",
+  "csv_bytes": 7362269,
+  "licence_file_present": false,
+  "csv_added": "22df93205e4c6566851b27aea9c2ca1233cad4b3 2026-07-11"
+ },
+ "mapping_audit": {
+  "rule": {
+   "fields": [
+    "title",
+    "company_profile",
+    "description",
+    "requirements",
+    "benefits"
+   ],
+   "placeholders_deleted": "#(?:URL|EMAIL|PHONE)_[0-9a-f]+#|#?URL_MASKED#?|NAME_MASKED",
+   "token_pattern": "[a-z]+",
+   "dropped_tokens": [
+    "amp",
+    "apos",
+    "gt",
+    "lt",
+    "nbsp",
+    "quot"
+   ],
+   "score": "Jaccard of token sets",
+   "primary_threshold": 0.5,
+   "near_margin": 0.05,
+   "type_of": "best-scoring Naude fraudulent text group (ties between types -> conflict, no type)"
+  },
+  "primary": {
+   "threshold": 0.5,
+   "fraud_rows": 866,
+   "status": {
+    "matched": 841,
+    "near": 15,
+    "conflict": 6,
+    "unmatched": 4
+   },
+   "matched_any_status": 862,
+   "typed_rows": 856,
+   "unmatched_job_ids": 4,
+   "conflict_rows_tied_types": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "type_counts": {
+    "identity theft": 556,
+    "corporate identity theft": 234,
+    "multi-level marketing": 66
+   },
+   "type_counts_excluding_near": {
+    "identity theft": 550,
+    "corporate identity theft": 226,
+    "multi-level marketing": 65
+   },
+   "best_jaccard_quantiles_fraud": {
+    "0": 0.01666666753590107,
+    "0.01": 0.6761193871498108,
+    "0.05": 0.8318272829055786,
+    "0.1": 0.8693875074386597,
+    "0.5": 0.9767826795578003
+   },
+   "fraud_rows_best_jaccard_below_0_4": 4,
+   "fraud_rows_whose_best_naude_group_overall_is_legit": 3,
+   "matched_fraud_rows_whose_best_naude_group_overall_is_legit": 0,
+   "emscad_exact_duplicate_groups_typed": 39,
+   "emscad_exact_duplicate_groups_with_two_types": 0
+  },
+  "threshold_sweep": {
+   "0.5": {
+    "fraud_rows": 866,
+    "status": {
+     "matched": 841,
+     "near": 15,
+     "conflict": 6,
+     "unmatched": 4
+    },
+    "typed_rows": 856,
+    "type_counts": {
+     "identity theft": 556,
+     "corporate identity theft": 234,
+     "multi-level marketing": 66
+    },
+    "legit_rows_reaching_T_vs_naude_fraud": 50,
+    "of_which_emscad_cross_label_near_duplicate": 50,
+    "of_which_closer_to_a_naude_legit_group": 0,
+    "of_which_unexplained": 0
+   },
+   "0.6": {
+    "fraud_rows": 866,
+    "status": {
+     "matched": 838,
+     "near": 15,
+     "conflict": 6,
+     "unmatched": 7
+    },
+    "typed_rows": 853,
+    "type_counts": {
+     "identity theft": 554,
+     "corporate identity theft": 233,
+     "multi-level marketing": 66
+    },
+    "legit_rows_reaching_T_vs_naude_fraud": 43,
+    "of_which_emscad_cross_label_near_duplicate": 41,
+    "of_which_closer_to_a_naude_legit_group": 0,
+    "of_which_unexplained": 2
+   },
+   "0.7": {
+    "fraud_rows": 866,
+    "status": {
+     "matched": 834,
+     "near": 14,
+     "conflict": 6,
+     "unmatched": 12
+    },
+    "typed_rows": 848,
+    "type_counts": {
+     "identity theft": 550,
+     "corporate identity theft": 232,
+     "multi-level marketing": 66
+    },
+    "legit_rows_reaching_T_vs_naude_fraud": 16,
+    "of_which_emscad_cross_label_near_duplicate": 15,
+    "of_which_closer_to_a_naude_legit_group": 0,
+    "of_which_unexplained": 1
+   },
+   "0.8": {
+    "fraud_rows": 866,
+    "status": {
+     "matched": 810,
+     "near": 14,
+     "conflict": 6,
+     "unmatched": 36
+    },
+    "typed_rows": 824,
+    "type_counts": {
+     "identity theft": 533,
+     "corporate identity theft": 226,
+     "multi-level marketing": 65
+    },
+    "legit_rows_reaching_T_vs_naude_fraud": 6,
+    "of_which_emscad_cross_label_near_duplicate": 6,
+    "of_which_closer_to_a_naude_legit_group": 0,
+    "of_which_unexplained": 0
+   },
+   "0.9": {
+    "fraud_rows": 866,
+    "status": {
+     "matched": 723,
+     "near": 11,
+     "conflict": 6,
+     "unmatched": 126
+    },
+    "typed_rows": 734,
+    "type_counts": {
+     "identity theft": 469,
+     "corporate identity theft": 206,
+     "multi-level marketing": 59
+    },
+    "legit_rows_reaching_T_vs_naude_fraud": 1,
+    "of_which_emscad_cross_label_near_duplicate": 1,
+    "of_which_closer_to_a_naude_legit_group": 0,
+    "of_which_unexplained": 0
+   }
+  },
+  "validation": {
+   "metadata_agreement_matched_pairs": {
+    "has_company_logo": {
+     "agree": 847,
+     "n": 856,
+     "share": 0.9894859813084113
+    },
+    "has_questions": {
+     "agree": 833,
+     "n": 856,
+     "share": 0.9731308411214953
+    },
+    "employment_type": {
+     "agree": 830,
+     "n": 856,
+     "share": 0.969626168224299
+    },
+    "required_experience": {
+     "agree": 843,
+     "n": 856,
+     "share": 0.9848130841121495
+    },
+    "required_education": {
+     "agree": 847,
+     "n": 856,
+     "share": 0.9894859813084113
+    },
+    "industry": {
+     "agree": 840,
+     "n": 856,
+     "share": 0.9813084112149533
+    },
+    "function": {
+     "agree": 846,
+     "n": 856,
+     "share": 0.9883177570093458
+    },
+    "department": {
+     "agree": 843,
+     "n": 856,
+     "share": 0.9848130841121495
+    },
+    "telecommuting": {
+     "agree": 551,
+     "n": 856,
+     "share": 0.6436915887850467
+    },
+    "salary_range": {
+     "agree": 634,
+     "n": 856,
+     "share": 0.7406542056074766
+    }
+   },
+   "metadata_fields_agreeing_of_8_distribution": {
+    "0": 0,
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 3,
+    "5": 7,
+    "6": 20,
+    "7": 35,
+    "8": 789
+   },
+   "title_jaccard_by_score_band": {
+    "[T,0.7)": {
+     "pairs": 8,
+     "title_jaccard_below_0_5": 2
+    },
+    "[0.7,0.9)": {
+     "pairs": 114,
+     "title_jaccard_below_0_5": 0
+    },
+    ">=0.9": {
+     "pairs": 734,
+     "title_jaccard_below_0_5": 2
+    }
+   },
+   "naude_telecommuting_vs_emscad_company_profile_present": {
+    "emscad_company_profile_present_x_naude_telecommuting": {
+     "0": {
+      "0": 561,
+      "1": 21
+     },
+     "1": {
+      "0": 14,
+      "1": 260
+     }
+    },
+    "agreement": 0.9591121495327103
+   },
+   "telecommuting_crosstab_emscad_rows_x_naude_cols": {
+    "0": {
+     "0": 532,
+     "1": 262
+    },
+    "1": {
+     "0": 43,
+     "1": 19
+    }
+   },
+   "naude_legit_groups": {
+    "naude_legit_groups": 535,
+    "closest_emscad_row_is_legit": 535,
+    "closest_emscad_row_is_fraud": 0,
+    "best_jaccard_quantiles_0_5_50": [
+     0.637499988079071,
+     0.7910693049430847,
+     0.9333333373069763
+    ],
+    "reaching_T": 535
+   },
+   "naude_fraud_groups": {
+    "naude_fraud_groups": 698,
+    "closest_emscad_row_is_fraud": 698,
+    "closest_emscad_row_is_legit": 0,
+    "groups_with_no_emscad_fraud_row_assigned_at_T": 22,
+    "unassigned_groups_best_jaccard_to_an_emscad_fraud_row_min_median": [
+     0.9081632494926453,
+     0.9833185076713562
+    ],
+    "unassigned_groups_whose_closest_emscad_row_got_the_same_type": 17,
+    "unassigned_groups_whose_closest_emscad_row_got_no_type": 5
+   },
+   "multiplicity": {
+    "identity theft": {
+     "naude_rows": 555,
+     "naude_single_type_groups": 412,
+     "emscad_rows_assigned": 556,
+     "groups_where_assigned_equals_naude_multiplicity": 396,
+     "groups_with_zero_emscad_rows": 8
+    },
+    "corporate identity theft": {
+     "naude_rows": 234,
+     "naude_single_type_groups": 222,
+     "emscad_rows_assigned": 234,
+     "groups_where_assigned_equals_naude_multiplicity": 198,
+     "groups_with_zero_emscad_rows": 12
+    },
+    "multi-level marketing": {
+     "naude_rows": 149,
+     "naude_single_type_groups": 63,
+     "emscad_rows_assigned": 66,
+     "groups_where_assigned_equals_naude_multiplicity": 14,
+     "groups_with_zero_emscad_rows": 1
+    }
+   },
+   "legit_rows_best_jaccard_to_naude_fraud_quantiles": {
+    "0.5": 0.1672862470149994,
+    "0.99": 0.22166666388511658,
+    "0.999": 0.6959707140922546,
+    "1.0": 0.970802903175354
+   }
+  },
+  "naude_release": {
+   "rows": 1496,
+   "text_groups": 1233,
+   "fraud_groups": 698,
+   "legit_groups": 535,
+   "groups_with_two_or_more_types": [
+    {
+     "types": [
+      1,
+      3
+     ],
+     "naude_rows": 2,
+     "rows_by_type": {
+      "1": 1,
+      "3": 1
+     },
+     "emscad_fraud_rows_with_this_best_group": 2
+    }
+   ],
+   "near_identical_fraud_group_pairs_with_different_types_j90": 11,
+   "distinct_groups_by_type": {
+    "legitimate": 535,
+    "identity theft": 412,
+    "corporate identity theft": 222,
+    "multi-level marketing": 63
+   },
+   "in_balanced_dataset_by_type": {
+    "0": 14,
+    "1": 382,
+    "2": 48,
+    "3": 32
+   }
+  }
+ },
+ "types_exposure": {
+  "label": "EXPLORATORY",
+  "inputs": {
+   "emscad_sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+   "naude_mapping": "results/naude_mapping.json",
+   "mapping_threshold_primary": 0.5,
+   "mapping_threshold_sensitivity": 0.7
+  },
+  "design": {
+   "tau": 0.8,
+   "representation": "word12 full-corpus TF-IDF (similarity only)",
+   "partitions": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ],
+   "split": "common.split_random 70/15/15 (stratified, row level)",
+   "model": "TF-IDF word 1-2 gram (train rows only, min_df=2, sublinear) + LinearSVC(balanced, C=1, random_state=0)",
+   "conditions": {
+    "FULL": "70% training pool",
+    "PURGED": "FULL minus training rows with cosine >= 0.8 to any test row",
+    "CONTROL": "FULL minus as many fraud and legitimate rows as PURGED removed, uniform within class, default_rng([seed,32,80,0])"
+   },
+   "exposure_l": "test fraud item has a FULL-training neighbour (either class) with cosine >= 0.8",
+   "exposure_lf": "test fraud item has a FULL-training FRAUD neighbour with cosine >= 0.8",
+   "thresholds": {
+    "default": "decision score > 0",
+    "fpr1": "score > the floor(0.01 * n_legit)-th highest TEST legitimate score of the same model"
+   }
+  },
+  "a_clusters": {
+   "by_type": {
+    "identity theft": {
+     "rows": 556,
+     "clusters": 310,
+     "rows_per_cluster_mean": 1.793548387096774,
+     "rows_by_cluster_size": {
+      "1-1": 236,
+      "2-4": 111,
+      "5-19": 84,
+      ">=20": 125
+     },
+     "largest_cluster_rows_of_this_type": 22,
+     "top3_clusters_rows_of_this_type": [
+      22,
+      21,
+      21
+     ],
+     "rows_in_clusters_with_a_legit_row": 7
+    },
+    "corporate identity theft": {
+     "rows": 234,
+     "clusters": 174,
+     "rows_per_cluster_mean": 1.3448275862068966,
+     "rows_by_cluster_size": {
+      "1-1": 115,
+      "2-4": 105,
+      "5-19": 14,
+      ">=20": 0
+     },
+     "largest_cluster_rows_of_this_type": 6,
+     "top3_clusters_rows_of_this_type": [
+      6,
+      5,
+      4
+     ],
+     "rows_in_clusters_with_a_legit_row": 3
+    },
+    "multi-level marketing": {
+     "rows": 66,
+     "clusters": 52,
+     "rows_per_cluster_mean": 1.2692307692307692,
+     "rows_by_cluster_size": {
+      "1-1": 33,
+      "2-4": 27,
+      "5-19": 6,
+      ">=20": 0
+     },
+     "largest_cluster_rows_of_this_type": 6,
+     "top3_clusters_rows_of_this_type": [
+      6,
+      3,
+      3
+     ],
+     "rows_in_clusters_with_a_legit_row": 0
+    },
+    "fraud, no type": {
+     "rows": 10,
+     "clusters": 7,
+     "rows_per_cluster_mean": 1.4285714285714286,
+     "rows_by_cluster_size": {
+      "1-1": 4,
+      "2-4": 6,
+      "5-19": 0,
+      ">=20": 0
+     },
+     "largest_cluster_rows_of_this_type": 2,
+     "top3_clusters_rows_of_this_type": [
+      2,
+      2,
+      2
+     ],
+     "rows_in_clusters_with_a_legit_row": 0
+    },
+    "all fraud": {
+     "rows": 866,
+     "clusters": 519,
+     "rows_per_cluster_mean": 1.6685934489402698,
+     "rows_by_cluster_size": {
+      "1-1": 388,
+      "2-4": 249,
+      "5-19": 104,
+      ">=20": 125
+     },
+     "largest_cluster_rows_of_this_type": 22,
+     "top3_clusters_rows_of_this_type": [
+      22,
+      21,
+      21
+     ],
+     "rows_in_clusters_with_a_legit_row": 10
+    }
+   },
+   "purity": {
+    "clusters_with_typed_fraud_rows": 512,
+    "clusters_with_2plus_typed_rows": 123,
+    "pure_clusters": 101,
+    "mixed_type_clusters": 22,
+    "typed_rows_in_2plus_clusters": 467,
+    "typed_rows_in_mixed_type_clusters": 56,
+    "mixed_cluster_compositions": [
+     {
+      "cluster_size": 4,
+      "typed_rows_by_type": {
+       "corporate identity theft": 2,
+       "multi-level marketing": 2
+      }
+     },
+     {
+      "cluster_size": 4,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 2,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 4,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 2,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 4,
+      "typed_rows_by_type": {
+       "corporate identity theft": 3,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 3,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 2
+      }
+     },
+     {
+      "cluster_size": 3,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 2
+      }
+     },
+     {
+      "cluster_size": 3,
+      "typed_rows_by_type": {
+       "corporate identity theft": 2,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 3,
+      "typed_rows_by_type": {
+       "corporate identity theft": 2,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "corporate identity theft": 1,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "corporate identity theft": 1,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "corporate identity theft": 1,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "corporate identity theft": 1,
+       "multi-level marketing": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 1
+      }
+     },
+     {
+      "cluster_size": 2,
+      "typed_rows_by_type": {
+       "identity theft": 1,
+       "corporate identity theft": 1
+      }
+     }
+    ],
+    "share_of_typed_rows_in_2plus_clusters_whose_cluster_is_pure": 0.880085653104925
+   }
+  },
+  "b_near_duplicate_structure": {
+   "identity theft": {
+    "n": 556,
+    "clusters": 310,
+    "another_fraud_row_ge_0_8": {
+     "count": 315,
+     "share": 0.5665467625899281,
+     "ci95_cluster": [
+      0.45312543839139585,
+      0.6550680786686838
+     ]
+    },
+    "legit_neighbour_ge_0_8": {
+     "count": 7,
+     "share": 0.012589928057553957,
+     "ci95_cluster": [
+      0.0018082366612047185,
+      0.027725435808886995
+     ]
+    },
+    "exact_duplicate_any_row": {
+     "count": 171,
+     "share": 0.30755395683453235,
+     "ci95_cluster": [
+      0.17660526058949833,
+      0.42698261371849044
+     ]
+    },
+    "exact_duplicate_of_a_fraud_row": {
+     "count": 171,
+     "share": 0.30755395683453235,
+     "ci95_cluster": [
+      0.17660526058949833,
+      0.42698261371849044
+     ]
+    }
+   },
+   "corporate identity theft": {
+    "n": 234,
+    "clusters": 174,
+    "another_fraud_row_ge_0_8": {
+     "count": 118,
+     "share": 0.5042735042735043,
+     "ci95_cluster": [
+      0.4246437744618395,
+      0.5826851350058975
+     ]
+    },
+    "legit_neighbour_ge_0_8": {
+     "count": 3,
+     "share": 0.01282051282051282,
+     "ci95_cluster": [
+      0.0,
+      0.03433846381530263
+     ]
+    },
+    "exact_duplicate_any_row": {
+     "count": 18,
+     "share": 0.07692307692307693,
+     "ci95_cluster": [
+      0.025210084033613446,
+      0.13601365461847384
+     ]
+    },
+    "exact_duplicate_of_a_fraud_row": {
+     "count": 18,
+     "share": 0.07692307692307693,
+     "ci95_cluster": [
+      0.025210084033613446,
+      0.13601365461847384
+     ]
+    }
+   },
+   "multi-level marketing": {
+    "n": 66,
+    "clusters": 52,
+    "another_fraud_row_ge_0_8": {
+     "count": 33,
+     "share": 0.5,
+     "ci95_cluster": [
+      0.3275862068965517,
+      0.6419973544973543
+     ]
+    },
+    "legit_neighbour_ge_0_8": {
+     "count": 0,
+     "share": 0.0,
+     "ci95_cluster": [
+      0.0,
+      0.0
+     ]
+    },
+    "exact_duplicate_any_row": {
+     "count": 2,
+     "share": 0.030303030303030304,
+     "ci95_cluster": [
+      0.0,
+      0.09378720238095217
+     ]
+    },
+    "exact_duplicate_of_a_fraud_row": {
+     "count": 2,
+     "share": 0.030303030303030304,
+     "ci95_cluster": [
+      0.0,
+      0.09378720238095217
+     ]
+    }
+   },
+   "fraud, no type": {
+    "n": 10,
+    "clusters": 7,
+    "another_fraud_row_ge_0_8": {
+     "count": 6,
+     "share": 0.6,
+     "ci95_cluster": [
+      0.25,
+      0.8333333333333334
+     ]
+    },
+    "legit_neighbour_ge_0_8": {
+     "count": 0,
+     "share": 0.0,
+     "ci95_cluster": [
+      0.0,
+      0.0
+     ]
+    },
+    "exact_duplicate_any_row": {
+     "count": 2,
+     "share": 0.2,
+     "ci95_cluster": [
+      0.0,
+      0.5454545454545454
+     ]
+    },
+    "exact_duplicate_of_a_fraud_row": {
+     "count": 2,
+     "share": 0.2,
+     "ci95_cluster": [
+      0.0,
+      0.5454545454545454
+     ]
+    }
+   },
+   "all fraud": {
+    "n": 866,
+    "clusters": 519,
+    "another_fraud_row_ge_0_8": {
+     "count": 472,
+     "share": 0.5450346420323325,
+     "ci95_cluster": [
+      0.47058823529411764,
+      0.6120432459742438
+     ]
+    },
+    "legit_neighbour_ge_0_8": {
+     "count": 10,
+     "share": 0.011547344110854504,
+     "ci95_cluster": [
+      0.003432396207911082,
+      0.022198174867431246
+     ]
+    },
+    "exact_duplicate_any_row": {
+     "count": 193,
+     "share": 0.2228637413394919,
+     "ci95_cluster": [
+      0.13663727789849472,
+      0.3078063822297017
+     ]
+    },
+    "exact_duplicate_of_a_fraud_row": {
+     "count": 193,
+     "share": 0.2228637413394919,
+     "ci95_cluster": [
+      0.13663727789849472,
+      0.3078063822297017
+     ]
+    }
+   },
+   "legitimate": {
+    "n": 17014,
+    "clusters": 10732,
+    "another_fraud_row_ge_0_8": {
+     "count": 29,
+     "share": 0.001704478664629129,
+     "ci95_cluster": [
+      0.00023841826232070846,
+      0.0040693034878016045
+     ]
+    },
+    "legit_neighbour_ge_0_8": {
+     "count": 7737,
+     "share": 0.4547431526977783,
+     "ci95_cluster": [
+      0.4223530340706071,
+      0.4821838037643728
+     ]
+    },
+    "exact_duplicate_any_row": {
+     "count": 2562,
+     "share": 0.15058187375102858,
+     "ci95_cluster": [
+      0.11218749313526101,
+      0.20199052189462607
+     ]
+    },
+    "exact_duplicate_of_a_fraud_row": {
+     "count": 0,
+     "share": 0.0,
+     "ci95_cluster": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "c_recall_type_x_exposure": {
+   "cells": {
+    "identity theft | l=0": {
+     "obs": 1097,
+     "items": 303,
+     "clusters": 276,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 550,
+      "recall": 0.5013673655423884,
+      "ci95_cluster": [
+       0.44075362573551086,
+       0.5612024653396644
+      ]
+     },
+     "PURGED_default": {
+      "hits": 537,
+      "recall": 0.48951686417502277,
+      "ci95_cluster": [
+       0.42739680289066256,
+       0.5486093634948596
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 496,
+      "recall": 0.45214220601640837,
+      "ci95_cluster": [
+       0.39473378781214874,
+       0.5092031086839951
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": -0.037374658158614404,
+      "ci95_cluster": [
+       -0.055094122869219046,
+       -0.02171813287297205
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.011850501367365542,
+      "ci95_cluster": [
+       0.00093281408660333,
+       0.023196250174480047
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.049225159525979945,
+      "ci95_cluster": [
+       0.03320302675427565,
+       0.06642090933752562
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 825,
+      "recall": 0.7520510483135825,
+      "ci95_cluster": [
+       0.6990364845331021,
+       0.8042774566473988
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 791,
+      "recall": 0.7210574293527803,
+      "ci95_cluster": [
+       0.6658316830472838,
+       0.7733910537389321
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 784,
+      "recall": 0.7146763901549681,
+      "ci95_cluster": [
+       0.662881697631172,
+       0.7675243832472749
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": -0.006381039197812215,
+      "ci95_cluster": [
+       -0.025551163679520445,
+       0.012750634126460636
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.03099361896080219,
+      "ci95_cluster": [
+       0.017390708210794054,
+       0.04575965587233792
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.037374658158614404,
+      "ci95_cluster": [
+       0.02154377550951795,
+       0.054795965551124204
+      ]
+     }
+    },
+    "identity theft | l=1": {
+     "obs": 1392,
+     "items": 316,
+     "clusters": 72,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 11.0,
+     "FULL_default": {
+      "hits": 1372,
+      "recall": 0.985632183908046,
+      "ci95_cluster": [
+       0.9663455916744621,
+       0.9975355796988663
+      ]
+     },
+     "PURGED_default": {
+      "hits": 790,
+      "recall": 0.5675287356321839,
+      "ci95_cluster": [
+       0.36939681008646524,
+       0.7344321131622985
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 1342,
+      "recall": 0.9640804597701149,
+      "ci95_cluster": [
+       0.9303603688829755,
+       0.98364309045888
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.39655172413793105,
+      "ci95_cluster": [
+       0.22382252673658767,
+       0.5908257198228127
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.41810344827586204,
+      "ci95_cluster": [
+       0.25043998216534186,
+       0.6155686990540991
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.021551724137931036,
+      "ci95_cluster": [
+       0.009729451306031752,
+       0.040850229737671634
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 1377,
+      "recall": 0.9892241379310345,
+      "ci95_cluster": [
+       0.975585255542947,
+       0.9980546632280638
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 1010,
+      "recall": 0.7255747126436781,
+      "ci95_cluster": [
+       0.5374538862489224,
+       0.8859545617816091
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 1365,
+      "recall": 0.9806034482758621,
+      "ci95_cluster": [
+       0.9625712719298245,
+       0.9919056643094538
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.2550287356321839,
+      "ci95_cluster": [
+       0.09208754208754209,
+       0.44240362400122724
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.2636494252873563,
+      "ci95_cluster": [
+       0.1029039385969697,
+       0.45016276826621654
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.008620689655172414,
+      "ci95_cluster": [
+       0.0018723399067966035,
+       0.019192428608855117
+      ]
+     }
+    },
+    "corporate identity theft | l=0": {
+     "obs": 652,
+     "items": 179,
+     "clusters": 158,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 479,
+      "recall": 0.7346625766871165,
+      "ci95_cluster": [
+       0.6610093825665859,
+       0.8049972648256579
+      ]
+     },
+     "PURGED_default": {
+      "hits": 465,
+      "recall": 0.7131901840490797,
+      "ci95_cluster": [
+       0.6365103149746771,
+       0.7885310357796126
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 454,
+      "recall": 0.696319018404908,
+      "ci95_cluster": [
+       0.6212327186498471,
+       0.7697216523775425
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": -0.01687116564417178,
+      "ci95_cluster": [
+       -0.03662025588646382,
+       0.002797794589049875
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.02147239263803681,
+      "ci95_cluster": [
+       0.005916723394599501,
+       0.0402585337367946
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.03834355828220859,
+      "ci95_cluster": [
+       0.021995289849307004,
+       0.056146142972956115
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 592,
+      "recall": 0.9079754601226994,
+      "ci95_cluster": [
+       0.8605004248890568,
+       0.9489979645725602
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 572,
+      "recall": 0.8773006134969326,
+      "ci95_cluster": [
+       0.8257407770800628,
+       0.9242647974505492
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 585,
+      "recall": 0.897239263803681,
+      "ci95_cluster": [
+       0.8502684753620641,
+       0.9398499470325298
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.019938650306748466,
+      "ci95_cluster": [
+       0.0,
+       0.0430913165721664
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.03067484662576687,
+      "ci95_cluster": [
+       0.012382945380881399,
+       0.05174825174825175
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.010736196319018405,
+      "ci95_cluster": [
+       -0.0016695889016591025,
+       0.02384744449831132
+      ]
+     }
+    },
+    "corporate identity theft | l=1": {
+     "obs": 417,
+     "items": 113,
+     "clusters": 59,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 2.0,
+     "FULL_default": {
+      "hits": 413,
+      "recall": 0.9904076738609112,
+      "ci95_cluster": [
+       0.9757538802660753,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 311,
+      "recall": 0.7458033573141487,
+      "ci95_cluster": [
+       0.6186574801166671,
+       0.8724703557312253
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 399,
+      "recall": 0.9568345323741008,
+      "ci95_cluster": [
+       0.9335168537384604,
+       0.978103518531642
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.21103117505995203,
+      "ci95_cluster": [
+       0.08787480063795854,
+       0.34227944754746353
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.2446043165467626,
+      "ci95_cluster": [
+       0.1180453431372549,
+       0.37368121019108275
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.03357314148681055,
+      "ci95_cluster": [
+       0.01669681508967223,
+       0.05428603749191984
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 415,
+      "recall": 0.9952038369304557,
+      "ci95_cluster": [
+       0.9834693597613251,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 359,
+      "recall": 0.8609112709832134,
+      "ci95_cluster": [
+       0.7352609333519632,
+       0.9584295612009238
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 405,
+      "recall": 0.9712230215827338,
+      "ci95_cluster": [
+       0.95,
+       0.9887959881939353
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.11031175059952038,
+      "ci95_cluster": [
+       0.01889684039967594,
+       0.23819799242651915
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.1342925659472422,
+      "ci95_cluster": [
+       0.035708693707127946,
+       0.2621896959393983
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.023980815347721823,
+      "ci95_cluster": [
+       0.008808331625858007,
+       0.04289181638969183
+      ]
+     }
+    },
+    "multi-level marketing | l=0": {
+     "obs": 179,
+     "items": 47,
+     "clusters": 45,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 148,
+      "recall": 0.8268156424581006,
+      "ci95_cluster": [
+       0.6939780539397145,
+       0.9412047511312216
+      ]
+     },
+     "PURGED_default": {
+      "hits": 148,
+      "recall": 0.8268156424581006,
+      "ci95_cluster": [
+       0.6939780539397145,
+       0.9412047511312216
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 146,
+      "recall": 0.8156424581005587,
+      "ci95_cluster": [
+       0.6825350140056022,
+       0.9333695652173911
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": -0.0111731843575419,
+      "ci95_cluster": [
+       -0.0380952380952381,
+       0.0
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.0111731843575419,
+      "ci95_cluster": [
+       0.0,
+       0.0380952380952381
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 156,
+      "recall": 0.8715083798882681,
+      "ci95_cluster": [
+       0.7578010110294118,
+       0.9639666612720506
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 151,
+      "recall": 0.8435754189944135,
+      "ci95_cluster": [
+       0.718744212962963,
+       0.9467455621301775
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 155,
+      "recall": 0.8659217877094972,
+      "ci95_cluster": [
+       0.7528949396352428,
+       0.9585859728506787
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.0223463687150838,
+      "ci95_cluster": [
+       0.0,
+       0.07317073170731707
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.027932960893854747,
+      "ci95_cluster": [
+       0.0,
+       0.09146341463414634
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.00558659217877095,
+      "ci95_cluster": [
+       0.0,
+       0.018292682926829267
+      ]
+     }
+    },
+    "multi-level marketing | l=1": {
+     "obs": 131,
+     "items": 33,
+     "clusters": 19,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 3.0,
+     "FULL_default": {
+      "hits": 131,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 92,
+      "recall": 0.7022900763358778,
+      "ci95_cluster": [
+       0.41213848193988384,
+       1.0
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 129,
+      "recall": 0.9847328244274809,
+      "ci95_cluster": [
+       0.9529271708683473,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.2824427480916031,
+      "ci95_cluster": [
+       0.0,
+       0.5632555780933061
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.29770992366412213,
+      "ci95_cluster": [
+       0.0,
+       0.5878615180601161
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.015267175572519083,
+      "ci95_cluster": [
+       0.0,
+       0.04707282913165258
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 131,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 106,
+      "recall": 0.8091603053435115,
+      "ci95_cluster": [
+       0.5247434194638977,
+       1.0
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 131,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.19083969465648856,
+      "ci95_cluster": [
+       0.0,
+       0.4752565805361023
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.19083969465648856,
+      "ci95_cluster": [
+       0.0,
+       0.4752565805361023
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "fraud, no type | l=0": {
+     "obs": 14,
+     "items": 6,
+     "clusters": 6,
+     "partitions_with_obs": 13,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 5,
+      "recall": 0.35714285714285715,
+      "ci95_cluster": [
+       0.0,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 5,
+      "recall": 0.35714285714285715,
+      "ci95_cluster": [
+       0.0,
+       1.0
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 5,
+      "recall": 0.35714285714285715,
+      "ci95_cluster": [
+       0.0,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 5,
+      "recall": 0.35714285714285715,
+      "ci95_cluster": [
+       0.0,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 5,
+      "recall": 0.35714285714285715,
+      "ci95_cluster": [
+       0.0,
+       1.0
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 5,
+      "recall": 0.35714285714285715,
+      "ci95_cluster": [
+       0.0,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "fraud, no type | l=1": {
+     "obs": 18,
+     "items": 6,
+     "clusters": 3,
+     "partitions_with_obs": 15,
+     "median_cluster_size_of_obs": 2.0,
+     "FULL_default": {
+      "hits": 18,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 14,
+      "recall": 0.7777777777777778,
+      "ci95_cluster": [
+       0.3333333333333333,
+       1.0
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 18,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.2222222222222222,
+      "ci95_cluster": [
+       0.0,
+       0.6666666666666666
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.2222222222222222,
+      "ci95_cluster": [
+       0.0,
+       0.6666666666666666
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 18,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 18,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 18,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "margins": {
+    "identity theft | all": {
+     "obs": 2489,
+     "items": 552,
+     "clusters": 306,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 2.0,
+     "FULL_default": {
+      "hits": 1922,
+      "recall": 0.7721976697468863,
+      "ci95_cluster": [
+       0.7029366207325125,
+       0.8255598439278807
+      ]
+     },
+     "PURGED_default": {
+      "hits": 1327,
+      "recall": 0.5331458417034953,
+      "ci95_cluster": [
+       0.42489338113648323,
+       0.6312694234623092
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 1838,
+      "recall": 0.7384491763760547,
+      "ci95_cluster": [
+       0.6620823896479368,
+       0.7991491172091044
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.20530333467255926,
+      "ci95_cluster": [
+       0.10053798393899921,
+       0.3138775783237865
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.23905182804339092,
+      "ci95_cluster": [
+       0.13570632389812542,
+       0.3453868980883584
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.03374849337083166,
+      "ci95_cluster": [
+       0.02292643344282605,
+       0.04732936402617545
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 2202,
+      "recall": 0.8846926476496585,
+      "ci95_cluster": [
+       0.8437203393241026,
+       0.9156074671122415
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 1801,
+      "recall": 0.7235837685817598,
+      "ci95_cluster": [
+       0.6128670275762618,
+       0.8177573168289949
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 2149,
+      "recall": 0.8633989554037766,
+      "ci95_cluster": [
+       0.8181774871150765,
+       0.8980509903076275
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.13981518682201688,
+      "ci95_cluster": [
+       0.04386127106906695,
+       0.25028868721363795
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.16110887906789875,
+      "ci95_cluster": [
+       0.0672286985459958,
+       0.26858487685926513
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.02129369224588188,
+      "ci95_cluster": [
+       0.012744681325183532,
+       0.03225806451612903
+      ]
+     }
+    },
+    "corporate identity theft | all": {
+     "obs": 1069,
+     "items": 232,
+     "clusters": 174,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 892,
+      "recall": 0.8344246959775491,
+      "ci95_cluster": [
+       0.7813102119460501,
+       0.8816010806633691
+      ]
+     },
+     "PURGED_default": {
+      "hits": 776,
+      "recall": 0.725912067352666,
+      "ci95_cluster": [
+       0.6560208304342876,
+       0.7949511398658059
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 853,
+      "recall": 0.7979420018709074,
+      "ci95_cluster": [
+       0.741672178745252,
+       0.8498067062338501
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.07202993451824134,
+      "ci95_cluster": [
+       0.01939971949119076,
+       0.14145134040065663
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.10851262862488306,
+      "ci95_cluster": [
+       0.05560070811514128,
+       0.17409514001873813
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.03648269410664172,
+      "ci95_cluster": [
+       0.023830013029042158,
+       0.05072770817980839
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 1007,
+      "recall": 0.9420018709073901,
+      "ci95_cluster": [
+       0.9117877530234226,
+       0.9678262068414322
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 931,
+      "recall": 0.8709073900841908,
+      "ci95_cluster": [
+       0.8085120053243229,
+       0.9254085394826269
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 990,
+      "recall": 0.9260991580916744,
+      "ci95_cluster": [
+       0.8943474046239209,
+       0.9530563860266137
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.05519176800748363,
+      "ci95_cluster": [
+       0.012725880771815303,
+       0.11290507264220634
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.07109448082319925,
+      "ci95_cluster": [
+       0.02777095612311722,
+       0.12766338162990032
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.015902712815715623,
+      "ci95_cluster": [
+       0.007592762525774865,
+       0.02529683983280509
+      ]
+     }
+    },
+    "multi-level marketing | all": {
+     "obs": 310,
+     "items": 66,
+     "clusters": 52,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 2.0,
+     "FULL_default": {
+      "hits": 279,
+      "recall": 0.9,
+      "ci95_cluster": [
+       0.8120763291325661,
+       0.9687522131728045
+      ]
+     },
+     "PURGED_default": {
+      "hits": 240,
+      "recall": 0.7741935483870968,
+      "ci95_cluster": [
+       0.6034805231616457,
+       0.9267340314136124
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 275,
+      "recall": 0.8870967741935484,
+      "ci95_cluster": [
+       0.7992278065893837,
+       0.9578867932940965
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.11290322580645161,
+      "ci95_cluster": [
+       -0.014601223701159296,
+       0.27980733082706744
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.12580645161290321,
+      "ci95_cluster": [
+       0.0,
+       0.2982177361738056
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.012903225806451613,
+      "ci95_cluster": [
+       0.0,
+       0.031583124477861296
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 287,
+      "recall": 0.9258064516129032,
+      "ci95_cluster": [
+       0.8505105391030271,
+       0.979874078011828
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 257,
+      "recall": 0.8290322580645161,
+      "ci95_cluster": [
+       0.6757287157287157,
+       0.9488580359680103
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 286,
+      "recall": 0.9225806451612903,
+      "ci95_cluster": [
+       0.8455764755397108,
+       0.9763543322734499
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.0935483870967742,
+      "ci95_cluster": [
+       0.0,
+       0.24143248992386895
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.0967741935483871,
+      "ci95_cluster": [
+       0.0,
+       0.2461688311688311
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.0032258064516129032,
+      "ci95_cluster": [
+       0.0,
+       0.010793321864247722
+      ]
+     }
+    },
+    "fraud, no type | all": {
+     "obs": 32,
+     "items": 10,
+     "clusters": 7,
+     "partitions_with_obs": 23,
+     "median_cluster_size_of_obs": 2.0,
+     "FULL_default": {
+      "hits": 23,
+      "recall": 0.71875,
+      "ci95_cluster": [
+       0.17830357142857145,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 19,
+      "recall": 0.59375,
+      "ci95_cluster": [
+       0.12,
+       0.9501785714285715
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 23,
+      "recall": 0.71875,
+      "ci95_cluster": [
+       0.17830357142857145,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.125,
+      "ci95_cluster": [
+       0.0,
+       0.35616161616161657
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.125,
+      "ci95_cluster": [
+       0.0,
+       0.35616161616161657
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 23,
+      "recall": 0.71875,
+      "ci95_cluster": [
+       0.17830357142857145,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 23,
+      "recall": 0.71875,
+      "ci95_cluster": [
+       0.17830357142857145,
+       1.0
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 23,
+      "recall": 0.71875,
+      "ci95_cluster": [
+       0.17830357142857145,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "all fraud | l=0": {
+     "obs": 1942,
+     "items": 535,
+     "clusters": 476,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 1182,
+      "recall": 0.6086508753861998,
+      "ci95_cluster": [
+       0.5632538328804617,
+       0.6527020476078647
+      ]
+     },
+     "PURGED_default": {
+      "hits": 1155,
+      "recall": 0.5947476828012358,
+      "ci95_cluster": [
+       0.5496972766972751,
+       0.6378954241961425
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 1101,
+      "recall": 0.566941297631308,
+      "ci95_cluster": [
+       0.5213378716872432,
+       0.6113939391011035
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": -0.027806385169927908,
+      "ci95_cluster": [
+       -0.03949118942731278,
+       -0.016666666666666666
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.013903192584963954,
+      "ci95_cluster": [
+       0.005828361643377123,
+       0.022914747640594816
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.04170957775489186,
+      "ci95_cluster": [
+       0.031151698833396056,
+       0.05271864216031615
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 1578,
+      "recall": 0.8125643666323378,
+      "ci95_cluster": [
+       0.776977649470605,
+       0.8475834118801604
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 1519,
+      "recall": 0.782183316168898,
+      "ci95_cluster": [
+       0.7435334604283946,
+       0.8200233440927505
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 1529,
+      "recall": 0.7873326467559217,
+      "ci95_cluster": [
+       0.7497451056193054,
+       0.8228768874015125
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.005149330587023687,
+      "ci95_cluster": [
+       -0.008131238961131475,
+       0.01933230109190944
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.03038105046343975,
+      "ci95_cluster": [
+       0.019685553564649294,
+       0.042223631630837595
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.025231719876416064,
+      "ci95_cluster": [
+       0.01531809380708172,
+       0.03566062016587922
+      ]
+     }
+    },
+    "all fraud | l=1": {
+     "obs": 1958,
+     "items": 468,
+     "clusters": 130,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 6.0,
+     "FULL_default": {
+      "hits": 1934,
+      "recall": 0.9877425944841676,
+      "ci95_cluster": [
+       0.9755453709364187,
+       0.9968531052641869
+      ]
+     },
+     "PURGED_default": {
+      "hits": 1207,
+      "recall": 0.6164453524004085,
+      "ci95_cluster": [
+       0.48082974203802187,
+       0.7402090954439641
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 1888,
+      "recall": 0.9642492339121552,
+      "ci95_cluster": [
+       0.9419666106973427,
+       0.9796936661240686
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.3478038815117467,
+      "ci95_cluster": [
+       0.22190745005630502,
+       0.485022888516927
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.3712972420837589,
+      "ci95_cluster": [
+       0.24598294381491975,
+       0.5100739830345092
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.02349336057201226,
+      "ci95_cluster": [
+       0.013475250284186582,
+       0.03756409538737124
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 1941,
+      "recall": 0.991317671092952,
+      "ci95_cluster": [
+       0.9822121309313601,
+       0.9977708993185526
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 1493,
+      "recall": 0.7625127681307456,
+      "ci95_cluster": [
+       0.6220546687122752,
+       0.8790190348897455
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 1919,
+      "recall": 0.9800817160367722,
+      "ci95_cluster": [
+       0.9672996076375554,
+       0.9895696580001864
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.21756894790602654,
+      "ci95_cluster": [
+       0.09949106290948413,
+       0.3596061047953806
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.22880490296220635,
+      "ci95_cluster": [
+       0.11152445307521162,
+       0.37027051485190854
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.011235955056179775,
+      "ci95_cluster": [
+       0.005107609534623878,
+       0.0200390682588825
+      ]
+     }
+    },
+    "all fraud | all": {
+     "obs": 3900,
+     "items": 860,
+     "clusters": 515,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 2.0,
+     "FULL_default": {
+      "hits": 3116,
+      "recall": 0.798974358974359,
+      "ci95_cluster": [
+       0.7561180824144782,
+       0.8350367441198459
+      ]
+     },
+     "PURGED_default": {
+      "hits": 2362,
+      "recall": 0.6056410256410256,
+      "ci95_cluster": [
+       0.5311243044515104,
+       0.6744703223030167
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 2989,
+      "recall": 0.7664102564102564,
+      "ci95_cluster": [
+       0.7192506385702713,
+       0.806845073343474
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.16076923076923078,
+      "ci95_cluster": [
+       0.09098493307437616,
+       0.2371689971769213
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.19333333333333333,
+      "ci95_cluster": [
+       0.12486675443970817,
+       0.26742382498613615
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.03256410256410256,
+      "ci95_cluster": [
+       0.024595566617614154,
+       0.041932796445431825
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 3519,
+      "recall": 0.9023076923076923,
+      "ci95_cluster": [
+       0.8761467685673582,
+       0.9240311635780295
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 3012,
+      "recall": 0.7723076923076924,
+      "ci95_cluster": [
+       0.6976707878435805,
+       0.8375568087937317
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 3448,
+      "recall": 0.884102564102564,
+      "ci95_cluster": [
+       0.8565439677237968,
+       0.9081827232641582
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.1117948717948718,
+      "ci95_cluster": [
+       0.04855710804311418,
+       0.18595645266288197
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.13,
+      "ci95_cluster": [
+       0.06813245795114742,
+       0.20399648466157003
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.018205128205128204,
+      "ci95_cluster": [
+       0.012027312676647079,
+       0.02527817876000681
+      ]
+     }
+    }
+   },
+   "sensitivity_T0.7": {
+    "identity theft | l=0": {
+     "obs": 1084,
+     "items": 298,
+     "clusters": 272,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 543,
+      "recall": 0.5009225092250923,
+      "ci95_cluster": [
+       0.4393614871771304,
+       0.5619615887501334
+      ]
+     },
+     "PURGED_default": {
+      "hits": 530,
+      "recall": 0.488929889298893,
+      "ci95_cluster": [
+       0.4270199845863563,
+       0.5487738451872558
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 489,
+      "recall": 0.4511070110701107,
+      "ci95_cluster": [
+       0.3930698444944255,
+       0.5080670338694183
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": -0.03782287822878229,
+      "ci95_cluster": [
+       -0.05560462981363761,
+       -0.02194375229174307
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.011992619926199263,
+      "ci95_cluster": [
+       0.0009415974403537584,
+       0.023517683146878382
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.04981549815498155,
+      "ci95_cluster": [
+       0.033706077630234935,
+       0.0673828125
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 814,
+      "recall": 0.7509225092250923,
+      "ci95_cluster": [
+       0.6971032659323798,
+       0.8029645387349447
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 780,
+      "recall": 0.7195571955719557,
+      "ci95_cluster": [
+       0.663653211171044,
+       0.7736520941513013
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 773,
+      "recall": 0.7130996309963099,
+      "ci95_cluster": [
+       0.6606469134736415,
+       0.7660459053829116
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": -0.006457564575645757,
+      "ci95_cluster": [
+       -0.025732705385662122,
+       0.012910666040767352
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.03136531365313653,
+      "ci95_cluster": [
+       0.017590606149056238,
+       0.04626009810919527
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.03782287822878229,
+      "ci95_cluster": [
+       0.02184695262318566,
+       0.0553164890571358
+      ]
+     }
+    },
+    "identity theft | l=1": {
+     "obs": 1389,
+     "items": 315,
+     "clusters": 72,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 11.0,
+     "FULL_default": {
+      "hits": 1369,
+      "recall": 0.9856011519078474,
+      "ci95_cluster": [
+       0.9663181176769038,
+       0.9975280025163613
+      ]
+     },
+     "PURGED_default": {
+      "hits": 787,
+      "recall": 0.5665946724262059,
+      "ci95_cluster": [
+       0.36840544157002675,
+       0.7337703052995391
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 1339,
+      "recall": 0.9640028797696184,
+      "ci95_cluster": [
+       0.9303513852400286,
+       0.9836312169782564
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.39740820734341253,
+      "ci95_cluster": [
+       0.22461779335025459,
+       0.5908526935777458
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.4190064794816415,
+      "ci95_cluster": [
+       0.250734375,
+       0.6168136910401008
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.02159827213822894,
+      "ci95_cluster": [
+       0.009741285781845495,
+       0.04098465741908364
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 1374,
+      "recall": 0.9892008639308856,
+      "ci95_cluster": [
+       0.9755142017629774,
+       0.9980491113632066
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 1007,
+      "recall": 0.7249820014398848,
+      "ci95_cluster": [
+       0.5363251293510213,
+       0.8859545617816091
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 1362,
+      "recall": 0.980561555075594,
+      "ci95_cluster": [
+       0.962476807155381,
+       0.991870905359539
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.25557955363570917,
+      "ci95_cluster": [
+       0.09208754208754209,
+       0.44356642154380954
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.26421886249100074,
+      "ci95_cluster": [
+       0.10329467970240648,
+       0.4501807171720872
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.008639308855291577,
+      "ci95_cluster": [
+       0.0018775697664246346,
+       0.01921422197516054
+      ]
+     }
+    },
+    "corporate identity theft | l=0": {
+     "obs": 643,
+     "items": 177,
+     "clusters": 157,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 470,
+      "recall": 0.7309486780715396,
+      "ci95_cluster": [
+       0.6563534771561281,
+       0.8024176660955644
+      ]
+     },
+     "PURGED_default": {
+      "hits": 456,
+      "recall": 0.7091757387247278,
+      "ci95_cluster": [
+       0.6321463198542318,
+       0.7853955479206342
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 445,
+      "recall": 0.6920684292379471,
+      "ci95_cluster": [
+       0.6153846153846154,
+       0.766779970229451
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": -0.017107309486780714,
+      "ci95_cluster": [
+       -0.036985669880406725,
+       0.002820974078235439
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.02177293934681182,
+      "ci95_cluster": [
+       0.005952380952380952,
+       0.04072545820938489
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.038880248833592534,
+      "ci95_cluster": [
+       0.022451333392694166,
+       0.05692508143322474
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 583,
+      "recall": 0.9066874027993779,
+      "ci95_cluster": [
+       0.85768906020558,
+       0.9486413587163122
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 563,
+      "recall": 0.8755832037325039,
+      "ci95_cluster": [
+       0.8231832298136645,
+       0.9227146042363433
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 576,
+      "recall": 0.895800933125972,
+      "ci95_cluster": [
+       0.8467580612333906,
+       0.9394969654528478
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.02021772939346812,
+      "ci95_cluster": [
+       0.0,
+       0.04360913967160893
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.03110419906687403,
+      "ci95_cluster": [
+       0.012620772946859904,
+       0.052276616377848806
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.01088646967340591,
+      "ci95_cluster": [
+       -0.0017189640256650566,
+       0.024062094892403414
+      ]
+     }
+    },
+    "corporate identity theft | l=1": {
+     "obs": 414,
+     "items": 112,
+     "clusters": 59,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 2.0,
+     "FULL_default": {
+      "hits": 410,
+      "recall": 0.9903381642512077,
+      "ci95_cluster": [
+       0.975532034892465,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 308,
+      "recall": 0.7439613526570048,
+      "ci95_cluster": [
+       0.6167406505749508,
+       0.871557765151515
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 396,
+      "recall": 0.9565217391304348,
+      "ci95_cluster": [
+       0.9330536685767294,
+       0.9779876135996679
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.21256038647342995,
+      "ci95_cluster": [
+       0.08787480063795854,
+       0.34546355626752095
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.2463768115942029,
+      "ci95_cluster": [
+       0.1196903116814092,
+       0.37702950131665564
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.033816425120772944,
+      "ci95_cluster": [
+       0.016806330741251724,
+       0.054867418609439673
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 412,
+      "recall": 0.9951690821256038,
+      "ci95_cluster": [
+       0.9834007607192254,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 356,
+      "recall": 0.8599033816425121,
+      "ci95_cluster": [
+       0.7320266760122042,
+       0.9581036582697608
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 402,
+      "recall": 0.9710144927536232,
+      "ci95_cluster": [
+       0.9494569614196859,
+       0.9887015193159261
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.1111111111111111,
+      "ci95_cluster": [
+       0.018899751890359168,
+       0.24027914316758928
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.13526570048309178,
+      "ci95_cluster": [
+       0.035880895420369104,
+       0.26371305821490143
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.024154589371980676,
+      "ci95_cluster": [
+       0.008865473366678698,
+       0.04332245082148382
+      ]
+     }
+    },
+    "multi-level marketing | l=0": {
+     "obs": 179,
+     "items": 47,
+     "clusters": 45,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 148,
+      "recall": 0.8268156424581006,
+      "ci95_cluster": [
+       0.6939780539397145,
+       0.9412047511312216
+      ]
+     },
+     "PURGED_default": {
+      "hits": 148,
+      "recall": 0.8268156424581006,
+      "ci95_cluster": [
+       0.6939780539397145,
+       0.9412047511312216
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 146,
+      "recall": 0.8156424581005587,
+      "ci95_cluster": [
+       0.6825350140056022,
+       0.9333695652173911
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": -0.0111731843575419,
+      "ci95_cluster": [
+       -0.0380952380952381,
+       0.0
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.0111731843575419,
+      "ci95_cluster": [
+       0.0,
+       0.0380952380952381
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 156,
+      "recall": 0.8715083798882681,
+      "ci95_cluster": [
+       0.7578010110294118,
+       0.9639666612720506
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 151,
+      "recall": 0.8435754189944135,
+      "ci95_cluster": [
+       0.718744212962963,
+       0.9467455621301775
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 155,
+      "recall": 0.8659217877094972,
+      "ci95_cluster": [
+       0.7528949396352428,
+       0.9585859728506787
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.0223463687150838,
+      "ci95_cluster": [
+       0.0,
+       0.07317073170731707
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.027932960893854747,
+      "ci95_cluster": [
+       0.0,
+       0.09146341463414634
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.00558659217877095,
+      "ci95_cluster": [
+       0.0,
+       0.018292682926829267
+      ]
+     }
+    },
+    "multi-level marketing | l=1": {
+     "obs": 131,
+     "items": 33,
+     "clusters": 19,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 3.0,
+     "FULL_default": {
+      "hits": 131,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 92,
+      "recall": 0.7022900763358778,
+      "ci95_cluster": [
+       0.41213848193988384,
+       1.0
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 129,
+      "recall": 0.9847328244274809,
+      "ci95_cluster": [
+       0.9529271708683473,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.2824427480916031,
+      "ci95_cluster": [
+       0.0,
+       0.5632555780933061
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.29770992366412213,
+      "ci95_cluster": [
+       0.0,
+       0.5878615180601161
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.015267175572519083,
+      "ci95_cluster": [
+       0.0,
+       0.04707282913165258
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 131,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 106,
+      "recall": 0.8091603053435115,
+      "ci95_cluster": [
+       0.5247434194638977,
+       1.0
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 131,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.19083969465648856,
+      "ci95_cluster": [
+       0.0,
+       0.4752565805361023
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.19083969465648856,
+      "ci95_cluster": [
+       0.0,
+       0.4752565805361023
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "fraud, no type | l=0": {
+     "obs": 36,
+     "items": 13,
+     "clusters": 13,
+     "partitions_with_obs": 21,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 21,
+      "recall": 0.5833333333333334,
+      "ci95_cluster": [
+       0.23333333333333334,
+       0.875
+      ]
+     },
+     "PURGED_default": {
+      "hits": 21,
+      "recall": 0.5833333333333334,
+      "ci95_cluster": [
+       0.23333333333333334,
+       0.875
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 21,
+      "recall": 0.5833333333333334,
+      "ci95_cluster": [
+       0.23333333333333334,
+       0.875
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 25,
+      "recall": 0.6944444444444444,
+      "ci95_cluster": [
+       0.3333333333333333,
+       0.9615384615384616
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 25,
+      "recall": 0.6944444444444444,
+      "ci95_cluster": [
+       0.3333333333333333,
+       0.9615384615384616
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 25,
+      "recall": 0.6944444444444444,
+      "ci95_cluster": [
+       0.3333333333333333,
+       0.9615384615384616
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "fraud, no type | l=1": {
+     "obs": 24,
+     "items": 8,
+     "clusters": 5,
+     "partitions_with_obs": 16,
+     "median_cluster_size_of_obs": 2.0,
+     "FULL_default": {
+      "hits": 24,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 20,
+      "recall": 0.8333333333333334,
+      "ci95_cluster": [
+       0.47246376811594204,
+       1.0
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 24,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.16666666666666666,
+      "ci95_cluster": [
+       0.0,
+       0.527536231884058
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.16666666666666666,
+      "ci95_cluster": [
+       0.0,
+       0.527536231884058
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 24,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 24,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 24,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "exposure_to_fraud_neighbour": {
+    "identity theft | lf=0": {
+     "obs": 1126,
+     "items": 305,
+     "clusters": 276,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 559,
+      "recall": 0.49644760213143874,
+      "ci95_cluster": [
+       0.4353004334207779,
+       0.5563529715762273
+      ]
+     },
+     "PURGED_default": {
+      "hits": 553,
+      "recall": 0.4911190053285968,
+      "ci95_cluster": [
+       0.4289701948609809,
+       0.5523923556621444
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 501,
+      "recall": 0.44493783303730017,
+      "ci95_cluster": [
+       0.3882404419582633,
+       0.5004720505808592
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": -0.046181172291296625,
+      "ci95_cluster": [
+       -0.07260469867211441,
+       -0.024270082425586717
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.0053285968028419185,
+      "ci95_cluster": [
+       -0.012010224166087206,
+       0.020215298065703047
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.05150976909413854,
+      "ci95_cluster": [
+       0.03475704099821747,
+       0.06863672301701208
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 839,
+      "recall": 0.7451154529307282,
+      "ci95_cluster": [
+       0.6930434782608695,
+       0.8003466883154113
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 809,
+      "recall": 0.7184724689165186,
+      "ci95_cluster": [
+       0.6642293986034893,
+       0.7721681656709949
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 799,
+      "recall": 0.7095914742451155,
+      "ci95_cluster": [
+       0.657671484009297,
+       0.7625907245859646
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": -0.008880994671403197,
+      "ci95_cluster": [
+       -0.02791174726672008,
+       0.010532942067398677
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.02664298401420959,
+      "ci95_cluster": [
+       0.012169994401940661,
+       0.042135423574663204
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.035523978685612786,
+      "ci95_cluster": [
+       0.01981792316308427,
+       0.053023761375126384
+      ]
+     }
+    },
+    "identity theft | lf=1": {
+     "obs": 1363,
+     "items": 311,
+     "clusters": 68,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 19.0,
+     "FULL_default": {
+      "hits": 1363,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 774,
+      "recall": 0.5678650036683786,
+      "ci95_cluster": [
+       0.36514452277657267,
+       0.7360298709854045
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 1337,
+      "recall": 0.9809244314013206,
+      "ci95_cluster": [
+       0.962668158567775,
+       0.9912874456997033
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.413059427732942,
+      "ci95_cluster": [
+       0.2444223263075722,
+       0.606757415486607
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.43213499633162145,
+      "ci95_cluster": [
+       0.26397012901459543,
+       0.6348554772234273
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.019075568598679385,
+      "ci95_cluster": [
+       0.008712554300296771,
+       0.03733184143222505
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 1363,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 992,
+      "recall": 0.7278063096111519,
+      "ci95_cluster": [
+       0.5379491126929375,
+       0.8931220333844644
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 1350,
+      "recall": 0.9904622157006603,
+      "ci95_cluster": [
+       0.9796126653281135,
+       0.9971099828715029
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.26265590608950845,
+      "ci95_cluster": [
+       0.096643179262992,
+       0.45479625660279516
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.2721936903888481,
+      "ci95_cluster": [
+       0.10687796661553567,
+       0.4620508873070623
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.009537784299339692,
+      "ci95_cluster": [
+       0.002890017128497068,
+       0.020387334671886432
+      ]
+     }
+    },
+    "corporate identity theft | lf=0": {
+     "obs": 654,
+     "items": 180,
+     "clusters": 159,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 479,
+      "recall": 0.7324159021406728,
+      "ci95_cluster": [
+       0.6591825990788995,
+       0.8026152838728948
+      ]
+     },
+     "PURGED_default": {
+      "hits": 465,
+      "recall": 0.7110091743119266,
+      "ci95_cluster": [
+       0.634585718884367,
+       0.7850717968985245
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 454,
+      "recall": 0.6941896024464832,
+      "ci95_cluster": [
+       0.6189707820014494,
+       0.7672910997031173
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": -0.016819571865443424,
+      "ci95_cluster": [
+       -0.03648506065179719,
+       0.0027975962153177322
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.021406727828746176,
+      "ci95_cluster": [
+       0.005916289592760181,
+       0.04006614963503649
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.0382262996941896,
+      "ci95_cluster": [
+       0.021961473675514168,
+       0.056146142972956115
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 592,
+      "recall": 0.9051987767584098,
+      "ci95_cluster": [
+       0.8585964118866135,
+       0.9464291690571811
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 572,
+      "recall": 0.8746177370030581,
+      "ci95_cluster": [
+       0.8230123650367593,
+       0.9213144028103044
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 585,
+      "recall": 0.8944954128440367,
+      "ci95_cluster": [
+       0.8477508408071749,
+       0.937190823852055
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.019877675840978593,
+      "ci95_cluster": [
+       0.0,
+       0.04296296296296296
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.03058103975535168,
+      "ci95_cluster": [
+       0.012344594154787477,
+       0.051517370356282476
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.010703363914373088,
+      "ci95_cluster": [
+       -0.0016587914697867446,
+       0.02373969536367783
+      ]
+     }
+    },
+    "corporate identity theft | lf=1": {
+     "obs": 415,
+     "items": 112,
+     "clusters": 58,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 2.0,
+     "FULL_default": {
+      "hits": 413,
+      "recall": 0.9951807228915662,
+      "ci95_cluster": [
+       0.9843331784069006,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 311,
+      "recall": 0.7493975903614458,
+      "ci95_cluster": [
+       0.6219669150100632,
+       0.8768241747181964
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 399,
+      "recall": 0.9614457831325302,
+      "ci95_cluster": [
+       0.9396363072695996,
+       0.9809270792785779
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.21204819277108433,
+      "ci95_cluster": [
+       0.0884119055241865,
+       0.34354597991359476
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.2457831325301205,
+      "ci95_cluster": [
+       0.1180453431372549,
+       0.37625832313468444
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.033734939759036145,
+      "ci95_cluster": [
+       0.016771195671269456,
+       0.05454545454545454
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 415,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 359,
+      "recall": 0.8650602409638555,
+      "ci95_cluster": [
+       0.7374701670644391,
+       0.9641406602446726
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 405,
+      "recall": 0.9759036144578314,
+      "ci95_cluster": [
+       0.9569372565613167,
+       0.9911767945063489
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.1108433734939759,
+      "ci95_cluster": [
+       0.018970677367856025,
+       0.2386717401419972
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.13493975903614458,
+      "ci95_cluster": [
+       0.03585933975532733,
+       0.26252983293556087
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.024096385542168676,
+      "ci95_cluster": [
+       0.008823205493651206,
+       0.043062743438683285
+      ]
+     }
+    },
+    "multi-level marketing | lf=0": {
+     "obs": 179,
+     "items": 47,
+     "clusters": 45,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 1.0,
+     "FULL_default": {
+      "hits": 148,
+      "recall": 0.8268156424581006,
+      "ci95_cluster": [
+       0.6939780539397145,
+       0.9412047511312216
+      ]
+     },
+     "PURGED_default": {
+      "hits": 148,
+      "recall": 0.8268156424581006,
+      "ci95_cluster": [
+       0.6939780539397145,
+       0.9412047511312216
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 146,
+      "recall": 0.8156424581005587,
+      "ci95_cluster": [
+       0.6825350140056022,
+       0.9333695652173911
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": -0.0111731843575419,
+      "ci95_cluster": [
+       -0.0380952380952381,
+       0.0
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.0111731843575419,
+      "ci95_cluster": [
+       0.0,
+       0.0380952380952381
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 156,
+      "recall": 0.8715083798882681,
+      "ci95_cluster": [
+       0.7578010110294118,
+       0.9639666612720506
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 151,
+      "recall": 0.8435754189944135,
+      "ci95_cluster": [
+       0.718744212962963,
+       0.9467455621301775
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 155,
+      "recall": 0.8659217877094972,
+      "ci95_cluster": [
+       0.7528949396352428,
+       0.9585859728506787
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.0223463687150838,
+      "ci95_cluster": [
+       0.0,
+       0.07317073170731707
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.027932960893854747,
+      "ci95_cluster": [
+       0.0,
+       0.09146341463414634
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.00558659217877095,
+      "ci95_cluster": [
+       0.0,
+       0.018292682926829267
+      ]
+     }
+    },
+    "multi-level marketing | lf=1": {
+     "obs": 131,
+     "items": 33,
+     "clusters": 19,
+     "partitions_with_obs": 30,
+     "median_cluster_size_of_obs": 3.0,
+     "FULL_default": {
+      "hits": 131,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_default": {
+      "hits": 92,
+      "recall": 0.7022900763358778,
+      "ci95_cluster": [
+       0.41213848193988384,
+       1.0
+      ]
+     },
+     "CONTROL_default": {
+      "hits": 129,
+      "recall": 0.9847328244274809,
+      "ci95_cluster": [
+       0.9529271708683473,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_default": {
+      "diff": 0.2824427480916031,
+      "ci95_cluster": [
+       0.0,
+       0.5632555780933061
+      ]
+     },
+     "FULL_minus_PURGED_default": {
+      "diff": 0.29770992366412213,
+      "ci95_cluster": [
+       0.0,
+       0.5878615180601161
+      ]
+     },
+     "FULL_minus_CONTROL_default": {
+      "diff": 0.015267175572519083,
+      "ci95_cluster": [
+       0.0,
+       0.04707282913165258
+      ]
+     },
+     "FULL_fpr1": {
+      "hits": 131,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "PURGED_fpr1": {
+      "hits": 106,
+      "recall": 0.8091603053435115,
+      "ci95_cluster": [
+       0.5247434194638977,
+       1.0
+      ]
+     },
+     "CONTROL_fpr1": {
+      "hits": 131,
+      "recall": 1.0,
+      "ci95_cluster": [
+       1.0,
+       1.0
+      ]
+     },
+     "CONTROL_minus_PURGED_fpr1": {
+      "diff": 0.19083969465648856,
+      "ci95_cluster": [
+       0.0,
+       0.4752565805361023
+      ]
+     },
+     "FULL_minus_PURGED_fpr1": {
+      "diff": 0.19083969465648856,
+      "ci95_cluster": [
+       0.0,
+       0.4752565805361023
+      ]
+     },
+     "FULL_minus_CONTROL_fpr1": {
+      "diff": 0.0,
+      "ci95_cluster": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "contrasts_of_sensitivity": {
+    "identity theft: l=1 minus l=0 | fpr1": {
+     "diff_of_sensitivity": 0.2614097748299961,
+     "ci95_cluster": [
+      0.09849683572036146,
+      0.45060796746580417
+     ],
+     "share_of_resamples_above_0": 1.0
+    },
+    "corporate identity theft: l=1 minus l=0 | fpr1": {
+     "diff_of_sensitivity": 0.09037310029277192,
+     "ci95_cluster": [
+      0.004782422340917429,
+      0.22008129955765185
+     ],
+     "share_of_resamples_above_0": 0.987
+    },
+    "multi-level marketing: l=1 minus l=0 | fpr1": {
+     "diff_of_sensitivity": 0.16849332594140476,
+     "ci95_cluster": [
+      -0.04546760710553814,
+      0.4479106886657097
+     ],
+     "share_of_resamples_above_0": 0.776
+    },
+    "all fraud: l=1 minus l=0 | fpr1": {
+     "diff_of_sensitivity": 0.21241961731900286,
+     "ci95_cluster": [
+      0.09239351639775582,
+      0.3516352505657163
+     ],
+     "share_of_resamples_above_0": 1.0
+    },
+    "l=1: identity theft minus corporate identity theft | fpr1": {
+     "diff_of_sensitivity": 0.14471698503266356,
+     "ci95_cluster": [
+      -0.06176526470960726,
+      0.36491795566765434
+     ],
+     "share_of_resamples_above_0": 0.913
+    },
+    "all: identity theft minus corporate identity theft | fpr1": {
+     "diff_of_sensitivity": 0.08462341881453325,
+     "ci95_cluster": [
+      -0.025901174465911964,
+      0.20813946603904684
+     ],
+     "share_of_resamples_above_0": 0.9285
+    },
+    "l=1: identity theft minus multi-level marketing | fpr1": {
+     "diff_of_sensitivity": 0.06418904097569536,
+     "ci95_cluster": [
+      -0.26904245207494965,
+      0.37793264950965694
+     ],
+     "share_of_resamples_above_0": 0.663
+    },
+    "all: identity theft minus multi-level marketing | fpr1": {
+     "diff_of_sensitivity": 0.04626679972524268,
+     "ci95_cluster": [
+      -0.13513092898149057,
+      0.20128360284031507
+     ],
+     "share_of_resamples_above_0": 0.718
+    },
+    "l=1: corporate identity theft minus multi-level marketing | fpr1": {
+     "diff_of_sensitivity": -0.08052794405696818,
+     "ci95_cluster": [
+      -0.3868036752485443,
+      0.19406984650077905
+     ],
+     "share_of_resamples_above_0": 0.3815
+    },
+    "all: corporate identity theft minus multi-level marketing | fpr1": {
+     "diff_of_sensitivity": -0.03835661908929057,
+     "ci95_cluster": [
+      -0.19362542203749364,
+      0.08198037676391783
+     ],
+     "share_of_resamples_above_0": 0.347
+    },
+    "identity theft: l=1 minus l=0 | default": {
+     "diff_of_sensitivity": 0.43392638229654545,
+     "ci95_cluster": [
+      0.2637465601191041,
+      0.6321219138559878
+     ],
+     "share_of_resamples_above_0": 1.0
+    },
+    "corporate identity theft: l=1 minus l=0 | default": {
+     "diff_of_sensitivity": 0.2279023407041238,
+     "ci95_cluster": [
+      0.09993194097108424,
+      0.3579070049476423
+     ],
+     "share_of_resamples_above_0": 1.0
+    },
+    "multi-level marketing: l=1 minus l=0 | default": {
+     "diff_of_sensitivity": 0.29361593244914497,
+     "ci95_cluster": [
+      0.0,
+      0.5767583001690018
+     ],
+     "share_of_resamples_above_0": 0.949
+    },
+    "all fraud: l=1 minus l=0 | default": {
+     "diff_of_sensitivity": 0.3756102666816746,
+     "ci95_cluster": [
+      0.24879916845681505,
+      0.5138406194219672
+     ],
+     "share_of_resamples_above_0": 1.0
+    },
+    "l=1: identity theft minus corporate identity theft | default": {
+     "diff_of_sensitivity": 0.18552054907797902,
+     "ci95_cluster": [
+      -0.026235906538548442,
+      0.4136268824110576
+     ],
+     "share_of_resamples_above_0": 0.9525
+    },
+    "all: identity theft minus corporate identity theft | default": {
+     "diff_of_sensitivity": 0.13327340015431793,
+     "ci95_cluster": [
+      0.011156882852794175,
+      0.257968039861004
+     ],
+     "share_of_resamples_above_0": 0.9855
+    },
+    "l=1: identity theft minus multi-level marketing | default": {
+     "diff_of_sensitivity": 0.11410897604632797,
+     "ci95_cluster": [
+      -0.23795949353355283,
+      0.4845774116718662
+     ],
+     "share_of_resamples_above_0": 0.7545
+    },
+    "all: identity theft minus multi-level marketing | default": {
+     "diff_of_sensitivity": 0.09240010886610765,
+     "ci95_cluster": [
+      -0.111075721876312,
+      0.2718334222083926
+     ],
+     "share_of_resamples_above_0": 0.839
+    },
+    "l=1: corporate identity theft minus multi-level marketing | default": {
+     "diff_of_sensitivity": -0.07141157303165105,
+     "ci95_cluster": [
+      -0.38260557585139215,
+      0.27430588972571307
+     ],
+     "share_of_resamples_above_0": 0.3725
+    },
+    "all: corporate identity theft minus multi-level marketing | default": {
+     "diff_of_sensitivity": -0.04087329128821027,
+     "ci95_cluster": [
+      -0.22117645442985429,
+      0.11094607181724772
+     ],
+     "share_of_resamples_above_0": 0.3425
+    }
+   },
+   "per_condition_over_partitions": {
+    "FULL": {
+     "n_train": {
+      "n": 30,
+      "mean": 12516.0,
+      "sd": 0.0,
+      "min": 12516.0,
+      "max": 12516.0
+     },
+     "n_train_fraud": {
+      "n": 30,
+      "mean": 606.0,
+      "sd": 0.0,
+      "min": 606.0,
+      "max": 606.0
+     },
+     "ap": {
+      "n": 30,
+      "mean": 0.9406946765014046,
+      "sd": 0.014121465085639684,
+      "min": 0.9139039049880712,
+      "max": 0.9638864745599782
+     },
+     "recall_default": {
+      "n": 30,
+      "mean": 0.7989743589743588,
+      "sd": 0.029739625943996883,
+      "min": 0.7384615384615385,
+      "max": 0.8615384615384616
+     },
+     "recall_fpr1": {
+      "n": 30,
+      "mean": 0.9023076923076923,
+      "sd": 0.023484465034128325,
+      "min": 0.8307692307692308,
+      "max": 0.9538461538461539
+     },
+     "fpr_default": {
+      "n": 30,
+      "mean": 0.0013061650992685473,
+      "sd": 0.0007859478419727214,
+      "min": 0.0,
+      "max": 0.003134796238244514
+     }
+    },
+    "PURGED": {
+     "n_train": {
+      "n": 30,
+      "mean": 9450.4,
+      "sd": 52.10506627032042,
+      "min": 9349.0,
+      "max": 9556.0
+     },
+     "n_train_fraud": {
+      "n": 30,
+      "mean": 442.0,
+      "sd": 12.676342342032807,
+      "min": 417.0,
+      "max": 470.0
+     },
+     "ap": {
+      "n": 30,
+      "mean": 0.8529068483445797,
+      "sd": 0.023452092589509324,
+      "min": 0.8078185618549347,
+      "max": 0.9014217281113057
+     },
+     "recall_default": {
+      "n": 30,
+      "mean": 0.6056410256410257,
+      "sd": 0.036076350904803864,
+      "min": 0.5230769230769231,
+      "max": 0.6923076923076923
+     },
+     "recall_fpr1": {
+      "n": 30,
+      "mean": 0.7723076923076924,
+      "sd": 0.03739093505218504,
+      "min": 0.6846153846153846,
+      "max": 0.8384615384615385
+     },
+     "fpr_default": {
+      "n": 30,
+      "mean": 0.0014629049111807733,
+      "sd": 0.0007486864109354292,
+      "min": 0.0,
+      "max": 0.003134796238244514
+     }
+    },
+    "CONTROL": {
+     "n_train": {
+      "n": 30,
+      "mean": 9450.4,
+      "sd": 52.10506627032042,
+      "min": 9349.0,
+      "max": 9556.0
+     },
+     "n_train_fraud": {
+      "n": 30,
+      "mean": 442.0,
+      "sd": 12.676342342032807,
+      "min": 417.0,
+      "max": 470.0
+     },
+     "ap": {
+      "n": 30,
+      "mean": 0.9308151823222595,
+      "sd": 0.014445333604293982,
+      "min": 0.8986563077851268,
+      "max": 0.9542974839851485
+     },
+     "recall_default": {
+      "n": 30,
+      "mean": 0.7664102564102565,
+      "sd": 0.03316183865044828,
+      "min": 0.7,
+      "max": 0.8384615384615385
+     },
+     "recall_fpr1": {
+      "n": 30,
+      "mean": 0.884102564102564,
+      "sd": 0.022937984340840004,
+      "min": 0.8307692307692308,
+      "max": 0.9153846153846154
+     },
+     "fpr_default": {
+      "n": 30,
+      "mean": 0.0012277951933124345,
+      "sd": 0.0007953232968729229,
+      "min": 0.0,
+      "max": 0.003134796238244514
+     }
+    }
+   },
+   "purged_removed": {
+    "n": 30,
+    "mean": 3065.6,
+    "sd": 52.10506627032042,
+    "min": 2960.0,
+    "max": 3167.0
+   },
+   "purged_removed_fraud": {
+    "n": 30,
+    "mean": 164.0,
+    "sd": 12.676342342032807,
+    "min": 136.0,
+    "max": 189.0
+   },
+   "fraud_test_observations": 3900,
+   "distinct_fraud_items": 860,
+   "mean_partitions_per_item": 4.534883720930233,
+   "bootstrap": {
+    "unit": "word12 lexical similarity cluster at 0.8 (all fraud test observations of the resampled cluster, over all partitions, enter together)",
+    "clusters": 515,
+    "resamples": 2000,
+    "seed": 20230
+   },
+   "cross_check_r2_m1": {
+    "FULL": {
+     "partitions_compared": 30,
+     "max_abs_ap_diff": 0.0,
+     "same_n_train": 30
+    },
+    "PURGED": {
+     "partitions_compared": 30,
+     "max_abs_ap_diff": 0.0,
+     "same_n_train": 30
+    }
+   }
+  },
+  "d_metadata": {
+   "identity theft": {
+    "n": 556,
+    "clusters": 310,
+    "empty_company_profile": {
+     "count": 460,
+     "share": 0.8273381294964028,
+     "ci95_cluster": [
+      0.7441840889515308,
+      0.8911571007389822
+     ]
+    },
+    "no_company_logo": {
+     "count": 449,
+     "share": 0.8075539568345323,
+     "ci95_cluster": [
+      0.7223174184729545,
+      0.8740486833341872
+     ]
+    },
+    "salary_range_present": {
+     "count": 156,
+     "share": 0.2805755395683453,
+     "ci95_cluster": [
+      0.2075714992134047,
+      0.3673488713667285
+     ]
+    },
+    "telecommuting": {
+     "count": 61,
+     "share": 0.10971223021582734,
+     "ci95_cluster": [
+      0.049916574655303386,
+      0.19466483222502481
+     ]
+    },
+    "no_screening_questions": {
+     "count": 444,
+     "share": 0.7985611510791367,
+     "ci95_cluster": [
+      0.7211068466100693,
+      0.8563707803422829
+     ]
+    }
+   },
+   "corporate identity theft": {
+    "n": 234,
+    "clusters": 174,
+    "empty_company_profile": {
+     "count": 110,
+     "share": 0.4700854700854701,
+     "ci95_cluster": [
+      0.3941754570147811,
+      0.5502123029563185
+     ]
+    },
+    "no_company_logo": {
+     "count": 117,
+     "share": 0.5,
+     "ci95_cluster": [
+      0.42399670781893,
+      0.5789586627512988
+     ]
+    },
+    "salary_range_present": {
+     "count": 54,
+     "share": 0.23076923076923078,
+     "ci95_cluster": [
+      0.1644879710453481,
+      0.29960526315789465
+     ]
+    },
+    "telecommuting": {
+     "count": 1,
+     "share": 0.004273504273504274,
+     "ci95_cluster": [
+      0.0,
+      0.0136986301369863
+     ]
+    },
+    "no_screening_questions": {
+     "count": 148,
+     "share": 0.6324786324786325,
+     "ci95_cluster": [
+      0.5545359848484849,
+      0.7136563876651982
+     ]
+    }
+   },
+   "multi-level marketing": {
+    "n": 66,
+    "clusters": 52,
+    "empty_company_profile": {
+     "count": 12,
+     "share": 0.18181818181818182,
+     "ci95_cluster": [
+      0.04838709677419355,
+      0.3472766064257025
+     ]
+    },
+    "no_company_logo": {
+     "count": 12,
+     "share": 0.18181818181818182,
+     "ci95_cluster": [
+      0.046875,
+      0.34381009615384583
+     ]
+    },
+    "salary_range_present": {
+     "count": 12,
+     "share": 0.18181818181818182,
+     "ci95_cluster": [
+      0.06774103917754933,
+      0.3166865079365078
+     ]
+    },
+    "telecommuting": {
+     "count": 0,
+     "share": 0.0,
+     "ci95_cluster": [
+      0.0,
+      0.0
+     ]
+    },
+    "no_screening_questions": {
+     "count": 18,
+     "share": 0.2727272727272727,
+     "ci95_cluster": [
+      0.11666666666666667,
+      0.4324768847795161
+     ]
+    }
+   },
+   "fraud, no type": {
+    "n": 10,
+    "clusters": 7,
+    "empty_company_profile": {
+     "count": 5,
+     "share": 0.5,
+     "ci95_cluster": [
+      0.25,
+      0.7777777777777778
+     ]
+    },
+    "no_company_logo": {
+     "count": 5,
+     "share": 0.5,
+     "ci95_cluster": [
+      0.25,
+      0.7777777777777778
+     ]
+    },
+    "salary_range_present": {
+     "count": 1,
+     "share": 0.1,
+     "ci95_cluster": [
+      0.0,
+      0.375
+     ]
+    },
+    "telecommuting": {
+     "count": 2,
+     "share": 0.2,
+     "ci95_cluster": [
+      0.0,
+      0.5454545454545454
+     ]
+    },
+    "no_screening_questions": {
+     "count": 6,
+     "share": 0.6,
+     "ci95_cluster": [
+      0.2,
+      0.9166666666666666
+     ]
+    }
+   },
+   "all fraud": {
+    "n": 866,
+    "clusters": 519,
+    "empty_company_profile": {
+     "count": 587,
+     "share": 0.6778290993071594,
+     "ci95_cluster": [
+      0.6096052139360342,
+      0.7340852353556616
+     ]
+    },
+    "no_company_logo": {
+     "count": 583,
+     "share": 0.6732101616628176,
+     "ci95_cluster": [
+      0.6061403644703403,
+      0.7311721266708631
+     ]
+    },
+    "salary_range_present": {
+     "count": 223,
+     "share": 0.2575057736720554,
+     "ci95_cluster": [
+      0.20761231021941282,
+      0.3150715276573608
+     ]
+    },
+    "telecommuting": {
+     "count": 64,
+     "share": 0.07390300230946882,
+     "ci95_cluster": [
+      0.03474781676674421,
+      0.12779626689802825
+     ]
+    },
+    "no_screening_questions": {
+     "count": 616,
+     "share": 0.7113163972286374,
+     "ci95_cluster": [
+      0.651851616546661,
+      0.7637199520469363
+     ]
+    }
+   },
+   "legitimate": {
+    "n": 17014,
+    "clusters": 10732,
+    "empty_company_profile": {
+     "count": 2721,
+     "share": 0.15992711884330552,
+     "ci95_cluster": [
+      0.14706863542123136,
+      0.17193331627622524
+     ]
+    },
+    "no_company_logo": {
+     "count": 3077,
+     "share": 0.18085106382978725,
+     "ci95_cluster": [
+      0.1659706228502455,
+      0.19595253577269453
+     ]
+    },
+    "salary_range_present": {
+     "count": 2645,
+     "share": 0.15546020923944986,
+     "ci95_cluster": [
+      0.14259398453270142,
+      0.16820799360900265
+     ]
+    },
+    "telecommuting": {
+     "count": 703,
+     "share": 0.041318913835664745,
+     "ci95_cluster": [
+      0.036019171945953526,
+      0.04697988621971104
+     ]
+    },
+    "no_screening_questions": {
+     "count": 8472,
+     "share": 0.49794287057717174,
+     "ci95_cluster": [
+      0.46587235117762105,
+      0.525069268995474
+     ]
+    }
+   }
+  }
+ },
+ "c3_scope": [
+  "Naude types are human, text-based, fraud-only labels of the fraud SCHEME (identity theft, corporate identity theft, multi-level marketing). They are NOT a label of whether a posting contains human-observable textual evidence of fraud; no posting was judged for evidence presence, and legitimate postings carry no type.",
+  "What these results can say: whether detector recall, exposure (a >= 0.8 training neighbour) and the sensitivity to near-duplicate removal (CONTROL minus PURGED recall) differ between the three schemes on EMSCAD.",
+  "What they cannot say: anything about the C3 cell structure (evidence present/absent x near-duplicate present/absent). Using 'corporate identity theft' as a stand-in for 'evidence absent' (because such ads imitate a real company) would be an unvalidated proxy: an ad can imitate a company and still ask for fees or personal data in its text. A C3 test needs its own evidence-presence label with measured agreement, which Phase 0 does not have.",
+  "Nor can they estimate false positives by type or evidence (legitimate rows have no type), and the type proportions are those of EMSCAD 2012-2014 postings only."
+ ],
+ "caveats": [
+  "No agreement statistic: the types were assigned by people from textual criteria; the article and the repository report no inter-annotator agreement, and there is no 'none' or 'unclear' category, so every fraudulent posting was forced into one of three types.",
+  "Upsampling: type 3 (multi-level marketing) appears 150 times in the release, drawn with replacement from 72 postings; the mapping collapses copies into text groups and counts EMSCAD rows. 63 single-type MLM text groups exist; 66 EMSCAD rows are typed MLM at the primary threshold.",
+  "Four unexplained ads: EMSCAD has 866 fraudulent rows, the release types 556 + 234 + 72 = 862; 4 EMSCAD fraud rows have best Jaccard < 0.4 to every release row and get no type.",
+  "Anonymisation: names were replaced by NAME_MASKED, URLs by #URL_MASKED#, and some numbers and place names were deleted, so the mapping is a fuzzy match on token sets. It cannot be checked against a job_id. In the lowest score band [T,0.7) there are 8 matched pairs, 2 of them with dissimilar titles (title Jaccard < 0.5).",
+  "The same text carrying two types: 1 release text group(s) carry two types (types 1/3); 4 EMSCAD rows tie exactly between a type-1 and a type-2 group and 2 between type-1 and type-3 groups (identical token sets labelled differently; no type assigned); 11 pairs of near-identical (Jaccard >= 0.9) release fraud groups carry different types. This is label disagreement inside lexical similarity clusters.",
+  "Licence: the repository has no licence file. The CSV stays in data/naude/ (git-ignored); only code, checksums and aggregate statistics are committed, and the per-row mapping stays in artifacts/ (git-ignored). The CSV was added to the repository on 2026-07-11, after the article; that it is exactly the data used in the article cannot be verified.",
+  "Column anomaly: the release's 'telecommuting' column agrees with EMSCAD's telecommuting in only 64.4% of matched pairs, but with 'EMSCAD company_profile is non-empty' in 95.9%. Analyses that used that column as telecommuting would be affected; nothing here uses it.",
+  "Pooled partitions overlap: each fraud posting is a test item in about 4.5 of the 30 partitions. The cluster bootstrap resamples lexical similarity clusters with all their observations, which handles repeated items and near-duplicates, but it does not represent training-set variation between partitions; the intervals are descriptive. Many cells are compared and no multiplicity correction is applied.",
+  "Exposure and clusters use word 1-2 gram TF-IDF cosine >= 0.8: lexical overlap only; paraphrased copies are not detected. Single linkage chains, so a cluster can join postings that are not pairwise similar.",
+  "The FPR-1% threshold is set on the test legitimate scores of each model: a reference operating point, not a deployable threshold. The default threshold (score > 0) is the untuned LinearSVC boundary.",
+  "One untuned linear model family. Nothing here says how an encoder would behave, and nothing here is causal: differences between conditions are sensitivity to near-duplicate removal, not evidence of memorisation."
+ ]
+}

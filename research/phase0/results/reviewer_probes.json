@@ -1,0 +1,4720 @@
+{
+ "task": "R3: reproduction of numbers computed by the v1 reviewers",
+ "source_records": "docs/research/job-scam-novelty/v2/data/v1-review-records.json",
+ "status_rules": "------------\n* REPRODUCED: every claimed value is matched within tolerance (see\n  ``rp_claims`` docstring: counts exact; other values within half a unit of the\n  last printed digit, one unit for model-based values; explicit tolerances\n  where the reviewer wrote \"about\").\n* REPRODUCED-DIFFERENT: the definition could be recovered and the probe was run,\n  but at least one value falls outside tolerance.\n* SENSITIVE: the record does not fix the definition, and documented\n  alternative readings (other reviewers' regex sets, other seed sets) give\n  materially different values; the range is reported.  Also used when every\n  value outside tolerance lies inside the range obtained by repeating a random\n  choice the reviewer did not record (the CONTROL subsample of attack 3.1),\n  or, for claims whose deterministic parts were shown to reproduce exactly\n  and whose remaining values depend only on that unrecorded draw, when some\n  values fall just outside the range of the five draws run here (the\n  ``status_note`` says which).  An exact match under one\n  reading does not remove this status when another documented reading of the\n  same words differs; likewise a value that matches under draw 0 is SENSITIVE\n  when the range over the other draws leaves the tolerance (rule added by the\n  R4 replication; it moved RP39 from REPRODUCED to SENSITIVE).\n* NOT-REPRODUCIBLE: inputs or scripts are lost, the number is a human judgement\n  on a sample, or it is a web-state observation.",
+ "result_files": {
+  "rp20": "rp20_cues.json",
+  "rp21": "rp21_structure.json",
+  "rp22": "rp22_purge.json",
+  "rp23": "rp23_mitigation.json",
+  "rp24": "rp24_interventions.json",
+  "rp25": "rp25_conformal.json",
+  "rp26": "rp26_external.json"
+ },
+ "missing_result_files": [],
+ "counts": {
+  "REPRODUCED": 80,
+  "REPRODUCED-DIFFERENT": 0,
+  "SENSITIVE": 9,
+  "NOT-REPRODUCIBLE": 10,
+  "PENDING": 0
+ },
+ "claims": [
+  {
+   "id": "RP01",
+   "quote": "My crude regex for fee, messaging-app, ID/bank and money-transfer cues matched 27 of 866 EMSCAD fraud postings (3.1%) and 1,774 of 17,014 legitimate ones (10.4%).",
+   "definition_stated": "'crude regex' for four cue families over the posting text; patterns not given in the record",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script scratchpad/adv/rule.py ('UNION strict 4 rules'); patterns written out in rp20_cues.json",
+   "source": {
+    "candidate": 0,
+    "candidate_name": "JobClone-CS (contrast set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[0].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "fraud matches",
+     "claimed": 27,
+     "reproduced": 27,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "fraud %",
+     "claimed": 3.1,
+     "reproduced": 3.1177829099307157,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "legit matches",
+     "claimed": 1774,
+     "reproduced": 1774,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "legit %",
+     "claimed": 10.4,
+     "reproduced": 10.426707417420948,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP02",
+   "quote": "ID or bank terms appear in 7.7% of legitimate postings.",
+   "definition_stated": "share of legitimate postings matching an ID/bank regex",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script adv/rule.py, rule 'bank/ID'",
+   "source": {
+    "candidate": 0,
+    "candidate_name": "JobClone-CS (contrast set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[0].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "legit % with bank/ID term",
+     "claimed": 7.7,
+     "reproduced": 7.693664041377689,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP03",
+   "quote": "82% of empty-profile postings are legitimate (pilot).",
+   "definition_stated": "share of postings with empty company_profile that are legitimate",
+   "definition_sufficient": "yes",
+   "recovered": "direct count (empty = missing or whitespace-only company_profile)",
+   "source": {
+    "candidate": 0,
+    "candidate_name": "JobClone-CS (contrast set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[0].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "% legit among empty-profile postings",
+     "claimed": 82,
+     "reproduced": 82.25513905683192,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP04",
+   "quote": "Adding 50 or 200 payload-injected training postings per family left held-out-wording flips at 0-1.7% over three seeds.",
+   "definition_stated": "TF-IDF model, payload sentences per family, held-out wordings; sentences not given",
+   "definition_sufficient": "no",
+   "recovered": null,
+   "source": {
+    "candidate": 0,
+    "candidate_name": "JobClone-CS (contrast set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[0].attacks[1]"
+   },
+   "status": "NOT-REPRODUCIBLE",
+   "reason": "The reviewer's script adv/aug.py was overwritten by the attack-6.1 reviewer (the file now holds the 300-posting version, reproduced as RP84). Its payload and held-out sentence lists are lost; only an output file (adv/aug.json) survives, without the inputs that produced it.",
+   "items": []
+  },
+  {
+   "id": "RP05",
+   "quote": "My pre-written regex caught 9 of 24 hand-written payload sentences.",
+   "definition_stated": "24 hand-written payload sentences (6 per family); regex written before them",
+   "definition_sufficient": "no",
+   "recovered": null,
+   "source": {
+    "candidate": 0,
+    "candidate_name": "JobClone-CS (contrast set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[0].attacks[1]"
+   },
+   "status": "NOT-REPRODUCIBLE",
+   "reason": "adv/sent.py survives and shows the regex, but it reads the 24 sentences (FLIP) and 8 controls (CTRL) from the overwritten adv/aug.py; the sentences are lost.",
+   "items": []
+  },
+  {
+   "id": "RP06",
+   "quote": "A few-shot sentence-level detector at 1% false-flag caught, by family: fee 28-34%, off-platform contact 0-2%, ID/bank 59-64%, easy money 0-33%.",
+   "definition_stated": "'few-shot sentence-level detector', threshold at 1% false flags on validation postings",
+   "definition_sufficient": "no",
+   "recovered": null,
+   "source": {
+    "candidate": 0,
+    "candidate_name": "JobClone-CS (contrast set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[0].attacks[1]"
+   },
+   "status": "NOT-REPRODUCIBLE",
+   "reason": "Inputs lost (same sentence lists as RP05). adv/sent.py shows the detector was NOT an LLM: a TF-IDF + logistic regression trained on 3 sentences per family repeated 200 times against sentences of 3,000 legitimate postings. 'Few-shot' therefore means few distinct positive sentences.",
+   "items": []
+  },
+  {
+   "id": "RP07",
+   "quote": "It false-flipped 21-26% of controls that mention fees or bank details benignly. (Repeated by the judge and the critic: 'few-shot detector false-flagged 21-26% of controls'.)",
+   "definition_stated": "4 held-out benign control sentences inserted into 300 test legitimate postings",
+   "definition_sufficient": "no",
+   "recovered": null,
+   "source": {
+    "candidate": 0,
+    "candidate_name": "JobClone-CS (contrast set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[0].attacks[1]"
+   },
+   "status": "NOT-REPRODUCIBLE",
+   "reason": "Control sentences lost (adv/aug.py overwritten). The detector was TF-IDF + logistic regression, not an LLM; the number must not be read as an LLM false-flag rate.",
+   "items": []
+  },
+  {
+   "id": "RP08",
+   "quote": "In my 100-row Djinni sample, 0 rows had an email and 3 had a URL. (Search record: offset 5000; 0 messaging-app mentions; median 232 words.)",
+   "definition_stated": "100 rows of lang-uk/recruitment-dataset-job-descriptions-english at offset 5000 via the dataset viewer; patterns not given",
+   "definition_sufficient": "partly",
+   "recovered": "rows re-fetched at the stated offset; contact regexes written in 26_probe_external.py",
+   "source": {
+    "candidate": 0,
+    "candidate_name": "JobClone-CS (contrast set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[0].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "rows with e-mail",
+     "claimed": 0,
+     "reproduced": 0,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "rows with URL",
+     "claimed": 3,
+     "reproduced": 3,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "rows with messaging app",
+     "claimed": 0,
+     "reproduced": 0,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "median words",
+     "claimed": 232,
+     "reproduced": 232.0,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP09",
+   "quote": "Of the 10 natural fraud-to-legit pairs at cosine >= 0.8, the fraud member has an empty company profile and no logo in 10 of 10.",
+   "definition_stated": "pilot cross-label pairs (fraud posting and its nearest legitimate neighbour, word12 cosine >= 0.8)",
+   "definition_sufficient": "yes",
+   "recovered": "harness neighbour cache (best legitimate neighbour of each fraud row)",
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "pairs",
+     "claimed": 10,
+     "reproduced": 10,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "fraud member empty profile and no logo",
+     "claimed": 10,
+     "reproduced": 10,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP10",
+   "quote": "In 4 of the 10 the legit member also has no profile and no logo ... That leaves about 6 genuine clone candidates from 5 legit sources. (Judge: 'only about 6 look like real clones'.)",
+   "definition_stated": "as RP09; 'no profile and no logo' on the legitimate member",
+   "definition_sufficient": "yes",
+   "recovered": "as RP09",
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "legit member also anonymous",
+     "claimed": 4,
+     "reproduced": 4,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "remaining clone candidates",
+     "claimed": 6,
+     "reproduced": 6,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "distinct legit sources",
+     "claimed": 5,
+     "reproduced": 5,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP11",
+   "quote": "Among 5,665 natural legit-legit pairs, profile presence differs in 0.4% and the logo flag in 0.3%.",
+   "definition_stated": "'natural legit-legit pairs'; the pair definition is not stated",
+   "definition_sufficient": "no",
+   "recovered": "searched: unordered pairs {i, nearest legitimate neighbour of i} for legitimate i with word12 cosine >= 0.8 gives exactly 5,665 (all legitimate pairs >= 0.8: 134,573; mutual nearest neighbours: 2,705)",
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "pairs",
+     "claimed": 5665,
+     "reproduced": 5665,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "profile presence differs %",
+     "claimed": 0.4,
+     "reproduced": 0.37069726390114743,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "logo differs %",
+     "claimed": 0.3,
+     "reproduced": 0.3000882612533098,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP12",
+   "quote": "Regexes for fee requests, messaging-app contact and bank or ID requests match 9 of 866 EMSCAD fraud postings (1.0%) and 478 of 17,014 legit ones (2.8%).",
+   "definition_stated": "reviewer's own regexes for three cue families; patterns not given ('the skype pattern alone inflates the legit rate')",
+   "definition_sufficient": "no",
+   "recovered": "script lost (adv/scripts/a1-a3.py now hold the Mafindo scripts). Range over the four surviving reviewer regex sets for the same three families",
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "note": "The exact values 9 and 478 cannot be recomputed (script lost). Every surviving reviewer regex set for the same three families gives more matches (26-59 fraud, 982-1,921 legit), so the claim's direction (cue rates among fraud are low and not above the legitimate rate) holds under every documented reading.",
+   "items": [],
+   "variants": [
+    {
+     "reading": "rule.py fee/messaging/bank-ID (attack 0.1)",
+     "value": [
+      27,
+      1687
+     ]
+    },
+    {
+     "reading": "r1.py strict (attack 5.1)",
+     "value": [
+      26,
+      982
+     ]
+    },
+    {
+     "reading": "cue.py first three families (attack 6.0)",
+     "value": [
+      46,
+      1381
+     ]
+    },
+    {
+     "reading": "redflag.py strict (attack 6.1)",
+     "value": [
+      59,
+      1921
+     ]
+    }
+   ],
+   "variant_claimed": [
+    9,
+    478
+   ],
+   "variant_unit": "(fraud, legit) matches",
+   "variant_dec": 0,
+   "variant_range": [
+    [
+     26,
+     982
+    ],
+    [
+     59,
+     1921
+    ]
+   ],
+   "variant_exact_match": [],
+   "status": "SENSITIVE"
+  },
+  {
+   "id": "RP13",
+   "quote": "I built pairs from 3,915 non-identical legit near-duplicates.",
+   "definition_stated": "the 5,665 pairs of RP11 minus pairs with identical text",
+   "definition_sufficient": "partly",
+   "recovered": "RP11 pair definition; identical = identical normalised concatenated text",
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "non-identical pairs",
+     "claimed": 3915,
+     "reproduced": 3915,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP14",
+   "quote": "Suspect-only vs diff-only TF-IDF+LR: same templates PR-AUC 0.999 F1 0.986 / PR-AUC 1.000 F1 0.963; held-out wording ROC 0.627 recall 0.057 / ROC 0.831 recall 0.312.",
+   "definition_stated": "positives = one hand-written payload sentence inserted; held-out wording; one seed",
+   "definition_sufficient": "no",
+   "recovered": null,
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "status": "NOT-REPRODUCIBLE",
+   "reason": "Script and payload sentence sets lost (adv/scripts/a1-a3.py were overwritten, as the judge recorded). The split, the positive rate, the insertion position and the sentence lists are not stated.",
+   "items": []
+  },
+  {
+   "id": "RP15",
+   "quote": "A keyword regex on the suspect alone reached F1 0.783 against 0.796 on the diff.",
+   "definition_stated": "regex written after the test templates",
+   "definition_sufficient": "no",
+   "recovered": null,
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "status": "NOT-REPRODUCIBLE",
+   "reason": "Depends on the lost payload sentences and the lost regex (see RP14).",
+   "items": []
+  },
+  {
+   "id": "RP16",
+   "quote": "Diff length alone gives ROC about 0.73, because positives always carry extra text.",
+   "definition_stated": "length of the textual difference as a score",
+   "definition_sufficient": "no",
+   "recovered": null,
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "status": "NOT-REPRODUCIBLE",
+   "reason": "Depends on the lost payload sentences (see RP14).",
+   "items": []
+  },
+  {
+   "id": "RP17",
+   "quote": "A contact swap ... rule fires on 5.8% of natural benign pairs (328 of 5,665).",
+   "definition_stated": "'contact token set differs' between the two members of a pair",
+   "definition_sufficient": "partly",
+   "recovered": "set of anonymised tokens #URL_..#, #EMAIL_..#, #PHONE_..# in the concatenated text differs",
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "pairs",
+     "claimed": 328,
+     "reproduced": 328,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "%",
+     "claimed": 5.8,
+     "reproduced": 5.789938217122683,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP18",
+   "quote": "31% of the 5,665 pairs are identical text and 40% have identical body fields.",
+   "definition_stated": "'body fields' not listed",
+   "definition_sufficient": "partly",
+   "recovered": "body = description, requirements, benefits (with title added: 30.9%)",
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "identical text %",
+     "claimed": 31,
+     "reproduced": 30.89143865842895,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "identical body %",
+     "claimed": 40,
+     "reproduced": 39.6116504854369,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP19",
+   "quote": "92.5% share the same non-empty profile; variation is mostly location (58%) and title (49%).",
+   "definition_stated": "shares over the 5,665 pairs",
+   "definition_sufficient": "partly",
+   "recovered": "over all 5,665 pairs, normalised strings (over the 3,915 non-identical pairs: location 49.4%, title 71.3%)",
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "same non-empty profile %",
+     "claimed": 92.5,
+     "reproduced": 92.51544571932922,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "location differs %",
+     "claimed": 58,
+     "reproduced": 57.89938217122683,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "title differs %",
+     "claimed": 49,
+     "reproduced": 49.302736098852606,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP20",
+   "quote": "Ten employers supply 33% of non-identical pairs and 36 supply half.",
+   "definition_stated": "'employer' not defined",
+   "definition_sufficient": "no",
+   "recovered": "employer = normalised company_profile string, the empty profile counted as one key (excluding it: 29.3% and 45)",
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "top-10 share %",
+     "claimed": 33,
+     "reproduced": 33.25670498084291,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "employers for half",
+     "claimed": 36,
+     "reproduced": 36,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP21",
+   "quote": "Hard negatives (innocent salary or contact difference) number 666 pairs from 269 employers.",
+   "definition_stated": "non-identical pairs whose salary or contact differs",
+   "definition_sufficient": "partly",
+   "recovered": "salary_range differs OR contact-token set differs, among non-identical pairs; employer as RP20",
+   "source": {
+    "candidate": 1,
+    "candidate_name": "Reference-conditioned clone detection",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[1].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "pairs",
+     "claimed": 666,
+     "reproduced": 666,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "employers",
+     "claimed": 269,
+     "reproduced": 269,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP22",
+   "quote": "20 seeds, TF-IDF fitted on train only. Random split: F1 at threshold 0 = 0.871, F1 at validation-tuned threshold = 0.878, PR-AUC 0.932, recall at precision 0.9 = 0.858.",
+   "definition_stated": "as quoted",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script adv_tmg/tmg_b.py (seeds 0-19)",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1@0",
+     "claimed": 0.871,
+     "reproduced": 0.8707041895493257,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1@val-thr",
+     "claimed": 0.878,
+     "reproduced": 0.8777340598666828,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PR-AUC",
+     "claimed": 0.932,
+     "reproduced": 0.9322707604356992,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "R@P0.9",
+     "claimed": 0.858,
+     "reproduced": 0.8580769230769232,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP23",
+   "quote": "Cluster-disjoint split: 0.765 (sd 0.063, range 0.63-0.85), 0.809, 0.866 (sd 0.052), 0.749.",
+   "definition_stated": "as RP22, cluster-disjoint split",
+   "definition_sufficient": "partly",
+   "recovered": "tmg_b.py",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1@0",
+     "claimed": 0.765,
+     "reproduced": 0.7647719455133798,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1@0 sd",
+     "claimed": 0.063,
+     "reproduced": 0.06254754160308176,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1@0 range",
+     "claimed": [
+      0.63,
+      0.85
+     ],
+     "reproduced": [
+      0.6285714285714286,
+      0.8504672897196262
+     ],
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    },
+    {
+     "label": "F1@val-thr",
+     "claimed": 0.809,
+     "reproduced": 0.8091063999454523,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PR-AUC",
+     "claimed": 0.866,
+     "reproduced": 0.8661865493030817,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PR-AUC sd",
+     "claimed": 0.052,
+     "reproduced": 0.052316149751054315,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "R@P0.9",
+     "claimed": 0.749,
+     "reproduced": 0.7488612567392146,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP24",
+   "quote": "Gaps: 0.106 F1 at fixed threshold, 0.069 F1 at tuned threshold, 0.066 PR-AUC.",
+   "definition_stated": "random minus cluster-disjoint means (RP22, RP23)",
+   "definition_sufficient": "yes",
+   "recovered": "tmg_b.py",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1@0 gap",
+     "claimed": 0.106,
+     "reproduced": 0.10593224403594592,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1@val gap",
+     "claimed": 0.069,
+     "reproduced": 0.06862765992123054,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PR-AUC gap",
+     "claimed": 0.066,
+     "reproduced": 0.06608421113261753,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP25",
+   "quote": "On identical splits with an identical model, fitting the TF-IDF vocabulary on the full corpus instead of train only moves grouped F1 at threshold 0 from 0.765 to 0.707 while PR-AUC stays at 0.866 versus 0.867.",
+   "definition_stated": "full-corpus TF-IDF baseline on the same grouped splits",
+   "definition_sufficient": "partly",
+   "recovered": "baseline A0 of tmg_a.py on its first 20 grouped splits (seeds 0-19, the tmg_b.py seeds)",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1@0 full-corpus vocabulary",
+     "claimed": 0.707,
+     "reproduced": 0.7068353312524985,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PR-AUC full-corpus vocabulary",
+     "claimed": 0.867,
+     "reproduced": 0.8666596530120556,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP26",
+   "quote": "30 grouped splits, paired differences against the class-weighted baseline: one posting per cluster: F1 -0.001 [-0.005, +0.002]; PR-AUC -0.004 [-0.006, -0.001].",
+   "definition_stated": "full-corpus TF-IDF, threshold 0, bootstrap 95% CI of the mean",
+   "definition_sufficient": "partly",
+   "recovered": "tmg_a.py arm A1",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1 diff",
+     "claimed": -0.001,
+     "reproduced": -0.001360974616426347,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1 CI",
+     "claimed": [
+      -0.005,
+      0.002
+     ],
+     "reproduced": [
+      -0.004577036554260932,
+      0.0018784276879067357
+     ],
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PR-AUC diff",
+     "claimed": -0.004,
+     "reproduced": -0.0038050984649505887,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PR-AUC CI",
+     "claimed": [
+      -0.006,
+      -0.001
+     ],
+     "reproduced": [
+      -0.006373899743251676,
+      -0.0014132656206445012
+     ],
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP27",
+   "quote": "With train-only TF-IDF and tuned thresholds (20 splits): F1 -0.008 [-0.017, -0.000], PR-AUC -0.005, recall at P0.9 -0.012.",
+   "definition_stated": "one posting per cluster vs baseline, tmg_b.py design",
+   "definition_sufficient": "partly",
+   "recovered": "tmg_b.py",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1@val diff",
+     "claimed": -0.008,
+     "reproduced": -0.007740696687241427,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1@val CI",
+     "claimed": [
+      -0.017,
+      -0.0
+     ],
+     "reproduced": [
+      -0.01683253525383895,
+      -0.00045619356470388015
+     ],
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PR-AUC diff",
+     "claimed": -0.005,
+     "reproduced": -0.004879667420452122,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "R@P0.9 diff",
+     "claimed": -0.012,
+     "reproduced": -0.012470623054938623,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP28",
+   "quote": "Campaign-balanced weights (arm 6): F1 +0.001 [-0.002, +0.003]; PR-AUC -0.002. Square-root tempering: the same.",
+   "definition_stated": "sample weight 1/cluster size; sqrt variant 1/sqrt(size)",
+   "definition_sufficient": "partly",
+   "recovered": "tmg_a.py arms A2, A2b",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1 diff",
+     "claimed": 0.001,
+     "reproduced": 0.0005249297668750448,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1 CI",
+     "claimed": [
+      -0.002,
+      0.003
+     ],
+     "reproduced": [
+      -0.002255266930095589,
+      0.0033932754716810704
+     ],
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PR-AUC diff",
+     "claimed": -0.002,
+     "reproduced": -0.0024739988649254492,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "sqrt: F1 diff ('the same')",
+     "claimed": 0.001,
+     "reproduced": 0.0003170919727597643,
+     "tolerance": 0.002,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "sqrt: PR-AUC diff ('the same')",
+     "claimed": -0.002,
+     "reproduced": -0.0008085923155392731,
+     "tolerance": 0.002,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP29",
+   "quote": "Template-token removal: F1 at threshold 0 rises by +0.045 and +0.083, but PR-AUC falls by -0.005 and -0.013 and precision falls by 6 points in the second variant.",
+   "definition_stated": "keep features seen in >= 3 clusters; or drop positive-weight tokens seen in < 3 fraud clusters",
+   "definition_sufficient": "partly",
+   "recovered": "tmg_a.py arms A3, A3b",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "A3 F1 diff",
+     "claimed": 0.045,
+     "reproduced": 0.04489743508032946,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "A3b F1 diff",
+     "claimed": 0.083,
+     "reproduced": 0.08332462714227172,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "A3 PR-AUC diff",
+     "claimed": -0.005,
+     "reproduced": -0.005037061969710258,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "A3b PR-AUC diff",
+     "claimed": -0.013,
+     "reproduced": -0.0131063343746803,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "A3b precision diff (points)",
+     "claimed": -6,
+     "reproduced": -6.049457027040008,
+     "tolerance": 1.0,
+     "model_based": true,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP30",
+   "quote": "Payload counterfactual augmentation (600 postings, 10 splits): PR-AUC falls by -0.039 [-0.059, -0.024]. Flags 99% of test legit postings carrying a seen string, 0.1-0.3% a held-out paraphrase, 4% the held-out family (bank/ID).",
+   "definition_stated": "as quoted",
+   "definition_sufficient": "partly",
+   "recovered": "tmg_a.py arm A4 and its probe",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "PR-AUC diff",
+     "claimed": -0.039,
+     "reproduced": -0.03873483273305448,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PR-AUC CI",
+     "claimed": [
+      -0.059,
+      -0.024
+     ],
+     "reproduced": [
+      -0.059286659078991215,
+      -0.023607906574516765
+     ],
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "seen string flagged % (mean of fee, messaging, easy)",
+     "claimed": 99,
+     "reproduced": 99.2111111111111,
+     "tolerance": 1.0,
+     "model_based": true,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "held-out paraphrase flagged % (range over families)",
+     "claimed": [
+      0.1,
+      0.3
+     ],
+     "reproduced": [
+      0.13333333333333336,
+      0.26666666666666666
+     ],
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "held-out family (bank) flagged %",
+     "claimed": 4,
+     "reproduced": 4.0,
+     "tolerance": 1.0,
+     "model_based": true,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP31",
+   "quote": "About 360 fraud clusters are in training. (Surviving claim: 'about 360 in training'.)",
+   "definition_stated": "fraud clusters (0.8) in the training part of a cluster-disjoint split",
+   "definition_sufficient": "yes",
+   "recovered": "common.split_group, seeds 0-29",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "fraud clusters in training",
+     "claimed": 360,
+     "reproduced": 363.0,
+     "tolerance": 5.0,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP32",
+   "quote": "So the study reduces to one dataset, 866 positives, about 131 fraud postings per grouped test set.",
+   "definition_stated": "mean test fraud count over cluster-disjoint splits",
+   "definition_sufficient": "partly",
+   "recovered": "seeds 0-29 of common.split_group",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "test fraud per grouped split",
+     "claimed": 131,
+     "reproduced": 131.06666666666666,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP33",
+   "quote": "Grouped-split scores vary widely (F1 sd 0.06, PR-AUC sd 0.05 across splits). Paired differences are tighter for a deterministic linear model (sd 0.003-0.05).",
+   "definition_stated": "sd over the 30 grouped splits; paired sd over the arms",
+   "definition_sufficient": "partly",
+   "recovered": "A0 of tmg_a.py; the paired-sd range depends on which arms and metrics are included (not stated)",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[2].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1 sd",
+     "claimed": 0.06,
+     "reproduced": 0.06152465462458321,
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    },
+    {
+     "label": "PR-AUC sd",
+     "claimed": 0.05,
+     "reproduced": 0.0489216792434199,
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    }
+   ],
+   "variants": [
+    {
+     "reading": "arms A1, A2, A3, A4 (main arms), F1 and PR-AUC",
+     "value": [
+      0.0033532783563978035,
+      0.04948172522318912
+     ]
+    },
+    {
+     "reading": "all arms incl. A2b, A3b, F1 and PR-AUC",
+     "value": [
+      0.0015505281855597167,
+      0.05653986669990125
+     ]
+    },
+    {
+     "reading": "all arms, all four metrics",
+     "value": [
+      0.0015505281855597167,
+      0.07545291326241371
+     ]
+    }
+   ],
+   "variant_claimed": [
+    0.003,
+    0.05
+   ],
+   "variant_unit": "(min, max) paired sd",
+   "variant_dec": 4,
+   "variant_range": [
+    [
+     0.0015505281855597167,
+     0.04948172522318912
+    ],
+    [
+     0.0033532783563978035,
+     0.07545291326241371
+    ]
+   ],
+   "variant_exact_match": [
+    "arms A1, A2, A3, A4 (main arms), F1 and PR-AUC"
+   ],
+   "status": "SENSITIVE"
+  },
+  {
+   "id": "RP34",
+   "quote": "EMSCAD-only cluster-disjoint tests hold 110-180 [fraud postings].",
+   "definition_stated": "test fraud count of a cluster-disjoint split; seeds not stated",
+   "definition_sufficient": "no",
+   "recovered": "range over seed sets of common.split_group",
+   "source": {
+    "candidate": 2,
+    "candidate_name": "Mitigation (v1 title: template-memorisation gap)",
+    "attack": 0,
+    "attack_type": "prior-art",
+    "ref": "candidates[2].attacks[0]"
+   },
+   "note": "The order of magnitude holds; the exact range depends on the seed set (96-186 over seeds 0-29, 100-180 over seeds 42-51).",
+   "items": [],
+   "variants": [
+    {
+     "reading": "seeds 0-29",
+     "value": [
+      96.0,
+      186.0
+     ]
+    },
+    {
+     "reading": "seeds 42-51",
+     "value": [
+      100.0,
+      180.0
+     ]
+    }
+   ],
+   "variant_claimed": [
+    110,
+    180
+   ],
+   "variant_unit": "(min, max) test fraud",
+   "variant_dec": 0,
+   "variant_range": [
+    [
+     96.0,
+     180.0
+    ],
+    [
+     100.0,
+     186.0
+    ]
+   ],
+   "variant_exact_match": [],
+   "status": "SENSITIVE"
+  },
+  {
+   "id": "RP35",
+   "quote": "job_id is a monotone index but fraud is concentrated at the end: 335 of 866 fraud rows fall in the last decile.",
+   "definition_stated": "deciles of job_id",
+   "definition_sufficient": "yes",
+   "recovered": "direct count (surviving output a1.json agrees)",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "fraud rows in last job_id decile",
+     "claimed": 335,
+     "reproduced": 335,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP36",
+   "quote": "Fraud near-duplicate pairs (cosine >= 0.9) have a median index distance of 2,324 rows, and 48.5% are further apart than one test-set width.",
+   "definition_stated": "fraud-fraud pairs at word12 cosine >= 0.9; distance in rows; test width = 15% of rows",
+   "definition_sufficient": "partly",
+   "recovered": "undirected pairs from the harness cache; |job_id difference|; width 2,682 rows",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "median distance",
+     "claimed": 2324,
+     "reproduced": 2324.0,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "% farther than test width",
+     "claimed": 48.5,
+     "reproduced": 48.507936507936506,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP37",
+   "quote": "Fixed test set, 10 seeds: Full train 0.868 +/- 0.021 F1, PR-AUC 0.935; Purged at 0.8 0.739 +/- 0.034, 0.845.",
+   "definition_stated": "remove from train every row in the same similarity component as any test row",
+   "definition_sufficient": "partly",
+   "recovered": "split and design recovered from the surviving output a2.json (seed-0 FULL scores match exactly); see 22_probe_purge.py",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "FULL F1",
+     "claimed": 0.868,
+     "reproduced": 0.8684375495533475,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "FULL F1 sd",
+     "claimed": 0.021,
+     "reproduced": 0.021203521605011922,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "FULL PR-AUC",
+     "claimed": 0.935,
+     "reproduced": 0.9348793804730041,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PURGED(0.8) F1",
+     "claimed": 0.739,
+     "reproduced": 0.73920857526008,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PURGED(0.8) F1 sd",
+     "claimed": 0.034,
+     "reproduced": 0.03379366695280622,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "PURGED(0.8) PR-AUC",
+     "claimed": 0.845,
+     "reproduced": 0.8447580688569782,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP38",
+   "quote": "Size-matched control at 0.8: 0.838 +/- 0.029 F1, PR-AUC 0.924.",
+   "definition_stated": "remove the same number of random train rows per class",
+   "definition_sufficient": "partly",
+   "recovered": "random draw not recorded; here RandomState(1000+seed) plus four further draws (22_probe_purge.py); FULL and PURGED reproduce the reviewer's surviving per-seed output (adv/out/a2.json) exactly on all 10 seeds and all three thresholds (max abs difference 0), so any difference comes from the unrecorded random CONTROL subsample",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "CONTROL(0.8) F1",
+     "claimed": 0.838,
+     "reproduced": 0.8395681650367333,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": false,
+     "dec": 3,
+     "alt_range": [
+      0.8372475234362755,
+      0.8499871542991546
+     ],
+     "match_alt": true
+    },
+    {
+     "label": "CONTROL(0.8) F1 sd",
+     "claimed": 0.029,
+     "reproduced": 0.027693008515403957,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": false,
+     "dec": 3,
+     "alt_range": [
+      0.024363500759715054,
+      0.027693008515403957
+     ],
+     "match_alt": false
+    },
+    {
+     "label": "CONTROL(0.8) PR-AUC",
+     "claimed": 0.924,
+     "reproduced": 0.9179838238579835,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": false,
+     "dec": 3,
+     "alt_range": [
+      0.9172240808261389,
+      0.9267004630997457
+     ],
+     "match_alt": true
+    }
+   ],
+   "status": "SENSITIVE",
+   "status_note": "the deterministic parts reproduce exactly; the remaining values depend on a random subsample the reviewer did not record. Inside the range of the five draws run here: ['CONTROL(0.8) F1', 'CONTROL(0.8) PR-AUC']; just outside it: ['CONTROL(0.8) F1 sd']"
+  },
+  {
+   "id": "RP39",
+   "quote": "About a quarter of the raw drop comes from losing training fraud examples (606 -> 433).",
+   "definition_stated": "(FULL - CONTROL) / (FULL - PURGED) at 0.8; training fraud counts",
+   "definition_sufficient": "partly",
+   "recovered": "22_probe_purge.py",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "FULL training fraud",
+     "claimed": 606,
+     "reproduced": 606,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "PURGED(0.8) training fraud",
+     "claimed": 433,
+     "reproduced": 432.9,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "share of raw F1 drop due to size",
+     "claimed": 0.25,
+     "reproduced": 0.22339714970652885,
+     "tolerance": 0.05,
+     "model_based": true,
+     "match": true,
+     "dec": 2,
+     "alt_range": [
+      0.14277289868696486,
+      0.24135474484453162
+     ],
+     "match_alt": true
+    }
+   ],
+   "status": "SENSITIVE",
+   "status_note": "matches under the primary reading (draw 0), but the range over the documented alternatives (draws of an unrecorded random subsample) leaves the tolerance for: ['share of raw F1 drop due to size']"
+  },
+  {
+   "id": "RP40",
+   "quote": "The leakage-attributable paired drop is 0.099 +/- 0.021 F1 and 0.079 +/- 0.020 PR-AUC.",
+   "definition_stated": "CONTROL(0.8) - PURGED(0.8), paired by seed, mean +/- sd",
+   "definition_sufficient": "partly",
+   "recovered": "22_probe_purge.py; called here sensitivity to near-duplicate removal (not memorisation); FULL and PURGED reproduce the reviewer's surviving per-seed output (adv/out/a2.json) exactly on all 10 seeds and all three thresholds (max abs difference 0), so any difference comes from the unrecorded random CONTROL subsample",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1 drop",
+     "claimed": 0.099,
+     "reproduced": 0.1003595897766532,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": false,
+     "dec": 3,
+     "alt_range": [
+      0.09803894817619534,
+      0.11077857903907437
+     ],
+     "match_alt": true
+    },
+    {
+     "label": "F1 drop sd",
+     "claimed": 0.021,
+     "reproduced": 0.022884593306080836,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": false,
+     "dec": 3,
+     "alt_range": [
+      0.02275824024461813,
+      0.02874270032299874
+     ],
+     "match_alt": false
+    },
+    {
+     "label": "PR-AUC drop",
+     "claimed": 0.079,
+     "reproduced": 0.0732257550010052,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": false,
+     "dec": 3,
+     "alt_range": [
+      0.07246601196916053,
+      0.0819423942427672
+     ],
+     "match_alt": true
+    },
+    {
+     "label": "PR-AUC drop sd",
+     "claimed": 0.02,
+     "reproduced": 0.022280463826768,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": false,
+     "dec": 3,
+     "alt_range": [
+      0.021899737587913103,
+      0.027885462907165755
+     ],
+     "match_alt": false
+    }
+   ],
+   "status": "SENSITIVE",
+   "status_note": "the deterministic parts reproduce exactly; the remaining values depend on a random subsample the reviewer did not record. Inside the range of the five draws run here: ['F1 drop', 'PR-AUC drop']; just outside it: ['F1 drop sd', 'PR-AUC drop sd']"
+  },
+  {
+   "id": "RP41",
+   "quote": "It depends on the threshold by nearly a factor of two: 0.076 F1 at 0.9, 0.136 at 0.6.",
+   "definition_stated": "as RP40 at cluster thresholds 0.9 and 0.6",
+   "definition_sufficient": "partly",
+   "recovered": "22_probe_purge.py; FULL and PURGED reproduce the reviewer's surviving per-seed output (adv/out/a2.json) exactly on all 10 seeds and all three thresholds (max abs difference 0), so any difference comes from the unrecorded random CONTROL subsample",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1 drop at 0.9",
+     "claimed": 0.076,
+     "reproduced": 0.07626055529822337,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3,
+     "alt_range": [
+      0.075753828863052,
+      0.08847414197007335
+     ],
+     "match_alt": true
+    },
+    {
+     "label": "F1 drop at 0.6",
+     "claimed": 0.136,
+     "reproduced": 0.14030436172084032,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": false,
+     "dec": 3,
+     "alt_range": [
+      0.13818943613351536,
+      0.15428453895617594
+     ],
+     "match_alt": false
+    }
+   ],
+   "status": "SENSITIVE",
+   "status_note": "the deterministic parts reproduce exactly; the remaining values depend on a random subsample the reviewer did not record. Inside the range of the five draws run here: none; just outside it: ['F1 drop at 0.6']"
+  },
+  {
+   "id": "RP42",
+   "quote": "The honest figure for this model family is roughly 0.08-0.14 F1, not 0.18. (Judge and refined claim: 'about 0.08-0.14 F1 net of the size-matched control'.)",
+   "definition_stated": "range of RP40/RP41 over thresholds 0.6-0.9",
+   "definition_sufficient": "partly",
+   "recovered": "22_probe_purge.py",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "range of F1 drop over thresholds",
+     "claimed": [
+      0.08,
+      0.14
+     ],
+     "reproduced": [
+      0.07626055529822337,
+      0.14030436172084032
+     ],
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP43",
+   "quote": "587 of 866 fraud rows have an empty company_profile, and the other 279 share only 49 distinct profiles.",
+   "definition_stated": "distinct profile strings among fraud rows with a profile",
+   "definition_sufficient": "partly",
+   "recovered": "normalised (lower-cased, whitespace-collapsed) profile; raw strings give the same 49",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "fraud empty profile",
+     "claimed": 587,
+     "reproduced": 587,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "fraud with profile",
+     "claimed": 279,
+     "reproduced": 279,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "distinct fraud profiles",
+     "claimed": 49,
+     "reproduced": 49,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP44",
+   "quote": "No normalised profile string occurs under both labels.",
+   "definition_stated": "normalised profile string",
+   "definition_sufficient": "partly",
+   "recovered": "as RP43",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "profiles under both labels",
+     "claimed": 0,
+     "reproduced": 0,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP45",
+   "quote": "At 0.8 the 866 fraud rows form 519 fraud components (393 singletons). (Repeated in attacks 5.1, 6.1, 7.1 and the judge.)",
+   "definition_stated": "single-linkage components at word12 cosine 0.8 that contain fraud; 'singleton' not defined",
+   "definition_sufficient": "partly",
+   "recovered": "'singleton' = component with exactly one fraud row (393); components of size 1 that are fraud: 388",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "fraud components",
+     "claimed": 519,
+     "reproduced": 519,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "singletons",
+     "claimed": 393,
+     "reproduced": 393,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP46",
+   "quote": "A 15% random test set holds 130 fraud rows in about 107 clusters, so a recall near 0.6 has a 95% half-width of about +/- 0.09.",
+   "definition_stated": "stratified 15% test part; half-width 1.96*sqrt(p(1-p)/clusters)",
+   "definition_sufficient": "partly",
+   "recovered": "seeds 0-9 of the 22_probe_purge split (= reviewer a2.json); seeds 0-9 of common.split_random give 106.5",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "test fraud rows",
+     "claimed": 130,
+     "reproduced": 130,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "fraud clusters in test",
+     "claimed": 107,
+     "reproduced": 106.6,
+     "tolerance": 1.0,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "half-width at recall 0.6",
+     "claimed": 0.09,
+     "reproduced": 0.0930000302608436,
+     "tolerance": 0.005,
+     "model_based": false,
+     "match": true,
+     "dec": 2
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP47",
+   "quote": "7 to 13 mixed-label components indicate label noise of the same order as some of the effects.",
+   "definition_stated": "mixed-label components at thresholds 0.6-0.8",
+   "definition_sufficient": "partly",
+   "recovered": "21_probe_structure.py",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "range over 0.6-0.8",
+     "claimed": [
+      7,
+      13
+     ],
+     "reproduced": [
+      7.0,
+      13.0
+     ],
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP48",
+   "quote": "It gave an sd of 0.02-0.04 in my run, against 0.11 for the pilot's group split.",
+   "definition_stated": "sd over seeds of F1 in the fixed-test design",
+   "definition_sufficient": "partly",
+   "recovered": "22_probe_purge.py, conditions at 0.8",
+   "source": {
+    "candidate": 3,
+    "candidate_name": "EMSCAD protocol audit",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[3].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "sd range (FULL, PURGED, CONTROL at 0.8)",
+     "claimed": [
+      0.02,
+      0.04
+     ],
+     "reproduced": [
+      0.021203521605011922,
+      0.03379366695280622
+     ],
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP49",
+   "quote": "A 2022 Hugging Face scrape of TurnBackHoax (17,806 rows) contains 131 debunks with 'lowongan' in the title and 58 with 'rekrutmen'. (Search record: 224 contain any of lowongan/rekrutmen/loker/penerimaan.)",
+   "definition_stated": "title substring counts on Rifky/indonesian-hoax-news",
+   "definition_sufficient": "yes",
+   "recovered": "datasets-server /filter (case-insensitive substring)",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 0,
+    "attack_type": "prior-art",
+    "ref": "candidates[4].attacks[0]"
+   },
+   "items": [
+    {
+     "label": "rows",
+     "claimed": 17806,
+     "reproduced": 17806,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "'lowongan'",
+     "claimed": 131,
+     "reproduced": 131,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "'rekrutmen'",
+     "claimed": 58,
+     "reproduced": 58,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "any of four",
+     "claimed": 224,
+     "reproduced": 224,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP50",
+   "quote": "I downloaded the open Hugging Face set umn-cyber/mafindo-2024 (22,712 Mafindo fact-checks, Feb 2013 to 27 Sep 2024).",
+   "definition_stated": "mafindo_raw.csv",
+   "definition_sufficient": "yes",
+   "recovered": "pinned revision e9608acb",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "rows",
+     "claimed": 22712,
+     "reproduced": 22712,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "first date (YYYYMM)",
+     "claimed": 201302,
+     "reproduced": 201302,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "last date (YYYYMMDD)",
+     "claimed": 20240927,
+     "reproduced": 20240927,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP51",
+   "quote": "254 job-vacancy fact-checks in total through Sep 2024 (2020: 30, 2021: 39, 2022: 37, 2023: 26, Jan-Sep 2024: 98; about 1.2% of all Mafindo items in 2024). (Judge and task: 'Mafindo title-regex count 254'.)",
+   "definition_stated": "title regex for vacancy terms (not given in the record)",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script adv/scripts/a1.py (title regex written out in rp26_external.json)",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "job items",
+     "claimed": 254,
+     "reproduced": 254,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "2020",
+     "claimed": 30,
+     "reproduced": 30,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "2021",
+     "claimed": 39,
+     "reproduced": 39,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "2022",
+     "claimed": 37,
+     "reproduced": 37,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "2023",
+     "claimed": 26,
+     "reproduced": 26,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "2024",
+     "claimed": 98,
+     "reproduced": 98,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "2024 share %",
+     "claimed": 1.2,
+     "reproduced": 1.2201195219123506,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP52",
+   "quote": "In 27% the 'narasi' opens as the fact-checker's own paraphrase, and 43% contain fact-checker meta words. Only 142 look like verbatim original text, and 106 of those have at least 30 words.",
+   "definition_stated": "regex heuristics on the 'content' field",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script adv/scripts/a2.py",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "paraphrase opening %",
+     "claimed": 27,
+     "reproduced": 27.165354330708663,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "meta words %",
+     "claimed": 43,
+     "reproduced": 42.91338582677165,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "verbatim-like",
+     "claimed": 142,
+     "reproduced": 142,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "verbatim-like >= 30 words",
+     "claimed": 106,
+     "reproduced": 106,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP53",
+   "quote": "15 of 15 sampled turnbackhoax.id image URLs returned 404/502 today.",
+   "definition_stated": "HTTP status of 15 sampled image URLs on one day",
+   "definition_sufficient": "no",
+   "recovered": null,
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "status": "NOT-REPRODUCIBLE",
+   "reason": "A web-state observation on 2026-12-16, not a computation on data: the 15 sampled URLs are not recorded and the status of a URL can change. Not re-checked.",
+   "items": []
+  },
+  {
+   "id": "RP54",
+   "quote": "At the Aug-Sep 2024 pace (about 20-27 a month) Mafindo alone could reach roughly 500-800 items by end 2026.",
+   "definition_stated": "monthly job items in Aug and Sep 2024; extrapolation",
+   "definition_sufficient": "partly",
+   "recovered": "a2.py monthly counts (the 500-800 extrapolation is arithmetic on an assumption, not checked)",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "Aug-Sep 2024 monthly counts",
+     "claimed": [
+      20,
+      27
+     ],
+     "reproduced": [
+      22.0,
+      27.0
+     ],
+     "tolerance": 2.0,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP55",
+   "quote": "81% of debunks rest on an official clarification or official channel; 73% say the organisation denies the posting; 74% use impersonation wording. (Judge: 'about three quarters are employer impersonations'.)",
+   "definition_stated": "regex heuristics on the debunk ('fact') field",
+   "definition_sufficient": "partly",
+   "recovered": "surviving scripts a2.py, a3.py",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "official clarification/channel %",
+     "claimed": 81,
+     "reproduced": 81.10236220472441,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "organisation denies %",
+     "claimed": 73,
+     "reproduced": 73.22834645669292,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "impersonation wording %",
+     "claimed": 74,
+     "reproduced": 73.62204724409449,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP56",
+   "quote": "Only 19% of narasi mention a fee, payment or travel agent, 18% a mobile number, 28% a URL or domain, 8% an email.",
+   "definition_stated": "regex heuristics on the content field",
+   "definition_sufficient": "partly",
+   "recovered": "a2.py",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "fee/payment/travel %",
+     "claimed": 19,
+     "reproduced": 18.89763779527559,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "mobile number %",
+     "claimed": 18,
+     "reproduced": 17.716535433070867,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "URL/domain %",
+     "claimed": 28,
+     "reproduced": 27.559055118110237,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "email %",
+     "claimed": 8,
+     "reproduced": 7.874015748031496,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP57",
+   "quote": "EMSCAD postings have a median of 349 words (fraud 224.5); Mafindo job narasi have 52.",
+   "definition_stated": "whitespace word counts",
+   "definition_sufficient": "partly",
+   "recovered": "a3.py (EMSCAD five text fields joined), a1.py",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "EMSCAD median words",
+     "claimed": 349,
+     "reproduced": 349.0,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "EMSCAD fraud median words",
+     "claimed": 224.5,
+     "reproduced": 224.5,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "Mafindo job narasi median words",
+     "claimed": 52,
+     "reproduced": 52.0,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP58",
+   "quote": "In the fact-checked data, task or part-time style items are 22% and overseas placement is 1.2% (3 of 254).",
+   "definition_stated": "regex heuristics on content + debunk",
+   "definition_sufficient": "partly",
+   "recovered": "a2.py",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "task/part-time %",
+     "claimed": 22,
+     "reproduced": 22.04724409448819,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "overseas placement",
+     "claimed": 3,
+     "reproduced": 3,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "overseas %",
+     "claimed": 1.2,
+     "reproduced": 1.1811023622047243,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP59",
+   "quote": "68% of debunks link [the official channel] as a social-media URL and 42% as a careers or government URL.",
+   "definition_stated": "regex on the references field",
+   "definition_sufficient": "partly",
+   "recovered": "a3.py",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "social-media URL %",
+     "claimed": 68,
+     "reproduced": 67.71653543307087,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "careers/gov URL %",
+     "claimed": 42,
+     "reproduced": 41.732283464566926,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP60",
+   "quote": "187 of 254 Mafindo job items use impersonation wording and 172 cite a social-media reference that may be the official post.",
+   "definition_stated": "as RP55 / RP59 in counts",
+   "definition_sufficient": "partly",
+   "recovered": "a2.py, a3.py",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "impersonation wording",
+     "claimed": 187,
+     "reproduced": 187,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "social-media reference",
+     "claimed": 172,
+     "reproduced": 172,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP61",
+   "quote": "A recall estimate has a 95% half-width of about 6 points at n=254 and 9.5 points at n=106; a cell of 30 items gives about 18 points.",
+   "definition_stated": "1.96*sqrt(0.25/n) (arithmetic on the reproduced counts)",
+   "definition_sufficient": "yes",
+   "recovered": "arithmetic",
+   "source": {
+    "candidate": 4,
+    "candidate_name": "LokerID-OOD (Indonesian test set)",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[4].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "n=254",
+     "claimed": 6,
+     "reproduced": 6.1490668903539545,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "n=106",
+     "claimed": 9.5,
+     "reproduced": 9.518601451101189,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "n=30",
+     "claimed": 18,
+     "reproduced": 17.892270211835424,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP62",
+   "quote": "A crude regex check found a fee, messaging-app or bank/ID request in 26 of 866 fraud postings (3.0%), against 5.8% of legitimate ones.",
+   "definition_stated": "crude regex, three families",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script review_scripts/r1.py ('strict')",
+   "source": {
+    "candidate": 5,
+    "candidate_name": "Label-preserving stress tests",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[5].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "fraud",
+     "claimed": 26,
+     "reproduced": 26,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "fraud %",
+     "claimed": 3.0,
+     "reproduced": 3.0023094688221708,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "legit %",
+     "claimed": 5.8,
+     "reproduced": 5.77171740919243,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP63",
+   "quote": "Adding 'easy money' and data-entry wording reaches 33% of fraud at 10% precision.",
+   "definition_stated": "rule = strict OR easy-money OR data-entry regex",
+   "definition_sufficient": "partly",
+   "recovered": "r1.py",
+   "source": {
+    "candidate": 5,
+    "candidate_name": "Label-preserving stress tests",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[5].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "recall %",
+     "claimed": 33,
+     "reproduced": 32.79445727482679,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "precision %",
+     "claimed": 10,
+     "reproduced": 10.387710314557424,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP64",
+   "quote": "In 14 randomly drawn cluster-unique fraud postings (first 330 characters of the description), 2 were overt scams.",
+   "definition_stated": "reviewer's reading of a sample (review_scripts/r4.py, random_state=7)",
+   "definition_sufficient": "no",
+   "recovered": null,
+   "source": {
+    "candidate": 5,
+    "candidate_name": "Label-preserving stress tests",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[5].attacks[1]"
+   },
+   "status": "NOT-REPRODUCIBLE",
+   "reason": "A human judgement. The sample can be redrawn with r4.py, but judging it is annotation, which is outside Phase 0; the count cannot be reproduced by computation.",
+   "items": []
+  },
+  {
+   "id": "RP65",
+   "quote": "Inserting a 20-word generic company blurb flips 23/56, 19/67 and 38/125 detected fraud postings (28-41%).",
+   "definition_stated": "TF-IDF+LinearSVC, group split seeds 42/43/44, threshold 0",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script review_scripts/r3.py (same random-number order)",
+   "source": {
+    "candidate": 5,
+    "candidate_name": "Label-preserving stress tests",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[5].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "detected s42",
+     "claimed": 56,
+     "reproduced": 56,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "detected s43",
+     "claimed": 67,
+     "reproduced": 67,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "detected s44",
+     "claimed": 125,
+     "reproduced": 125,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "flipped s42",
+     "claimed": 23,
+     "reproduced": 23,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "flipped s43",
+     "claimed": 19,
+     "reproduced": 19,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "flipped s44",
+     "claimed": 38,
+     "reproduced": 38,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP66",
+   "quote": "A held-out legitimate company profile flips 45/56, 35/67 and 70/125. Length-matched random legitimate description text flips 41/56, 26/67 and 69/125.",
+   "definition_stated": "as RP65",
+   "definition_sufficient": "partly",
+   "recovered": "r3.py",
+   "source": {
+    "candidate": 5,
+    "candidate_name": "Label-preserving stress tests",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[5].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "held-out profile s42",
+     "claimed": 45,
+     "reproduced": 45,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "held-out profile s43",
+     "claimed": 35,
+     "reproduced": 35,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "held-out profile s44",
+     "claimed": 70,
+     "reproduced": 70,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "random description s42",
+     "claimed": 41,
+     "reproduced": 41,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "random description s43",
+     "claimed": 26,
+     "reproduced": 26,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "random description s44",
+     "claimed": 69,
+     "reproduced": 69,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP67",
+   "quote": "On a text+metadata linear model, toggling only the logo and empty-profile bits cuts fraud recall from 0.58/0.69/0.73 to 0.29/0.52/0.51.",
+   "definition_stated": "text+metadata LinearSVC, group split seeds 42/43/44",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script review_scripts/r2.py",
+   "source": {
+    "candidate": 5,
+    "candidate_name": "Label-preserving stress tests",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[5].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "recall before s42",
+     "claimed": 0.58,
+     "reproduced": 0.5789473684210527,
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    },
+    {
+     "label": "recall before s43",
+     "claimed": 0.69,
+     "reproduced": 0.6875,
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    },
+    {
+     "label": "recall before s44",
+     "claimed": 0.73,
+     "reproduced": 0.7277777777777777,
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    },
+    {
+     "label": "recall after s42",
+     "claimed": 0.29,
+     "reproduced": 0.2857142857142857,
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    },
+    {
+     "label": "recall after s43",
+     "claimed": 0.52,
+     "reproduced": 0.5178571428571429,
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    },
+    {
+     "label": "recall after s44",
+     "claimed": 0.51,
+     "reproduced": 0.5111111111111111,
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP68",
+   "quote": "Removing logo and profile from legitimate ads moves FPR only from 0.14-0.37% to 0.43-0.75%.",
+   "definition_stated": "as RP67",
+   "definition_sufficient": "partly",
+   "recovered": "r2.py",
+   "source": {
+    "candidate": 5,
+    "candidate_name": "Label-preserving stress tests",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[5].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "FPR before range %",
+     "claimed": [
+      0.14,
+      0.37
+     ],
+     "reproduced": [
+      0.1447178002894356,
+      0.36749693752552065
+     ],
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    },
+    {
+     "label": "FPR after range %",
+     "claimed": [
+      0.43,
+      0.75
+     ],
+     "reproduced": [
+      0.43415340086830684,
+      0.7545671167593329
+     ],
+     "tolerance": 0.01,
+     "model_based": true,
+     "match": true,
+     "dec": 2
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP69",
+   "quote": "Masking hashed URL/e-mail/phone tokens changes nothing (recall 0.421 to 0.421, 0.598 to 0.598, 0.694 to 0.689). Group-split recall varies 0.42-0.69 across seeds.",
+   "definition_stated": "text-only model; tokens removed from test text",
+   "definition_sufficient": "partly",
+   "recovered": "r2.py",
+   "source": {
+    "candidate": 5,
+    "candidate_name": "Label-preserving stress tests",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[5].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "recall s42",
+     "claimed": 0.421,
+     "reproduced": 0.42105263157894735,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "recall s43",
+     "claimed": 0.598,
+     "reproduced": 0.5982142857142857,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "recall s44",
+     "claimed": 0.694,
+     "reproduced": 0.6944444444444444,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "recall masked s42",
+     "claimed": 0.421,
+     "reproduced": 0.42105263157894735,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "recall masked s43",
+     "claimed": 0.598,
+     "reproduced": 0.5982142857142857,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "recall masked s44",
+     "claimed": 0.689,
+     "reproduced": 0.6888888888888889,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP70",
+   "quote": "Contract fraud totals 44 postings, about 7 per test fold. (Attacks 7.0/7.1: 44 Contract fraud in 29 clusters; Part-time 74, Other 15, Temporary 2; 1,524 Contract postings; about 6.6 in a 15% calibration split.)",
+   "definition_stated": "employment_type == 'Contract'",
+   "definition_sufficient": "yes",
+   "recovered": "direct count",
+   "source": {
+    "candidate": 5,
+    "candidate_name": "Label-preserving stress tests",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[5].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "Contract fraud",
+     "claimed": 44,
+     "reproduced": 44,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "Contract fraud clusters",
+     "claimed": 29,
+     "reproduced": 29,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "Contract postings",
+     "claimed": 1524,
+     "reproduced": 1524,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "Part-time fraud",
+     "claimed": 74,
+     "reproduced": 74,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "Other fraud",
+     "claimed": 15,
+     "reproduced": 15,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "Temporary fraud",
+     "claimed": 2,
+     "reproduced": 2,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "expected in 15%",
+     "claimed": 6.6,
+     "reproduced": 6.6,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP71",
+   "quote": "Cue table (fraud 866 / legit 17,014): fee 21/64; off-platform 7/390; ID or bank 20/944; unrealistic pay 152/390; urgency 89/2,222; any of first three 46/1,381; any of five 226/3,460.",
+   "definition_stated": "'crude regex count'",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script adv_rf/scripts/cue.py",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 0,
+    "attack_type": "prior-art",
+    "ref": "candidates[6].attacks[0]"
+   },
+   "items": [
+    {
+     "label": "fee/payment_by_applicant fraud",
+     "claimed": 21,
+     "reproduced": 21,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "fee/payment_by_applicant legit",
+     "claimed": 64,
+     "reproduced": 64,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "offplatform_contact fraud",
+     "claimed": 7,
+     "reproduced": 7,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "offplatform_contact legit",
+     "claimed": 390,
+     "reproduced": 390,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "id_bank_request fraud",
+     "claimed": 20,
+     "reproduced": 20,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "id_bank_request legit",
+     "claimed": 944,
+     "reproduced": 944,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "unrealistic_pay fraud",
+     "claimed": 152,
+     "reproduced": 152,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "unrealistic_pay legit",
+     "claimed": 390,
+     "reproduced": 390,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "urgency fraud",
+     "claimed": 89,
+     "reproduced": 89,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "urgency legit",
+     "claimed": 2222,
+     "reproduced": 2222,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "any of first three fraud",
+     "claimed": 46,
+     "reproduced": 46,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "any of first three legit",
+     "claimed": 1381,
+     "reproduced": 1381,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "any of five fraud",
+     "claimed": 226,
+     "reproduced": 226,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "any of five legit",
+     "claimed": 3460,
+     "reproduced": 3460,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP72",
+   "quote": "Of the 713 unique fraud texts, 562 (78.8%) match none of the five families.",
+   "definition_stated": "unique texts = drop_duplicates on the reviewer's text column",
+   "definition_sufficient": "partly",
+   "recovered": "cue.py",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 0,
+    "attack_type": "prior-art",
+    "ref": "candidates[6].attacks[0]"
+   },
+   "items": [
+    {
+     "label": "unique fraud texts",
+     "claimed": 713,
+     "reproduced": 713,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "none of five",
+     "claimed": 562,
+     "reproduced": 562,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "none %",
+     "claimed": 78.8,
+     "reproduced": 78.82187938288921,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP73",
+   "quote": "Western Union / MoneyGram / money order / wire transfer 0 / 80; WhatsApp / Telegram 0 / 57; bank account / account number / routing number 1 / 51; social security / SSN 2 / 18.",
+   "definition_stated": "regex lexicon over the five text fields",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script adv/sample.py",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "western union|moneygram|money order|wire transfer fraud",
+     "claimed": 0,
+     "reproduced": 0,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "western union|moneygram|money order|wire transfer legit",
+     "claimed": 80,
+     "reproduced": 80,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "whatsapp|telegram fraud",
+     "claimed": 0,
+     "reproduced": 0,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "whatsapp|telegram legit",
+     "claimed": 57,
+     "reproduced": 57,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "bank account|account number|routing fraud",
+     "claimed": 1,
+     "reproduced": 1,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "bank account|account number|routing legit",
+     "claimed": 51,
+     "reproduced": 51,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "ssn|social security fraud",
+     "claimed": 2,
+     "reproduced": 2,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "ssn|social security legit",
+     "claimed": 18,
+     "reproduced": 18,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP74",
+   "quote": "Any fee, off-platform or ID/bank cue: 59 (6.8%) fraud, 1,921 (11.3%) legit.",
+   "definition_stated": "union of three families",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script adv/redflag.py (ANY_strict on 'text')",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "fraud",
+     "claimed": 59,
+     "reproduced": 59,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "fraud %",
+     "claimed": 6.8,
+     "reproduced": 6.812933025404157,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "legit",
+     "claimed": 1921,
+     "reproduced": 1921,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "legit %",
+     "claimed": 11.3,
+     "reproduced": 11.290701775008817,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP75",
+   "quote": "'earn $N' 91 (10.5%) / 31 (0.2%); 'data entry' 165 (19.1%) / 271 (1.6%); 'work from home' 91 (10.5%) / 211 (1.2%).",
+   "definition_stated": "single regexes",
+   "definition_sufficient": "partly",
+   "recovered": "adv/sample.py",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "earn $ fraud",
+     "claimed": 91,
+     "reproduced": 91,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "earn $ legit",
+     "claimed": 31,
+     "reproduced": 31,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "data entry fraud",
+     "claimed": 165,
+     "reproduced": 165,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "data entry legit",
+     "claimed": 271,
+     "reproduced": 271,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "work from home fraud",
+     "claimed": 91,
+     "reproduced": 91,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "work from home legit",
+     "claimed": 211,
+     "reproduced": 211,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP76",
+   "quote": "40 fraud postings mention 'fee/fees', and 35 of those are reassurances ('never any fees', 'zero start-up fee'). About 5 positive fee spans exist in the whole corpus.",
+   "definition_stated": "negation regex",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script adv/clusters.py",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "fee mentions",
+     "claimed": 40,
+     "reproduced": 40,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "negated",
+     "claimed": 35,
+     "reproduced": 35,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "not negated",
+     "claimed": 5,
+     "reproduced": 5,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP77",
+   "quote": "Of 713 unique fraud texts, 485 (68%) match no cue at all, including urgency.",
+   "definition_stated": "no match of the five families",
+   "definition_sufficient": "partly",
+   "recovered": "adv/redflag.py",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "none",
+     "claimed": 485,
+     "reproduced": 485,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "none %",
+     "claimed": 68,
+     "reproduced": 68.02244039270687,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP78",
+   "quote": "At campaign level, 176 of 519 fraud clusters (34%) carry any lexical cue.",
+   "definition_stated": "any soft or hard lexical cue in any member",
+   "definition_sufficient": "partly",
+   "recovered": "adv/clusters.py",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "clusters with cue",
+     "claimed": 176,
+     "reproduced": 176,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "fraud clusters",
+     "claimed": 519,
+     "reproduced": 519,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "%",
+     "claimed": 34,
+     "reproduced": 33.911368015414254,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP79",
+   "quote": "In a random sample of 14 unique fraud postings, 8 read as ordinary job descriptions, 3 only redirect to an external link, and 3 are easy-money templates.",
+   "definition_stated": "reviewer's reading of a sample (adv/sample.py, random_state=7)",
+   "definition_sufficient": "no",
+   "recovered": null,
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "status": "NOT-REPRODUCIBLE",
+   "reason": "A human judgement on a sample (see RP64); annotation is outside Phase 0.",
+   "items": []
+  },
+  {
+   "id": "RP80",
+   "quote": "The strongest real signals are absences (empty profile and no logo cover 572 of 866 fraud).",
+   "definition_stated": "'cover' not defined",
+   "definition_sufficient": "partly",
+   "recovered": "fraud rows with BOTH empty profile and no logo = 572 (either: 598)",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "empty profile and no logo",
+     "claimed": 572,
+     "reproduced": 572,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP81",
+   "quote": "I added 300 template-augmented legitimate postings to TF-IDF+LinearSVC training (3 seeds). Sensitivity to seen wordings went from 0% to 90-93% with F1 unchanged (0.873 to 0.874, 0.918 to 0.905, 0.857 to 0.846). Sensitivity to held-out paraphrases stayed at 0-0.3%.",
+   "definition_stated": "random split seeds 42-44; 8 training and 8 held-out payload sentences",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script adv/aug.py (sentences written out in 24_probe_interventions.py; random-number order kept)",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "F1 plain s42",
+     "claimed": 0.873,
+     "reproduced": 0.8728813559322034,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1 plain s43",
+     "claimed": 0.918,
+     "reproduced": 0.9180327868852459,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1 plain s44",
+     "claimed": 0.857,
+     "reproduced": 0.8571428571428571,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1 aug300 s42",
+     "claimed": 0.874,
+     "reproduced": 0.8739495798319328,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1 aug300 s43",
+     "claimed": 0.905,
+     "reproduced": 0.9053497942386831,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "F1 aug300 s44",
+     "claimed": 0.846,
+     "reproduced": 0.8461538461538461,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "seen-wording flips plain %",
+     "claimed": 0,
+     "reproduced": 0.0625,
+     "tolerance": 1.0,
+     "model_based": true,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "seen-wording flips aug300 % (range)",
+     "claimed": [
+      90,
+      93
+     ],
+     "reproduced": [
+      90.0,
+      92.5
+     ],
+     "tolerance": 1.0,
+     "model_based": true,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "held-out flips aug300 % (range)",
+     "claimed": [
+      0.0,
+      0.3
+     ],
+     "reproduced": [
+      0.0,
+      0.25
+     ],
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP82",
+   "quote": "A generic keyword regex catches 8 of 8 held-out payloads but fires on 17.6% of legitimate postings and only 11.4% of real fraud.",
+   "definition_stated": "regex written out in adv/aug.py",
+   "definition_sufficient": "partly",
+   "recovered": "adv/aug.py",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "held-out payloads caught",
+     "claimed": 8,
+     "reproduced": 8,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "legit %",
+     "claimed": 17.6,
+     "reproduced": 17.64429293522981,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "fraud %",
+     "claimed": 11.4,
+     "reproduced": 11.431870669745958,
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP83",
+   "quote": "EMSCAD has 519 fraud campaigns, 393 of them singletons, so a 15% campaign-disjoint test holds about 78. The binomial standard error on recall near 0.57 is about 0.056. (Judge: 'roughly 78-110 fraud clusters per test set'.)",
+   "definition_stated": "fraud clusters in the test part of common.split_group; SE = sqrt(p(1-p)/n)",
+   "definition_sufficient": "partly",
+   "recovered": "seeds 0-29 and 42-51 of common.split_group (cluster-disjoint) and the random splits of RP46",
+   "source": {
+    "candidate": 6,
+    "candidate_name": "Red-flag evidence supervision",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[6].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "fraud clusters per grouped test",
+     "claimed": 78,
+     "reproduced": 78.0,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "SE at recall 0.57",
+     "claimed": 0.056,
+     "reproduced": 0.05605629039017559,
+     "tolerance": 0.0005,
+     "model_based": false,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "judge range 78-110 (grouped mean, random 42-44 mean)",
+     "claimed": [
+      78,
+      110
+     ],
+     "reproduced": [
+      78.0,
+      110.66666666666667
+     ],
+     "tolerance": 1.0,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP84",
+   "quote": "Random split: target miss 5% gives 4.4% observed (10% gives 8.5%), with only 4-8% of legitimate postings held back.",
+   "definition_stated": "class-conditional split conformal on the 15% validation split, TF-IDF+LinearSVC, 3 seeds",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script adv/cp_check.py; the per-seed rows of its surviving output cp_check.json show that '4-8%' is the range over seeds at the 5% target (seed 42 rows reproduced exactly)",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 0,
+    "attack_type": "prior-art",
+    "ref": "candidates[7].attacks[0]"
+   },
+   "items": [
+    {
+     "label": "miss at 5%",
+     "claimed": 4.4,
+     "reproduced": 4.3589743589743595,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "miss at 10%",
+     "claimed": 8.5,
+     "reproduced": 8.46153846153846,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "legit held back % at the 5% target (range over seeds)",
+     "claimed": [
+      4,
+      8
+     ],
+     "reproduced": [
+      4.192789968652037,
+      7.915360501567398
+     ],
+     "tolerance": 1.0,
+     "model_based": true,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP85",
+   "quote": "Random-split calibration scored on test postings with no train neighbour at cosine 0.8 or above (65-70 fraud per seed): 7.9% observed at a 5% target and 15.3% at 10%; per-seed values 2.9% to 10.8%.",
+   "definition_stated": "as RP84, test rows with max cosine to train < 0.8",
+   "definition_sufficient": "partly",
+   "recovered": "adv/cp_check.py",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 0,
+    "attack_type": "prior-art",
+    "ref": "candidates[7].attacks[0]"
+   },
+   "items": [
+    {
+     "label": "test fraud per seed (range)",
+     "claimed": [
+      65,
+      70
+     ],
+     "reproduced": [
+      65.0,
+      70.0
+     ],
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "miss at 5%",
+     "claimed": 7.9,
+     "reproduced": 7.903469079939669,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "miss at 10%",
+     "claimed": 15.3,
+     "reproduced": 15.30812324929972,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "per-seed range at 5%",
+     "claimed": [
+      2.9,
+      10.8
+     ],
+     "reproduced": [
+      2.941176470588235,
+      10.76923076923077
+     ],
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP86",
+   "quote": "Campaign-disjoint split with campaign-disjoint calibration: 4.7% at 5% and 9.2% at 10% on average, at a workload of 7-33% of legitimate postings depending on seed.",
+   "definition_stated": "as RP84 on common.split_group",
+   "definition_sufficient": "partly",
+   "recovered": "adv/cp_check.py; '7-33%' is the range over seeds at the 5% target (see RP84)",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 0,
+    "attack_type": "prior-art",
+    "ref": "candidates[7].attacks[0]"
+   },
+   "items": [
+    {
+     "label": "miss at 5%",
+     "claimed": 4.7,
+     "reproduced": 4.726747424115846,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "miss at 10%",
+     "claimed": 9.2,
+     "reproduced": 9.24255082149819,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "legit workload % at the 5% target (range over seeds)",
+     "claimed": [
+      7,
+      33
+     ],
+     "reproduced": [
+      6.778276847692936,
+      33.42981186685962
+     ],
+     "tolerance": 1.0,
+     "model_based": true,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP87",
+   "quote": "No-logo has about 87 calibration positives and is feasible.",
+   "definition_stated": "15% of no-logo fraud",
+   "definition_sufficient": "yes",
+   "recovered": "0.15 x 583",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 0,
+    "attack_type": "prior-art",
+    "ref": "candidates[7].attacks[0]"
+   },
+   "items": [
+    {
+     "label": "expected no-logo calibration fraud",
+     "claimed": 87,
+     "reproduced": 87.45,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP88",
+   "quote": "On the random split at a 5% fraud-miss target: conformal FNR 0.040 +/- 0.021 with 88.4% auto-cleared; naive quantile FNR 0.047 +/- 0.027 with 90.5% auto-cleared.",
+   "definition_stated": "10 resplits, TF-IDF+LinearSVC",
+   "definition_sufficient": "partly",
+   "recovered": "surviving script pilot/scripts/p4_conformal.py (seeds 42-51)",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[7].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "conformal FNR",
+     "claimed": 0.04,
+     "reproduced": 0.04,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "conformal FNR sd",
+     "claimed": 0.021,
+     "reproduced": 0.020767647929555474,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "conformal auto-cleared %",
+     "claimed": 88.4,
+     "reproduced": 88.38926174496645,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "naive FNR",
+     "claimed": 0.047,
+     "reproduced": 0.04692307692307692,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "naive FNR sd",
+     "claimed": 0.027,
+     "reproduced": 0.027244720941824604,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "naive auto-cleared %",
+     "claimed": 90.5,
+     "reproduced": 90.52199850857569,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP89",
+   "quote": "Even in the exchangeable random split the realised FNR exceeded the target in 3 of 10 resplits (range 1.5%-7.7% at the 5% target).",
+   "definition_stated": "as RP88, conformal",
+   "definition_sufficient": "partly",
+   "recovered": "p4_conformal.py",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[7].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "resplits above target",
+     "claimed": 3,
+     "reproduced": 3,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "range %",
+     "claimed": [
+      1.5,
+      7.7
+     ],
+     "reproduced": [
+      1.5384615384615385,
+      7.6923076923076925
+     ],
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP90",
+   "quote": "At a 1% target the threshold is the single lowest fraud calibration score and the auto-clear share is 47% +/- 29%.",
+   "definition_stated": "as RP88 at alpha 0.01",
+   "definition_sufficient": "partly",
+   "recovered": "p4_conformal.py",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[7].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "auto-clear %",
+     "claimed": 47,
+     "reproduced": 46.92766592095451,
+     "tolerance": 1.0,
+     "model_based": true,
+     "match": true,
+     "dec": 0
+    },
+    {
+     "label": "auto-clear sd %",
+     "claimed": 29,
+     "reproduced": 28.74158627807118,
+     "tolerance": 1.0,
+     "model_based": true,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP91",
+   "quote": "Fraud rows are also clustered (866 postings in 519 near-duplicate clusters, 78 fraud clusters per group-split calibration set).",
+   "definition_stated": "fraud clusters in the calibration part of common.split_group",
+   "definition_sufficient": "yes",
+   "recovered": "p4_conformal.py",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[7].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "calibration fraud clusters",
+     "claimed": 78,
+     "reproduced": 78.0,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP92",
+   "quote": "Calibrating on a random (leaked) validation set and testing on unseen campaigns gives FNR 0.078 / 0.159 / 0.323 at targets 0.05 / 0.10 / 0.20, about 1.6 times the target; at 0.05 the excess (2.8 points, sd 5.4 over 10 resplits) is not clearly separable from noise. (Judge: 'about 1.6x'.)",
+   "definition_stated": "condition C of p4_conformal.py",
+   "definition_sufficient": "partly",
+   "recovered": "p4_conformal.py",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[7].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "FNR at 0.05",
+     "claimed": 0.078,
+     "reproduced": 0.07830413780314702,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "FNR at 0.10",
+     "claimed": 0.159,
+     "reproduced": 0.15933472382245592,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "FNR at 0.20",
+     "claimed": 0.323,
+     "reproduced": 0.32306976107985835,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "ratio to target (mean of three)",
+     "claimed": 1.6,
+     "reproduced": 1.5915929332289303,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "excess at 0.05 (points)",
+     "claimed": 2.8,
+     "reproduced": 2.8304137803147014,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "sd at 0.05 (points)",
+     "claimed": 5.4,
+     "reproduced": 5.403845898419581,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP93",
+   "quote": "With a campaign-disjoint calibration set: FNR 0.053 +/- 0.027 at 0.05 and 0.113 +/- 0.082 at 0.10, share not auto-cleared 16.1% versus 11.6%, and a very wide spread (up to 29% in one resplit). Surviving claim: ~88% auto-cleared on a random split, ~84% under campaign-disjoint calibration.",
+   "definition_stated": "condition B vs A of p4_conformal.py",
+   "definition_sufficient": "partly",
+   "recovered": "p4_conformal.py",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[7].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "FNR at 0.05",
+     "claimed": 0.053,
+     "reproduced": 0.0534230988448417,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "sd at 0.05",
+     "claimed": 0.027,
+     "reproduced": 0.026892270326543455,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "FNR at 0.10",
+     "claimed": 0.113,
+     "reproduced": 0.11254130870260473,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "sd at 0.10",
+     "claimed": 0.082,
+     "reproduced": 0.08245471146676407,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "not cleared % B",
+     "claimed": 16.1,
+     "reproduced": 16.052053120155485,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "not cleared % A",
+     "claimed": 11.6,
+     "reproduced": 11.610738255033556,
+     "tolerance": 0.1,
+     "model_based": true,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "max FNR in one resplit (B, 0.10) %",
+     "claimed": 29,
+     "reproduced": 28.999999999999996,
+     "tolerance": 1.0,
+     "model_based": true,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP94",
+   "quote": "The no-logo subgroup is not violated: FNR 0.056 at a 0.05 target on the random split, because 67% of fraud is no-logo.",
+   "definition_stated": "subgroup FNR, mean over resplits",
+   "definition_sufficient": "partly",
+   "recovered": "p4_conformal.py",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[7].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "no-logo FNR",
+     "claimed": 0.056,
+     "reproduced": 0.05646003541198032,
+     "tolerance": 0.001,
+     "model_based": true,
+     "match": true,
+     "dec": 3
+    },
+    {
+     "label": "no-logo share of fraud %",
+     "claimed": 67,
+     "reproduced": 67.32101616628175,
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP95",
+   "quote": "The marginal threshold does miss Contract fraud more often (15 of 61 pooled test occurrences at the 5% target on the random split) ... it flips between conditions (5 of 66 under the group split).",
+   "definition_stated": "pooled over 10 resplits",
+   "definition_sufficient": "partly",
+   "recovered": "p4_conformal.py",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[7].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "random: cleared",
+     "claimed": 15,
+     "reproduced": 15,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "random: occurrences",
+     "claimed": 61,
+     "reproduced": 61,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "group: cleared",
+     "claimed": 5,
+     "reproduced": 5,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    },
+    {
+     "label": "group: occurrences",
+     "claimed": 66,
+     "reproduced": 66,
+     "tolerance": 0.0,
+     "model_based": false,
+     "match": true,
+     "dec": null
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP96",
+   "quote": "'Miss rate on auto-cleared postings' read as the fraud share among auto-cleared postings was 0.1%-0.5% in every condition I ran and can never exceed the 4.84% base rate.",
+   "definition_stated": "fraud share among auto-cleared, conformal, all conditions",
+   "definition_sufficient": "partly",
+   "recovered": "'every condition I ran' is not defined; ranges over the conditions and targets of p4_conformal.py and cp_check.py are reported",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[7].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "base rate %",
+     "claimed": 4.84,
+     "reproduced": 4.843400447427293,
+     "tolerance": 0.005,
+     "model_based": false,
+     "match": true,
+     "dec": 2
+    }
+   ],
+   "variants": [
+    {
+     "reading": "p4 means over resplits, conditions A/B/C, target 0.05",
+     "value": [
+      0.21661197891114686,
+      0.4287214668634654
+     ]
+    },
+    {
+     "reading": "p4 means, A/B/C, targets 0.01 and 0.05",
+     "value": [
+      0.06758673433059093,
+      0.4287214668634654
+     ]
+    },
+    {
+     "reading": "p4 means, A/B/C, targets 0.01-0.20",
+     "value": [
+      0.06758673433059093,
+      1.6336880114597143
+     ]
+    },
+    {
+     "reading": "p4 single resplits, A/B, target 0.05",
+     "value": [
+      0.08456659619450317,
+      0.5212211466865228
+     ]
+    },
+    {
+     "reading": "cp_check single seeds, all conditions, targets 0.05 and 0.10",
+     "value": [
+      0.08456659619450317,
+      0.967982129560685
+     ]
+    }
+   ],
+   "variant_claimed": [
+    0.1,
+    0.5
+   ],
+   "variant_unit": "(min, max) % fraud among auto-cleared",
+   "variant_dec": 2,
+   "variant_range": [
+    [
+     0.06758673433059093,
+     0.4287214668634654
+    ],
+    [
+     0.21661197891114686,
+     1.6336880114597143
+    ]
+   ],
+   "variant_exact_match": [
+    "p4 single resplits, A/B, target 0.05"
+   ],
+   "status": "SENSITIVE"
+  },
+  {
+   "id": "RP97",
+   "quote": "With about 130 fraud calibration postings the realised miss rate for a 5% target is Beta(6,125): 95% range 1.7%-8.7%; for 10%, 5.4%-15.6%.",
+   "definition_stated": "arithmetic: Beta(k, n+1-k), k = floor(alpha(n+1)), n = 130",
+   "definition_sufficient": "yes",
+   "recovered": "scipy.stats.beta",
+   "source": {
+    "candidate": 7,
+    "candidate_name": "Selective prediction",
+    "attack": 1,
+    "attack_type": "validity-feasibility",
+    "ref": "candidates[7].attacks[1]"
+   },
+   "items": [
+    {
+     "label": "5% target range",
+     "claimed": [
+      1.7,
+      8.7
+     ],
+     "reproduced": [
+      1.7123493482784393,
+      8.747357306980717
+     ],
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    },
+    {
+     "label": "10% target range",
+     "claimed": [
+      5.4,
+      15.6
+     ],
+     "reproduced": [
+      5.432869282720427,
+      15.56917179059463
+     ],
+     "tolerance": 0.05,
+     "model_based": false,
+     "match": true,
+     "dec": 1
+    }
+   ],
+   "status": "REPRODUCED"
+  },
+  {
+   "id": "RP98",
+   "quote": "H1 rests on crude regexes that differ between reviewers. Strict-cue matches range from 9 to 59 of 866 fraud postings, and 'no cue' from 68% to 79% of the 713 unique fraud texts. (Also 'reviewer regexes found 68-79% of the 713 unique fraud texts match no red-flag cue'.)",
+   "definition_stated": "range over the reviewers' regex sets (RP01, RP12, RP62, RP71, RP74, RP72, RP77)",
+   "definition_sufficient": "partly",
+   "recovered": "68% and 79% from RP77 / RP72; strict range over the documented sets",
+   "source": {
+    "candidate": null,
+    "candidate_name": "judge",
+    "attack": null,
+    "attack_type": "judge",
+    "ref": "judge"
+   },
+   "note": "The 68-79% 'no cue' range reproduces exactly. The lower end 9 of the strict range is RP12's value from a lost script; the four surviving regex sets give 26-59.",
+   "items": [
+    {
+     "label": "'no cue' range %",
+     "claimed": [
+      68,
+      79
+     ],
+     "reproduced": [
+      68.02244039270687,
+      78.82187938288921
+     ],
+     "tolerance": 0.5,
+     "model_based": false,
+     "match": true,
+     "dec": 0
+    }
+   ],
+   "variants": [
+    {
+     "reading": "documented strict sets (rule.py 4 families, r1.py, cue.py, redflag.py)",
+     "value": [
+      26,
+      59
+     ]
+    }
+   ],
+   "variant_claimed": [
+    9,
+    59
+   ],
+   "variant_unit": "(min, max) strict-cue fraud matches",
+   "variant_dec": 0,
+   "variant_range": [
+    [
+     26,
+     59
+    ],
+    [
+     26,
+     59
+    ]
+   ],
+   "variant_exact_match": [],
+   "status": "SENSITIVE"
+  },
+  {
+   "id": "RP99",
+   "quote": "By my arithmetic, an always-positive rule scores about 0.67 F1 on a balanced set.",
+   "definition_stated": "F1 of predicting all positive at prevalence 0.5 = 2/3",
+   "definition_sufficient": "yes",
+   "recovered": "arithmetic",
+   "source": {
+    "candidate": null,
+    "candidate_name": "critic",
+    "attack": null,
+    "attack_type": "critic",
+    "ref": "critic"
+   },
+   "items": [
+    {
+     "label": "F1",
+     "claimed": 0.67,
+     "reproduced": 0.6666666666666666,
+     "tolerance": 0.005,
+     "model_based": false,
+     "match": true,
+     "dec": 2
+    }
+   ],
+   "status": "REPRODUCED"
+  }
+ ],
+ "excluded": [
+  {
+   "kind": "pilot numbers quoted by reviewers (reproduced by steps 01-03, results/pilot_reproduction.md)",
+   "examples": "10-16 cross-label pairs; 39-48% leaked test fraud; F1 0.883 -> 0.704; PR-AUC 0.940 -> 0.851; F1 0.779 on non-leaked rows; metadata-only F1 0.26-0.41; 0-1 of 200 payload flips; fraud rate 21.8% when profile and logo are absent"
+  },
+  {
+   "kind": "numbers from papers, preprints, dataset cards or repository READMEs",
+   "examples": "Zeng et al. (4,573 components, 75%, recall 0.625 vs 0.475, Qwen 0.179 / 10.7%); Xiao et al. (SVM 93.1 vs 80.8); veridyx 46.8%; Carpio 0.87 -> 0.72; Sanjeevs239 85.55% -> 60.69%; Kim & Bak +3.22; DetoxBench F1 0.29-0.66; Park et al. 22,852 / 85; SCAMBENCH 566 / 899, 0.64-0.79, 0.92-0.99; Topcuoglu 178/188; Mafindo press figure 1,593"
+  },
+  {
+   "kind": "arithmetic on assumptions, not on data",
+   "examples": "minimum detectable effect 1.25 paired sd with 5 splits; 80-120 T4-hours; 1/7 = 14% attainable level; 500-800 Mafindo items by end 2026 (extrapolation)"
+  },
+  {
+   "kind": "metadata of remote hosts (not computations)",
+   "examples": "Hugging Face mirror last modified 2022; dataset created/modified dates on cards"
+  }
+ ]
+}

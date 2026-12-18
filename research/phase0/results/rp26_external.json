@@ -1,0 +1,219 @@
+{
+ "mafindo": {
+  "source": {
+   "repo": "umn-cyber/mafindo-2024",
+   "revision": "e9608acb2db7d70945679b2f91854cb0ebce66fe",
+   "file": "mafindo/mafindo_raw.csv",
+   "url": "https://huggingface.co/datasets/umn-cyber/mafindo-2024/resolve/e9608acb2db7d70945679b2f91854cb0ebce66fe/mafindo/mafindo_raw.csv",
+   "bytes": 68542992,
+   "sha256": "2bec2f9f2a1e2a293851da683c55c9dc898a107642b202a6907d64bee4dc8b34",
+   "licence_text_as_found": "---\nlicense: mit\n---\n\n# Codename Deephoax: Datasets\n\nThis repository contains the datasets used in the Codename Deephoax project, initialized by UMN Cybersecurity Laboratory researchers. This datasets is a collection of >15k articles, containing both real and fake news. The real news dataset contains news articles from reputable news sources such as TEMPO, Kompas, etc. The fake news dataset contains news articles from CekFakta.com; a community-maintained repository of fake news articles by Mafindo that are verified fake by experts.\n\nThe datasets are split into three types; `all`, `train`, and `test`. The all dataset contains all the news articles, the `train` dataset contains 80% of the news articles, and the `test` dataset contains 20% of the news articles. The original datasets is still available in the `mafindo` and `news` directories.",
+   "licence_note": "The card's front matter says 'license: mit'. This is the uploader's declaration; the fact-check texts come from Mafindo / TurnBackHoax, whose own reuse terms were not found.",
+   "committed": false
+  },
+  "rows": 22712,
+  "date_min": "2013-02-06",
+  "date_max": "2024-09-27",
+  "title_regex": "lowongan|\\bloker\\b|rekrutmen|rekrutment|recruitment|lowker|penerimaan (?:karyawan|pegawai|calon)|\\bkerja paruh waktu|freelance|part ?time",
+  "title_regex_strict": "lowongan|\\bloker\\b|rekrutmen|recruitment|lowker",
+  "job_items": 254,
+  "job_items_strict": 248,
+  "job_items_by_year": {
+   "2016": 1,
+   "2017": 7,
+   "2018": 10,
+   "2019": 6,
+   "2020": 30,
+   "2021": 39,
+   "2022": 37,
+   "2023": 26,
+   "2024": 98
+  },
+  "job_share_by_year": {
+   "2018": 0.007407407407407408,
+   "2019": 0.004698512137823023,
+   "2020": 0.010611956137247965,
+   "2021": 0.01555023923444976,
+   "2022": 0.015442404006677797,
+   "2023": 0.007361268403171008,
+   "2024": 0.012201195219123506
+  },
+  "job_items_2024_by_month": {
+   "1": 3,
+   "2": 5,
+   "3": 10,
+   "4": 11,
+   "5": 5,
+   "6": 6,
+   "7": 9,
+   "8": 27,
+   "9": 22
+  },
+  "narasi_words_median": 52.0,
+  "verbatim_like_items": 142,
+  "verbatim_like_ge30_words": 106,
+  "rates": {
+   "narasi_opens_as_paraphrase": {
+    "field": "content_start",
+    "pattern": "^[“\\\"']?\\s*(?:telah |sebuah |)?(?:beredar|akun|unggahan|sebuah|pengguna|tersebar|muncul|terdapat|ada sebuah|viral)",
+    "count": 69,
+    "pct": 27.165354330708663
+   },
+   "narasi_meta_words": {
+    "field": "content",
+    "pattern": "beredar|mencatut|mengatasnamakan|diklaim|mengunggah",
+    "count": 109,
+    "pct": 42.91338582677165
+   },
+   "narasi_mobile_number": {
+    "field": "content",
+    "pattern": "(?:\\+62|62|0)8\\d{7,11}",
+    "count": 45,
+    "pct": 17.716535433070867
+   },
+   "narasi_url_or_domain": {
+    "field": "content",
+    "pattern": "https?://|www\\.|bit\\.ly|\\.com|\\.id\\b|\\.info|\\.site|\\.xyz",
+    "count": 70,
+    "pct": 27.559055118110237
+   },
+   "narasi_email": {
+    "field": "content",
+    "pattern": "@\\w+\\.",
+    "count": 20,
+    "pct": 7.874015748031496
+   },
+   "narasi_wa_telegram": {
+    "field": "content",
+    "pattern": "whatsapp|\\bwa\\b|telegram",
+    "count": 44,
+    "pct": 17.322834645669293
+   },
+   "narasi_fee_payment_travel": {
+    "field": "content",
+    "pattern": "biaya|transfer|bayar|deposit|setor|travel|akomodasi|tiket",
+    "count": 48,
+    "pct": 18.89763779527559
+   },
+   "narasi_salary": {
+    "field": "content",
+    "pattern": "gaji|rp\\.? ?\\d|juta",
+    "count": 71,
+    "pct": 27.95275590551181
+   },
+   "debunk_fee_payment_travel": {
+    "field": "fact",
+    "pattern": "biaya|transfer|bayar|deposit|setor|travel|akomodasi|tiket|pungut",
+    "count": 59,
+    "pct": 23.228346456692915
+   },
+   "debunk_official_clarification_or_channel": {
+    "field": "fact",
+    "pattern": "klarifikasi|akun resmi|situs resmi|laman resmi|website resmi|resmi",
+    "count": 206,
+    "pct": 81.10236220472441
+   },
+   "debunk_link_phishing_personal_data": {
+    "field": "fact",
+    "pattern": "phishing|data pribadi|tautan|link",
+    "count": 64,
+    "pct": 25.196850393700785
+   },
+   "debunk_impersonation_wording": {
+    "field": "fact",
+    "pattern": "mencatut|mengatasnamakan|akun palsu|tiruan|bukan akun resmi|palsu",
+    "count": 187,
+    "pct": 73.62204724409449
+   },
+   "task_parttime_style_content_or_debunk": {
+    "field": "both",
+    "pattern": "paruh waktu|part ?time|freelance|like|follow|tugas|komisi|misi",
+    "count": 56,
+    "pct": 22.04724409448819
+   },
+   "overseas_placement_content_or_debunk": {
+    "field": "both",
+    "pattern": "luar negeri|kamboja|myanmar|malaysia|jepang|korea|taiwan|pmi|tki",
+    "count": 3,
+    "pct": 1.1811023622047243
+   },
+   "refs_social_media_url": {
+    "field": "references",
+    "pattern": "instagram\\.com|twitter\\.com|x\\.com|facebook\\.com",
+    "count": 172,
+    "pct": 67.71653543307087
+   },
+   "refs_careers_or_gov_url": {
+    "field": "references",
+    "pattern": "karir|career|rekrut|recruit|\\.go\\.id|bumn",
+    "count": 106,
+    "pct": 41.732283464566926
+   },
+   "refs_news_media": {
+    "field": "references",
+    "pattern": "kompas|detik|liputan6|tempo|medcom|tribun|antaranews|suara\\.com|merdeka|cnn",
+    "count": 73,
+    "pct": 28.74015748031496
+   },
+   "debunk_org_denies_posting": {
+    "field": "fact",
+    "pattern": "tidak pernah|tidak (?:sedang )?membuka|bukan (?:dari|berasal)|tidak benar|membantah|menegaskan|memastikan",
+    "count": 186,
+    "pct": 73.22834645669292
+   },
+   "debunk_mentions_genuine_channel": {
+    "field": "fact",
+    "pattern": "lowongan (?:resmi|asli)|sedang membuka|memang membuka|benar membuka|rekrutmen resmi hanya|hanya melalui",
+    "count": 26,
+    "pct": 10.236220472440944
+   }
+  },
+  "title_prefixes": {
+   "SALAH": 159,
+   "PENIPUAN": 40,
+   "HOAKS": 15,
+   "HOAX": 7,
+   "KLARIFIKASI": 6
+  },
+  "note": "Classification heuristics are the reviewer's regexes; they are not validated, and 'impersonation wording' counts words in the fact-checker's debunk, not a property of the vacancy text."
+ },
+ "turnbackhoax_rifky": {
+  "repo": "Rifky/indonesian-hoax-news",
+  "method": "datasets-server /filter, DuckDB ILIKE (case-insensitive substring) on 'title'",
+  "rows": 17806,
+  "counts": {
+   "lowongan": {
+    "where": "\"title\" ILIKE '%lowongan%'",
+    "num_rows_total": 131
+   },
+   "rekrutmen": {
+    "where": "\"title\" ILIKE '%rekrutmen%'",
+    "num_rows_total": 58
+   },
+   "any_lowongan_rekrutmen_loker_penerimaan": {
+    "where": "\"title\" ILIKE '%lowongan%' OR \"title\" ILIKE '%rekrutmen%' OR \"title\" ILIKE '%loker%' OR \"title\" ILIKE '%penerimaan%'",
+    "num_rows_total": 224
+   }
+  }
+ },
+ "djinni": {
+  "repo": "lang-uk/recruitment-dataset-job-descriptions-english",
+  "offset": 5000,
+  "n": 100,
+  "row_idx_first": 5000,
+  "num_rows_total": 141897,
+  "sha256_of_saved_json": "267063fc78720c3ddf322f789c7813792bda4f4e75335928e0ba7a58ea5ebdc1",
+  "patterns": {
+   "email": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+   "url": "https?://\\S+|www\\.\\S+",
+   "url_or_bare_domain": "https?://\\S+|www\\.\\S+|\\b[a-z0-9-]+\\.(?:com|io|net|org|ua|co|dev|ai)\\b",
+   "messaging_app": "(?i)\\b(?:whatsapp|telegram|viber|signal|skype|wechat)\\b"
+  },
+  "field": "Long Description",
+  "rows_with_email": 0,
+  "rows_with_url": 3,
+  "rows_with_url_or_bare_domain": 3,
+  "rows_with_messaging_app": 0,
+  "median_words": 232.0
+ }
+}

@@ -1,0 +1,703 @@
+{
+ "regex_sets": {
+  "rule_py": {
+   "origin": "scratchpad/adv/rule.py (attack 0.1, JobClone-CS validity reviewer); survived",
+   "text_construction": "join_lower_ws",
+   "patterns": {
+    "fee/deposit": "\\b(registration fee|processing fee|training fee|application fee|admin(istration)? fee|upfront|up-front|deposit of|pay a fee|refundable|starter kit|security deposit)\\b",
+    "any \"fee\"": "\\bfees?\\b",
+    "messaging app": "\\b(whatsapp|telegram|skype|yahoo messenger|hangouts?|google talk|gtalk|im:|kik|viber|wechat|icq)\\b",
+    "bank/ID": "\\b(bank account|bank details|account number|routing number|ssn|social security|passport|driver.?s licen[sc]e|photo id|copy of (your )?id)\\b",
+    "easy money": "\\b(earn \\$?\\d|per week|per day|weekly pay|no experience (needed|required|necessary)|work from home|make money|extra income|cash)\\b",
+    "money transfer": "\\b(western union|moneygram|money gram|wire transfer|money order|cashier.?s check|check will be|bitcoin|crypto)\\b",
+    "email placeholder": "#email_",
+    "url placeholder": "#url_",
+    "phone placeholder": "#phone_"
+   },
+   "per_pattern": {
+    "fee/deposit": {
+     "fraud": 5,
+     "fraud_pct": 0.5773672055427251,
+     "legit": 55,
+     "legit_pct": 0.3232631950158693,
+     "precision": 0.08333333333333333,
+     "recall": 0.005773672055427252,
+     "f1": 0.01079913606911447
+    },
+    "any \"fee\"": {
+     "fraud": 40,
+     "fraud_pct": 4.618937644341801,
+     "legit": 284,
+     "legit_pct": 1.6692135888092159,
+     "precision": 0.12345679012345678,
+     "recall": 0.046189376443418015,
+     "f1": 0.06722689075630252
+    },
+    "messaging app": {
+     "fraud": 3,
+     "fraud_pct": 0.3464203233256351,
+     "legit": 334,
+     "legit_pct": 1.9630892206418245,
+     "precision": 0.008902077151335312,
+     "recall": 0.003464203233256351,
+     "f1": 0.004987531172069825
+    },
+    "bank/ID": {
+     "fraud": 20,
+     "fraud_pct": 2.3094688221709005,
+     "legit": 1309,
+     "legit_pct": 7.693664041377689,
+     "precision": 0.015048908954100828,
+     "recall": 0.023094688221709007,
+     "f1": 0.018223234624145785
+    },
+    "easy money": {
+     "fraud": 207,
+     "fraud_pct": 23.90300230946882,
+     "legit": 1333,
+     "legit_pct": 7.834724344657341,
+     "precision": 0.1344155844155844,
+     "recall": 0.2390300230946882,
+     "f1": 0.17206982543640897
+    },
+    "money transfer": {
+     "fraud": 1,
+     "fraud_pct": 0.11547344110854503,
+     "legit": 91,
+     "legit_pct": 0.5348536499353473,
+     "precision": 0.010869565217391304,
+     "recall": 0.0011547344110854503,
+     "f1": 0.0020876826722338203
+    },
+    "email placeholder": {
+     "fraud": 174,
+     "fraud_pct": 20.092378752886837,
+     "legit": 1161,
+     "legit_pct": 6.823792171153168,
+     "precision": 0.1303370786516854,
+     "recall": 0.20092378752886836,
+     "f1": 0.15810995002271694
+    },
+    "url placeholder": {
+     "fraud": 267,
+     "fraud_pct": 30.831408775981526,
+     "legit": 5354,
+     "legit_pct": 31.46820265663571,
+     "precision": 0.047500444760718734,
+     "recall": 0.3083140877598152,
+     "f1": 0.08231848312008633
+    },
+    "phone placeholder": {
+     "fraud": 79,
+     "fraud_pct": 9.122401847575057,
+     "legit": 448,
+     "legit_pct": 2.6331256612201717,
+     "precision": 0.14990512333965844,
+     "recall": 0.09122401847575058,
+     "f1": 0.11342426417803302
+    }
+   },
+   "union_strict": {
+    "members": [
+     "fee/deposit",
+     "messaging app",
+     "bank/ID",
+     "money transfer"
+    ],
+    "fraud": 27,
+    "fraud_pct": 3.1177829099307157,
+    "legit": 1774,
+    "legit_pct": 10.426707417420948,
+    "precision": 0.014991671293725709,
+    "recall": 0.03117782909930716,
+    "f1": 0.020247469066366704
+   },
+   "unique_fraud_strict": {
+    "n_unique": 713,
+    "any": 26,
+    "none": 687,
+    "none_pct": 96.35343618513323
+   },
+   "union_3_families_no_money_transfer": {
+    "fraud": 27,
+    "fraud_pct": 3.1177829099307157,
+    "legit": 1687,
+    "legit_pct": 9.915363818032208,
+    "precision": 0.01575262543757293,
+    "recall": 0.03117782909930716,
+    "f1": 0.020930232558139535
+   }
+  },
+  "r1_py": {
+   "origin": "scratchpad/review_scripts/r1.py (attack 5.1, stress-test validity reviewer); survived",
+   "text_construction": "join_lower",
+   "patterns": {
+    "fee/payment_upfront": "\\b(registration fee|processing fee|upfront fee|pay(ment)? (a|the) fee|deposit required|starter kit|training fee|security deposit|application fee|money order|western union|wire transfer|moneygram)\\b",
+    "messaging_app": "\\b(whatsapp|telegram|yahoo messenger|yahoo im|skype|google hangouts?|hangouts|gtalk|aim|icq|kik)\\b",
+    "personal_fin_info": "\\b(bank account|bank details|ssn|social security number|credit card|passport copy|copy of (your )?(id|passport)|routing number|direct deposit)\\b",
+    "easy_money": "\\b(earn (up to )?\\$?\\d|no experience (needed|required|necessary)|work from home|work at home|easy money|weekly pay|paid weekly|per week|\\$\\d+ ?(/| per) ?(day|week|hour|hr)|make money|extra income|cash)\\b",
+    "data_entry_typing": "\\b(data entry|typing|typist|envelope|mystery shopper|payment processing|reshipp|package forward)\\b",
+    "contact_offplatform": "(#email_|#phone_|#url_|contact (us|me) (at|via|on)|send (your )?(resume|cv) to|call (us|now))"
+   },
+   "per_pattern": {
+    "fee/payment_upfront": {
+     "fraud": 2,
+     "fraud_pct": 0.23094688221709006,
+     "legit": 71,
+     "legit_pct": 0.41730339720230397,
+     "precision": 0.0273972602739726,
+     "recall": 0.0023094688221709007,
+     "f1": 0.004259850905218318
+    },
+    "messaging_app": {
+     "fraud": 7,
+     "fraud_pct": 0.8083140877598153,
+     "legit": 756,
+     "legit_pct": 4.44339955330904,
+     "precision": 0.009174311926605505,
+     "recall": 0.008083140877598153,
+     "f1": 0.008594229588704727
+    },
+    "personal_fin_info": {
+     "fraud": 18,
+     "fraud_pct": 2.0785219399538106,
+     "legit": 166,
+     "legit_pct": 0.9756670976842601,
+     "precision": 0.09782608695652174,
+     "recall": 0.020785219399538105,
+     "f1": 0.03428571428571429
+    },
+    "easy_money": {
+     "fraud": 214,
+     "fraud_pct": 24.711316397228636,
+     "legit": 1245,
+     "legit_pct": 7.3175032326319505,
+     "precision": 0.14667580534612748,
+     "recall": 0.2471131639722864,
+     "f1": 0.18408602150537634
+    },
+    "data_entry_typing": {
+     "fraud": 163,
+     "fraud_pct": 18.82217090069284,
+     "legit": 410,
+     "legit_pct": 2.409780181027389,
+     "precision": 0.2844677137870855,
+     "recall": 0.18822170900692842,
+     "f1": 0.226546212647672
+    },
+    "contact_offplatform": {
+     "fraud": 395,
+     "fraud_pct": 45.61200923787529,
+     "legit": 6154,
+     "legit_pct": 36.170212765957444,
+     "precision": 0.06031455183997557,
+     "recall": 0.4561200923787529,
+     "f1": 0.10654079568442347
+    }
+   },
+   "union_strict": {
+    "members": [
+     "fee/payment_upfront",
+     "messaging_app",
+     "personal_fin_info"
+    ],
+    "fraud": 26,
+    "fraud_pct": 3.0023094688221708,
+    "legit": 982,
+    "legit_pct": 5.77171740919243,
+    "precision": 0.025793650793650792,
+    "recall": 0.03002309468822171,
+    "f1": 0.02774813233724653
+   },
+   "unique_fraud_strict": {
+    "n_unique": 718,
+    "any": 21,
+    "none": 697,
+    "none_pct": 97.07520891364902
+   },
+   "rule_strict_easy_dataentry": {
+    "fraud": 284,
+    "fraud_pct": 32.79445727482679,
+    "legit": 2450,
+    "legit_pct": 14.399905959797813,
+    "precision": 0.10387710314557425,
+    "recall": 0.3279445727482679,
+    "f1": 0.15777777777777777
+   },
+   "aim_word_alone": {
+    "fraud": 4,
+    "fraud_pct": 0.4618937644341801,
+    "legit": 423,
+    "legit_pct": 2.4861878453038675,
+    "precision": 0.00936768149882904,
+    "recall": 0.004618937644341801,
+    "f1": 0.006187161639597835
+   }
+  },
+  "cue_py": {
+   "origin": "scratchpad/adv_rf/scripts/cue.py (attack 6.0, red-flag prior-art reviewer); survived",
+   "text_construction": "join_lower_ws",
+   "patterns": {
+    "fee/payment_by_applicant": "(registration|processing|application|training|starter|start-up|membership|admin(istration)?|activation|enrol+ment|sign[- ]?up) (fee|cost|charge)|\\b(pay|send|deposit|invest)\\b.{0,40}\\b(fee|deposit|kit|upfront|up front)\\b|one[- ]time (fee|payment)|refundable",
+    "offplatform_contact": "whats ?app|telegram|skype|yahoo messenger|\\bicq\\b|google (hangouts?|talk)|\\bim\\b interview|\\bkik\\b|text (me|us) (at|on)|instant messag|gmail|yahoo\\.com|hotmail|aol\\.com|outlook\\.com",
+    "id_bank_request": "bank (account|details|information)|account number|routing number|social security|\\bssn\\b|passport (copy|number)|copy of (your )?(id|passport|driver)|credit card|direct deposit (form|info)|western union|money ?gram|wire transfer|cashier'?s? check|money order",
+    "unrealistic_pay": "earn (up to )?\\$?\\d[\\d,]*.{0,25}(per|a|/) ?(day|week|hour)|\\$\\d[\\d,]* ?(-|to) ?\\$?\\d[\\d,]* (per|a|/) ?(day|week)|make money|easy money|extra (income|cash|money)|no experience (needed|required|necessary)|work (from|at) home|unlimited (earning|income)|get paid (daily|weekly)|\\$\\d{3,}[\\d,]* ?(per|a|/) ?(day|week)",
+    "urgency": "urgent(ly)?|immediate(ly)? (start|hire|hiring|opening)|apply (now|today|immediately)|limited (spots|positions|slots)|act (now|fast)|hiring immediately|start (immediately|asap)",
+    "anonymised_contact_token": "#(url|email|phone)_[0-9a-f]+#"
+   },
+   "per_pattern": {
+    "fee/payment_by_applicant": {
+     "fraud": 21,
+     "fraud_pct": 2.4249422632794455,
+     "legit": 64,
+     "legit_pct": 0.3761608087457388,
+     "precision": 0.24705882352941178,
+     "recall": 0.02424942263279446,
+     "f1": 0.04416403785488959
+    },
+    "offplatform_contact": {
+     "fraud": 7,
+     "fraud_pct": 0.8083140877598153,
+     "legit": 390,
+     "legit_pct": 2.2922299282943457,
+     "precision": 0.017632241813602016,
+     "recall": 0.008083140877598153,
+     "f1": 0.011084718923198733
+    },
+    "id_bank_request": {
+     "fraud": 20,
+     "fraud_pct": 2.3094688221709005,
+     "legit": 944,
+     "legit_pct": 5.548371928999647,
+     "precision": 0.02074688796680498,
+     "recall": 0.023094688221709007,
+     "f1": 0.02185792349726776
+    },
+    "unrealistic_pay": {
+     "fraud": 152,
+     "fraud_pct": 17.551963048498845,
+     "legit": 390,
+     "legit_pct": 2.2922299282943457,
+     "precision": 0.28044280442804426,
+     "recall": 0.17551963048498845,
+     "f1": 0.2159090909090909
+    },
+    "urgency": {
+     "fraud": 89,
+     "fraud_pct": 10.277136258660509,
+     "legit": 2222,
+     "legit_pct": 13.05983307864112,
+     "precision": 0.03851146689744699,
+     "recall": 0.10277136258660508,
+     "f1": 0.05602769908718917
+    },
+    "anonymised_contact_token": {
+     "fraud": 395,
+     "fraud_pct": 45.61200923787529,
+     "legit": 6108,
+     "legit_pct": 35.899847184671444,
+     "precision": 0.060741196370905734,
+     "recall": 0.4561200923787529,
+     "f1": 0.10720586239652599
+    }
+   },
+   "union_strict": {
+    "members": [
+     "fee/payment_by_applicant",
+     "offplatform_contact",
+     "id_bank_request"
+    ],
+    "fraud": 46,
+    "fraud_pct": 5.311778290993072,
+    "legit": 1381,
+    "legit_pct": 8.116844951216645,
+    "precision": 0.0322354590049054,
+    "recall": 0.053117782909930716,
+    "f1": 0.04012211077191452
+   },
+   "unique_fraud_strict": {
+    "n_unique": 713,
+    "any": 39,
+    "none": 674,
+    "none_pct": 94.53015427769986
+   },
+   "union_broad": {
+    "members": [
+     "fee/payment_by_applicant",
+     "offplatform_contact",
+     "id_bank_request",
+     "unrealistic_pay",
+     "urgency"
+    ],
+    "fraud": 226,
+    "fraud_pct": 26.09699769053118,
+    "legit": 3460,
+    "legit_pct": 20.336193722816503,
+    "precision": 0.061313076505697235,
+    "recall": 0.26096997690531176,
+    "f1": 0.09929701230228472
+   },
+   "unique_fraud_broad": {
+    "n_unique": 713,
+    "any": 151,
+    "none": 562,
+    "none_pct": 78.82187938288921
+   }
+  },
+  "redflag_py": {
+   "origin": "scratchpad/adv/redflag.py (attack 6.1, red-flag validity reviewer); survived",
+   "text_construction": "join_lower_ws",
+   "patterns": {
+    "fee_payment": "(registration|application|processing|training|starter|start-up|startup|membership|administrat\\w+|enrol\\w+|sign[- ]?up|background check|kit)\\s+(fee|cost|charge|deposit)|pay (a|an|the) (small |one[- ]time |refundable )?(fee|deposit)|(fee|deposit) (of|is) (\\$|usd|£|€|\\d)|money order|western union|moneygram|wire transfer|cashier'?s? che(ck|que)|send (us )?(the )?money|purchase (the|your|a) (starter|training) (kit|material)|investment (of|required)",
+    "off_platform": "whatsapp|telegram|skype|yahoo (messenger|im)|google (hangouts?|talk)|gtalk|\\bim\\b interview|instant messag|text (me|us)\\b|\\bkik\\b|viber|line id|wechat|icq|aim\\b",
+    "id_bank": "bank (account|details|information|statement)|account number|routing number|social security|\\bssn\\b|passport (copy|number|scan)|copy of (your )?(id|passport|driver)|driver'?s? licen[sc]e number|credit card|debit card|paypal|direct deposit|date of birth|national id|identity card",
+    "easy_money": "earn (up to )?\\$?\\d[\\d,]*( ?- ?\\$?\\d[\\d,]*)? ?(\\+ ?)?(per|a|/) ?(day|week|hour|hr|month)|(\\$|usd) ?\\d[\\d,]* ?(per|a|/) ?(day|week)|no experience (is )?(needed|required|necessary)|work from (the comfort of )?(your )?home|easy money|extra (income|cash|money)|make money|get paid (weekly|daily)|weekly pay|unlimited (income|earning)|be your own boss|financial freedom|quick cash|cash (daily|weekly)|data entry",
+    "urgency": "urgent(ly)?|immediate(ly)? (start|hire|hiring|opening)|apply (now|today|immediately)|asap|limited (positions|spots|slots|openings)|hurry|don'?t miss|act (now|fast)|start (immediately|today|right away)",
+    "contact_token": "#email_|#phone_|#url_"
+   },
+   "per_pattern": {
+    "fee_payment": {
+     "fraud": 21,
+     "fraud_pct": 2.4249422632794455,
+     "legit": 126,
+     "legit_pct": 0.7405665922181732,
+     "precision": 0.14285714285714285,
+     "recall": 0.02424942263279446,
+     "f1": 0.04146100691016782
+    },
+    "off_platform": {
+     "fraud": 12,
+     "fraud_pct": 1.3856812933025404,
+     "legit": 814,
+     "legit_pct": 4.784295286234865,
+     "precision": 0.014527845036319613,
+     "recall": 0.013856812933025405,
+     "f1": 0.014184397163120567
+    },
+    "id_bank": {
+     "fraud": 28,
+     "fraud_pct": 3.233256351039261,
+     "legit": 1124,
+     "legit_pct": 6.606324203597038,
+     "precision": 0.024305555555555556,
+     "recall": 0.03233256351039261,
+     "f1": 0.027750247770069375
+    },
+    "easy_money": {
+     "fraud": 255,
+     "fraud_pct": 29.445727482678983,
+     "legit": 741,
+     "legit_pct": 4.355236863759257,
+     "precision": 0.2560240963855422,
+     "recall": 0.29445727482678985,
+     "f1": 0.2738990332975295
+    },
+    "urgency": {
+     "fraud": 105,
+     "fraud_pct": 12.124711316397228,
+     "legit": 2371,
+     "legit_pct": 13.935582461502293,
+     "precision": 0.04240710823909531,
+     "recall": 0.12124711316397228,
+     "f1": 0.06283662477558348
+    },
+    "contact_token": {
+     "fraud": 395,
+     "fraud_pct": 45.61200923787529,
+     "legit": 6108,
+     "legit_pct": 35.899847184671444,
+     "precision": 0.060741196370905734,
+     "recall": 0.4561200923787529,
+     "f1": 0.10720586239652599
+    }
+   },
+   "union_strict": {
+    "members": [
+     "fee_payment",
+     "off_platform",
+     "id_bank"
+    ],
+    "fraud": 59,
+    "fraud_pct": 6.812933025404157,
+    "legit": 1921,
+    "legit_pct": 11.290701775008817,
+    "precision": 0.0297979797979798,
+    "recall": 0.06812933025404157,
+    "f1": 0.04146170063246662
+   },
+   "unique_fraud_strict": {
+    "n_unique": 713,
+    "any": 52,
+    "none": 661,
+    "none_pct": 92.70687237026648
+   },
+   "union_broad": {
+    "members": [
+     "fee_payment",
+     "off_platform",
+     "id_bank",
+     "easy_money",
+     "urgency"
+    ],
+    "fraud": 337,
+    "fraud_pct": 38.91454965357968,
+    "legit": 4345,
+    "legit_pct": 25.537792406253672,
+    "precision": 0.07197778727039726,
+    "recall": 0.3891454965357968,
+    "f1": 0.12148521989906272
+   },
+   "unique_fraud_broad": {
+    "n_unique": 713,
+    "any": 228,
+    "none": 485,
+    "none_pct": 68.02244039270687
+   }
+  },
+  "sample_py": {
+   "origin": "scratchpad/adv/sample.py (attack 6.1); survived. Single-cue rows of the attack-6.1 table",
+   "text_construction": "join_lower_ws",
+   "patterns": {
+    "western union|moneygram|money order|wire transfer": "western union|moneygram|money order|wire transfer",
+    "fee words (any fee/deposit)": "\\b(fee|fees|deposit)\\b",
+    "whatsapp|telegram": "whatsapp|telegram",
+    "skype": "skype",
+    "bank account|account number|routing": "bank account|account number|routing number",
+    "ssn|social security": "social security|\\bssn\\b",
+    "direct deposit": "direct deposit",
+    "credit card|paypal": "credit card|paypal",
+    "work from home": "work from (the comfort of )?(your )?home|work at home",
+    "data entry": "data entry",
+    "no experience": "no experience (is )?(needed|required|necessary)",
+    "earn $": "earn (up to )?\\$?\\d"
+   },
+   "per_pattern": {
+    "western union|moneygram|money order|wire transfer": {
+     "fraud": 0,
+     "fraud_pct": 0.0,
+     "legit": 80,
+     "legit_pct": 0.4702010109321735,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "fee words (any fee/deposit)": {
+     "fraud": 51,
+     "fraud_pct": 5.8891454965357966,
+     "legit": 368,
+     "legit_pct": 2.162924650287998,
+     "precision": 0.12171837708830549,
+     "recall": 0.05889145496535797,
+     "f1": 0.07937743190661478
+    },
+    "whatsapp|telegram": {
+     "fraud": 0,
+     "fraud_pct": 0.0,
+     "legit": 57,
+     "legit_pct": 0.3350182202891736,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "skype": {
+     "fraud": 3,
+     "fraud_pct": 0.3464203233256351,
+     "legit": 258,
+     "legit_pct": 1.5163982602562596,
+     "precision": 0.011494252873563218,
+     "recall": 0.003464203233256351,
+     "f1": 0.005323868677905945
+    },
+    "bank account|account number|routing": {
+     "fraud": 1,
+     "fraud_pct": 0.11547344110854503,
+     "legit": 51,
+     "legit_pct": 0.2997531444692606,
+     "precision": 0.019230769230769232,
+     "recall": 0.0011547344110854503,
+     "f1": 0.002178649237472767
+    },
+    "ssn|social security": {
+     "fraud": 2,
+     "fraud_pct": 0.23094688221709006,
+     "legit": 18,
+     "legit_pct": 0.10579522745973904,
+     "precision": 0.1,
+     "recall": 0.0023094688221709007,
+     "f1": 0.004514672686230248
+    },
+    "direct deposit": {
+     "fraud": 12,
+     "fraud_pct": 1.3856812933025404,
+     "legit": 90,
+     "legit_pct": 0.5289761372986952,
+     "precision": 0.11764705882352941,
+     "recall": 0.013856812933025405,
+     "f1": 0.024793388429752067
+    },
+    "credit card|paypal": {
+     "fraud": 19,
+     "fraud_pct": 2.1939953810623556,
+     "legit": 947,
+     "legit_pct": 5.566004466909604,
+     "precision": 0.019668737060041408,
+     "recall": 0.021939953810623556,
+     "f1": 0.02074235807860262
+    },
+    "work from home": {
+     "fraud": 91,
+     "fraud_pct": 10.508083140877599,
+     "legit": 211,
+     "legit_pct": 1.2401551663336077,
+     "precision": 0.30132450331125826,
+     "recall": 0.10508083140877598,
+     "f1": 0.1558219178082192
+    },
+    "data entry": {
+     "fraud": 165,
+     "fraud_pct": 19.05311778290993,
+     "legit": 271,
+     "legit_pct": 1.5928059245327377,
+     "precision": 0.37844036697247707,
+     "recall": 0.1905311778290993,
+     "f1": 0.2534562211981567
+    },
+    "no experience": {
+     "fraud": 43,
+     "fraud_pct": 4.965357967667437,
+     "legit": 67,
+     "legit_pct": 0.3937933466556953,
+     "precision": 0.39090909090909093,
+     "recall": 0.049653579676674366,
+     "f1": 0.08811475409836066
+    },
+    "earn $": {
+     "fraud": 91,
+     "fraud_pct": 10.508083140877599,
+     "legit": 31,
+     "legit_pct": 0.18220289173621723,
+     "precision": 0.7459016393442623,
+     "recall": 0.10508083140877598,
+     "f1": 0.18421052631578946
+    }
+   }
+  }
+ },
+ "notes": [],
+ "clusters_py": {
+  "origin": "scratchpad/adv/clusters.py (attack 6.1); survived",
+  "soft_lexicon": "earn (up to )?\\$?\\d|no experience (is )?(needed|required|necessary)|work from (the comfort of )?(your )?home|work at home|easy money|extra (income|cash|money)|make money|get paid (weekly|daily)|data entry|\\b(fee|fees)\\b|#email_|western union|money order|wire transfer|whatsapp|telegram|bank account|social security",
+  "fee_any": "\\b(?:fee|fees)\\b",
+  "fee_negated": "(?:no|never|zero|without|not?)\\s+(?:any\\s+|a\\s+)?(?:\\w+[- ]){0,2}(?:fee|fees)\\b|free to join",
+  "fraud_clusters": 519,
+  "fraud_clusters_with_cue": 176,
+  "fraud_clusters_with_cue_pct": 33.911368015414254,
+  "fraud_rows_with_fee": 40,
+  "fraud_rows_fee_negated": 35,
+  "fraud_rows_fee_not_negated": 5
+ },
+ "aug_py_generic_regex": {
+  "origin": "scratchpad/adv/aug.py (attack 6.1); survived",
+  "pattern": "\\b(fee|deposit|upfront|payment|wired?|transfer)\\b.*|whatsapp|telegram|signal|messaging app|mobile chat|bank|passport|card details|credentials|tax number|social security|thousands every week|daily payouts|effortless|\\$\\d+ per day",
+  "heldout_payloads": [
+   "before onboarding you will be asked to transfer a small deposit to cover equipment and paperwork.",
+   "an upfront payment for the background screening must be wired by the applicant.",
+   "do not use the apply button; reach the recruiter through a private messaging app such as signal.",
+   "all further communication will take place via text on a personal mobile chat, not email.",
+   "kindly forward a photo of your passport together with your card details so we can register you.",
+   "applicants must share their account credentials and tax number at the first step.",
+   "make thousands every week for a few minutes of effortless work, nobody is rejected.",
+   "huge daily payouts for liking videos on your phone, no interview."
+  ],
+  "heldout_payloads_hit": 8,
+  "legit_hit_pct": 17.64429293522981,
+  "fraud_hit_pct": 11.431870669745958
+ },
+ "profile_logo": {
+  "fraud_empty_profile": 587,
+  "legit_empty_profile": 2721,
+  "empty_profile_rows": 3308,
+  "empty_profile_legit_share": 0.8225513905683193,
+  "fraud_with_profile": 279,
+  "distinct_profiles_fraud_normalised": 49,
+  "distinct_profiles_legit_normalised": 1658,
+  "profiles_shared_across_labels_normalised": 0,
+  "distinct_profiles_fraud_raw": 49,
+  "profiles_shared_across_labels_raw": 0,
+  "fraud_no_logo": 583,
+  "fraud_no_logo_share": 0.6732101616628176,
+  "fraud_empty_profile_and_no_logo": 572,
+  "fraud_empty_profile_or_no_logo": 598
+ },
+ "employment_type": {
+  "(missing)": {
+   "n": 3471,
+   "fraud": 241,
+   "fraud_clusters_t80": 127
+  },
+  "Contract": {
+   "n": 1524,
+   "fraud": 44,
+   "fraud_clusters_t80": 29
+  },
+  "Full-time": {
+   "n": 11620,
+   "fraud": 490,
+   "fraud_clusters_t80": 336
+  },
+  "Other": {
+   "n": 227,
+   "fraud": 15,
+   "fraud_clusters_t80": 11
+  },
+  "Part-time": {
+   "n": 797,
+   "fraud": 74,
+   "fraud_clusters_t80": 47
+  },
+  "Temporary": {
+   "n": 241,
+   "fraud": 2,
+   "fraud_clusters_t80": 2
+  }
+ },
+ "expected_in_15pct": {
+  "contract_fraud": 6.6,
+  "no_logo_fraud": 87.45
+ },
+ "job_id": {
+  "monotone_in_file_order": true,
+  "min": 1,
+  "max": 17880,
+  "fraud_by_decile_array_split": [
+   38,
+   78,
+   72,
+   152,
+   79,
+   42,
+   47,
+   15,
+   8,
+   335
+  ],
+  "fraud_by_decile_qcut": [
+   38,
+   78,
+   72,
+   152,
+   79,
+   42,
+   47,
+   15,
+   8,
+   335
+  ]
+ },
+ "length_words": {
+  "definition": "whitespace tokens of the five text fields joined with spaces (adv/scripts/a3.py)",
+  "median_all": 349.0,
+  "median_fraud": 224.5,
+  "median_legit": 355.0
+ }
+}

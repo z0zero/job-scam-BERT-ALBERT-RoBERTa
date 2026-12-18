@@ -1,0 +1,63 @@
+{
+ "recomputed_units": [],
+ "artifacts_10_12": {
+  "edges_word12_06.npz": true,
+  "edges_char5_06.npz": true,
+  "exact_groups.npy": true,
+  "clusters_word12_t80.npy": true,
+  "clusters_char5_t80.npy": true,
+  "counts_word12_exact.npz": true,
+  "counts_word12_hash.npz": true,
+  "counts_char35_hash.npz": true,
+  "condition_partitions": {
+   "n": 30,
+   "identical": 30
+  }
+ },
+ "result_files": {
+  "r2_similarity.json": {
+   "identical": true,
+   "sha256": "97df65a6793c94bfc3f60dba3d1bba72948b538e9d4cb55304374bdee1971a1d"
+  },
+  "r2_feature_check.json": {
+   "identical": true,
+   "sha256": "747197112ee53bed407d56cac139bf64488645d0db0e0fca415cc6236354f62b"
+  },
+  "r2_conditions.json": {
+   "identical": true,
+   "sha256": "b89077a67efac5bd28fa05eaa51f7deaf04b11b86b62b875997db4aab0cc0783"
+  },
+  "r2_sanity_runs.json": {
+   "identical": true,
+   "sha256": "e23f49468ea12e9770353cf1dc699356876256ef3b493aec87827040a51714a7"
+  },
+  "controlled_experiment_long.csv.gz": {
+   "identical": true,
+   "sha256": "3eab1382d6ccea3a11c544d46ed05922e0829ea7c9c97809b4c5faa7ad970d91"
+  },
+  "controlled_experiment_effects.csv.gz": {
+   "identical": true,
+   "sha256": "1559535107ee091cf9bf1bbfda2446d072ea079e507ae926cc07b97b159e4c88"
+  },
+  "controlled_experiment_summary.json": {
+   "identical": true,
+   "sha256": "5590106c088b7d395d1bd517cf07cc2af41de8e0b78cc8d82aae7499b3509c59"
+  },
+  "controlled_experiment.md": {
+   "identical": true,
+   "sha256": "cced8b0926fc1bd442fe746d505f1a6b1abe490ffb1e992003e2ff59190b9237"
+  }
+ },
+ "recomputed_units_summary": {
+  "units": 133,
+  "identical": 133,
+  "blocks": [
+   "M1/42",
+   "M1/71",
+   "M2/42",
+   "M3/42",
+   "M4/42"
+  ]
+ },
+ "all_identical": true
+}

@@ -273,3 +273,125 @@ give F1 0.828 to 0.866 and PR-AUC 0.908 to 0.931. The figures should be correcte
 - The reproduction was run in the same cloud image as v1 (v1 did not record its library
   versions). Agreement shows that the pipeline is deterministic and correctly described, not
   that the numbers are stable across library versions.
+
+## Controlled linear experiment (task R2)
+
+Question (claim C1): with a fixed TEST set, how much does performance drop when the training rows
+that are near-duplicates of TEST items are removed, net of removing as many rows per class at
+random, and how much of that is exact duplicates? The design, primary contrast and decision rule
+were written to `results/controlled_experiment_plan.md` before any purged or control condition was
+trained. Full results: `results/controlled_experiment.md` (machine-readable:
+`results/controlled_experiment_summary.json`, `controlled_experiment_effects.csv.gz`,
+`controlled_experiment_long.csv.gz`).
+
+| Path | Content |
+| --- | --- |
+| `src/r2lib.py` | shared R2 code: per-condition TF-IDF (training rows only), models M1-M4, metrics and threshold policies |
+| `src/10_r2_similarity.py` | word12 / char5 pairs with cosine >= 0.6, exact-duplicate groups, clusters at 0.8, token-count matrices -> `results/r2_similarity.json` |
+| `src/11_r2_feature_check.py` | per-condition features vs. per-condition `TfidfVectorizer` on 3 partitions -> `results/r2_feature_check.json` |
+| `src/12_r2_conditions.py` | 30 partitions (split seeds 42-71) and the training rows of every condition -> `results/r2_conditions.json` |
+| `src/13_r2_models.py` | 2,190 units (model x partition x condition), each a main and a clean-validation fit; checkpoint per unit in `artifacts/r2/runs/` |
+| `src/14_r2_sanity.py` | label-permutation and row-order runs -> `results/r2_sanity_runs.json` |
+| `src/15_r2_analysis.py` | paired effects, Nadeau-Bengio intervals, cluster bootstrap, per-item analysis, report |
+| `src/16_r2_rerun_check.py` | comparison of a second run with the first (not in `run_all.sh`) -> `results/r2_rerun_check.json` |
+
+Features: the "exact" back-end (a `CountVectorizer` index over all rows; per condition, columns
+with training df < 2 dropped and `TfidfTransformer` fitted on the training rows) reproduces
+per-condition `TfidfVectorizer` matrices to 6.5e-16 and the v1 random-split AP/F1 bit for bit.
+The hashed back-end asked for in the task (2**21) was checked too (AP within 0.0045, F1 within
+0.015) and not used.
+
+Primary result (M1 = v1's TF-IDF word 1-2 gram + LinearSVC, K = 30 partitions):
+delta_leak_R(0.8) = AP(CONTROL-R(0.8)) - AP(PURGED(0.8)) = +0.0757, Nadeau-Bengio corrected 95%
+interval [+0.0547, +0.0967], positive in 30 of 30 partitions; recall at FPR 1% +0.110
+[+0.076, +0.143]. Both co-primaries "supported" under the pre-specified rule. FULL -> PURGED(0.8)
+costs 0.088 AP, FULL -> size-matched random removal 0.012. Exact duplicates of TEST rows account
+for about a third of the drop (0.028 AP). The pattern holds for logistic regression, character
+n-grams, a 1-NN lookup, every tau from 0.6 to 0.95, a redundancy-matched control, equal class
+counts and a char-5-gram purge definition. All twelve sanity checks pass. What this shows is
+sensitivity of TEST performance to removing lexically near-identical training rows; it shows no
+mechanism (no memorisation claim), says nothing about transformers, and does not say which
+estimate a deployment would face.
+
+Reproducibility: the second run (2026-12-18) recomputed steps 10, 11, 12 and 14 from scratch and
+133 of the 2,190 model units (all units of M1 partitions 42 and 71, and of M2, M3, M4 partition
+42); every artifact, every recomputed unit (records and score vectors) and every R2 result file
+was identical to the first run (`results/r2_rerun_check.json`). Runtime: steps 10-12 about 8
+minutes; step 13 about 2 h 15 min from empty checkpoints with 3 worker processes (while another
+job shared the 4 CPUs); steps 14-15 about 2.5 minutes.
+
+## Reproduction of the v1 reviewer probes (task R3)
+
+The v1 adversarial reviewers computed their own numbers on EMSCAD and on public Indonesian and
+Ukrainian data, and several of their scripts were later lost or overwritten. Steps 20-26 compute
+those numbers again with fixed seeds. Step 29 compares every claim with the reproduced value and
+writes `results/reviewer_probes.md` and `results/reviewer_probes.json`, one row per claim.
+
+| Path | Content |
+| --- | --- |
+| `src/rp_common.py` | shared helpers: verified dataset, neighbour cache, per-seed checkpoints, result writer (400 KB cap) |
+| `src/rp_claims.py` | registry of the 99 reviewer-computed claims: quote, stated definition, recovered definition, getters, tolerances |
+| `src/20_probe_cues.py` | the reviewers' regex cue counts (five surviving regex sets, written out verbatim), profile/logo, employment type, job_id, length |
+| `src/21_probe_structure.py` | lexical similarity clusters at 0.6-0.95, cross-label and legitimate near-duplicate pairs, index distance, split cluster counts |
+| `src/22_probe_purge.py` | attack 3.1: fixed test set, FULL / PURGED(t) / size-matched CONTROL(t), 10 seeds, plus four extra CONTROL draws |
+| `src/23_probe_mitigation.py` | attack 2.1: dedup, cluster weights, template-token removal, payload augmentation (30 grouped splits), random vs grouped (20 splits) |
+| `src/24_probe_interventions.py` | attacks 5.1 and 6.1: metadata toggles, hash masking, text insertions, payload augmentation |
+| `src/25_probe_conformal.py` | attacks 7.0 and 7.1: split-conformal miss rates, auto-clear shares, subgroups |
+| `src/26_probe_external.py` | attacks 0.1, 4.0 and 4.1: Mafindo, TurnBackHoax and Djinni counts (public downloads into `data/`, never committed; `--offline` reuses them) |
+| `src/29_reviewer_probes_report.py` | claim-by-claim comparison and status |
+
+Result: 80 of 99 claims are REPRODUCED and 9 are SENSITIVE: the value depends on a choice the
+record does not state, such as the regex set, the seed set, the arms included, or an unrecorded
+random subsample. (The R4 replication changed RP39 from REPRODUCED to SENSITIVE: it matched only
+under CONTROL draw 0, and two of the five draws fall outside its tolerance; see
+`results/replication_report.md`.) 10 are NOT-REPRODUCIBLE: their inputs are lost, they are human readings of
+14-posting samples, or they are web-state observations. None is REPRODUCED-DIFFERENT. In the
+attack-3.1 design, FULL and PURGED match the reviewer's surviving per-seed output exactly on all
+10 seeds, so the only differences come from the random CONTROL subsample. The probes describe
+*sensitivity to near-duplicate removal* within *lexical similarity clusters*; they do not show
+memorisation and support no causal reading. Runtime from empty checkpoints: about 2-2.5 hours on one
+process (steps 22 and 23 dominate); from checkpoints: about 2.5 minutes.
+
+## Exploratory: Naude et al. (2023) fraud types (task R5)
+
+Naude, Adebayo & Nanda (AI & Society 2023, doi:10.1007/s00146-022-01469-0) released human-assigned
+fraud-type labels for the EMSCAD fraudulent postings (identity theft, corporate identity theft,
+multi-level marketing) in https://github.com/fjtrepo/fraudulentjobtypes. The release has no
+`job_id`, anonymised text, an upsampled type 3 and **no licence file**: it is cloned into
+`data/naude/` (git-ignored) and nothing row-level is committed. Full report:
+`results/naude_types.md` (machine-readable: `results/naude_types.json`).
+
+| Path | Content |
+| --- | --- |
+| `src/30_fetch_naude.py` | clone at commit `566f4c3d7f07beb0b59507c9792f96fe86c3aca4`, verify the CSV sha256 (`d63a0a3a...cf04`) -> `results/naude_provenance.json` |
+| `src/31_map_naude.py` | fuzzy mapping of every EMSCAD fraud row to a release text group (Jaccard of token sets, placeholders and digits removed, primary threshold 0.5, sensitivity 0.5-0.9) and its audit -> `results/naude_mapping.json`; per-row mapping only in `artifacts/naude/mapping.npz` |
+| `src/32_types_exposure.py` | types x lexical similarity clusters (0.8), near-duplicate structure, metadata, and recall by type x exposure for FULL / PURGED(0.8) / size-matched CONTROL on 30 partitions (seeds 42-71), cluster bootstrap; checkpoints per partition in `artifacts/naude/runs/` |
+| `src/33_naude_report.py` | merges the above into `results/naude_types.json` and `results/naude_types.md` |
+
+Mapping: 862 of 866 EMSCAD fraud rows match (856 typed: 556 / 234 / 66; 6 tie between types;
+4 unmatched, the four ads the release does not type). Every legitimate EMSCAD row that reaches the
+threshold is a cross-label near-duplicate inside EMSCAD. FULL and PURGED reproduce the task-R2
+values exactly (same AP on all 30 partitions). Everything in this section is EXPLORATORY: the
+labels have no reported agreement and no "none" category, and they label the fraud scheme, not
+the presence of human-observable textual evidence, so they cannot test C3. Runtime: about 30-45
+minutes for the 90 linear fits with one process; about 30 seconds from checkpoints.
+
+## Independent replication and adversarial review (task R4)
+
+Full report: `results/replication_report.md`.
+
+| Path | Content |
+| --- | --- |
+| `src/90_independent_check.py` | own re-implementation (no import from `src/`) of FULL / PURGED(0.8) / CONTROL-R(0.8) with word 1-2 gram TF-IDF + LinearSVC on the R2 partitions, plus a NEXT-NEAREST probe (the same per-class number of the most TEST-similar rows below cosine 0.8 removed); checks the R2 condition files of partitions 0-2 -> `results/replication_independent.json`; checkpoints in `artifacts/replication/` |
+| `src/91_naude_mapping_check.py` | re-maps the Naude types by a different route (char 3-5 gram TF-IDF cosine on title + description) and counts disagreements with R5 -> `results/replication_naude_check.json` (aggregates only) |
+
+Clean-room re-run (fresh download, empty `data/` and `artifacts/`): steps 00-12, 14, 15, 20, 21, 26,
+29, 30, 31, 33 in full; steps 13, 22-25 and 32 on a subset of their checkpoint units (233 of 2,190
+R2 model units, 11 of 139 R3 units, 3 of 30 R5 partitions), the rest copied from the original run.
+Every result file and every recomputed unit is byte-identical to the original, except the kernel
+build string in `environment.json`. Two bugs in `src/29_reviewer_probes_report.py` were fixed
+(RP39 is now SENSITIVE, so the R3 counts are 80 / 9 / 10; a failed network fetch in step 26 now
+gives PENDING instead of crashing step 29). The NEXT-NEAREST probe shows that about half of the R2
+primary contrast (AP) also appears when equally many of the most TEST-similar rows *below* the 0.8
+threshold are removed instead of the near-duplicates; see the report before using delta_leak_R as an
+effect specific to near-duplicates.

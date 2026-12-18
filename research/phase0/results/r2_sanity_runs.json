@@ -1,0 +1,64 @@
+{
+ "label_permutation": {
+  "runs": [
+   {
+    "seed": 42,
+    "ap_permuted": 0.03990499691486365,
+    "base_rate": 0.048471290082028336,
+    "labels_changed": 1170
+   },
+   {
+    "seed": 43,
+    "ap_permuted": 0.056635747900409275,
+    "base_rate": 0.048471290082028336,
+    "labels_changed": 1138
+   },
+   {
+    "seed": 44,
+    "ap_permuted": 0.04863929509565276,
+    "base_rate": 0.048471290082028336,
+    "labels_changed": 1150
+   },
+   {
+    "seed": 45,
+    "ap_permuted": 0.06747746234307772,
+    "base_rate": 0.048471290082028336,
+    "labels_changed": 1144
+   },
+   {
+    "seed": 46,
+    "ap_permuted": 0.0591550638732833,
+    "base_rate": 0.048471290082028336,
+    "labels_changed": 1154
+   }
+  ],
+  "mean_ap_permuted": 0.05436251322545734,
+  "mean_base_rate": 0.048471290082028336,
+  "criterion": "mean permuted AP within +/-0.02 of the base rate and every run below 2 x base rate",
+  "passed": true
+ },
+ "row_order": {
+  "runs": [
+   {
+    "seed": 42,
+    "condition": "FULL",
+    "ap_reference": 0.9433389510924258,
+    "ap_shuffled": 0.9433389510924258,
+    "ap_abs_diff": 0.0,
+    "max_abs_score_diff": 9.0150490196228e-06,
+    "default_decisions_identical": true
+   },
+   {
+    "seed": 42,
+    "condition": "PURGED@0.8",
+    "ap_reference": 0.8856359992251432,
+    "ap_shuffled": 0.8856359992251432,
+    "ap_abs_diff": 0.0,
+    "max_abs_score_diff": 4.829002546613559e-06,
+    "default_decisions_identical": true
+   }
+  ],
+  "criterion": "|AP(shuffled) - AP(original)| < 1e-3",
+  "passed": true
+ }
+}

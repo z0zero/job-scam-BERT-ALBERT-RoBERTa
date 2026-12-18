@@ -1,0 +1,73 @@
+{
+ "source": {
+  "article": "Naude, Adebayo & Nanda (2023), AI & Society",
+  "doi": "10.1007/s00146-022-01469-0",
+  "repository": "https://github.com/fjtrepo/fraudulentjobtypes.git",
+  "pinned_commit": "566f4c3d7f07beb0b59507c9792f96fe86c3aca4",
+  "history_at_pinned_commit": [
+   "566f4c3d7f07beb0b59507c9792f96fe86c3aca4 2026-07-11 Create README.md",
+   "22df93205e4c6566851b27aea9c2ca1233cad4b3 2026-07-11 Add files via upload",
+   "1c80dfe41a4d3048b2a5cf2a254938eb44460bcb 2021-07-29 Add files via upload"
+  ]
+ },
+ "files_at_pinned_commit": {
+  "README.md": {
+   "bytes": 1510,
+   "sha256": "6e9544dfb9c17e2039bf2d67209ae42f65343c730fee50d076d83bddd21559b1",
+   "added_in_commit": "566f4c3d7f07beb0b59507c9792f96fe86c3aca4 2026-07-11"
+  },
+  "emscad_types_anon_upsampled_1.csv": {
+   "bytes": 7362269,
+   "sha256": "d63a0a3a821819943ce455249c7fe300a62ff39608468532dce59a0db3b8cf04",
+   "added_in_commit": "22df93205e4c6566851b27aea9c2ca1233cad4b3 2026-07-11"
+  },
+  "main.py": {
+   "bytes": 23845,
+   "sha256": "5d44b0ba80c363642ebd5c88621c0838ffdc2d47b8dd3d3eb18c07a8fb690d3f",
+   "added_in_commit": "1c80dfe41a4d3048b2a5cf2a254938eb44460bcb 2021-07-29"
+  }
+ },
+ "licence_file_present": false,
+ "redistribution_policy": "no licence file: the CSV stays in data/naude/ (git-ignored); results/ holds code, checksums and aggregate statistics only",
+ "csv": {
+  "name": "emscad_types_anon_upsampled_1.csv",
+  "bytes": 7362269,
+  "sha256": "d63a0a3a821819943ce455249c7fe300a62ff39608468532dce59a0db3b8cf04",
+  "rows": 1496,
+  "columns": [
+   "title",
+   "department",
+   "salary_range",
+   "company_profile",
+   "description",
+   "requirements",
+   "benefits",
+   "telecommuting",
+   "has_company_logo",
+   "has_questions",
+   "employment_type",
+   "required_experience",
+   "required_education",
+   "industry",
+   "function",
+   "fraudulent",
+   "in_balanced_dataset",
+   "text",
+   "type"
+  ],
+  "type_counts": {
+   "0": 556,
+   "1": 556,
+   "2": 234,
+   "3": 150
+  },
+  "fraudulent_by_type": {
+   "0": 0,
+   "1": 556,
+   "2": 234,
+   "3": 150
+  },
+  "has_job_id_column": false,
+  "has_location_column": false
+ }
+}

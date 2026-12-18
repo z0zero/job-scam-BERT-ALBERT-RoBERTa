@@ -1,0 +1,79 @@
+{
+ "script": "src/91_naude_mapping_check.py",
+ "emscad_fraud_rows": 866,
+ "release_fraud_rows": 940,
+ "representation": "char_wb 3-5 gram TF-IDF (sublinear) on title + description, fitted on EMSCAD fraud + release fraud rows",
+ "r5_typed": 856,
+ "independent_typed": 820,
+ "independent_ambiguous": 46,
+ "both_typed": 817,
+ "agree": 814,
+ "disagree": 3,
+ "agreement_rate": 0.996328029375765,
+ "independent_best_cos_quantiles": {
+  "0.0": 0.053906931344577136,
+  "0.01": 0.765338537316318,
+  "0.05": 0.9147152284126038,
+  "0.5": 0.9967608201542124
+ },
+ "by_best_cos_band": {
+  "[0.0,0.5)": {
+   "rows": 6,
+   "both_typed": 2,
+   "disagree": 0
+  },
+  "[0.5,0.7)": {
+   "rows": 1,
+   "both_typed": 1,
+   "disagree": 0
+  },
+  "[0.7,0.9)": {
+   "rows": 29,
+   "both_typed": 27,
+   "disagree": 0
+  },
+  "[0.9,1.01)": {
+   "rows": 830,
+   "both_typed": 787,
+   "disagree": 3
+  }
+ },
+ "r5_typed_rows_by_independent_type": {
+  "-1": {
+   "-1": 7,
+   "1": 8,
+   "2": 13,
+   "3": 18
+  },
+  "1": {
+   "-1": 1,
+   "1": 547,
+   "2": 0,
+   "3": 0
+  },
+  "2": {
+   "-1": 2,
+   "1": 0,
+   "2": 219,
+   "3": 0
+  },
+  "3": {
+   "-1": 0,
+   "1": 1,
+   "2": 2,
+   "3": 48
+  }
+ },
+ "independent_type_counts": {
+  "-1": 46,
+  "1": 548,
+  "2": 221,
+  "3": 51
+ },
+ "r5_type_counts": {
+  "-1": 10,
+  "1": 556,
+  "2": 234,
+  "3": 66
+ }
+}
