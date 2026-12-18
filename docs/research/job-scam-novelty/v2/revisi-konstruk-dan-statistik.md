@@ -1,12 +1,15 @@
 # Revisi Konstruk dan Rancangan Statistik (R-e, R-f) dengan Analisis Daya Berbasis Simulasi
 
-Fase 0 (gerbang G0), v2. Tanggal: 18 Desember 2026. Cabang `research/job-scam-novelty`.
+Fase 0 (gerbang G0), v2. Tanggal: 18 Desember 2026. Cabang `research/job-scam-novelty`. Dimutakhirkan pada tanggal yang sama setelah verifikasi adversarial independen pasca-keputusan ([keputusan-g0.md](keputusan-g0.md) §11); daftar perubahannya ada di akhir §0.
+
+**Penamaan gerbang.** "G1" dalam dokumen ini hanya berarti kriteria orisinalitas G0. Gerbang kesepakatan pada pilot anotasi disebut **gerbang κ-pilot** (dahulu "gerbang G1").
 
 **Status dokumen.** Dokumen ini adalah rancangan, bukan laporan hasil. Fase 0 tidak menjalankan anotasi manusia, tidak melatih atau menjalankan Transformer, dan tidak memanggil LLM. Semua label bukti dalam analisis daya **disimulasikan**. Tidak ada angka di sini yang memperkirakan berapa banyak fraud EMSCAD yang memuat bukti tekstual yang dapat diamati manusia.
 
 **Sumber angka.** Setiap angka menunjuk ke berkas dan bagian atau kunci. Singkatan berkas:
 
 - `PS` = `research/phase0/results/power_sim.json` (bagian A–F; versi Markdown `power_sim.md` dengan nomor bagian yang sama). Dihasilkan oleh `research/phase0/src/40_power_sim.py`.
+- `PA` = `research/phase0/results/power_addendum.json` (kunci `H2_2`, `H1_1`; versi Markdown `power_addendum.md`). Adendum daya bentuk tertutup (pendekatan normal) yang dihasilkan `research/phase0/src/41_power_addendum.py` (langkah R6b di `run_all.sh`) dari PS saja, setelah verifikasi independen.
 - `R2` = `research/phase0/results/controlled_experiment.md`; `R2-plan` = `controlled_experiment_plan.md`.
 - `R4` = `research/phase0/results/replication_report.md`; `R4-json` = `replication_independent.json`.
 - `R3` = `research/phase0/results/reviewer_probes.md` (nomor RP).
@@ -35,7 +38,7 @@ Istilah lama ("text-decidability", "kampanye", "memorisasi") hanya muncul bila m
 - Interval Nadeau–Bengio (NB) hanya mencakup pembagian ulang tingkat baris (R4 §6).
 - Ketidakpastian tingkat klaster untuk rata-rata 30 partisi sekitar 2,1 kali SE NB. SE klaster 0,0217 AP lawan SE NB 0,0103 (PS `B.global_cluster_bootstrap.table["delta_leak_R|ap"]`).
 - Akibatnya MDE80 naik:
-  - kontras bersih dari penghapusan acak: dari 0,030 menjadi 0,068 AP;
+  - kontras bersih dari penghapusan acak: dari 0,030 menjadi 0,0675 AP;
   - komponen spesifik near-duplicate: menjadi 0,089 AP (PS `B.decomposition_next_nearest.table.ap`, `mde80_combined`).
 - Dengan SE gabungan, IK 95% komponen spesifik memuat 0: [−0,021; +0,103]. Angka ini memakai asumsi skala SE klaster (PS §B).
 
@@ -59,20 +62,30 @@ Istilah lama ("text-decidability", "kampanye", "memorisasi") hanya muncul bila m
   - 0,25–0,28 pada κ 0,27.
 - Hasil "tidak ada efek" (margin ±0,10) praktis tidak tercapai: P ≤ 0,022 (PS §E).
 - H3.2 (penghapusan × bukti) tidak mencapai daya 80% bahkan pada θ = 0,30.
-- **Putusan: NO-GO untuk C3 sebagai klaim konfirmatori pusat.** C3 dipertahankan sebagai satu uji konfirmatori untuk efek besar (H3.1), bersyarat pada G1, plus deskripsi.
+- **Putusan: NO-GO untuk C3 sebagai klaim konfirmatori pusat.** C3 dipertahankan sebagai satu uji konfirmatori untuk efek besar (H3.1), bersyarat pada gerbang κ-pilot, plus deskripsi.
 
-**5. Putusan per klaim.** Dari sisi rancangan statistik, satu-satunya klaim yang masih dapat diuji secara buta pada EMSCAD adalah yang bergantung pada label manusia yang belum ada (C2, H3.1). Keduanya bersyarat pada gerbang kesepakatan G1, dan bukti terdahulu tentang kesepakatan semacam itu lemah.
+**5. Putusan per klaim.** Dari sisi rancangan statistik, satu-satunya klaim yang masih dapat diuji secara buta pada EMSCAD adalah yang bergantung pada label manusia yang belum ada (C2, H3.1). Keduanya bersyarat pada gerbang κ-pilot, dan bukti terdahulu tentang kesepakatan semacam itu lemah.
 
 | Klaim | Putusan |
 |---|---|
 | C1 | GO sebagai estimasi; NO-GO sebagai konfirmasi pada EMSCAD-linear |
-| C2 | GO bersyarat (G1) |
+| C2 | GO bersyarat (gerbang κ-pilot) |
 | C3 | Turun menjadi sekunder |
 | C4, C5 | Tidak dapat diuji di Fase 0 |
 
 Keputusan G0 secara keseluruhan bukan wewenang dokumen ini. Namun bukti di sini tidak mendukung kerangka yang menempatkan interaksi C3 sebagai inti kebaruan.
 
-**Catatan setelah keputusan G0.** Tabel dan butir 4 di atas adalah usulan dokumen ini sebelum hakim memutus. Yang berlaku adalah [keputusan-g0.md](keputusan-g0.md) §3: keputusan keseluruhan REVISE; C1 NO-GO sebagai kontribusi orisinal dan REVISE sebagai estimasi pendukung (replikasi non-baru); C2 REVISE sebagai kandidat inti bersyarat (RV1, H2.2 ko-primer, G1); interaksi C3 NO-GO; H3.1 turun menjadi deskriptif kecuali RV3 menunjukkan daya ≥ 0,8; C4 ditunda; C5 NO-GO sebagai uji konfirmatori.
+**Catatan setelah keputusan G0.** Tabel dan butir 4 di atas adalah usulan dokumen ini sebelum hakim memutus. Yang berlaku adalah [keputusan-g0.md](keputusan-g0.md) §3: keputusan keseluruhan REVISE; C1 NO-GO sebagai kontribusi orisinal dan REVISE sebagai estimasi pendukung (replikasi non-baru); C2 REVISE sebagai kandidat inti bersyarat (RV1, H2.2 ko-primer berdaya atau deskriptif menurut RV3(e), gerbang κ-pilot); interaksi C3 NO-GO; H3.1 turun menjadi deskriptif kecuali RV3 menunjukkan MDE80 ≤ SESOI 0,10 dan hasil itu di-*commit* sebelum hasil H3.1 ada (daya ≥ 0,8 pada SESOI; kriteria keluar RV3); C4 ditunda; C5 NO-GO sebagai uji konfirmatori.
+
+**Pembaruan setelah verifikasi adversarial independen (2026-12-18).** Keputusan tetap REVISE dengan default NO-GO; rinciannya di [keputusan-g0.md](keputusan-g0.md) §11. Yang berubah di dokumen ini:
+
+- **H1.1, H3.1 dan H5.1 berlabel deskriptif** (§3.1, §3.3, §3.5, §3.6, §4). H1.1 diturunkan menjadi estimasi tanpa syarat daya, karena kontrasnya tidak diagnostik (KEP RV3(b), §2 G5). H5.1 deskriptif karena KEP §3 menetapkan C5 NO-GO sebagai uji konfirmatori. Hanya H3.1 yang dapat dipulihkan bila RV3 menunjukkan MDE80 ≤ SESOI dan hasil itu di-*commit* sebelum hasil H3.1 ada (KEP §3, §6). Ketiganya kini punya MDE80 di atas SESOI. Daya H1.1 pada SESOI untuk uji sebagaimana dispesifikasikan (SE gabungan, IUT) hanya 0,155 AP dan 0,166 recall (PA `H1_1`).
+- **H2.2 kurang daya pada 300 teks sah.** MDE80 pada skala benar (setelah atenuasi galat label, α Holm 0,025) 0,129–0,141 pada κ 0,45 dan 0,118–0,130 pada κ 0,6, di atas SESOI 0,10 (PA `H2_2`). Angka lama 0,088–0,102 (PS §F, p 0,3–0,5; 0,077–0,102 bila p 0,2 ikut) terlalu optimistis. Pada κ 0,45, MDE80 ≤ 0,10 baru tercapai dengan sekitar 1.000 teks sah, untuk estimand berbobot klaster (0,097) atau untuk sensus bila ρ sekitar 0,5 (0,100); dengan ρ 0,9 tidak tercapai bahkan dengan 2.000 teks sah (0,107). Pengguna memilih desain itu atau H2.2 deskriptif di KEP RV7(e), sebelum G0b (KEP RV3(e); §3.2, §5); bila anggaran desain berdaya tidak dapat dikonfirmasi di RV5, pilihannya diganti menjadi deskriptif. Karena ρ_E belum dapat diukur sebelum anotasi, kriteria keluar KEP RV3 menilai sensus pada ρ 0,9.
+- **Gerbang κ-pilot** menggantikan nama "gerbang G1". Akibat kegagalannya kini dikutip sesuai aturan yang dikunci di KEP RV5, termasuk peralihan ke C4 hanya bila C4 belum berakhir dan peralihan inti satu kali belum dipakai, dengan tanggal batas baru menurut catatan pasca-pilot, yang dibuat sebelum G0b sebagai prasyarat G0b; bila catatan berbunyi tidak beralih atau peralihan tidak tersedia, NO-GO saat pilot gagal (keputusan orkestrator; §3.2; KEP §6).
+- **Galat tipe I** (§3.3) kini mengutip kunci dua sisi dan satu sisi PS §E yang sudah diperbaiki (commit `c9b9087`).
+- **H4.1** memakai aturan ko-primer flip(+) dan false-flip(h), ditambah H4.3; bagian C4 hanya berlaku bila RV7(b) = C4 (KEP RV8; §3.4).
+- **H1.3 konfirmatori** dibatasi pada kondisi yang belum ada di R2 (§3.1, §3.7), dan hanya bila hash prediksi L1 dan RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada; selain itu deskriptif (KEP §6). Tingkat Holm untuk IK ditetapkan di RV3(f) (§3.6).
+- **Rujukan metode** ditambahkan (§6), dan tiga angka yang dibulatkan dua kali dikutip dengan presisi PS (§0 butir 1, §3.1).
 
 ---
 
@@ -82,11 +95,11 @@ Keputusan G0 secara keseluruhan bukan wewenang dokumen ini. Namun bukti di sini 
 
 | Rekomendasi | Putusan | Bukti (berkas + bagian/kunci) | Catatan dan bantahan |
 |---|---|---|---|
-| **R-a** Verifikasi Naudé 2023, Jobu 2026, ViReCAX, SCAMBENCH, Wang, Sun, Xiao dari sumber primer; buru karya pembunuh-kebaruan | **Terima** (sudah dijalankan) | `AR/read_naude`, `read_jobu`, `read_virecax`, `read_scambench`, `read_wang`, `read_sun`, `read_xiao`, `residual_A`, `residual_B`; MPA §(c)–(d) | Modifikasi: daftar sisa yang belum terbaca tetap menjadi risiko (Lee & Cho, artikel Sun dkk., Wang dkk. POM; MPA §(c) C2, §(d)). Kekuatan bukti ketiadaan: C1, C2, C4, C5 lemah; C3 sedang (MPA, Ringkasan status). |
-| **R-b** Audit ulang inventaris (286 vs 284, dedup, tingkat verifikasi, transparansi SLR) | **Terima** (sudah dijalankan) | `AR/inventory-audit` (`discrepancy_explanation`, `unique_works`); MPA §(a) "Celah inventaris" | Modifikasi: 68 karya di matriks belum masuk `inventaris-literatur-v2.csv` (MPA §(a) butir 4 dan "Celah inventaris"). Inventaris belum dapat disebut lengkap. |
+| **R-a** Verifikasi Naudé 2023, Jobu 2026, ViReCAX, SCAMBENCH, Wang, Sun, Xiao dari sumber primer; buru karya pembunuh-kebaruan | **Terima** (sudah dijalankan) | `AR/read_naude`, `read_jobu`, `read_virecax`, `read_scambench`, `read_wang`, `read_sun`, `read_xiao`, `residual_A`, `residual_B`; MPA §(c)–(d) | Modifikasi: daftar sisa yang belum terbaca tetap menjadi risiko (badan jurnal Jobu dkk., Lee & Cho, artikel Sun dkk., Wang dkk. POM; MPA §(c) C2, §(d)). Kekuatan bukti ketiadaan: C1, C2, C4, C5 lemah; C3 sedang (MPA, Ringkasan status). |
+| **R-b** Audit ulang inventaris (286 vs 284, dedup, tingkat verifikasi, transparansi SLR) | **Terima** (sudah dijalankan) | `AR/inventory-audit` (`discrepancy_explanation`, `unique_works`); MPA §(a) "Celah inventaris" | Modifikasi: 68 karya di matriks belum masuk `inventaris-literatur-v2.csv` (MPA §(a) butir 4 dan "Celah inventaris"). Inventaris belum dapat disebut lengkap. Pembaruan: karya matriks N01–N68 kini tercatat di adendum inventaris (`inventaris-literatur-v2-addendum.csv`; 131 karya bersama P01–P24, X01, X02 dan M01–M14; `--strict` keluar 0 di commit `d0fa42b`; KEP §5.2 R-b). Inventaris utama tetap 301 karya. |
 | **R-c** Reproduksi pilot dan probe reviewer yang hilang dengan data berchecksum dan skrip yang dapat dijalankan ulang | **Terima** (sudah dijalankan) | `research/phase0/README.md` ("Reproduction of the v1 pilot"); R3 (80 REPRODUCED / 9 SENSITIVE / 10 NOT-REPRODUCIBLE, dikoreksi di R4 §4) | Modifikasi: angka NOT-REPRODUCIBLE tidak boleh dipakai. Angka SENSITIVE hanya dilaporkan sebagai rentang (misalnya RP98: "tanpa isyarat" 68,0–78,8%). RP49 bergantung pada layanan hidup (R4 §7 butir 5). |
 | **R-d** Eksperimen linear terkendali dengan TEST/VAL tetap dan kendali jumlah per kelas, kondisi FULL / EXACT-DEDUP / CONTROL / PURGED | **Terima dengan modifikasi** (dijalankan sebagai R2) | R2 §1, §9; R4 §3, §5, §6; PS §B | Tiga kekurangan:<br>(i) rencana tidak buta (R4 §5);<br>(ii) kontrol acak tidak menyamakan kemiripan terhadap TEST, sehingga sekitar separuh kontras primer bersifat generik (R4 §3);<br>(iii) ketidakpastian hanya tingkat baris, padahal SE klaster sekitar 2,1 kali SE NB (PS `B.global_cluster_bootstrap`).<br>Modifikasi: kontrol yang dipadankan kemiripan (NEXT-NEAREST dan varian padanan-distribusi), ketidakpastian tingkat klaster, kemiripan latih kontinu, dan status estimasi (bukan konfirmasi) untuk EMSCAD-linear. |
-| **R-e1** "Bukti tekstual yang dapat diamati manusia" menggantikan "text-decidability" | **Terima dengan modifikasi** | §1.2(d); PS §C, §D; `AR/hunt_human-evidence`, `residual_B`, `read_virecax`, `read_naude`; R3 RP71 | Konstruk baru lebih jujur karena tidak mengklaim apa yang "dapat diputuskan". Namun belum ada bukti bahwa ia dapat dianotasi dengan kesepakatan memadai. Wajib: daftar kategori isyarat berjangkar-rentang, kategori "tidak ada bukti tekstual", koding butir sah untuk mengukur spesifisitas, dan gerbang G1 berbasis batas bawah κ. |
+| **R-e1** "Bukti tekstual yang dapat diamati manusia" menggantikan "text-decidability" | **Terima dengan modifikasi** | §1.2(d); PS §C, §D; `AR/hunt_human-evidence`, `residual_B`, `read_virecax`, `read_naude`; R3 RP71 | Konstruk baru lebih jujur karena tidak mengklaim apa yang "dapat diputuskan". Namun belum ada bukti bahwa ia dapat dianotasi dengan kesepakatan memadai. Wajib: daftar kategori isyarat berjangkar-rentang, kategori "tidak ada bukti tekstual", koding butir sah untuk mengukur spesifisitas, dan gerbang κ-pilot berbasis batas bawah κ. |
 | **R-e2** "Klaster kemiripan leksikal" menggantikan "kampanye" | **Terima**; kekhawatiran *chaining* dibantah untuk klaster fraud | §1.2(a); PS `A.chaining` | Klaster dipakai sebagai unit resampling, unit pengelompokan split, dan deskriptor. Klaster tidak dipakai sebagai aktor dan tidak dipakai sebagai ukuran paparan. |
 | **R-e3** "Sensitivitas terhadap penghapusan near-duplicate" menggantikan "memorisasi" | **Terima dengan modifikasi** | §1.2(b)–(c); R4 §3; PS §A2, §B | Bahkan "bersih dari penghapusan acak" masih melebih-lebihkan spesifisitas. Komponen harus dinamai terpisah: total, ukuran, generik-kemiripan-TEST, spesifik-near-duplicate (§2.7). Kemiripan latih bersifat kontinu dan spesifik-kondisi. |
 | **R-f** Konsistenkan hipotesis, IK, daya, multiplisitas, unit analisis; uji orisinalitas interaksi C3 secara adversarial | **Terima**; bantah kerangka "interaksi C3 = kontribusi orisinal" | §1.3; §3; §4; PS §E | Interaksi praktis identik dengan selisih bukti bersyarat karena plafon. Desain analognya sudah ada. Dayanya rendah. Yang baru, bila ada, adalah label manusia (C2), bukan persilangannya. |
@@ -163,7 +176,7 @@ Tidak satu pun sumber melaporkan kesepakatan manusia-manusia untuk keberadaan bu
 
 Konsekuensi rancangan:
 
-- gerbang G1 dengan batas bawah κ (§3.2);
+- gerbang κ-pilot dengan batas bawah κ (§3.2);
 - koding posting sah untuk spesifisitas (H2.2);
 - kategori "bukti karena ketiadaan" (misalnya profil perusahaan kosong) dipisahkan dari bukti positif;
 - laporan κ, Gwet AC1, PABAK, serta kesepakatan spesifik positif dan negatif.
@@ -351,7 +364,9 @@ Status: estimasi untuk EMSCAD-linear; konfirmatori hanya untuk model atau data b
 
 **RQ1.** Seberapa besar komponen total, ukuran, generik, dan spesifik (§2.7), dan apakah komponen spesifik masih positif untuk model selain TF-IDF+LinearSVC?
 
-**H1.1 (konfirmatori; per encoder baru atau dataset baru; dibekukan sebelum dijalankan).**
+**H1.1 (per encoder baru atau dataset baru; dibekukan sebelum dijalankan) [estimasi/deskriptif menurut KEP RV3(b) dan §2 G5].**
+
+Label ini berlaku untuk EMSCAD-linear dan untuk encoder. KEP RV3(b) menurunkan H1.1 menjadi estimasi tanpa syarat daya, karena kontras NEXT-NEAREST − PURGED tidak diagnostik (KEP §2 G5); daya yang lebih besar tidak memperbaiki hal itu. Spesifikasi di bawah dipertahankan sebagai catatan desain. Pemulihan menjadi uji tidak tersedia di G0b; hanya H3.1 yang dapat dipulihkan (KEP §3; §0). Uji H1.1 di masa depan memerlukan praregistrasi baru dengan kontras yang diagnostik (L1/L2, §3.7) dan daya yang cukup.
 
 | Elemen | Isi |
 |---|---|
@@ -369,7 +384,8 @@ Dasar SESOI 0,03 AP / 0,05 recall:
 
 **Daya H1.1.**
 - Model linear, K = 30, NB saja: MDE80 0,039 AP; daya pada SESOI 0,57 (PS `B.decomposition_next_nearest.table.ap`, komponen spesifik).
-- Dengan SE gabungan: MDE80 0,089 AP.
+- Dengan SE gabungan: MDE80 0,089 AP (0,0892; recall 0,1416).
+- Daya pada SESOI untuk uji sebagaimana dispesifikasikan (SE gabungan, IUT dua metrik, ekor atas): ≈ 0,155 AP dan ≈ 0,166 recall; daya gabungan IUT ≤ 0,155 (PA `H1_1`). Angka 0,57 di atas berlaku untuk NB saja dan AP saja; untuk recall NB saja 0,621 (PS §B).
 - Encoder 3 × 5-lipatan, NB saja, SD sama dengan linear: MDE80 0,041 AP; dengan SD 2×: 0,082 (PS `B.encoder_planning`). Komponen klaster untuk encoder **belum ditetapkan**.
 - Kesimpulan: dengan desain apa pun yang terjangkau, efek spesifik sebesar SESOI tidak dapat dideteksi dengan daya 80%. "Didukung" hanya realistis untuk efek ≥ sekitar 0,04–0,09 AP.
 
@@ -378,7 +394,7 @@ Dasar SESOI 0,03 AP / 0,05 recall:
 | Komponen | NB saja | SE gabungan |
 |---|---|---|
 | Spesifik | 0,041 AP | 0,093 AP |
-| Bersih-dari-acak | 0,031 AP | 0,071 AP |
+| Bersih-dari-acak | 0,031 AP | 0,0705 AP |
 
 Semua margin ini lebih besar dari SESOI. Maka hasil "tidak ada" hanya dinyatakan sebagai "tidak ada efek ≥ m_capai".
 
@@ -387,7 +403,7 @@ Semua margin ini lebih besar dari SESOI. Maka hasil "tidak ada" hanya dinyatakan
 | Komponen | AP (IK gabungan 95%) | Recall pada FPR 1% (IK gabungan 95%) | Sumber rasio SE klaster |
 |---|---|---|---|
 | Total | 0,088 [0,040; 0,135] | 0,130 [0,053; 0,207] | bootstrap klaster sendiri |
-| Ukuran | 0,013 [0,006; 0,020] | 0,020 [0,008; 0,031] | bootstrap klaster sendiri |
+| Ukuran | 0,013 [0,006; 0,020] | 0,0195 [0,008; 0,031] | bootstrap klaster sendiri |
 | Bersih-dari-acak | 0,075 [0,028; 0,122] | 0,111 [0,035; 0,186] | bootstrap klaster sendiri |
 | Generik | 0,034 [0,008; 0,060] | 0,059 [0,006; 0,111] | rasio kontras bersih (asumsi) |
 | Spesifik | 0,041 [−0,021; 0,103] | 0,052 [−0,047; 0,151] | rasio kontras bersih (asumsi) |
@@ -397,11 +413,12 @@ Estimasi titik dan SD per komponen berasal dari R4-json. Kunci IK: PS `B.decompo
 
 Untuk kontras primer R2, IK persentil bootstrap klaster global 95% adalah [0,036; 0,120] AP (PS `B.global_cluster_bootstrap.table["delta_leak_R|ap"].cluster_percentile_95`). Tanda kontras bersih-dari-acak tetap positif di bawah ketidakpastian klaster.
 
-**H1.3 (prediksi invariansi; konfirmatori hanya bila eksperimen L1 di §3.7 didaftarkan sebelum dijalankan).**
+**H1.3 (prediksi invariansi; konfirmatori hanya bila prediksi L1 (§3.7) dan margin RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada; selain itu deskriptif, KEP §6).**
 - Hipotesis: recall per kondisi baru dapat diprediksi dari distribusi s_c kondisi itu dan kurva recall–kemiripan FULL.
 - Selisih teramati − prediksi berada dalam ±0,02 recall (TOST 90%).
 - Bila terdukung, komponen "spesifik" tidak memerlukan penjelasan di luar kemiripan.
-- Daya H1.3: **belum ditetapkan** (membutuhkan simulasi bootstrap atas eksperimen L1).
+- Daya H1.3: **belum ditetapkan** (membutuhkan simulasi bootstrap atas eksperimen L1). Margin TOST yang dapat dicapai harus dihitung sebelum ±0,02 dibekukan (KEP RV3(h)).
+- Konfirmatori hanya untuk kondisi yang belum ada di R2: NEXT-NEAREST(τ) untuk semua τ, serta PURGED/CONTROL-R untuk τ ∈ {0,3; 0,4; 0,5}. Kondisi τ ≥ 0,6 untuk PURGED/CONTROL-R sudah dijalankan di R2 (R2 §6.2), jadi tidak buta dan hanya eksploratif.
 
 **Multiplisitas C1.** Satu uji konfirmatori per model/dataset baru (IUT atas dua metrik). Antar-model: Holm dalam keluarga C1. Semua kontras lain (τ, model M2–M4, char5, EQUALISED) adalah ketahanan tanda, bukan konfirmasi (R4 §6).
 
@@ -414,11 +431,12 @@ Rumusan "anotasi/tipologi pertama" dilarang (MPA §(c) C2).
 
 **RQ2.** Berapa π0 (berbobot teks dan berbobot klaster)? Apakah BTDM lebih sering pada fraud daripada pada posting sah?
 
-**Gerbang G1 (prasyarat, bukan hipotesis).**
+**Gerbang κ-pilot (prasyarat, bukan hipotesis; dahulu "gerbang G1").**
 - Pilot n = 150 teks, satu teks per klaster, dua anotator.
 - Lulus bila batas bawah satu sisi 95% κ (SE Fleiss–Cohen–Everitt) ≥ 0,40. κ̂, AC1, dan PABAK dilaporkan.
-- Bila G1 lulus tetapi κ̂ < 0,60, uji arah H2.1 tetap dijalankan, karena galat simetris membuatnya konservatif. Estimasi titik π0 lalu dilaporkan bersama pita ketat–longgar dan peringatan bias: pada κ 0,45 dan π0 0,7, bias −0,024 dan cakupan 0,85 (PS §C).
-- Bila G1 gagal setelah satu revisi *codebook*, C2 dan C3 tidak diuji secara konfirmatori. Itu sinyal NO-GO untuk arah berbasis BTDM.
+- Bila gerbang κ-pilot lulus tetapi κ̂ < 0,60, uji arah H2.1 tetap dijalankan, karena galat simetris membuatnya konservatif. Estimasi titik π0 lalu dilaporkan bersama pita ketat–longgar dan peringatan bias: pada κ 0,45 dan π0 0,7, bias −0,024 dan cakupan 0,85 (PS §C).
+- Bila gerbang κ-pilot gagal setelah satu revisi *codebook*, C2 dan C3 tidak diuji secara konfirmatori. Menurut aturan yang dikunci di KEP RV5, arah BTDM (C2, C3, dan κ pengode C5) lalu NO-GO, dan inti C2 berakhir. Peralihan ke C4 hanya tersedia bila C4 belum berakhir dan peralihan inti satu kali belum dipakai (KEP §6, butir "Setelah pilot gagal"). Tanggal batas baru menurut catatan pasca-pilot (prasyarat G0b) dihitung dari saat pilot gagal dan mengikuti aturan RV7(d); RV8 serta G0b untuk inti C4 wajib sebelum tanggal itu (§3.4). Bila peralihan tidak tersedia atau tidak dipilih, arah ini NO-GO saat pilot gagal; bila RV8 atau G0b inti C4 tidak selesai sebelum tanggal batas baru, NO-GO saat tanggal itu lewat; bila inti C4 berakhir lebih awal, NO-GO saat itu. Pada NO-GO, pivot B atau D dinilai. Pilot tanpa hasil pada tanggal batas pilot (KEP RV7(c)) dihitung gagal. Bab replikasi C1 dan pivot D tetap diizinkan sebagai produk sampingan non-baru dalam semua kasus (KEP §3).
+- Himpunan tempat κ dihitung harus dinyatakan di protokol (KEP RV5). Karakteristik operasi di bawah dihitung untuk 150 teks fraud yang independen (satu per klaster), dengan prevalensi bukti 0,35 dan 0,5 (PS §D). Pilot berisi 200 teks termasuk 50 teks sah, dan prevalensi bukti 0,2 belum ada di grid PS §D.
 
 Karakteristik operasi gerbang (PS §D, n = 150):
 
@@ -431,7 +449,7 @@ Karakteristik operasi gerbang (PS §D, n = 150):
 
 Pada n = 100 dan κ 0,6, aturan revisi lulus 0,76–0,78.
 
-**H2.1 (konfirmatori, bersyarat G1).**
+**H2.1 (konfirmatori, bersyarat gerbang κ-pilot).**
 
 | Elemen | Isi |
 |---|---|
@@ -443,7 +461,7 @@ Pada n = 100 dan κ 0,6, aturan revisi lulus 0,76–0,78.
 | Keputusan | didukung bila batas bawah > 0,50; terbalik bila batas atas < 0,50; inkonklusif selainnya; pita ketat–longgar dilaporkan sebagai sensitivitas |
 | SESOI | ±0,10 di sekitar 0,5 |
 
-Alasan memakai ambang 0,5: kesalahan klasifikasi simetris dan non-diferensial menarik estimasi ke 0,5. Maka uji terhadap 0,5 konservatif terhadap galat ini. Kesalahan asimetris dapat melanggarnya; itu harus diperiksa di pilot.
+Alasan memakai ambang 0,5: kesalahan klasifikasi simetris dan non-diferensial menarik estimasi ke 0,5. Maka uji terhadap 0,5 konservatif terhadap galat ini. Kesalahan asimetris dapat melanggarnya; analisis sensitivitasnya disimulasikan di KEP RV3(i) sebelum G0b, lalu diperiksa lagi di pilot.
 
 Alasan SESOI ±0,10: "mayoritas" bermakna praktis bila π0 ≥ 0,6 atau ≤ 0,4. Hasil "didukung" dengan batas bawah > 0,60 dilaporkan sebagai mayoritas yang bermakna praktis; batas bawah antara 0,50 dan 0,60 dilaporkan sebagai mayoritas yang belum tentu bermakna praktis. Rentang heuristik terdahulu sangat lebar:
 - regex "tanpa isyarat" 68,0–78,8% (R3 RP98, SENSITIVE);
@@ -472,7 +490,7 @@ Pada π0 = 0,7, aturan revisi memberi P(IK > 0,5) = 1,000 untuk semua κ ≥ 0,2
 
 Pada κ 0,27–0,31, bias −0,045 sampai −0,051 dan cakupan 0,36–0,51 bila π0 = 0,7. Menambah butir tidak memperbaikinya.
 
-**H2.2 (konfirmatori, bersyarat G1; spesifisitas).**
+**H2.2 (konfirmatori, bersyarat gerbang κ-pilot; spesifisitas). Dengan 300 teks sah, H2.2 kurang daya; desainnya dipilih pengguna di KEP RV7(e), sebelum G0b (lihat "Daya H2.2" dan "Pilihan desain H2.2" di bawah).**
 
 | Elemen | Isi |
 |---|---|
@@ -482,13 +500,33 @@ Pada κ 0,27–0,31, bias −0,045 sampai −0,051 dan cakupan 0,36–0,51 bila 
 | Resampling | klaster (fraud), teks (sah) |
 | IK | bootstrap klaster 95% |
 | SESOI | 0,10 |
-| Keputusan | empat hasil; "tidak ada" bila IK 90% ⊂ ±0,10 |
+| Keputusan | empat hasil; "tidak ada" hanya sebagai "tidak ada efek ≥ m_capai" (0,124–0,151 pada 300 sah, κ 0,45; §3.0); aturan IK ⊂ ±0,10 hanya dapat dipakai bila jalur (i) dipilih dan simulasi RV3(e) menunjukkan margin yang dapat dicapai ≤ 0,10 pada tingkat IK menurut RV3(f) |
 
 Pembanding untuk SESOI 0,10: selisih regex lima keluarga sekitar 0,06 (R3 RP71).
 
-Daya H2.2, pendekatan normal (PS `F.two_proportion_mde80`): dengan 519–713 teks fraud efektif dan 300 teks sah, MDE80 0,088–0,102 pada p = 0,3–0,5. Dengan 500 teks sah: 0,075–0,088. Dengan 150 teks sah: 0,115–0,130. Desain efek klaster pada fraud sudah diwakili oleh pilihan n efektif. Galat klasifikasi yang melemahkan selisih **belum ditetapkan**.
+**Daya H2.2** (pendekatan normal, PA `H2_2`; harus diganti simulasi RV3(e)). Asumsi PA: π0 = 0,5; lengan sah berupa sampel acak sederhana dengan efek desain 1 (asumsi, tidak dimodelkan); galat label simetris dengan akurasi teradjudikasi PS §C pada kedua lengan, sehingga selisih teramati = (2a − 1) × selisih benar; ρ (korelasi dalam-klaster label bukti) belum diukur.
 
-**Multiplisitas C2.** H2.1 dan H2.2 dalam satu keluarga Holm (dua uji).
+- **n fraud efektif.** Untuk estimand berbobot teks (sensus 713 teks), n efektif 474 pada ρ 0,5 dan 329 pada ρ 0,9, dengan pita pembulatan 323–485. Angka ini diturunkan dari setengah-lebar dengan label benar di PS §C (`halfwidth_truth_labels` 0,045 dan 0,054). Satu teks per klaster (519 teks) memberi n efektif 519 berapa pun ρ, tetapi estimandnya lain: proporsi klaster, bukan proporsi teks.
+- **Atenuasi 2a − 1:** 0,748 (κ 0,31), 0,856 (κ 0,45; skenario κ 0,45 adalah interpolasi tanpa sumber di PS §C), 0,93 (κ 0,6), 1,0 (tanpa galat label).
+- **MDE80 pada skala benar, 300 teks sah, α Holm 0,025** (langkah pertama keluarga C2 dua uji):
+
+| κ | Sensus, ρ 0,5 | Sensus, ρ 0,9 | Berbobot klaster (519) |
+|---|---|---|---|
+| 0,45 | 0,131 | 0,141 | 0,129 |
+| 0,6 | 0,120 | 0,130 | 0,118 |
+| Tanpa galat label | 0,112 | 0,121 | 0,110 |
+
+- Pada α 0,05 tanpa galat label: 0,102 / 0,110 / 0,100. Angka lama di dokumen ini, MDE80 0,088–0,102 untuk 519–713 teks fraud dan 300 teks sah pada p 0,3–0,5 (PS `F.two_proportion_mde80`; 0,077–0,102 bila p 0,2 ikut), karena itu terlalu optimistis: angka itu memakai n efektif 519–713 dan mengabaikan Holm serta galat label.
+- **MDE80 ≤ SESOI 0,10 pada α 0,025** membutuhkan sekitar 1.000 teks sah pada κ 0,45, untuk sensus dengan ρ 0,5 (0,100, tepat di batas; pita pembulatan PA 0,099–0,101) maupun untuk desain berbobot klaster (0,097). Pada κ 0,6, 1.000 teks sah memberi 0,092 / 0,105 / 0,089 (sensus ρ 0,5 / sensus ρ 0,9 / berbobot klaster). Untuk sensus dengan ρ 0,9 pada κ 0,45, SESOI tidak tercapai bahkan dengan 2.000 teks sah (0,107; batas bawah dengan teks sah tak terbatas 0,099). Pada κ 0,31 dan ρ 0,9 batas bawahnya 0,114, jadi SESOI tidak dapat dicapai.
+- **Margin "tidak ada" yang dapat dicapai** (TOST, daya 80% pada selisih nol), 300 teks sah, κ 0,45: 0,124–0,136 untuk IK 90% (α 0,05) dan 0,137–0,151 untuk IK 95% (α 0,025). Semuanya di atas SESOI 0,10, jadi hasil "tidak ada" hanya dapat dinyatakan sebagai "tidak ada efek ≥ m_capai" (§3.0).
+
+**Pilihan desain H2.2** (dipilih pengguna di KEP RV7(e), sebelum G0b; KEP RV3(e)):
+
+- **(i) H2.2 berdaya.** Sekitar 1.000 teks sah, ditambah estimand berbobot klaster atau sensus berbobot teks yang lolos pada ρ 0,9, dengan biaya yang dikonfirmasi di RV5. Bila anggaran dan tenaga untuk jalur ini tidak dapat dikonfirmasi di RV5, pengguna mengganti pilihannya menjadi (ii) secara tertulis sebelum RV5 ditutup (KEP RV7(e)). Bila simulasi RV3(e) tidak memberi MDE80 ≤ 0,10 dengan n sah dalam anggaran itu, jalurnya juga dicatat sebagai (ii) (kriteria keluar KEP RV3). ρ_E baru dapat diukur setelah anotasi: pilot κ hanya memuat satu teks per klaster (KEP RV5), dan §3.3 memeriksanya pada 50 klaster dengan dua anggota yang dianotasi. Karena itu sebelum G0b sensus dinilai pada ρ 0,9. Pada κ 0,45 sensus ρ 0,9 tidak mencapai 0,10 bahkan dengan 2.000 teks sah, sehingga menurut PA jalur ini praktis berarti desain berbobot klaster. Aritmetika dengan asumsi §5 (2–4 menit per teks, 2 anotator): 713 + 1.000 = 1.713 teks ≈ 114–228 jam; 519 + 1.000 = 1.519 teks ≈ 101–203 jam; lawan 68–135 jam pada rencana 713 + 300. Semuanya ditambah adjudikasi. Bila hanya 519 wakil klaster yang dianotasi, H2.1 juga menjadi berbobot klaster (§5, catatan desain hemat).
+- **(ii) H2.2 deskriptif.** G2 untuk C2 lalu dinilai ulang di G0b, karena signifikansi C2 hanya bertumpu pada H2.1 dan deskripsi π0.
+- Dalam kedua pilihan, simulasi RV3(e) tetap wajib, karena PA hanya pendekatan normal. Jalur (i) menambah beban anotasi; jalur (ii) melemahkan alasan signifikansi C2. Tidak ada pilihan yang membuat C2 lebih mudah lolos G0b.
+
+**Multiplisitas C2.** H2.1 dan H2.2 dalam satu keluarga Holm (dua uji). Langkah pertama Holm memakai α 0,025; daya H2.2 di atas sudah dihitung pada tingkat itu. Tingkat IK yang sesuai untuk aturan keputusan belum ditetapkan (KEP RV3(f); §3.6).
 
 **Deskriptif C2.**
 - Jenis bukti per kategori.
@@ -506,7 +544,9 @@ Hubungan dengan penghapusan near-duplicate dan interaksi dilaporkan secara deskr
 
 **RQ3.** Apakah deteksi berbasis TF-IDF di luar wilayah kemiripan tinggi berasosiasi dengan keberadaan BTDM?
 
-**H3.1 (satu-satunya uji konfirmatori C3; bersyarat G1).**
+**H3.1 (satu-satunya uji C3 yang dispesifikasikan sebagai konfirmatori; bersyarat gerbang κ-pilot) [deskriptif menurut KEP §3/RV3 kecuali RV3 menunjukkan MDE80 ≤ SESOI dan hasil itu di-*commit* sebelum hasil H3.1 ada].**
+
+MDE80 0,172–0,281 berada jauh di atas SESOI 0,10 (tabel daya di bawah). Spesifikasi dipertahankan agar dapat dipulihkan bila simulasi ulang RV3(c) menunjukkan MDE80 ≤ SESOI 0,10 dan hasil itu di-*commit* sebelum hasil H3.1 ada (KEP §3, §6; kriteria keluar RV3).
 
 | Elemen | Isi |
 |---|---|
@@ -520,7 +560,7 @@ Hubungan dengan penghapusan near-duplicate dan interaksi dilaporkan secara deskr
 
 SESOI 0,10 sama dengan sekitar 3,4 item uji per partisi (34,3 observasi per partisi; PS `A.strata`).
 
-**Daya H3.1** (PS `E.mde`, `E.type1_error_alpha05_main_grid`):
+**Daya H3.1** (PS `E.mde`, `E.type1_error_alpha05_main_grid`, `E.upper_tail_rate_alpha05_main_grid`):
 
 | κ | MDE80 (π1 0,2–0,65) |
 |---|---|
@@ -531,7 +571,7 @@ SESOI 0,10 sama dengan sekitar 3,4 item uji per partisi (34,3 observasi per part
 | 0,27 | 0,250–0,281 |
 
 - Setengah-lebar IK sekitar 0,11–0,15.
-- Galat tipe I pada α 0,05: 0,014–0,046. *Koreksi:* ini laju satu sisi (hanya batas bawah > 0); laju dua sisi H3.1 0,032–0,078, rata-rata 0,054 (`power_sim.json` `E.main`, `power_a05 + p_reversed` pada θ = 0; KEP H3). Label di PS §E belum diperbaiki (RV3(a)).
+- Galat tipe I dua sisi (nominal 0,05): 0,032–0,078, rata-rata 0,054 (`E.type1_error_alpha05_main_grid`). Laju satu sisi, hanya batas bawah > 0 (nominal 0,025): 0,014–0,046 (`E.upper_tail_rate_alpha05_main_grid`). Uji pendekatan normal sedikit liberal ketika bukti jarang: pada π1 = 0,2 laju dua sisinya 0,060–0,078 (PS `E.main`, `h31.p_reject_two_sided` pada θ = 0).
 - P(tidak ada, ±0,10) ≤ 0,022 di seluruh grid.
 
 Konsekuensinya, efek sebesar SESOI (0,10) hanya punya daya 0,18–0,39, atau 0,25–0,39 bila κ ≥ 0,6 (PS `E.main`, θ = 0,10). Hasil inkonklusif adalah hasil paling mungkin bila selisih sebenarnya sekitar 0,10. Hasil "tidak ada" harus dilaporkan sebagai batas atas IK, bukan sebagai temuan nol.
@@ -551,7 +591,7 @@ Wakil klaster dengan propagasi bergantung pada asumsi bahwa label bukti homogen 
 - Di antara observasi terekspos: [(CONTROL-R − PURGED) | E = 0] − [(CONTROL-R − PURGED) | E = 1].
 - Hanya 55,6% observasi terekspos benar-benar turun ke s < 0,3 di PURGED. Efek sejati karena itu terencerkan sekitar 0,56θ.
 - MDE80 > 0,30 untuk semua skenario.
-- Galat tipe I satu sisi sampai 0,12 bila bukti jarang (sel kecil); dua sisi sampai 0,148 (KEP H3).
+- Galat tipe I dua sisi 0,070–0,148, rata-rata 0,092 (`E.type1_error_alpha05_main_grid`); satu sisi sampai 0,12 bila bukti jarang (sel kecil; `E.upper_tail_rate_alpha05_main_grid`).
 
 **H3.P (eksploratif).**
 - Selisih bukti di antara observasi PURGED dengan s_PURGED < 0,3 (418 teks, 332 klaster).
@@ -573,19 +613,23 @@ Wakil klaster dengan propagasi bergantung pada asumsi bahwa label bukti homogen 
 **Klaim revisi.**
 > Pada set kontras yang ditulis tangan, yaitu posting sah yang disisipi konten scam (+) dan tiruan benign (h) dari penulis yang sama, detektor terlatih EMSCAD jarang berubah keputusan pada sisipan scam. LLM lebih sering berubah keputusan pada sisipan scam, tetapi juga pada tiruan benign.
 
-Status: tidak dapat diuji di Fase 0 karena membutuhkan penulisan.
+Status: tidak dapat diuji di Fase 0 karena membutuhkan penulisan. **Bagian ini berlaku hanya bila RV7(b) = C4, dan diperbaiki di RV8** (KEP §6). G2–G4 untuk C4 belum dinilai.
 
-**H4.1 (per detektor, konfirmatori).**
+**H4.1 (per detektor, konfirmatori; diperbaiki setelah verifikasi independen).**
+
+Estimand lama, flip bersih = flip(+) − flip(h) dengan aturan "didukung bila batas atas < 0,20", tidak dapat membedakan detektor yang buta dari detektor yang berubah keputusan pada semua varian: keduanya memberi flip bersih rendah. Karena itu:
 
 | Elemen | Isi |
 |---|---|
-| Estimand | flip bersih = flip(+) − flip(h) |
-| Arah | rendah, < 0,20 |
+| Estimand | flip(+) dan false-flip(h) per detektor, ko-primer |
+| Arah | keduanya rendah, < 0,20 |
 | Unit | posting benih; varian bersarang |
 | Resampling | benih |
 | IK | bootstrap benih 95% |
 | SESOI | 0,20 (ambang v1 H4a) |
-| Keputusan | didukung bila batas atas < 0,20; terbantah bila batas bawah > 0,50 |
+| Keputusan | aturan gabungan: didukung bila batas atas flip(+) < 0,20 **dan** batas atas false-flip(h) < 0,20. Aturan "terbantah" dan daya untuk ICC 0,1–0,5 ditetapkan di RV8 **[BELUM]** |
+
+**H4.3 (baru).** Kontras berpasangan encoder − linear dalam flip(+), pada false-flip yang dikendalikan, dengan bootstrap klaster benih. Daya **[BELUM]** (RV8).
 
 **H4.2.**
 
@@ -606,7 +650,7 @@ Status: tidak dapat diuji di Fase 0 karena membutuhkan penulisan.
 
 Ukuran efek dan ICC sebenarnya **belum ditetapkan**.
 
-**Multiplisitas C4.** Holm atas semua uji per-detektor dalam keluarga C4.
+**Multiplisitas C4.** Holm atas semua uji per-detektor dalam keluarga C4. Apakah H4.3 masuk keluarga konfirmatori ditetapkan di RV8.
 
 ### 3.5 C5: lowongan palsu Indonesia yang kepalsuannya ditetapkan di luar teks
 
@@ -618,7 +662,9 @@ Ukuran efek dan ICC sebenarnya **belum ditetapkan**.
 - 142 tampak verbatim; 106 di antaranya ≥ 30 kata (RP52).
 - Heuristik regex: 81,1% bertumpu pada klarifikasi atau kanal resmi (RP55). Ini bukan koding manusia.
 
-**H5.1 (konfirmatori, bersyarat κ pengode).**
+**H5.1 (bersyarat κ pengode) [deskriptif; KEP §3 menetapkan C5 NO-GO sebagai uji konfirmatori].**
+
+Label ini tidak bergantung pada daya: kerangka sampel C5 dipilih menurut hasil (KEP §3). MDE80-nya juga di atas SESOI. Dengan pendekatan normal satu sampel, MDE80 ≈ (1,960 + 0,842) × 0,5 / √n, yaitu 0,118 pada n = 142 dan 0,136 pada n = 106, di atas SESOI 0,10 (aritmetika; nilai z baku untuk α 0,05 dua sisi dan daya 0,8).
 
 | Elemen | Isi |
 |---|---|
@@ -645,21 +691,23 @@ Proporsi yang dikode manusia **belum ditetapkan**.
 - Setiap klaim (C1–C5) adalah keluarga terpisah dengan sumber data terpisah. Holm diterapkan dalam keluarga.
 - Uji konfirmatori:
 
-| Keluarga | Uji konfirmatori |
-|---|---|
-| C1 | H1.1 per model baru, IUT atas dua metrik |
-| C2 | H2.1, H2.2 |
-| C3 | H3.1 |
-| C4 | H4.1 per detektor, H4.2 |
-| C5 | H5.1 |
+| Keluarga | Uji yang dispesifikasikan sebagai konfirmatori | Status setelah verifikasi independen |
+|---|---|---|
+| C1 | H1.1 per model baru, IUT atas dua metrik; H1.3 | H1.1: [estimasi/deskriptif menurut KEP RV3(b) dan §2 G5]; H1.3: konfirmatori hanya bila hash prediksi L1 dan RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada, selain itu deskriptif (KEP §6) |
+| C2 | H2.1, H2.2 | H2.2 kurang daya pada 300 teks sah; pengguna memilih H2.2 berdaya (sekitar 1.000 teks sah) atau deskriptif di KEP RV7(e), sebelum G0b (§3.2; KEP RV3(e)) |
+| C3 | H3.1 | [deskriptif menurut KEP §3/RV3 kecuali RV3 menunjukkan MDE80 ≤ SESOI dan hasil itu di-*commit* sebelum hasil H3.1 ada] |
+| C4 | H4.1 per detektor, H4.2 (H4.3 menurut RV8) | hanya bila RV7(b) = C4; diperbaiki di RV8 |
+| C5 | H5.1 | [deskriptif; KEP §3 menetapkan C5 NO-GO sebagai uji konfirmatori] |
 
 - Sebagai sensitivitas untuk penelaah, juga dilaporkan Holm atas semua uji konfirmatori sekaligus. Itu satu keluarga sekitar 6 + k uji, dengan k = jumlah model baru di C1 dan C4.
+- **Holm belum diterapkan pada aturan keputusan.** Keluarga Holm dinyatakan, tetapi aturan keputusan §3.0 masih memakai IK 95%, dan sebagian besar MDE dihitung pada α 0,05. Pengecualiannya H2.2 (PA, α 0,025) dan H3.1 (PS `E.mde`, kolom .025). Untuk setiap keluarga, tingkat IK yang disesuaikan (misalnya 97,5% untuk langkah pertama dari dua) atau aturan berbasis nilai p ditetapkan di RV3(f), lalu MDE80 dihitung pada α itu (KEP §6).
 - Semua yang lain eksploratif dan diberi label demikian: H1.2 pada EMSCAD-linear, H3.2, H3.P, interaksi, kontras τ dan model linear lain, tipe Naudé.
 
 ### 3.7 Eksperimen linear yang menentukan (spesifikasi; tidak dijalankan di Fase 0)
 
 **L1. Penghapusan bertingkat dengan prediksi invariansi.**
 - Untuk τ ∈ {0,3; 0,4; 0,5; 0,6; 0,7}, jalankan PURGED(τ), NEXT-NEAREST(τ), dan CONTROL-R(τ) untuk M1 pada 30 partisi R2. Kondisi τ ≥ 0,6 untuk PURGED/CONTROL sudah ada di R2; NEXT-NEAREST(τ) belum.
+- H1.3 konfirmatori hanya untuk kondisi yang belum ada di R2, dan hanya bila hash prediksi L1 dan RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada (selain itu deskriptif; KEP §6); kondisi τ ≥ 0,6 untuk PURGED/CONTROL-R bersifat eksploratif.
 - Sebelum menjalankan, bekukan prediksi recall per kondisi:
 
   r̂(c) = Σ_bin n_bin(c) · r_FULL(bin) / Σ n_bin(c)
@@ -684,19 +732,20 @@ Penanda **[BELUM]** berarti sel belum dapat ditetapkan dengan bukti yang ada.
 
 | RQ | Hipotesis | Estimand | Unit (resampling) | Uji | IK | SESOI | Daya / MDE80 | Keluarga | Aturan keputusan |
 |---|---|---|---|---|---|---|---|---|---|
-| RQ1 | H1.1 (konf., model/data baru) | Δ_spesifik, AP dan rec@FPR1% | partisi/lipatan berpasangan (pembagian ulang + klaster) | IUT dua metrik | SE NB ⊕ SE klaster; bootstrap bersarang lebih disukai **[BELUM dikalibrasi]** | 0,03 AP; 0,05 recall | linear K = 30: 0,039 (NB) / 0,089 (gabungan) AP; encoder 3 × 5-lipatan: 0,041–0,082 AP (NB saja); komponen klaster encoder **[BELUM]** | C1 (Holm antarmodel) | empat hasil; "tidak ada" hanya ≥ m_capai (0,041 NB / 0,093 gabungan AP) |
+| RQ1 | H1.1 (model/data baru) [estimasi/deskriptif menurut KEP RV3(b) dan §2 G5] | Δ_spesifik, AP dan rec@FPR1% | partisi/lipatan berpasangan (pembagian ulang + klaster) | IUT dua metrik | SE NB ⊕ SE klaster; bootstrap bersarang lebih disukai **[BELUM dikalibrasi]** | 0,03 AP; 0,05 recall | linear K = 30: 0,039 (NB) / 0,089 (gabungan) AP; daya pada SESOI dengan SE gabungan 0,155 AP / 0,166 recall, IUT ≤ 0,155 (PA); encoder 3 × 5-lipatan: 0,041–0,082 AP (NB saja); komponen klaster encoder **[BELUM]** | C1 (Holm antarmodel; tingkat IK menurut RV3(f)) | empat hasil; "tidak ada" hanya ≥ m_capai (0,041 NB / 0,093 gabungan AP) |
 | RQ1 | H1.2 (estimasi, EMSCAD-linear) | komponen §2.7 | partisi (pembagian ulang + klaster) | — | NB dan gabungan | — | tidak relevan (estimasi) | eksploratif | laporkan IK; tidak ada keputusan |
-| RQ1 | H1.3 (konf. bila L1 didaftarkan) | teramati − prediksi invariansi | partisi (klaster) | TOST | 90% bootstrap klaster | 0,02 recall | **[BELUM]** | C1 | didukung bila IK 90% ⊂ ±0,02 |
-| RQ2 | G1 (gerbang) | κ (pilot) | teks, satu per klaster | batas bawah satu sisi | FCE 95% | κ ≥ 0,40 | n = 150: P(lulus) 0,87–0,90 pada κ 0,6; 0,06 pada κ 0,4 | — | lulus/gagal |
+| RQ1 | H1.3 (konf. hanya bila hash prediksi L1 dan RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada, selain itu deskriptif (KEP §6); hanya kondisi yang belum ada di R2) | teramati − prediksi invariansi | partisi (klaster) | TOST | 90% bootstrap klaster | 0,02 recall | **[BELUM]**; margin TOST yang dapat dicapai dihitung sebelum ±0,02 dibekukan (RV3(h)) | C1 | didukung bila IK 90% ⊂ ±0,02 |
+| RQ2 | Gerbang κ-pilot | κ (pilot) | teks, satu per klaster | batas bawah satu sisi | FCE 95% | κ ≥ 0,40 | n = 150 teks fraud: P(lulus) 0,87–0,90 pada κ 0,6; 0,06 pada κ 0,4; prevalensi bukti 0,2 **[BELUM]** (RV5) | — | lulus/gagal |
 | RQ2 | H2.1 (konf.) | π0 berbobot teks | teks (klaster) | arah vs 0,5 | bootstrap klaster 95% | ±0,10 | setengah-lebar 0,041–0,054 (sensus, κ ≥ 0,6); bias ±0,05 pada κ 0,27–0,31 | C2 (Holm, 2) | didukung bila batas bawah > 0,5; terbalik bila batas atas < 0,5; selainnya inkonklusif |
-| RQ2 | H2.2 (konf.) | P(E\|fraud) − P(E\|sah) | teks (klaster/teks) | selisih proporsi | bootstrap klaster 95% | 0,10 | MDE80 ≈ 0,09–0,10 (519–713 fraud, 300 sah); atenuasi oleh galat label **[BELUM]** | C2 | empat hasil; tidak ada bila IK 90% ⊂ ±0,10 |
-| RQ3 | H3.1 (konf., bersyarat G1) | recall gap menurut E, s_FULL < 0,3 | (item, partisi) per teks (klaster) | selisih proporsi | bootstrap klaster 95% | 0,10 | 0,17–0,20 (κ ≥ 0,8); 0,19–0,24 (κ 0,4–0,6); 0,25–0,28 (κ 0,27); encoder **[BELUM]** | C3 (tunggal) | empat hasil; "tidak ada" tak tercapai (P ≤ 0,022), laporkan batas atas |
+| RQ2 | H2.2 (konf.) | P(E\|fraud) − P(E\|sah) | teks (klaster/teks) | selisih proporsi | bootstrap klaster 95% | 0,10 | 300 sah, α Holm 0,025, skala benar (PA, pendekatan normal): MDE80 0,129–0,141 (κ 0,45), 0,118–0,130 (κ 0,6), 0,110–0,121 (tanpa galat label); MDE80 ≤ 0,10 butuh sekitar 1.000 sah (berbobot klaster, atau sensus bila ρ sekitar 0,5); simulasi RV3(e) **[BELUM]** | C2 | empat hasil; "tidak ada" hanya ≥ m_capai (0,124–0,151 pada 300 sah, κ 0,45); H2.2 deskriptif bila jalur (ii) dipilih di KEP RV7(e) |
+| RQ3 | H3.1 (bersyarat gerbang κ-pilot) [deskriptif menurut KEP §3/RV3 kecuali RV3 menunjukkan MDE80 ≤ SESOI dan hasil itu di-*commit* sebelum hasil H3.1 ada] | recall gap menurut E, s_FULL < 0,3 | (item, partisi) per teks (klaster) | selisih proporsi | bootstrap klaster 95% | 0,10 | 0,17–0,20 (κ ≥ 0,8); 0,19–0,24 (κ 0,4–0,6); 0,25–0,28 (κ 0,27); encoder **[BELUM]** | C3 (tunggal) | empat hasil; "tidak ada" tak tercapai (P ≤ 0,022), laporkan batas atas |
 | RQ3 | H3.2 (eksploratif) | (CONTROL − PURGED) \| E=0 − \| E=1, terekspos | (item, partisi) (klaster) | — | bootstrap klaster | — | > 0,30 | eksploratif | deskriptif |
 | RQ3 | H3.P (eksploratif) | recall gap menurut E, s_PURGED < 0,3 | (item, partisi) (klaster) | — | bootstrap klaster | — | 0,26–0,28 (κ = 1) | eksploratif | deskriptif |
 | RQ3 | Interaksi (deskriptif) | gap rendah − gap terekspos | (item, partisi) (klaster) | — | bootstrap klaster | — | ≈ H3.1 | eksploratif | deskriptif |
-| RQ4 | H4.1 (konf., per detektor) | flip(+) − flip(h) | benih (benih) | batas atas | bootstrap benih 95% | 0,20 | setengah-lebar ≈ 0,022–0,029 pada p = 0,05 (450 varian); ukuran efek **[BELUM]** | C4 (Holm) | didukung bila batas atas < 0,20; terbantah bila batas bawah > 0,50 |
-| RQ4 | H4.2 (konf.) | false-flip LLM pada tiruan | benih (benih) | batas bawah | CP/bootstrap benih | 0,05 | batas atas 0,024 bila 0 kejadian pada 150; daya **[BELUM]** | C4 | didukung bila batas bawah > 0,05 |
-| RQ5 | H5.1 (konf., bersyarat κ pengode) | proporsi kepalsuan di luar teks ∧ E = 0 | butir (butir) | arah vs 0,5 | Wilson 95% | ±0,10 | setengah-lebar 0,061 (n = 254), 0,094 (n = 106); κ pengode **[BELUM]** | C5 | didukung bila batas bawah > 0,5; terbalik bila batas atas < 0,5 |
+| RQ4 | H4.1 (konf., per detektor; hanya bila RV7(b) = C4, diperbaiki di RV8) | flip(+) dan false-flip(h), ko-primer | benih (benih) | batas atas, aturan gabungan | bootstrap benih 95% | 0,20 | setengah-lebar ≈ 0,022–0,029 pada p = 0,05 (450 varian); ukuran efek dan daya untuk ICC 0,1–0,5 **[BELUM]** (RV8) | C4 (Holm) | didukung bila batas atas flip(+) < 0,20 **dan** batas atas false-flip(h) < 0,20; aturan "terbantah" **[BELUM]** (RV8) |
+| RQ4 | H4.3 (hanya bila RV7(b) = C4; status menurut RV8) | encoder − linear dalam flip(+), pada false-flip yang dikendalikan | benih (benih) | kontras berpasangan | bootstrap klaster benih | **[BELUM]** | **[BELUM]** | C4 | **[BELUM]** (RV8) |
+| RQ4 | H4.2 (konf.; hanya bila RV7(b) = C4; status menurut RV8) | false-flip LLM pada tiruan | benih (benih) | batas bawah | CP/bootstrap benih | 0,05 | batas atas 0,024 bila 0 kejadian pada 150; daya **[BELUM]** | C4 | didukung bila batas bawah > 0,05 |
+| RQ5 | H5.1 (bersyarat κ pengode) [deskriptif; KEP §3 menetapkan C5 NO-GO sebagai uji konfirmatori] | proporsi kepalsuan di luar teks ∧ E = 0 | butir (butir) | arah vs 0,5 | Wilson 95% | ±0,10 | setengah-lebar 0,061 (n = 254), 0,094 (n = 106); MDE80 0,118 (n = 142), 0,136 (n = 106) (aritmetika §3.5); κ pengode **[BELUM]** | C5 | didukung bila batas bawah > 0,5; terbalik bila batas atas < 0,5 |
 
 ---
 
@@ -708,15 +757,19 @@ Waktu kerja di bawah dihitung dari **asumsi laju yang dinyatakan eksplisit**, bu
 - median teks fraud unik 244 kata;
 - median posting sah 355 kata.
 
-Laju dan jam harus diganti dengan laju terukur di pilot (G1).
+Laju dan jam harus diganti dengan laju terukur di pilot (gerbang κ-pilot).
 
 ### C2 dan C3: membutuhkan label manusia
 
 | Tahap | Butir | Anotator | Waktu (asumsi 2–4 menit per teks per anotator) |
 |---|---|---|---|
-| Pilot G1 | 150 teks fraud, satu per klaster, ditambah 50 teks sah, urutan acak | 2 + adjudikator | 200 × 2 × (2–4) menit ≈ 13–27 jam, plus adjudikasi |
-| Utama | sensus 713 teks fraud unik, ditambah 300 teks sah (untuk H2.2) | 2 + adjudikator | 1.013 × 2 × (2–4) menit ≈ 68–135 jam, plus adjudikasi |
+| Pilot (gerbang κ-pilot) | 150 teks fraud, satu per klaster, ditambah 50 teks sah, urutan acak | 2 + adjudikator | 200 × 2 × (2–4) menit ≈ 13–27 jam, plus adjudikasi |
+| Utama | sensus 713 teks fraud unik, ditambah 300 teks sah (untuk H2.2) | 2 + adjudikator | 1.013 × 2 × (2–4) menit ≈ 68–135 jam, plus adjudikasi. Dengan 300 teks sah, H2.2 kurang daya (§3.2) |
+| Utama, opsi H2.2 berdaya (sensus) | sensus 713 teks fraud unik, ditambah sekitar 1.000 teks sah | 2 + adjudikator | 1.713 × 2 × (2–4) menit ≈ 114–228 jam, plus adjudikasi |
+| Utama, opsi H2.2 berdaya (berbobot klaster) | 519 wakil klaster, ditambah sekitar 1.000 teks sah; H2.1 juga berbobot klaster | 2 + adjudikator | 1.519 × 2 × (2–4) menit ≈ 101–203 jam, plus adjudikasi |
 | Alternatif hemat (C3 saja) | desain tertarget sekitar 618 teks fraud | 2 + adjudikator | ≈ 41–82 jam untuk fraud |
+
+Pilihan antara baris "Utama" dibuat pengguna di KEP RV7(e), sebelum G0b (§3.2, "Pilihan desain H2.2"), dan biayanya harus dikonfirmasi pengguna di RV5. Bila biaya opsi berdaya tidak dapat dikonfirmasi, pengguna mengganti pilihannya menjadi H2.2 deskriptif sebelum RV5 ditutup (KEP RV7(e)).
 
 Catatan pilot: dilakukan sebelum *codebook* dibekukan. Butir pilot dianotasi ulang di tahap utama.
 
@@ -734,6 +787,7 @@ C3 tidak membutuhkan pelatihan baru untuk model linear, karena skor R2 tersimpan
 | Varian scam | 150 × 3 keluarga konten scam = 450 varian (+) |
 | Tiruan benign | 150 (h) dari penulis yang sama |
 | Peninjau | satu peninjau independen untuk kewajaran varian |
+| Aturan henti pilot | ambang dikunci di protokol RV8(c) sebelum G0b; bila pilot penulisan gagal, inti C4 berakhir (KEP §6, butir "Setelah pilot gagal") |
 | Waktu | asumsi 10–15 menit per varian; 600 varian ≈ 100–150 jam penulisan, plus peninjauan |
 
 Analisis: resampling per benih.
@@ -751,7 +805,7 @@ Analisis: resampling per benih.
 
 - Generalisasi di luar EMSCAD untuk C1–C3.
 - Perilaku encoder.
-- Kebenaran asumsi kesepakatan. Asumsi itu baru diketahui di G1.
+- Kebenaran asumsi kesepakatan. Asumsi itu baru diketahui di gerbang κ-pilot.
 
 ---
 
@@ -769,6 +823,14 @@ Analisis: resampling per benih.
   - famili B: geseran laten konstan di semua sel.
 - Inferensi populasi super: sensus EMSCAD tetap memiliki ketidakpastian sampling.
 
+**Asumsi adendum daya PA** (daftar lengkap: paragraf "Assumptions" di PA):
+
+- Bentuk tertutup dengan pendekatan normal; tidak ada simulasi. Simulasi yang diminta RV3(e) belum dijalankan.
+- n efektif fraud diturunkan dari setengah-lebar IK dengan label benar di PS §C: n_eff = p(1 − p)(1,96 / setengah-lebar)². Karena setengah-lebar disimpan dengan 3 desimal, n_eff membawa pita pembulatan.
+- ρ (korelasi dalam-klaster label bukti) tidak diukur; 0,5 dan 0,9 adalah grid PS §C.
+- Lengan sah: sampel acak sederhana teks sah unik, efek desain 1. Pengelompokan teks sah tidak dimodelkan.
+- Galat label simetris dengan akurasi adjudikasi PS §C di kedua lengan; selisih teramati = (2a − 1) × selisih benar. κ 0,45 adalah interpolasi tanpa sumber di PS §C.
+
 **Batas.**
 - Satu keluarga model (TF-IDF+LinearSVC) untuk kalibrasi.
 - Kurva §A2 bersifat post hoc.
@@ -778,11 +840,39 @@ Analisis: resampling per benih.
 **Menjalankan ulang.**
 
 ```bash
-cd research/phase0 && python src/40_power_sim.py   # sekitar 4 menit, satu CPU; keluaran identik byte demi byte
+cd research/phase0 && python src/40_power_sim.py        # sekitar 4 menit, satu CPU; keluaran identik byte demi byte
+cd research/phase0 && python src/41_power_addendum.py   # langkah R6b; hanya membaca results/power_sim.json; tanpa pelatihan
 ```
 
-Langkah ini juga ada di `run_all.sh` sebelum langkah MANIFEST.
+Kedua langkah ada di `run_all.sh` sebelum langkah MANIFEST. Menurut komentar `run_all.sh`, R6b selesai di bawah satu menit.
 
 Pemeriksaan bawaan skrip:
 - recall pada FPR 1% dan AP yang dihitung ulang sama persis dengan rekaman R2 (210 unit, selisih maksimum 0; PS `A.score_checks`);
 - SD bootstrap klaster dalam-partisi 0,0182 lawan 0,0188 di R2 §9 (PS `B.within_partition_bootstrap_check`).
+
+### Rujukan metode
+
+Metode statistik yang dipakai dokumen ini menurut nama atau singkatannya. Bentuk sitasi diambil dari `data/inventory-addendum-g0-part4.json` (entri M01–M14, batch 4, diverifikasi 2026-12-18). Semua entri berstatus `confirmed` dengan kedalaman baca `metadata_only`: data bibliografisnya diperiksa dari Crossref/OpenAlex, tetapi isi metodenya tidak dibaca ulang. Rekaman verifikasinya ada di `data/g0-agent-records/verify_eponyms-sample.json`.
+
+| Id | Dipakai di dokumen ini untuk | Rujukan |
+|---|---|---|
+| M01 | interval dan SE Nadeau–Bengio (NB), §0, §1, §3.1, §4 | Nadeau, C., & Bengio, Y. (2003). Inference for the generalization error. *Machine Learning, 52*(3), 239-281. https://doi.org/10.1023/A:1024068626366 |
+| M02 | faktor koreksi untuk encoder 3 × 5-lipatan (PS `B.encoder_planning`), §3.1 | Bouckaert, R. R., & Frank, E. (2004). Evaluating the replicability of significance tests for comparing learning algorithms. In H. Dai, R. Srikant, & C. Zhang (Eds.), *Advances in knowledge discovery and data mining* (Lecture Notes in Computer Science, pp. 3-12). Springer. https://doi.org/10.1007/978-3-540-24775-3_3 |
+| M03 | SE κ untuk gerbang κ-pilot, §3.2 | Fleiss, J. L., Cohen, J., & Everitt, B. S. (1969). Large sample standard errors of kappa and weighted kappa. *Psychological Bulletin, 72*(5), 323-327. https://doi.org/10.1037/h0028106 |
+| M04 | IK Clopper–Pearson, §3.4 | Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. *Biometrika, 26*(4), 404-413. https://doi.org/10.1093/biomet/26.4.404 |
+| M05 | IK Wilson, §3.4, §3.5, §4 | Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association, 22*(158), 209-212. https://doi.org/10.1080/01621459.1927.10502953 |
+| M06 | koreksi Holm, §0, §3.1–§3.4, §3.6, §4 | Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*, 65-70. Tanpa DOI (Crossref tidak punya DOI untuk karya ini); OpenAlex W2121044470 |
+| M07 | AC1, §1.2, §2.2, §3.2 | Gwet, K. L. (2008). Computing inter-rater reliability and its variance in the presence of high agreement. *British Journal of Mathematical and Statistical Psychology, 61*(1), 29-48. https://doi.org/10.1348/000711006X126600 |
+| M08 | PABAK, §1.2, §2.2, §3.2 | Byrt, T., Bishop, J., & Carlin, J. B. (1993). Bias, prevalence and kappa. *Journal of Clinical Epidemiology, 46*(5), 423-429. https://doi.org/10.1016/0895-4356(93)90018-V |
+| M09 | κ Cohen, §2.2, §3.2 | Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement, 20*(1), 37-46. https://doi.org/10.1177/001316446002000104 |
+| M11 | uji kesetaraan TOST, §3.0–§3.2, §3.7, §4 | Schuirmann, D. J. (1987). A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability. *Journal of Pharmacokinetics and Biopharmaceutics, 15*(6), 657-680. https://doi.org/10.1007/BF01068419 |
+| M12 | aturan intersection-union (IUT), §0, §3.1, §3.6, §4 | Berger, R. L. (1982). Multiparameter hypothesis testing and acceptance sampling. *Technometrics, 24*(4), 295-300. https://doi.org/10.1080/00401706.1982.10487790 |
+| M13 | bootstrap (klaster, benih, partisi), §0–§4, PS §B | Efron, B. (1979). Bootstrap methods: Another look at the jackknife. *The Annals of Statistics, 7*(1), 1-26. https://doi.org/10.1214/aos/1176344552 |
+
+Catatan dari entri part4:
+- M02: nomor volume LNCS dan nama acara PAKDD 2004 tidak ada di rekaman yang diambil, sehingga tidak dicantumkan.
+- M06: nomor terbitan dan id JSTOR tidak terverifikasi, sehingga tidak dicantumkan.
+- M12: bahwa makalah ini rujukan kanonik IUT adalah atribusi agen verifikasi; rekamannya hanya mengonfirmasi data bibliografis.
+- M13: hanya bootstrap umum. Belum ada rujukan metode bootstrap klaster yang diverifikasi.
+- M10 (Fleiss 1971, κ banyak penilai) dan M14 (Jaccard 1912) juga ada di part4, tetapi tidak dipakai dokumen ini. M10 dipakai di [keputusan-g0.md](keputusan-g0.md) §4 butir 2 (P06) dan [laporan-revisi-g0.md](laporan-revisi-g0.md) §3.2 (P10); M14 dipakai di [laporan-revisi-g0.md](laporan-revisi-g0.md) §7 (pemetaan R5).
+- Spearman 1904 sengaja tidak dimasukkan ke part4 (lihat kolom `method` part4).

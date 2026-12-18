@@ -1,6 +1,6 @@
 # Laporan Revisi Gerbang G0: Arah Penelitian Deteksi Lowongan Kerja Palsu (v2)
 
-Tanggal: 18 Desember 2026. Cabang: `research/job-scam-novelty`. Dokumen ini merangkum Fase 0 (gerbang G0) dan menautkan setiap angka ke berkas sumbernya. Dokumen ini tidak mengubah berkas v1, aplikasi, atau berkas hasil Fase 0, dan tidak mengubah keputusan hakim.
+Tanggal: 18 Desember 2026. Cabang: `research/job-scam-novelty`. Dokumen ini merangkum Fase 0 (gerbang G0) dan menautkan setiap angka ke berkas sumbernya. Dokumen ini tidak mengubah berkas v1, aplikasi, atau berkas hasil Fase 0, dan tidak mengubah keputusan hakim. Dimutakhirkan pada tanggal yang sama setelah verifikasi adversarial independen pasca-keputusan (§9.5; KEP §11). Keputusan tetap REVISE dengan default NO-GO.
 
 **Keputusan (dikutip persis dari [keputusan-g0.md](keputusan-g0.md)):** **Keputusan: REVISE (arah ini belum boleh masuk Fase 1).**
 
@@ -18,7 +18,9 @@ Tanggal: 18 Desember 2026. Cabang: `research/job-scam-novelty`. Dokumen ini mera
 | INV | `docs/research/job-scam-novelty/v2/inventaris-literatur-v2.md` |
 | ADD | `docs/research/job-scam-novelty/v2/inventaris-literatur-v2-addendum.md` |
 | ADD3 | `docs/research/job-scam-novelty/v2/data/inventory-addendum-g0-part3.json` (P01–P24) |
+| ADD4 | `docs/research/job-scam-novelty/v2/data/inventory-addendum-g0-part4.json` (M01–M14, rujukan metode statistik) |
 | REC | `docs/research/job-scam-novelty/v2/data/g0-agent-records/` (mis. REC `read_naude.json`) |
+| VER | `docs/research/job-scam-novelty/v2/data/g0-agent-records/verify_*.json` (verifikasi adversarial independen, §9.5) |
 | V1R | `docs/research/job-scam-novelty/v2/data/v1-review-records.json` |
 | R1 | `research/phase0/results/pilot_reproduction.md` |
 | R2, R2-plan | `research/phase0/results/controlled_experiment.md`, `controlled_experiment_plan.md` |
@@ -26,6 +28,7 @@ Tanggal: 18 Desember 2026. Cabang: `research/job-scam-novelty`. Dokumen ini mera
 | R4 | `research/phase0/results/replication_report.md` |
 | R5 | `research/phase0/results/naude_types.md` |
 | PS | `research/phase0/results/power_sim.md` dan `power_sim.json` (R6) |
+| PA | `research/phase0/results/power_addendum.md` dan `power_addendum.json` (R6b; adendum daya bentuk tertutup) |
 | P0R | `research/phase0/README.md` |
 | ENV, DP, MAN | `research/phase0/results/environment.json`, `data_provenance.json`, `MANIFEST.sha256` |
 | V1-README, V1-01, V1-02, V1-03 | `docs/research/job-scam-novelty/README.md`, `01-tinjauan-literatur.md`, `02-evaluasi-kandidat-novelty.md`, `03-rancangan-penelitian.md` |
@@ -34,7 +37,9 @@ Tanggal: 18 Desember 2026. Cabang: `research/job-scam-novelty`. Dokumen ini mera
 
 ## 1. Ringkasan eksekutif
 
-**Keputusan G0: REVISE, dengan pemicu NO-GO yang keras** (KEP, paragraf pembuka dan §6). Sebelum Fase 1, revisi terbatas tanpa anotasi, tanpa pelatihan Transformer dan tanpa biaya harus memenuhi kriteria keluar G0b. Bila tidak terpenuhi, putusannya otomatis NO-GO. Bila tujuan tesis atau publikasi menuntut kebaruan metodologis, putusan G0b adalah NO-GO (KEP §6, RV7).
+**Keputusan G0: REVISE, dengan pemicu NO-GO yang keras** (KEP, paragraf pembuka dan §6). Sebelum Fase 1, revisi terbatas tanpa anotasi, tanpa pelatihan Transformer dan tanpa biaya (kecuali pembelian artikel untuk RV1 atau RV8 yang disetujui pengguna) harus memenuhi kriteria keluar G0b. Bila tidak terpenuhi, putusannya otomatis NO-GO menurut aturan default KEP §6: kriteria khusus inti hanya dinilai untuk inti yang dipilih (RV7(b)), dan akibat yang lebih sempit di baris kriteria atau syarat G0b berlaku. Artinya, setiap kriteria khusus inti atau syarat G0b yang gagal untuk inti yang dipilih hanya mengakhiri inti itu; pengguna lalu boleh beralih ke inti lain satu kali untuk seluruh arah, secara tertulis, sebelum tanggal batas yang berlaku (RV7(d), atau tanggal batas baru setelah pilot gagal), bila inti lain itu belum berakhir, dan G0b diadakan (ulang) untuk inti itu. Setelah pilot gagal, peralihan hanya terjadi bila catatan pasca-pilot berbunyi beralih (tanggal batas baru dihitung dari saat pilot gagal); bila catatan berbunyi tidak beralih atau peralihan tidak tersedia, NO-GO berlaku saat pilot gagal. Prasyarat G0b: RV7(a), RV7(c) dengan tanggal batas pilot, dan catatan pasca-pilot (termasuk lama tanggal batas baru bila beralih). Arah ini NO-GO bila tidak ada inti yang tersisa, atau bila kriteria yang bukan milik satu inti gagal (RV2, RV3(a), RV4, RV7(a) bila jawabannya "ya", RV7(b) dan RV7(d)). L1/L2, baris C1/C3 dari RV3 dan RV6 bukan syarat G0b (KEP §6). Bila tujuan tesis atau publikasi menuntut kebaruan metodologis, putusan G0b adalah NO-GO (KEP §6, RV7). Bila G0b belum diadakan pada tanggal batas yang berlaku (RV7(d) yang ditetapkan pengguna, atau tanggal batas baru setelah pilot gagal), NO-GO juga berlaku (KEP §2, §6). Ringkasan ini tidak mengubah aturan; bila berbeda, KEP §6 yang berlaku.
+
+Verifikasi adversarial independen pasca-keputusan mempertahankan REVISE. Kriteria keluar diperketat, dan sejumlah angka serta rumusan diperbaiki (§9.5; KEP §11).
 
 Temuan utama:
 
@@ -43,15 +48,19 @@ Temuan utama:
    - Implementasi independen memberi +0,0749 [+0,0539; +0,0959] (R4 §2).
    - **Sekitar separuh kontras itu adalah ketergantungan generik pada data latih yang mirip TEST:** +0,034 AP. Komponen spesifik near-duplicate +0,041 [+0,013; +0,069] (R4 §3). Dengan SE gabungan, IK komponen spesifik memuat 0: [−0,021; +0,103] (PS §B, tabel dekomposisi).
    - Desain C1 (test tetap, dua lengan latih berukuran dan berkomposisi kelas sama) sudah terbit dengan telaah sejawat untuk spam SMS (P01; KEP H1). Efek pada EMSCAD sudah dilaporkan karya lain (KEP §3; MPA §(c) C1).
-2. **C2 adalah satu-satunya kandidat inti, dan bersyarat.** C2 adalah koding manusia ganda, independen dan buta atas BTDM pada fraud EMSCAD, dengan kategori "tidak ada bukti tekstual" dan koding posting sah untuk spesifisitas (H2.2).
-   - Konstruknya sudah terbit di domain lain: bukti permukaan eksplisit/implisit pada bahasa abusif (P06) dan isyarat yang dikode buta pada phishing (P13).
+2. **C2 adalah kandidat inti yang direkomendasikan hakim, dan bersyarat.** C4 adalah inti alternatif bila pengguna memilihnya (RV7(b), jalur RV8; KEP §3). C2 adalah koding manusia ganda, independen dan buta atas BTDM pada fraud EMSCAD, dengan kategori "tidak ada bukti tekstual" dan koding posting sah untuk spesifisitas (H2.2).
+   - Metode koding kehadiran bukti/isyarat sudah terbit (P06, P13). Konstruknya analog: abuse implisit di P06 masih dapat disimpulkan dari teks, dan P13 mengode prinsip persuasi.
    - Pada lowongan sudah ada tipologi fraud EMSCAD oleh manusia (Naude), *red flag* pada pesan rekruter BBB (SCAMBENCH), dan penjelasan manusia pada lowongan Vietnam (ViReCAX). Semuanya memotong C2 sebagian (§3).
-   - Kesepakatan anotator untuk konstruk ini belum ada buktinya (KEP §2 G4).
-3. **C3 (interaksi bukti × near-duplicate × recall) NO-GO.** Recall item terekspos sudah di plafon 0,991 (PS §A3). MDE80 interaksi 0,179–0,197 bahkan dengan label sempurna (KEP §3; PS §E). **C4 ditunda. C5 NO-GO sebagai uji konfirmatori** (KEP §3).
+   - Pesan kualitatifnya sudah dinyatakan: label EMSCAD ditetapkan dari "client's suspicious activity on the system, false contact or company information, candidate complaints" (Vidros dkk. 2017; REC `hunt_human-evidence.json`), dan kartu model grey N29 menyebut label "encodes provenance, not text" (MPA §(c) C2). Nilai tambah C2 terbatas pada kuantifikasi dengan kesepakatan manusia-manusia dan pada spesifisitas (KEP §2 G2).
+   - Premis C2 baru didukung proksi regex yang tereproduksi (R3: RP72, RP74, RP77) dan proksi LLM dari paket replikasi Sun (X02; REC `residual_B.json`: 0 *flag* pada 15 dari 556 posting fraud), dan belum diuji dengan label manusia. Proksi LLM itu dikutip, tidak dijalankan ulang: R3 tidak memuatnya, dan sintesis ini tidak memanggil LLM (§11). G3 lulus untuk C2 hanya pada tingkat proksi (KEP §2 G3).
+   - Kesepakatan anotator untuk konstruk ini belum ada buktinya. G4 tetap sebagian sampai pilot κ, dan G0b tidak dapat menyatakannya lulus (KEP §2 G4, §6).
+   - **H2.2 dengan 300 teks sah kurang daya.** MDE80 pada skala benar 0,129–0,141 pada κ 0,45 (α Holm 0,025), di atas SESOI 0,10 (PA). Pengguna harus memilih (RV7(e)), sebelum G0b, sekitar 1.000 teks sah, dengan anotasi utama sekitar 101–228 jam lawan 68–135 jam, atau H2.2 deskriptif, yang memperkecil signifikansi C2 (KEP RV3(e); §8). Kedua jalur memperberat C2.
+3. **C3 (interaksi bukti × near-duplicate × recall) NO-GO.** Recall item terekspos sudah di plafon 0,991 (PS §A3). MDE80 interaksi 0,179–0,197 bahkan dengan label sempurna (KEP §3; PS §E). **C4 ditunda**; bila pengguna memilihnya sebagai inti, berlaku jalur RV8 (penilaian G1–G6 untuk C4, dengan L085 dan L094 wajib terbaca pada teks penuh, dan perbaikan H4.1). **C5 NO-GO sebagai uji konfirmatori** (KEP §3).
 4. **Integritas lulus** (KEP §2 G6).
    - R1: 415 nilai JSON pilot v1, 404 eksak, 11 dalam toleransi, 0 *mismatch* (R1 *Summary*).
    - R3: 99 klaim penelaah v1, 80 REPRODUCED, 9 SENSITIVE, 10 NOT-REPRODUCIBLE (R3, baris status).
    - R4: ulang ruang-bersih identik byte demi byte untuk 27 berkas (R4 §1).
+   - MAN: 37 entri, semuanya OK (§2.2).
 5. **Empat kesalahan v1 terkonfirmasi di rekaman:** pasangan 5451/2741, F1/PR-AUC unigram, delta Xiao, dan rumusan SCAMBENCH (§5.1; [daftar-perubahan.md](daftar-perubahan.md) bagian A).
 6. **Batas cakupan.** Garuda, SINTA dan Google Scholar tidak terjangkau. ScienceDirect mengembalikan 403 untuk badan jurnal Jobu. Wang dkk. POM hanya terbaca abstraknya. Tidak menemukan karya terdahulu bukan bukti bahwa karya itu tidak ada (KEP §10).
 
@@ -70,8 +79,10 @@ Butir bertanda (O) adalah catatan orkestrator yang diteruskan ke tugas sintesis 
 | Putaran lanjutan | 13 agen selesai: 7 pembacaan sumber primer, 4 perburuan *prior art* adversarial, audit inventaris, dan *harness* R1 + reproduksi pilot. R2, R3 dan R4 gagal karena batas pemakaian dan tidak meninggalkan berkas parsial (tidak ada `src/10_*` atau `src/20_*`). Hasil agen yang selesai diekstrak dari jurnal alur kerja. | O |
 | *Checkpoint* 1 | Commit `4593353` (pembacaan *prior art*, inventaris v2, reproduksi pilot). | V |
 | Sesi lanjutan | Perburuan *prior art* residual dan matriks *prior art* (107 karya): commit `ad21fd0`. R2/R3/R5/R4: commit `dbe8397`. Keduanya sudah di-*push*. | V |
-| Status cabang | `HEAD` lokal = `origin/research/job-scam-novelty` = `dbe8397…f056`. | V |
-| Artefak G0 yang belum di-*commit* | KEP, REV, `power_sim.{json,md}`, `src/40_power_sim.py`, adendum bagian 1–3 dan keluarannya, `tools/build_addendum.py`; perubahan pada `matriks-prior-art.csv`, `research/phase0/README.md` dan `run_all.sh` (`git status`). Orkestrator yang meng-*commit* (KEP §7 butir 1). | V |
+| Status cabang (saat sintesis) | `HEAD` lokal = `origin/research/job-scam-novelty` = `dbe8397…f056`. | V |
+| Artefak G0 yang belum di-*commit* (saat sintesis) | KEP, REV, `power_sim.{json,md}`, `src/40_power_sim.py`, adendum bagian 1–3 dan keluarannya, `tools/build_addendum.py`; perubahan pada `matriks-prior-art.csv`, `research/phase0/README.md` dan `run_all.sh` (`git status`). Orkestrator yang meng-*commit* (KEP §7 butir 1). | V |
+| *Commit* G0 | `c9b9087`: `power_sim.{json,md}`, `src/40_power_sim.py` dengan label galat tipe I yang sudah diperbaiki, MAN 35 entri. `e6a2666`: KEP, REV, laporan ini, adendum bagian 1–3 dan keluarannya, `tools/build_addendum.py`, rekaman `panel_*` dan `synth_*`. | V |
+| Verifikasi adversarial independen (§9.5) | `83ec170`: enam rekaman VER. `d0fa42b`: koreksi adendum bagian 1–3, adendum bagian 4 baru (M01–M14), *override* L029, koreksi matriks, kedua skrip pembangun. `055af3f`: PA (`src/41_power_addendum.py`, langkah R6b) dan MAN 37 entri. | V |
 
 ### 2.2 Pemeriksaan integritas sebelum hasil dipakai ulang
 
@@ -80,21 +91,24 @@ Butir bertanda (O) adalah catatan orkestrator yang diteruskan ke tugas sintesis 
   - MD5 arsip zip Kaggle cocok (`720b8717…8031`; P0R "Data provenance"; DP).
   - **Belum diverifikasi terhadap berkas asli University of the Aegean.** Sertifikat HTTPS host tidak cocok, dan Wayback Machine tidak terjangkau (P0R "Data provenance"; R4 §7 butir 6).
 - **MANIFEST.**
-  - Catatan orkestrator: "32/32 berkas terverifikasi" (O).
-  - Pemeriksaan hakim (KEP H4) dan pemeriksaan ulang 2026-12-18 (V): MAN berisi **33** entri, semuanya OK.
-  - `results/` memuat 36 berkas: 33 entri, `MANIFEST.sha256` sendiri, serta `power_sim.json` dan `power_sim.md` yang **tidak tercantum**.
-  - MAN pada commit `dbe8397` juga berisi 33 baris (V). Angka "32" belum dapat dijelaskan dari berkas dan dicatat sebagai pertanyaan terbuka.
+  - Catatan orkestrator: "32/32 berkas terverifikasi" (O). Angka itu salah hitung, dan orkestrator mengakuinya (O): MAN pada saat itu berisi **33** entri (MAN di commit `dbe8397`, 33 baris; V).
+  - Riwayat MAN (V, `git show <commit>:research/phase0/results/MANIFEST.sha256`):
+    - 33 entri di `dbe8397` (sha256 berkas MAN `d21fd43e…6600`);
+    - 35 entri di `c9b9087` dan `e6a2666` (`3ed79e49…6b84`), dengan tambahan `power_sim.json` dan `power_sim.md`;
+    - **37 entri kini**, di `055af3f` (`b7ce4daf…73e1`), dengan tambahan `power_addendum.json` dan `power_addendum.md`.
+  - Pemeriksaan ulang setelah verifikasi independen (V): `sha256sum -c` 37/37 OK. `results/` memuat 38 berkas: 37 entri dan `MANIFEST.sha256` sendiri.
+  - Versi laporan ini di `e6a2666` masih menulis "33 entri" dan "`power_sim.*` tidak tercantum". Catatan itu sudah usang saat itu, karena `c9b9087` sudah menambah `power_sim.*`.
 - **Urutan rencana R2.** Waktu berkas `controlled_experiment_plan.md` (07:00:33 UTC) mendahului unit model R2 pertama (07:14:07 UTC) (O; R4 §5 menyebut waktu rencana 2026-12-18 07:00). Ini hanya menunjukkan bahwa rencana mendahului putaran R2 sendiri. **Rencana itu tidak buta** (§6.5).
 - **R4 ulang ruang-bersih.** 27 berkas hasil identik byte demi byte. Satu-satunya selisih adalah *kernel build string* di `environment.json` (`6.18.44-fc-v2771` lawan `-v2836`). Implementasi independen cocok dengan FULL/PURGED pada 30 partisi, dengan selisih maksimum 5e-7 (R4 §1–2).
 - **Data pihak ketiga per baris tidak masuk `results/`.** Pemetaan Naude per baris dan baris Mafindo tetap di `data/` dan `artifacts/` yang di-*ignore* git (P0R "Exploratory: Naude"; R5 §8 butir 6) (O, sesuai dokumentasi).
 - **v1 dan aplikasi tidak berubah.** `git diff 22e6c82` atas berkas v1, `app.py`, `src/`, `tests/` dan *notebook* kosong (V).
 - **Lingkungan.** CPython 3.13.18; numpy 2.5.3, scipy 1.18.1, pandas 3.0.5, scikit-learn 1.10.0; 4 CPU; tanpa GPU (ENV).
   - Panduan repositori menetapkan CPython 3.12 untuk aplikasi karena *wheel* Torch. Fase 0 tidak memakai Torch dan belum dijalankan ulang di 3.12 (P0R "Environment").
-- **Masih terbuka** (KEP §2 G6):
-  - MANIFEST belum mencakup `power_sim.*`;
-  - label galat tipe I keliru di PS (REV §3.3 sudah diberi catatan satu sisi/dua sisi oleh kritikus akhir; `40_power_sim.py` belum diperbaiki);
-  - RP49 bergantung pada layanan daring;
-  - `r2_rerun_check.json` tidak diregenerasi oleh `run_all.sh` (R4 §7 butir 5 dan 7).
+- **Catatan integritas** (KEP §2 G6):
+  - *Ditutup:* MAN mencakup `power_sim.*` (`c9b9087`) dan `power_addendum.*` (`055af3f`).
+  - *Ditutup:* label galat tipe I diperbaiki di `40_power_sim.py` dan PS (`c9b9087`; kunci `E.type1_error_alpha05_main_grid` dua sisi dan `E.upper_tail_rate_alpha05_main_grid` satu sisi). REV §3.3 kini mengutip kedua kunci itu.
+  - *Ditutup:* pengecualian `16_r2_rerun_check.py` dari `run_all.sh` didokumentasikan di komentar skrip itu.
+  - *Masih terbuka:* RP49 bergantung pada layanan daring, dan `r2_rerun_check.json` tetap tidak diregenerasi oleh `run_all.sh` (R4 §7 butir 5 dan 7).
 
 ---
 
@@ -124,29 +138,31 @@ Catatan per klaim dari rekaman yang sama:
 
 ### 3.2 Karya lain yang mengancam kebaruan
 
-Karya berikut ditemukan oleh perburuan *prior art* dan panel G0. Tingkat bacanya sesuai ADD3. Hakim sendiri hanya memverifikasi P01 (abstrak OpenAlex) dan P06 (PDF) (KEP H1–H2, §10).
+Karya berikut ditemukan oleh perburuan *prior art* dan panel G0. Tingkat bacanya sesuai ADD3. Hakim sendiri hanya memverifikasi P01 (abstrak OpenAlex) dan P06 (PDF) (KEP H1–H2, §10). Verifikasi ulang independen 2026-12-18 memeriksa P01–P24, N33 dan N34 (VER `verify_new-prior-art.json`; §9.5). Koreksinya sudah dimasukkan ke tabel ini.
 
 | Karya (ADD3/MPA) | Tingkat baca | Yang dipotong |
 |---|---|---|
-| P01 Li 2026, ISPDS (spam SMS) | `abstract_only`, diverifikasi hakim | Inti desain C1: satu test set tetap 2.064 pesan, dua lengan latih dengan ukuran dan jumlah per kelas identik, 5.159 pesan terdedup, koreksi untuk 18 perbandingan. Efek primer nol setelah koreksi (ADD3 P01; KEP H1). Teks penuh belum dibaca, jadi belum diketahui apakah P01 juga membuang near-duplicate dari item uji (KEP §4 butir 1). |
+| P01 Li 2026, ISPDS (spam SMS) | `abstract_only`, diverifikasi hakim | Inti desain C1: satu test set tetap 2.064 pesan, dua lengan latih dengan ukuran dan jumlah per kelas identik, 5.159 pesan terdedup, koreksi untuk 18 perbandingan. Efek primer nol setelah koreksi (ADD3 P01; KEP H1). Nol itu berlaku "with selected regularization"; abstraknya juga melaporkan keunggulan positif pada regularisasi lebih kuat (VER `verify_new-prior-art.json` P01; KEP §3 pivot B). Teks penuh belum dibaca, jadi belum diketahui apakah P01 juga membuang near-duplicate dari item uji (KEP §4 butir 1). |
 | P05 Mayilvahanan dkk. 2024, ICLR | `abstract_only` | Kontrol yang dipadankan kemiripan (*similarity-matched pruning*), yaitu bentuk revisi C1 dengan NEXT-NEAREST atau L1/L2 (ADD3 P05). |
-| P04 Kambhatla dkk. 2023, Findings ACL; P16 Opitz 2023 | `partial_full_text` | Pengamatan bahwa *lookup* 1-NN hampir menyamai pengklasifikasi sudah terbit sebagai fenomena umum (ADD3 P04, P16). |
-| P06 Caselli dkk. 2020, LREC | `partial_full_text`, diverifikasi hakim | Konstruk "ada/tidaknya bukti permukaan" dengan multi-anotator (bahasa abusif). Kappa 0,61 berasal dari anotator yang juga penulis, putaran pertama. Tabel 7 adalah klasifikasi tiga kelas, bukan kinerja detektor menurut kelas bukti (KEP §4 butir 2). |
+| P04 Kambhatla dkk. 2023, Findings ACL | `partial_full_text` | Pengamatan bahwa *lookup* 1-NN hampir menyamai pengklasifikasi sudah terbit sebagai fenomena umum (ADD3 P04). P16 (Opitz 2023) tidak mendukung: kutipan "competitive with BERT" merujuk ke BowTrain, dan 1-NN (BowDist-1) rata-rata 0,765 lawan BERT 0,881 (Tabel 1; ADD3 P16; VER `verify_new-prior-art.json` P16). |
+| P06 Caselli dkk. 2020, LREC | `partial_full_text`, diverifikasi hakim | Metode koding kehadiran bukti permukaan (eksplisit/implisit) oleh beberapa anotator, pada bahasa abusif. Konstruknya analog, bukan identik: abuse implisit masih dapat disimpulkan dari teks (VER `verify_new-prior-art.json` P06). AbuseEval v1.0 adalah lapisan anotasi baru atas OLID/OffensEval, bentuk yang sama dengan C2, sehingga P06 juga menjadi preseden venue (KEP §9). Kappa 0,61 berasal dari anotator yang juga penulis, putaran pertama. Tabel 7 adalah klasifikasi tiga kelas, bukan kinerja detektor menurut kelas bukti (KEP §4 butir 2). |
 | P08 Wiegand dkk. 2019, NAACL | `partial_full_text` | Struktur C3 pada tingkat dataset (abuse implisit/eksplisit dan bias data) (ADD3 P08). |
 | P10 Ott dkk. 2011, ACL | `partial_full_text` | Juri manusia mendekati tebakan (Fleiss kappa antarjuri 0,11), sementara pengklasifikasi hampir 90% akurat. Ketiadaan BTDM tidak berarti tidak ada sinyal yang dapat dipakai mesin (ADD3 P10). |
-| P13 Bustio-Martínez dkk. 2026, *Data in Brief* (SpaPhish) | `abstract_only` | Anotasi *triple-blind* ada/tidaknya isyarat pada pesan phishing **dan** pesan sah (ADD3 P13). |
+| P13 Bustio-Martínez dkk. 2026, *Data in Brief* (SpaPhish) | `abstract_only` | Anotasi *triple-blind* kehadiran lima dimensi persuasi pada surel phishing **dan** surel sah (ADD3 P13). Yang dikode adalah prinsip persuasi, bukan bukti penipuan, dan tidak ada kategori "tidak ada bukti" yang eksplisit (VER `verify_new-prior-art.json` P13). Makalahnya merilis korpus baru, jadi hanya analogi lemah untuk bentuk kontribusi C2 (KEP §9). |
 | P22 bangla-sms-fraud-reeval (GitHub) | `code_or_data_archive_only` | *Cluster bootstrap* atas grup near-duplicate untuk IK selisih model (ADD3 P22). |
-| N33, N34 (grey); L084 (telaah sejawat), L209, L253, N39 | sesuai MPA | Efek near-duplicate pada EMSCAD sudah dilaporkan (KEP §3; MPA §(c) C1). |
+| N33, N34 (grey) | sesuai MPA | N33: desain lengkap (test tetap, *purged training*, kontrol acak seukuran pada data latih). N34 hanya sebagian: kontrol seukuran dan sekomposisi kelasnya diterapkan pada test set (VER `verify_new-prior-art.json` N34; KEP §3). |
+| L084 (telaah sejawat), L209, L253, N39 | sesuai MPA | Efek near-duplicate pada EMSCAD sudah dilaporkan (KEP §3; MPA §(c) C1). N39 tidak dapat diverifikasi ulang, karena github.com mengembalikan HTTP 403 (VER `verify_eponyms-sample.json`); NO-GO C1 tidak bergantung padanya (§9.5). |
 | L165, L232 | sesuai MPA | Sebagian struktur C3 (KEP §2 G1; MPA §(c) C3). |
+| L094 RFC-Bench, ACL 2026 | abstrak (OpenAlex, diverifikasi peninjau adversarial 2026-12-18) | Preseden desain C4 terdekat dengan telaah sejawat: pasangan masukan asli–terperturbasi pada ranah keuangan (MPA §(c) C4; KEP §3). |
 
 ### 3.3 Status per klaim
 
 | Klaim | MPA (sebelum panel) | Setelah panel dan hakim (KEP §2–3) |
 |---|---|---|
-| C1 | Tidak ada *pre-emption* penuh; 14 karya memotong sebagian; bukti ketiadaan lemah. | NO-GO sebagai kontribusi orisinal (P01, P05, N33, N34, L084, L209, L253, N39). Dipertahankan sebagai replikasi non-baru. |
-| C2 | 10 karya memotong sebagian; bukti ketiadaan lemah. | Kandidat inti satu-satunya, bersyarat. Kebaruannya hanya pada objek (lowongan/EMSCAD). |
-| C3 | 4 karya, satu sumbu masing-masing; "hidup". | NO-GO: struktur sudah ada (P08; L165; sebagian P06), dan interaksinya tidak teridentifikasi di plafon. |
-| C4 | 5 karya di luar lowongan; transfer domain. | Ditunda. |
+| C1 | Tidak ada *pre-emption* penuh; 14 karya memotong sebagian; bukti ketiadaan lemah. | NO-GO sebagai kontribusi orisinal (P01, P05, N33, N34, L084, L209, L253; N39 tidak diverifikasi ulang, §3.2). Dipertahankan sebagai replikasi non-baru. |
+| C2 | 10 karya memotong sebagian; bukti ketiadaan lemah. | Kandidat inti yang direkomendasikan hakim, bersyarat; C4 adalah inti alternatif atas pilihan pengguna (RV7(b), RV8). Kebaruannya hanya pada objek (lowongan/EMSCAD). Premisnya baru didukung proksi (G3 dengan kualifikasi). |
+| C3 | 4 karya, satu sumbu masing-masing; "hidup". | NO-GO: struktur sudah ada (P08; L165; sebagian P06), dan interaksinya degeneratif di plafon: praktis sama dengan H3.1 (KEP §3). |
+| C4 | 5 karya di luar lowongan; transfer domain. | Ditunda. Jalur RV8 bila pengguna memilih C4; G2–G4 untuk C4 belum dinilai. Preseden terdekat dengan telaah sejawat: L094. |
 | C5 | 4 karya; irisan sempit. | NO-GO sebagai uji konfirmatori. |
 
 **Penimbangan.** Kesimpulan MPA bahwa "tidak ada klaim yang ter-*pre-empt* penuh" hanya benar bila klaim dibatasi ke EMSCAD. Pada tingkat metode, P01 memotong desain C1 (KEP §5.1 F5). Status "hidup" untuk C3 di MPA tidak dipertahankan: penolakannya bersandar pada plafon empiris (PS §A3) dan pada P08, bukan pada ketiadaan karya yang persis sama.
@@ -188,31 +204,37 @@ Karya berikut ditemukan oleh perburuan *prior art* dan panel G0. Tingkat bacanya
 ### 4.3 Pemeriksaan ulang dan sampel (INV §3)
 
 - Sembilan karya diperiksa ulang. L232 dan L253 berubah dari `not_found` ke `confirmed`. L063 dan L258 tetap `not_found` dan tidak boleh dikutip.
-- **Sampel acak** 30 dari 280 karya `confirmed`, diurutkan menurut `sha256("20261217|<pengenal>")`: 0 galat substantif, 1 selisih kecil (L029). Batas atas satu sisi 95% laju galat substantif sekitar 9,5%. Sampel ini tidak membuktikan bahwa seluruh entri bebas galat.
+- **Sampel acak** 30 dari 280 karya `confirmed`, diurutkan menurut `sha256("20261217|<pengenal>")`: 0 galat substantif, 1 selisih kecil (L029, kini dilengkapi; lihat di bawah). Batas atas satu sisi 95% laju galat substantif sekitar 9,5%. Sampel ini tidak membuktikan bahwa seluruh entri bebas galat.
 - Pemeriksaan otomatis 257 karya ber-DOI/arXiv terhadap OpenAlex dan API arXiv: tidak ada judul atau penulis pertama yang tidak cocok. Ada 18 selisih tahun yang dijelaskan.
-- `tools/build_inventory.py`, dijalankan di salinan terpisah pada 2026-12-18, menghasilkan CSV dan MD yang identik byte demi byte dengan berkas repositori (sha256 CSV `0375a391…5baa`, MD `a166b66b…f790`).
+- `tools/build_inventory.py`, dijalankan di salinan terpisah pada 2026-12-18, menghasilkan CSV dan MD yang identik byte demi byte dengan berkas repositori saat sintesis (sha256 CSV `0375a391…5baa`, MD `a166b66b…f790`; skrip `21aaebc5…aba0a`).
+- **Setelah verifikasi independen** (commit `d0fa42b`). Satu-satunya perubahan isi adalah sitasi L029, yang dilengkapi menjadi *Production and Operations Management*, 36(1), 143-163. Perubahan itu dicatat sebagai *override* pemeriksaan ulang bertanggal lebih akhir (`data/inventory-overrides.json`; INV §3). `build_inventory.py` kini menghitung entri pemeriksaan ulang bertanggal lebih akhir secara terpisah. Jumlah karya tetap 301.
+  - sha256 kini: CSV `0f92fd5e…051c`, MD `66e70ad0…fbfa3`, skrip `3c6c7f8e…c68c`.
+  - Pembangunan ulang di salinan terpisah (pemeriksaan pembaruan laporan ini) menghasilkan CSV dan MD yang identik byte demi byte dengan berkas repositori.
 
 ### 4.4 Adendum G0 (ADD) dan perbaikan skrip
 
-- **Total adendum** (ADD "Cakupan", "Ringkasan"):
+- **Total adendum** (ADD "Cakupan", "Ringkasan"; dihitung ulang dari CSV adendum):
   - 68 baris N matriks (N01–N68), dipecah menjadi 92 karya.
-  - 26 karya di luar matriks: P01–P24 dari panel *prior-art killer*, serta X01 (tesis BRAC prekursor Jobu) dan X02 (paket replikasi Sun).
-  - **117 karya masuk; 1 ditolak sebagai duplikat** (N28e = L234).
-- **Status × kedalaman baca.**
-  - confirmed 98: full 3, partial 41, abstrak 29, metadata 12, arsip kode/data 13.
-  - corrected 18: 1, 2, 14, 1, 0.
+  - 40 karya di luar matriks: P01–P24 dari panel *prior-art killer*, X01 (tesis BRAC prekursor Jobu), X02 (paket replikasi Sun), dan M01–M14 (rujukan metode statistik menurut eponim, ADD4; ditambahkan setelah verifikasi independen).
+  - **131 karya masuk; 1 ditolak sebagai duplikat** (N28e = L234). Di commit `e6a2666` jumlahnya 117, tanpa M01–M14.
+- **Status × kedalaman baca** (kini).
+  - confirmed 108: full 3, partial 41, abstrak 26, metadata 26, arsip kode/data 12.
+  - corrected 22: 1, 2, 17, 1, 1.
   - not_found 1: N19, partial.
-  - Total per kedalaman: full 4, partial 44, abstrak 43, metadata 13, arsip kode/data 13.
-- **Jenis sumber dan telaah sejawat.** Jurnal 26, konferensi 31, *workshop* 4, pracetak 16, tesis 3, kartu dataset/model 18, repositori kode 18, lainnya 1. Telaah sejawat: yes 44, no 54, unclear 19.
+  - Total per kedalaman: full 4, partial 44, abstrak 43, metadata 27, arsip kode/data 13.
+  - Di `e6a2666`: confirmed 98 (3, 41, 29, 12, 13), corrected 18 (1, 2, 14, 1, 0), total metadata 13. Selisihnya: P09, P13, P22 dan P24 pindah dari confirmed ke corrected, dan M01–M14 masuk sebagai confirmed dengan kedalaman metadata saja.
+- **Jenis sumber dan telaah sejawat** (kini). Jurnal 39, konferensi 32, *workshop* 4, pracetak 16, tesis 3, kartu dataset/model 18, repositori kode 18, lainnya 1. Telaah sejawat: yes 58, no 54, unclear 19. Di `e6a2666`: jurnal 26, konferensi 31, telaah sejawat yes 44.
 - **Peringatan, bukan penolakan:** judul ternormalisasi N28f sama dengan L232, dan N63 sama dengan L202 (ADD "Duplikat yang ditolak"). Keduanya perlu diperiksa manual.
 - **Perbaikan skrip (pembaruan atas KEP §5.2 R-b).**
-  - KEP mencatat bahwa ADD3 belum dapat dibangun karena `build_addendum.py` hanya menerima id N/X. Pada sintesis ini, menjalankan skrip atas bagian 1–3 memang gagal: 48 galat, dua per karya P01–P24 ("matrix_id=None bukan id N" dan "matrix_id None tidak ada di matriks").
+  - Versi awal KEP mencatat bahwa ADD3 belum dapat dibangun karena `build_addendum.py` hanya menerima id N/X. Pada sintesis ini, menjalankan skrip atas bagian 1–3 memang gagal: 48 galat, dua per karya P01–P24 ("matrix_id=None bukan id N" dan "matrix_id None tidak ada di matriks").
   - Perbaikannya minimal: fungsi `is_extra` kini menerima pola `[XP]\d{2,}`. Teks "Tujuan" dan "Cakupan" di keluaran menjelaskan id P, dan pesan galat menyebut "X/P".
   - sha256 skrip berubah dari `e724c694…e14f2` menjadi `6b4e08c4…73cf3`. Salinan cadangan versi lama disimpan di *scratchpad* sesi.
-  - Hasilnya, skrip dijalankan dua kali (tanpa opsi dan dengan `--strict`), keduanya keluar dengan kode 0. Keluaran identik: CSV `297dd5bb…bbf3b`, MD `fb9b1a5b…2d3d`.
-  - **Penyimpangan dari RV4** (KEP §6: "Petakan id P → X di ADD3"): id P dipertahankan karena KEP dan laporan panel merujuk P01–P24 di seluruh teks. Mengganti nama akan memutus jejak rujukan. Kriteria keluar RV4 untuk `--strict` (kode keluar 0) terpenuhi.
-  - Regenerasi MANIFEST yang mencakup `power_sim.*` **masih terbuka**.
+  - Hasilnya, skrip dijalankan dua kali (tanpa opsi dan dengan `--strict`), keduanya keluar dengan kode 0. Keluaran identik: CSV `297dd5bb…bbf3b`, MD `fb9b1a5b…2d3d`. Nilai ini berlaku untuk 117 karya di `e6a2666` dan kini usang.
+  - **Setelah verifikasi independen** (commit `d0fa42b`): `is_extra` juga menerima id M (pola `[XPM]\d{2,}`), dan pesan galat menyebut "X/P/M". sha256 skrip kini `8bd1fa89…6c0e`. Keluaran kini (131 karya): CSV `c952a46d…ab08`, MD `8aef7bc9…e0db`. Pembangunan ulang dengan `--strict` di salinan terpisah (pemeriksaan pembaruan laporan ini) keluar dengan kode 0 dan identik byte demi byte dengan berkas repositori.
+  - **Penyimpangan dari RV4** (KEP §6: "Petakan id P → X di ADD3"): id P dipertahankan karena KEP dan laporan panel merujuk P01–P24 di seluruh teks. Mengganti nama akan memutus jejak rujukan. Kriteria keluar RV4 untuk `--strict` (kode keluar 0) terpenuhi. KEP RV4 kini mencatat bahwa id P diterima langsung oleh skrip (KEP §6 RV4, status 2026-12-18).
+  - Regenerasi MANIFEST selesai: 35 entri di `c9b9087`, 37 entri di `055af3f` (§2.2).
 - **Koreksi sel matriks.** Adendum bagian 2 mengoreksi 19 sel di `matriks-prior-art.csv` (18 baris; sitasi bibliografis dan satu `doi_or_url` N09). Kolom putusan C1–C5 tidak diubah (ADD "Koreksi pada matriks prior-art"). `matriks-prior-art.md` tidak dibangun ulang, sehingga sitasi pendek lama masih muncul di tabel MD.
+- **Koreksi matriks setelah verifikasi independen** (commit `d0fa42b`). CSV: N34 `size_matched_control` yes → no. MD, disunting tangan karena tidak ada skrip pembangunnya: rumusan N33/N34 dan N10, butir RFC-Bench (L094) di MPA §(c) C4, dan N28 sebagai "9 entri, 8 proyek". Penyeragaman sitasi pendek di tabel MD dengan CSV masih belum dilakukan.
 
 ---
 
@@ -322,7 +344,7 @@ NEXT-NEAREST membuang jumlah baris per kelas yang sama dengan PURGED. Bedanya, b
 ### 6.7 Efek terkecil yang dapat dideteksi (R4 §6; PS §B)
 
 - **MDE80 dengan NB:** sekitar **0,030 AP** dan 0,048 recall. Saat K bertambah tanpa batas, MDE hanya turun ke 0,027 / 0,044, karena faktor varians tidak pernah di bawah n_test/n_train = 0,284.
-- **Dengan SE gabungan,** MDE80 naik menjadi 0,068 AP untuk kontras bersih dan 0,089 AP untuk komponen spesifik (PS §B; REV §0 butir 1).
+- **Dengan SE gabungan,** MDE80 naik menjadi 0,0675 AP untuk kontras bersih dan 0,089 AP untuk komponen spesifik (PS `B.decomposition_next_nearest`, `mde80_combined`; REV §0 butir 1).
 - **Daerah "absen" praktis tak tercapai.** Daerah itu membutuhkan SD < 0,0087 AP, sehingga aturan primer pada praktiknya adalah uji "> 0".
 - **Konsekuensi.** Komponen spesifik +0,041 AP hanya sekitar 1,4 kali MDE NB kontras primer (R4 §3), atau sekitar 1,0 kali MDE80 NB komponen itu sendiri (0,039; PS §B), dan IK gabungannya memuat 0 ([−0,021; +0,103]; PS §B).
 
@@ -377,23 +399,36 @@ Seluruh bagian ini **eksploratif**. Label tipe Naude adalah label skema fraud, b
   - klaster fraud hampir berupa *clique*: kosinus minimum antaranggota fraud pada kuantil 5% 0,790 dan median 0,962, pada 126 klaster dengan ≥ 2 fraud;
   - *chaining* terjadi pada komponen sah besar: komponen 199 baris punya kosinus minimum 0,467.
 - **Ambang 0,8 bukan titik istimewa** (REV §0 butir 2; PS §A2). Kemiripan latih diperlakukan sebagai kovariat kontinu dan spesifik-kondisi (REV §2.3).
-- **C1** menjadi H1.1 (konfirmatori hanya untuk encoder atau dataset baru, dibekukan sebelum dijalankan), H1.2 (estimasi EMSCAD-linear dengan IK NB dan IK gabungan), dan H1.3 (prediksi invariansi, bersyarat eksperimen L1) (REV §3.1).
-- **C2** menjadi H2.1 (prevalensi π0) dan H2.2 (spesifisitas, yaitu BTDM pada posting sah); keduanya bersyarat gerbang G1 (REV §3.2).
+- **C1** menjadi H1.1 (untuk encoder atau dataset baru, dibekukan sebelum dijalankan; kini berlabel estimasi/deskriptif tanpa syarat daya, karena kontrasnya tidak diagnostik; KEP RV3(b), §2 G5), H1.2 (estimasi EMSCAD-linear dengan IK NB dan IK gabungan), dan H1.3 (prediksi invariansi, bersyarat eksperimen L1; konfirmatori hanya untuk kondisi yang belum ada di R2, RV3(h), dan hanya bila hash prediksi L1 dan RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada, selain itu deskriptif; KEP §6) (REV §3.1).
+- **C2** menjadi H2.1 (prevalensi π0) dan H2.2 (spesifisitas, yaitu BTDM pada posting sah); keduanya bersyarat gerbang κ-pilot (REV §3.2).
 - **Kendala utama C2 adalah kesepakatan, bukan jumlah butir.** Pada κ 0,27–0,31, π0 bias sampai sekitar ±0,05 ke arah 0,5, dan bias itu tidak turun dengan menambah butir (REV §0 butir 3; PS §C).
-- **Gerbang G1 revisi:** batas bawah satu sisi 95% κ ≥ 0,40. Dengan n = 150, gerbang lulus dengan peluang 0,41–0,42 bila κ sebenarnya 0,5, dan paling tinggi 0,06 bila κ 0,4 (PS §D; KEP §2 G4). Aturan v1 κ̂ ≥ 0,6 seperti lempar koin pada κ 0,6: 0,48–0,51 (PS §D; KEP §5.1 F3).
-- **C3.** H3.1 menjadi satu-satunya uji konfirmatori C3; H3.2 dan H3.P eksploratif (REV §3.3). MDE80 H3.1 0,17–0,28 menurut κ (REV §0 butir 4; PS §E).
-- **C4 dan C5.** H4.1, H4.2 dan H5.1; tidak dapat diuji di Fase 0 (REV §3.4–3.5).
+- **Gerbang κ-pilot** (dahulu "gerbang G1"; G1 kini hanya berarti kriteria orisinalitas): batas bawah satu sisi 95% κ ≥ 0,40. Dengan n = 150, gerbang lulus dengan peluang 0,41–0,42 bila κ sebenarnya 0,5, dan paling tinggi 0,06 bila κ 0,4 (PS §D; KEP §2 G4). Aturan v1 κ̂ ≥ 0,6 seperti lempar koin pada κ 0,6: 0,48–0,51 (PS §D; KEP §5.1 F3).
+- **C3.** H3.1 menjadi satu-satunya uji C3 yang dirancang konfirmatori, kini berlabel deskriptif kecuali RV3(c) memulihkan dayanya dan hasil itu di-*commit* sebelum hasil H3.1 ada; H3.2 dan H3.P eksploratif (REV §3.3). MDE80 H3.1 0,17–0,28 menurut κ (REV §0 butir 4; PS §E).
+- **C4 dan C5.** H4.1 (diperbaiki), H4.2, H4.3 (baru) dan H5.1 (berlabel deskriptif); tidak dapat diuji di Fase 0. Bagian C4 hanya berlaku bila RV7(b) = C4 (REV §3.4–3.5; KEP RV8).
 - **Eksperimen L1/L2** (REV §3.7) dispesifikasikan tetapi **belum dijalankan**.
 
 **Koreksi hakim atas REV/PS** (KEP §2 G5, §4, §6 RV3):
 
 1. **H1.1 (NEXT-NEAREST − PURGED) tidak diagnostik.** Kedua himpunan baris yang dihapus berbeda kemiripannya, sehingga efek positif sudah terprediksi dari ketergantungan bertingkat. H1.1 diturunkan menjadi estimasi.
 2. **Daya H1.3 belum dihitung**; REV §4 masih memuat [BELUM].
-3. **H3.1** punya MDE80 0,172–0,281, jauh di atas SESOI 0,10. Strata rendahnya terkonfon kemiripan sisa: recall 0,411 / 0,800 / 0,933 pada bin s [0; 0,1), [0,1; 0,2) dan [0,2; 0,3) (PS §A2). H3.1 turun menjadi deskriptif kecuali RV3 menunjukkan daya ≥ 0,8.
-4. **Label galat tipe I keliru.** Angka 0,014–0,046 (PS §E; REV §3.3) adalah laju satu sisi. Laju dua sisi menurut pemeriksaan hakim (KEP H3; `power_sim.json` `E.main`): H3.1 rata-rata 0,054, maksimum 0,078; H3.P 0,078 / 0,108; H3.2 0,091 / 0,148; interaksi 0,054 / 0,076. Labelnya belum diperbaiki di PS maupun REV (RV3(a)).
+3. **H3.1** punya MDE80 0,172–0,281, jauh di atas SESOI 0,10. Strata rendahnya terkonfon kemiripan sisa: recall 0,411 / 0,800 / 0,933 pada bin s [0; 0,1), [0,1; 0,2) dan [0,2; 0,3) (PS §A2). H3.1 turun menjadi deskriptif kecuali RV3 menunjukkan MDE80 ≤ SESOI 0,10 (daya ≥ 0,8 pada SESOI; kriteria keluar RV3) dan hasil itu di-*commit* sebelum hasil H3.1 ada.
+4. **Label galat tipe I keliru.** Angka 0,014–0,046 (PS §E; REV §3.3) adalah laju satu sisi. Laju dua sisi menurut pemeriksaan hakim (KEP H3; `power_sim.json` `E.main`): H3.1 rata-rata 0,054, maksimum 0,078; H3.P 0,078 / 0,108; H3.2 0,091 / 0,148; interaksi 0,054 / 0,076. **Status:** label sudah diperbaiki di `40_power_sim.py` dan PS (commit `c9b9087`). Kunci dua sisi `E.type1_error_alpha05_main_grid` memberi H3.1 0,032–0,078 (rata-rata 0,054), H3.P 0,078 / 0,108, H3.2 0,092 / 0,148 dan interaksi 0,054 / 0,076 (rata-rata / maksimum). Laju satu sisi H3.1 0,014–0,046 ada di kunci `E.upper_tail_rate_alpha05_main_grid`. REV §3.3 kini mengutip keduanya (RV3(a)).
 5. **REV §0 "C1: GO sebagai estimasi"** dibaca hakim sebagai "boleh dilaporkan sebagai replikasi non-baru", bukan GO untuk kontribusi (KEP §9).
 
-**Asumsi tenaga** (REV §5, belum diukur): pilot G1 sekitar 13–27 jam, anotasi utama sekitar 68–135 jam, keduanya ditambah adjudikasi. Penulisan varian C4 sekitar 100–150 jam.
+**Koreksi setelah verifikasi adversarial independen** (§9.5; KEP §11; sudah dimasukkan ke REV):
+
+1. **H1.1, H3.1 dan H5.1 berlabel deskriptif** (REV §3.1, §3.3, §3.5, §4). H1.1 turun tanpa syarat daya karena kontrasnya tidak diagnostik (KEP RV3(b), §2 G5), dan H5.1 karena C5 NO-GO sebagai uji konfirmatori (KEP §3). Hanya H3.1 yang dapat dipulihkan bila RV3 menunjukkan MDE80 ≤ SESOI dan hasil itu di-*commit* sebelum hasil H3.1 ada. Daya H1.1 pada SESOI untuk uji sebagaimana dispesifikasikan (SE gabungan, IUT) hanya 0,155 AP dan 0,166 recall; daya IUT ≤ 0,155. Angka 0,57 berlaku untuk SE NB saja dan AP saja (recall NB saja 0,621). MDE80 gabungan 0,0892 AP dan 0,1416 recall (PA `H1_1`; PS §B; RV3(g)).
+2. **H2.2 kurang daya dengan 300 teks sah.** n fraud efektif sensus 474 (ρ 0,5) dan 329 (ρ 0,9), bukan 519–713; desain berbobot klaster 519 berapa pun ρ (PA). Dengan α Holm 0,025 dan atenuasi galat label, MDE80 skala benar 0,131 / 0,141 / 0,129 (sensus ρ 0,5 / sensus ρ 0,9 / berbobot klaster) pada κ 0,45, 0,120 / 0,130 / 0,118 pada κ 0,6, dan 0,112 / 0,121 / 0,110 tanpa galat label. Angka PS §F untuk 519–713 fraud dan 300 sah terlalu optimistis: 0,077–0,102 pada p 0,2–0,5 (dikutip versi awal KEP) atau 0,088–0,102 pada p 0,3–0,5 (dikutip versi awal REV).
+   - MDE80 ≤ 0,10 pada κ 0,45 baru tercapai dengan sekitar 1.000 teks sah: berbobot klaster 0,097, sensus ρ 0,5 0,100. Sensus ρ 0,9 tidak mencapainya bahkan dengan 2.000 teks sah (0,107; lantai 0,099).
+   - Pengguna memilih di RV7(e), sebelum G0b, (i) sekitar 1.000 teks sah dengan estimand berbobot klaster (atau sensus berbobot teks yang lolos pada ρ 0,9, karena ρ_E baru dapat diukur pada anotasi utama), dengan biaya dikonfirmasi di RV5, atau (ii) H2.2 deskriptif, lalu G2 untuk C2 dinilai ulang di G0b. Kriteria keluar RV3 menilai H2.2 pada κ 0,45 dan α Holm 0,025. Simulasi RV3(e) tetap wajib, karena PA hanya pendekatan normal (REV §3.2; KEP RV3(e)).
+3. **H1.3 konfirmatori dibatasi** pada kondisi yang belum ada di R2: NEXT-NEAREST(τ) untuk semua τ, dan PURGED/CONTROL-R untuk τ ∈ {0,3; 0,4; 0,5} (REV §3.1, §3.7; RV3(h)); konfirmatori hanya bila hash prediksi L1 dan RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada, selain itu deskriptif (KEP §6).
+4. **Holm belum dibawa ke tingkat IK.** RV3(f) menetapkan tingkat IK atau aturan nilai p per keluarga (REV §3.6).
+5. **H4.1** memakai flip(+) dan false-flip(h) sebagai ko-primer per detektor dengan aturan gabungan; H4.3 baru adalah kontras berpasangan encoder − linear. Keduanya hanya berlaku bila RV7(b) = C4 (REV §3.4; KEP RV8).
+6. **Gerbang κ-pilot:** himpunan tempat κ dihitung adalah 150 teks fraud, sesuai karakteristik operasi PS §D. Prevalensi bukti 0,2 belum ada di PS §D (KEP RV5; REV §3.2).
+7. **Tiga angka yang dibulatkan dua kali** dikutip dengan presisi PS: 0,0675, 0,0705 dan 0,0195 (REV §0, §3.1).
+8. **Rujukan metode** yang dipakai REV (M01–M09, M11–M13) ditambahkan ke REV §6, dengan bentuk sitasi dari ADD4.
+
+**Asumsi tenaga** (REV §5, belum diukur): pilot (gerbang κ-pilot) sekitar 13–27 jam, anotasi utama sekitar 68–135 jam, keduanya ditambah adjudikasi. Bila H2.2 dibuat berdaya dengan sekitar 1.000 teks sah, anotasi utama naik menjadi sekitar 114–228 jam (sensus 713 + 1.000 teks sah) atau 101–203 jam (519 wakil klaster + 1.000 teks sah). Penulisan varian C4 sekitar 100–150 jam.
 
 ---
 
@@ -401,13 +436,13 @@ Seluruh bagian ini **eksploratif**. Label tipe Naude adalah label skema fraud, b
 
 ### 9.1 Pokok per lensa
 
-Laporan keempat lensa diteruskan orkestrator ke hakim dan sintesis ini; laporan itu tidak tersimpan sebagai berkas di repositori. Penimbangan hakim tercatat di KEP §4 dan §9. Angka lensa yang tidak tereproduksi di `results/` atau tidak berasal dari sumber primer yang dikutip **tidak dipakai** (KEP §4 butir 5).
+Laporan keempat lensa diteruskan orkestrator ke hakim dan sintesis ini; laporan itu tersimpan apa adanya di `data/g0-agent-records/panel_*.json`. Penimbangan hakim tercatat di KEP §4 dan §9. Angka lensa yang tidak tereproduksi di `results/` atau tidak berasal dari sumber primer yang dikutip **tidak dipakai** (KEP §4 butir 5).
 
 - ***Prior-art killer*** (rekomendasi REVISE; NO-GO bila kebaruan metodologis dituntut):
   - C1 inkremental: P01, N33, N34, dan karya EMSCAD di MPA §(c) C1. Revisi C1 pun sudah punya preseden: P05 untuk kontrol yang dipadankan kemiripan dan P22 untuk *cluster bootstrap*.
   - C2 sempit tetapi orisinal (P06, P13; P10 sebagai bantahan konstruk).
   - C3 inkremental (P08; P06 Tabel 7).
-  - Temuan 1-NN sudah terbit sebagai fenomena (P04, P16). M4 tetap mengikuti M1 juga pada PURGED (0,8340 lawan 0,8529; R2 §5).
+  - Temuan 1-NN sudah terbit sebagai fenomena (ADD3 P04). P16 tidak mendukung: kutipan "competitive with BERT" merujuk ke BowTrain, dan 1-NN (BowDist-1) rata-rata 0,765 lawan BERT 0,881 (Tabel 1; VER `verify_new-prior-art.json` P16). M4 tetap mengikuti M1 juga pada PURGED (0,8340 lawan 0,8529; R2 §5).
   - Lensa ini menambah 24 karya baru (ADD3).
 - **Signifikansi** (REVISE):
   - C1 penting sebagai cara membaca skor EMSCAD: 1-NN 0,930 lawan 0,941, residu setelah dedup eksak +0,060 (R2 §5, §6.1), dan urutan model yang tidak berubah oleh *purge*.
@@ -420,7 +455,7 @@ Laporan keempat lensa diteruskan orkestrator ke hakim dan sintesis ini; laporan 
   - Prior κ untuk C2 rendah. π0 bergantung pada *codebook*: RP98 68,0–78,8%; profil kosong 67,8% fraud lawan 16,0% sah (R5 §6).
   - H3.1 terkonfon kemiripan sisa (PS §A2).
   - Kerangka C5 dipilih menurut hasil (RP55; RP52).
-  - Label galat tipe I keliru (O2; diverifikasi KEP H3).
+  - Label galat tipe I keliru (O2; diverifikasi KEP H3; diperbaiki di commit `c9b9087`, §8).
   - Struktur angkatan `job_id` (RP35).
   - *Tidak dipakai:* `checks1-4.json` di *scratchpad*, termasuk Spearman 0,48 dan eksposur 38,6% pada split per `job_id`.
 - ***Steelman*** (REVISE):
@@ -436,7 +471,7 @@ F1–F6 diperlakukan sebagai asumsi yang diuji, bukan diwarisi.
 |---|---|---|
 | F1 peringkat v1 dan skor kasar juri 6,6 | **Terbantah sebagai bukti** | Juri v1 sendiri menyebut 6,6 belum ditelaah adversarial (V1-README "Skor Kandidat"). Sub-skor diberikan sebelum P01, P04, P06, P08 dan P13 diketahui. Tidak ada skor v1 yang dibawa ke depan. |
 | F2 penurunan prioritas *Counterfactual Job Scam Detection* | **Sebagian ditegakkan** | Tegak sebagai judul utama: hanya 10 dari 866 fraud (1,2%) punya tetangga sah ≥ 0,8 (R5 §4). Tidak tegak sebagai peringkat orisinalitas, karena C1/C3 sama inkrementalnya dengan C4. |
-| F3 "text-decidability" sebagai konstruk pusat; Modul A/B | **Terbantah** (konstruk); **melemah** (modul) | Konstruk sudah ada sejak P06; P10. Aturan H2 v1 hampir tidak dapat lulus: P(terdukung) 0,000 / 0,097 / 0,828 pada κ 0,27 / 0,45 / 0,6 (PS §C). |
+| F3 "text-decidability" sebagai konstruk pusat; Modul A/B | **Terbantah** (konstruk); **melemah** (modul) | Metode koding kehadiran bukti/isyarat sudah terbit (P06, P13); konstruknya analog, bukan identik (VER `verify_new-prior-art.json` P06, P13). P10: yang tak teramati manusia masih dapat dideteksi mesin. Aturan H2 v1 hampir tidak dapat lulus: P(terdukung) 0,000 / 0,097 / 0,828 pada κ 0,27 / 0,45 / 0,6 (PS §C). |
 | F4 R-a sampai R-f | **Melemah** | Pencarian R-a melewatkan P01, P04, P05, P06, P08 dan P13. R-e3 masih melebih-lebihkan spesifisitas. |
 | F5 kesimpulan agen *prior art* | **Melemah** | "Tidak ada *pre-emption* penuh" hanya untuk klaim yang dibatasi ke EMSCAD. Angka "10–15%" dibuang. |
 | F6 rencana R2 konfirmatori; pemeriksaan ketahanan sebagai konfirmasi independen | **Ditegakkan (koreksi R4 berlaku)** | Rencana tidak buta; variasi ketahanan berbagi partisi; EQUALISED adalah kontras primer dengan satu *draw* (R4 §5–6). |
@@ -445,10 +480,10 @@ F1–F6 diperlakukan sebagai asumsi yang diuji, bukan diwarisi.
 
 | Isu | Posisi lensa | Penimbangan hakim |
 |---|---|---|
-| Putusan keseluruhan | Keempatnya REVISE; *prior-art killer* menambah syarat NO-GO. | Syarat itu diadopsi sebagai pemicu RV7(a). |
-| Calon inti | *Steelman*: S*. Signifikansi: catatan "membaca skor EMSCAD". *Prior-art killer* dan validitas: C2. | C2 dipilih, karena hanya C2 yang tidak dinilai inkremental oleh lensa mana pun. S* dan catatan EMSCAD diizinkan sebagai bab non-baru (pivot A, D). |
+| Putusan keseluruhan | Keempatnya REVISE; *prior-art killer* menambah syarat NO-GO. | Syarat itu diadopsi sebagai pemicu RV7(a). Setelah verifikasi independen: P06 (AbuseEval v1.0, LREC 2020), lapisan anotasi baru atas OLID/OffensEval, menunjukkan bahwa bentuk kontribusi C2 dapat terbit di venue yang realistis (KEP §9). |
+| Calon inti | *Steelman*: S*. Signifikansi: catatan "membaca skor EMSCAD". *Prior-art killer* dan validitas: C2. | C2 dan C5 sama-sama tidak dinilai inkremental oleh lensa mana pun; C5 gugur karena validitas dan signifikansi rendah. C2 dipilih karena lensa signifikansi menilainya klaim yang paling berpotensi signifikan (KEP §3, §9, dikoreksi setelah verifikasi independen). C4 tetap inti alternatif atas pilihan pengguna (RV7(b), RV8). S* dan catatan EMSCAD diizinkan sebagai bab non-baru (pivot A, D). |
 | F2 | Dua lensa: ditegakkan. Dua lensa: melemah. | Sebagian ditegakkan; pilihan pusat C2 atau C4 diserahkan kepada pengguna. |
-| Kelayakan C2 | Validitas: prior κ 0,03–0,31. *Prior-art killer*: P06 κ 0,61. | Kedua prior lemah. Yang dipakai adalah gerbang pilot dengan NO-GO terkunci (RV5). |
+| Kelayakan C2 | Validitas: prior κ 0,03–0,31. *Prior-art killer*: P06 κ 0,61. | Kedua prior lemah. Yang dipakai adalah gerbang κ-pilot dengan NO-GO terkunci (RV5), dan G4 tetap sebagian sampai pilot itu (KEP §6). |
 | P06 dan C3 | *Prior-art killer*: Tabel 7 = kinerja detektor menurut kelas bukti. | Dikoreksi (tiga kelas). NO-GO C3 tetap atas dasar P08 dan plafon. |
 | EMSCAD | Signifikansi: tidak mewakili penipuan masa kini. | Diterima sebagai batas eksternal; tidak menggagalkan G2 untuk C2. |
 
@@ -458,8 +493,65 @@ Di titik-titik berikut, bukti di berkas lebih kuat atau berbeda dari klaim panel
 
 - **Kebaruan NEXT-NEAREST.** "NEXT-NEAREST tidak ditemukan di tempat lain" (*steelman*) adalah pernyataan pencarian. Bentuk kontrol yang dipadankan kemiripan sudah terbit (P05), sehingga kebaruan NEXT-NEAREST paling jauh berupa transfer domain.
 - **P06 sebagai prior κ.** κ 0,61 dari *prior-art killer* bukan prior yang sah untuk anotator eksternal yang buta (KEP §4 butir 2).
-- **Angka 32 di catatan orkestrator** tidak cocok dengan berkas: MANIFEST berisi 33 entri (§2.2).
-- **R-b.** KEP §5.2 menyatakan ADD3 belum dapat dibangun. Setelah perbaikan skrip, ADD3 kini dapat dibangun (§4.4), tetapi kriteria RV4 lainnya (regenerasi MANIFEST, keluaran L1/L2, `16_r2_rerun_check.py`) belum terpenuhi. Pembaruan status ini **tidak mengubah keputusan**.
+- **Angka 32 di catatan orkestrator** adalah salah hitung: MANIFEST saat itu berisi 33 entri. Kini berisi 37 entri (§2.2).
+- **R-b.** Versi awal KEP §5.2 menyatakan ADD3 belum dapat dibangun. KEP §5.2 kini mencatat bahwa pernyataan itu sudah usang pada `e6a2666`: perbaikan skrip sintesis ini (id P diterima; §4.4) sudah ikut di commit itu. Sejak `d0fa42b` adendum (ADD3 dan ADD4) dibangun ulang dengan `--strict` dan keluar dengan kode 0: 131 karya masuk, 1 ditolak (§4.4). Dari kriteria RV4 lainnya, regenerasi MANIFEST dan dokumentasi pengecualian `16_r2_rerun_check.py` sudah selesai (`c9b9087`, `055af3f`; §2.2); keluaran L1/L2 belum ada. Pembaruan status ini **tidak mengubah keputusan**.
+
+### 9.5 Verifikasi adversarial independen pasca-keputusan
+
+Setelah KEP, REV dan laporan ini di-*commit* (`e6a2666`), alur kerja verifikasi independen menjalankan enam agen dengan akses baca saja. Rekaman mentahnya ada di VER (commit `83ec170`). Rincian penerapannya ada di KEP §11.
+
+| Rekaman VER | Peran | Hasil utama |
+|---|---|---|
+| `verify_new-prior-art.json` | Verifikasi ulang P01–P24, N33 dan N34 terhadap Crossref, OpenAlex, arXiv, DataCite dan ACL Anthology; repositori GitHub lewat `git ls-remote` dan *clone* dangkal | Ke-26 karya ada. Untuk P, menurut verifikator: 21 terkonfirmasi (termasuk P13) dan 3 dikoreksi (P09, P22, P24). Karena bentuk nama penulis P13 lalu dikoreksi di ADD3, ADD3 mencatat P13 sebagai `corrected`; ADD3 kini berisi 20 karya `confirmed` dan 4 `corrected` (P09, P13, P22, P24; §4.4). Koreksi isi: kontrol seukuran N34 ada pada test set; nol P01 bergantung pada regularisasi; P06/P13 hanya menerbitkan metode, bukan konstruk; P16 tidak mendukung klaim 1-NN. |
+| `verify_eponyms-sample.json` | Eponim metode statistik, dan sampel sistematis 15 karya adendum bagian 1–2 | 8 eponim yang diminta dan 7 metode tambahan terkonfirmasi; 14 di antaranya menjadi ADD4 M01–M14 (Spearman 1904 tidak dimasukkan). Sampel: 13 dari 15 terkonfirmasi dari rekaman primer; 0 galat bibliografis berat pada 13 karya yang dapat diperiksa (batas atas Clopper–Pearson satu sisi 95% 20,6%). Selisih kecil N53 dan N64; N10 dilebih-lebihkan di matriks; N28h dan N39 (GitHub) tidak dapat diverifikasi karena HTTP 403. |
+| `verify_adversary-NO-GO.json` | Peninjau adversarial yang mencari NO-GO | Putusan NO-GO; menilai REVISE "partly" dipakai untuk menghindari NO-GO; 13 butir `errors_found`. |
+| `verify_adversary-against-harshness.json` | Peninjau adversarial terhadap kekerasan putusan | Putusan REVISE; C4 dinilai terlalu rendah; RFC-Bench (L094) sebagai preseden C4; 11 butir `errors_found`. |
+| `verify_statistics-code.json` | Audit statistik dan kode `40_power_sim.py` | 185 angka diperiksa; tidak ada *bug* estimator. Tiga selisih pembulatan ganda (0,068, 0,071, 0,020). Masalah desain: label konfirmatori H1.1/H3.1/H5.1, daya H1.1 yang hanya NB, daya H2.2 yang optimistis, Holm yang belum dibawa ke aturan keputusan, H1.3 yang tidak buta untuk τ ≥ 0,6, dan himpunan κ pilot. |
+| `verify_meta-judge.json` | Hakim meta atas kelima rekaman di atas | `decision_stands` true, `final_verdict` REVISE; 28 perubahan wajib; 8 temuan ditolak; 6 perbedaan pendapat tersisa. |
+
+**Putusan hakim meta per kriteria** (`criteria`): G1 sebagian (celahnya cakupan pencarian, bukan *pre-emption*); G2 sebagian; G3 lulus, dengan kualifikasi bahwa premis C2 hanya didukung proksi; G4 sebagian, tidak terbukti tidak layak; G5 gagal sebagaimana dispesifikasikan, dapat diperbaiki dengan kerja CPU dan kertas; G6 lulus. Aturan REVISE dipatuhi, tetapi kriteria keluar perlu diperketat. **Keputusan tetap REVISE dengan default NO-GO.** Tidak ada yang dinaikkan menjadi GO.
+
+**Yang berubah.** Daftar lengkap per berkas ada di KEP §11 dan [daftar-perubahan.md](daftar-perubahan.md), bagian terakhir.
+- KEP:
+  - alasan memilih C2 diperbaiki, karena C5 juga tidak dinilai inkremental;
+  - RV1 mensyaratkan badan jurnal Jobu dan artikel Sun terbaca pada teks penuh;
+  - G4 tidak dapat dinyatakan lulus di G0b;
+  - RV3(e)–(i) ditambahkan: simulasi daya H2.2 sebagai dasar pilihan jalurnya, tingkat Holm untuk IK, daya H1.1 di bawah SE gabungan, pembatasan H1.3, dan sensitivitas galat asimetris H2.1;
+  - aturan default: kriteria khusus inti hanya dinilai untuk inti yang dipilih di RV7(b); akibat yang lebih sempit di baris kriteria atau syarat G0b berlaku, yaitu kegagalan yang milik satu inti hanya mengakhiri inti itu, dengan satu peralihan inti sebelum tanggal batas (keputusan orkestrator, KEP §11.7); kegagalan RV2, RV3(a), RV4, RV7(a) bila jawabannya "ya", RV7(b) atau RV7(d) memberi NO-GO untuk seluruh arah (daftar diperluas oleh keputusan orkestrator, KEP §11.7); arah ini NO-GO bila tidak ada inti yang tersisa;
+  - RV7(d): tanggal batas G0b, dengan NO-GO bila terlewati; tanggal itu hanya boleh diundur satu kali, dengan alasan tertulis; ditetapkan bersama pilihan inti RV7(b) sebelum RV1;
+  - RV7(e): pengguna memilih jalur H2.2 setelah simulasi RV3(e), sebelum RV5 dan G0b;
+  - RV8: jalur keluar untuk C4;
+  - pemeriksaan ulang kriteria keluar (KEP §11.7): jalur (i) yang anggarannya tidak terkonfirmasi di RV5 diganti menjadi (ii); G0b diadakan (ulang) untuk inti baru setelah peralihan inti; L1/L2 bukan syarat G0b untuk inti mana pun; syarat tanpa [BELUM] dibatasi pada baris konfirmatori C1/C3 dan baris inti yang dipilih; G2, G3 dan G6 tidak boleh gagal di G0b, dan G2–G4 untuk C4 tidak boleh gagal di RV8; pemulihan H3.1 hanya bila MDE80 ≤ SESOI 0,10; kutipan C4 di RV2;
+  - keputusan orkestrator (KEP §11.7): prinsip kegagalan per inti menggantikan pengecualian per kasus; setelah pilot gagal (pilot κ untuk C2, pilot penulisan untuk C4), inti itu berakhir, dengan peralihan hanya bila inti lain belum berakhir dan peralihan satu kali belum dipakai, di bawah tanggal batas baru menurut catatan pasca-pilot, yang bersama RV7(a), RV7(c) dan tanggal batas pilot menjadi prasyarat G0b (KEP §6, RV5, RV7, RV8); kriteria yang bukan syarat G0b diklasifikasi (L1/L2, baris C1/C3 RV3, RV6); baris C1/C3 hanya konfirmatori bila kriteria keluar RV3-nya terpenuhi dan di-*commit* sebelum hasilnya ada; klaim RV2 diperbarui setelah langkah 4, 7 dan (inti C4) 10, lalu dibekukan dengan sha256 sebelum G0b (KEP §7 langkah 3);
+  - P06 sebagai preseden venue; kualifikasi G3 untuk C2; koreksi N34, P01 dan P16; Vidros 2017 dan N29 mempersempit signifikansi C2; status integritas.
+- REV: label deskriptif H1.1/H3.1/H5.1; daya H1.1 dan H2.2 dari PA; pilihan desain H2.2; H4.1 diperbaiki dan H4.3 baru; H1.3 dibatasi; Holm; kutipan galat tipe I; gerbang κ-pilot; rujukan metode; tiga angka pembulatan ganda (§8).
+- Data (commit `d0fa42b`): koreksi adendum bagian 1–3, bagian 4 baru (M01–M14), *override* L029, koreksi matriks, kedua skrip pembangun (§4.3–4.4).
+- Langkah R6b (commit `055af3f`): `research/phase0/src/41_power_addendum.py` menulis `results/power_addendum.{json,md}` (PA). Skrip ini hanya membaca `results/power_sim.json`, tidak melatih apa pun, dan memakai pendekatan normal bentuk tertutup. PA tercantum di MANIFEST (37 entri). PA tidak menggantikan simulasi yang diminta RV3(e).
+- Laporan ini, README v2, hasil-reproduksi dan daftar perubahan diperbarui sesuai keadaan di atas.
+
+**Yang disesuaikan, bukan diterapkan apa adanya.**
+- Angka daya H2.2 hakim meta (MDE80 0,104–0,123 pada α 0,025 sebelum atenuasi, faktor 0,82–0,93) adalah perkiraan kasar yang menurut hakim meta sendiri tidak ada di `results/`. Yang dipakai adalah PA, yang dihasilkan skrip yang di-*commit*. Hasilnya sejalan dengan perkiraan itu: tanpa galat label PA memberi 0,110–0,121 (hakim meta 0,104–0,123), dan setelah atenuasi MDE80 skala benar 0,129–0,141 pada κ 0,45 dengan 300 teks sah, di dalam rentang "realistis" hakim meta sekitar 0,10–0,15 (§8).
+- Hakim meta menulis MANIFEST 35 entri. Setelah PA ditambahkan, MANIFEST berisi 37 entri (§2.2).
+
+**Yang ditolak hakim meta** (`rejected_findings`, 8 butir):
+1. Putusan keseluruhan NO-GO dari peninjau NO-GO. Kritik atas analogi P13 diterima, tetapi P06 menunjukkan bentuk kontribusi C2 dapat terbit.
+2. "G3 hanya sebagian, jadi REVISE tidak tersedia". G3 tidak dapat menuntut pengukuran Fase 1 lebih dulu.
+3. "L1/L2 tidak perlu dikerjakan karena C1 NO-GO". Ditolak sebagian: L1/L2 murah dan mendukung bab replikasi C1 serta pivot D, tetapi bukan syarat G0b untuk inti C2; KEP §6 memberlakukan hal yang sama untuk inti C4.
+4. C4 sebagai inti. Pilihan inti adalah keputusan pengguna (RV7(b)); cacat strukturalnya (C4 tanpa jalur keluar) diperbaiki dengan RV8.
+5. Mengimpor kontras macro-F1 ≈ +0,058 dari skrip *scratch* peninjau. Angka itu tidak ada di `results/`; sebagai gantinya RV6 mengizinkan perhitungan ulang macro-F1 dengan skrip yang di-*commit*.
+6. "Daya H1.1 0,57 salah lapor". Yang terjadi adalah kelalaian, bukan salah lapor; daya di bawah SE gabungan kini dicantumkan.
+7. Catatan kode kecil (interpolasi MDE, RNG, *thread pinning*). Tidak mengubah kesimpulan; ditunda ke putaran RV3.
+8. N39 dan N28h yang tidak dapat diverifikasi. Diterima sebagai masalah label; NO-GO C1 bersandar pada P01, N33 dan L084.
+
+**Perbedaan pendapat yang tersisa** (`residual_disagreements`):
+1. Apakah *reviewer* di venue sumber daya akan menerima C2 sebagai lebih dari "AbuseEval untuk EMSCAD". Belum dapat dinilai sebelum ada hasil.
+2. Apakah H2.2 dapat diberi daya dengan biaya anotasi yang layak. Hakim meta memperkirakan beberapa ratus sampai lebih dari seribu teks sah. PA kini menunjukkan sekitar 1.000 teks sah pada κ 0,45 (§8). Bila anggaran RV5 tidak cukup, signifikansi C2 menyusut dan G2 dapat gagal di G0b.
+3. Apakah G3 untuk C2 "lulus dengan kualifikasi" (hakim meta) atau "sebagian" (peninjau NO-GO). Bedanya hanya pada label formal, bukan pada pekerjaan yang harus dilakukan.
+4. C4 atau C2 sebagai inti Fase 1. Diserahkan kepada pengguna (RV7(b)), kini dengan jalur RV8.
+5. Peninjau NO-GO tetap menilai REVISE ini sebagian menunda NO-GO. Kriteria keluar yang diperketat (aturan teks penuh RV1, G4 tidak dapat dinyatakan lulus, syarat daya H2.2, tanggal batas) mengurangi risiko itu, tetapi tidak menghapusnya.
+6. Gerbang κ-pilot lulus dengan peluang hanya 0,41–0,42 bila κ sebenarnya 0,5 (PS §D), dan prior manusia-manusia terdekat pada lowongan adalah 0,27 lalu 0,03. Pilot itu bisa mengakhiri jalur BTDM. Risiko ini diterima, dibatasi aturan berhenti yang dikunci, dan belum terselesaikan.
+
+**Batas verifikasi.** Verifikasi ini mengurangi risiko hakim tunggal, tetapi tidak menggantikan G0b, yang tetap mensyaratkan peninjau independen (KEP §10). Cakupannya P01–P24, N33, N34, sampel 15 karya, dan 8 + 7 eponim metode; karya lain di adendum dan inventaris tidak diverifikasi ulang.
 
 ---
 
@@ -467,24 +559,32 @@ Di titik-titik berikut, bukti di berkas lebih kuat atau berbeda dari klaim panel
 
 **Keputusan: REVISE (arah ini belum boleh masuk Fase 1).**
 
-- **Penilaian kriteria** (KEP §2): G1 orisinalitas sebagian; G2 signifikansi sebagian; G3 premis empiris lulus; G4 kelayakan sebagian; G5 rancangan statistik gagal dalam spesifikasi saat ini tetapi dapat diperbaiki; G6 integritas lulus.
+- **Penilaian kriteria** (KEP §2): G1 orisinalitas sebagian; G2 signifikansi sebagian; G3 premis empiris lulus untuk premis C1 yang direvisi, dan untuk C2 hanya pada tingkat proksi; G4 kelayakan sebagian; G5 rancangan statistik gagal dalam spesifikasi saat ini tetapi dapat diperbaiki; G6 integritas lulus.
 - **Keputusan per komponen** (KEP §3):
   - C1 sebagai kebaruan: NO-GO. C1 sebagai estimasi: REVISE (replikasi non-baru).
-  - C2: REVISE, kandidat inti satu-satunya, bersyarat.
-  - C3 2×2: NO-GO. H3.1: deskriptif kecuali daya ≥ 0,8.
+  - C2: REVISE, kandidat inti yang direkomendasikan hakim, bersyarat. C4 adalah inti alternatif bila pengguna memilihnya (RV7(b), RV8).
+  - C3 2×2: NO-GO. H3.1: deskriptif kecuali RV3 menunjukkan MDE80 ≤ SESOI 0,10 (daya ≥ 0,8 pada SESOI; kriteria keluar RV3) dan hasil itu di-*commit* sebelum hasil H3.1 ada (KEP §6).
   - C4: ditunda. C5: NO-GO sebagai uji konfirmatori.
   - Pivot A: bukan inti. Pivot B: belum terverifikasi (cadangan). Pivot C: ditunda. Pivot D: produk sampingan yang diizinkan.
-- **Revisi terbatas RV1–RV7 dan gerbang G0b** (KEP §6):
-  - Aturan bawaan: bila satu kriteria keluar wajib tidak terpenuhi, putusan G0b adalah NO-GO.
-  - Bila RV1 menemukan putusan *preempts* untuk irisan EMSCAD C2, hasilnya NO-GO.
-  - Bila jawaban pengguna untuk RV7(a) adalah "ya, kebaruan metodologis dituntut", hasilnya NO-GO.
-  - Lulus G0b hanya mengizinkan pilot G1.
+- **Revisi terbatas RV1–RV8 dan gerbang G0b** (KEP §6):
+  - Aturan default: kriteria khusus inti hanya dinilai untuk inti yang dipilih di RV7(b). Satu prinsip: kegagalan yang milik satu inti hanya mengakhiri inti itu. Untuk C2: RV1, RV3(d), (e) dan (i), RV5, penolakan pilot κ di RV7(c), RV7(e), pilot κ, dan setiap syarat G1–G6 yang dinilai untuk C2 di G0b; untuk C4: penolakan pilot penulisan di RV7(c), RV8, pilot penulisan, dan setiap syarat G1–G6 yang dinilai untuk C4 di G0b. Setelah satu inti berakhir, pengguna boleh mengganti RV7(b) ke inti lain satu kali untuk seluruh arah, secara tertulis, sebelum tanggal batas yang berlaku (RV7(d), atau tanggal batas baru setelah pilot gagal), bila inti lain itu belum berakhir; kriteria inti itu lalu berlaku, dan G0b diadakan (ulang) untuknya sebelum tanggal batas itu. Kegagalan kriteria yang bukan milik satu inti (RV2, RV3(a), RV4, RV7(a) bila jawabannya "ya", RV7(b) dan RV7(d), termasuk G0b yang belum diadakan pada tanggal batas yang berlaku, yaitu RV7(d) atau, setelah pilot gagal, tanggal batas baru) memberi NO-GO untuk seluruh arah. Arah ini NO-GO bila tidak ada inti yang tersisa; pivot B atau D lalu dinilai. Bukan syarat G0b untuk inti mana pun: L1/L2 (RV3(b)), RV3(c), (g) dan (h) beserta baris konfirmatori C1/C3 (konfirmatori hanya bila kriteria keluar RV3-nya terpenuhi dan di-*commit* sebelum hasilnya ada; selain itu deskriptif, terlepas dari G0b), dan RV6 (wajib sebelum pivot B dinilai). RV3(f) dinilai untuk keluarga Holm inti yang dipilih sebagai bagian dari G5.
+  - RV1: badan jurnal Jobu dan artikel Sun wajib terbaca pada teks penuh; dari Lee & Cho dan Wang POM paling banyak satu boleh tetap tak terbaca. Teks berbayar dibaca lewat akses perpustakaan, atau lewat salinan dari penulis atau pembelian dengan persetujuan pengguna (KEP §8). Bila syarat teks penuh ini tidak terpenuhi, atau RV1 menemukan putusan *preempts* untuk irisan EMSCAD C2, inti C2 berakhir menurut aturan default.
+  - RV3(e) dan RV7(e): setelah simulasi RV3(e) dan sebelum RV5, pengguna memilih jalur H2.2: (i) sekitar 1.000 teks sah atau (ii) H2.2 deskriptif dengan G2 untuk C2 dinilai ulang di G0b; bila G2 lalu gagal, inti C2 berakhir menurut aturan default. Bila anggaran dan tenaga jalur (i) tidak dapat dikonfirmasi di RV5, pengguna mengganti pilihannya menjadi (ii) secara tertulis sebelum RV5 ditutup. Kriteria keluar menilai H2.2 pada κ 0,45, α Holm 0,025 dan, untuk sensus, ρ 0,9; bila tidak terpenuhi, H2.2 deskriptif dan jalurnya dicatat sebagai (ii). RV3(f)–(i): tingkat Holm untuk IK, daya H1.1 di bawah SE gabungan, pembatasan H1.3, dan sensitivitas galat asimetris H2.1.
+  - Untuk inti C2: G4 tetap sebagian setelah RV5 (untuk inti C4, G4 dinilai di RV8), karena κ nyata hanya dapat diketahui di pilot κ. G0b tidak dapat menyatakan G4 lulus. G2, G3 dan G6 tidak boleh dinilai gagal untuk inti yang dipilih; bila salah satunya gagal, inti itu berakhir menurut aturan default.
+  - Bila jawaban pengguna untuk RV7(a) adalah "ya, kebaruan metodologis dituntut", hasilnya NO-GO. RV7(a) dan RV7(c) (persetujuan pilot untuk inti yang dipilih beserta tanggal batas pilot, dihitung sejak G0b lulus; bila pilot ditolak sebelum G0b, inti itu berakhir, dan penolakan setelah G0b dihitung sebagai pilot gagal) dicatat tertulis sebelum G0b, bersama catatan pasca-pilot. Ketiganya prasyarat G0b: tanpa itu G0b tidak diadakan, dan tanggal batas yang berlaku tetap berjalan. Setelah peralihan inti, RV7(c) dan catatan pasca-pilot dibuat ulang untuk inti baru.
+  - RV7(b) dan RV7(d), sebelum RV1: pengguna memilih inti (C2 atau C4) dan menetapkan tanggal batas G0b. Bila G0b belum diadakan pada tanggal itu, NO-GO berlaku. Tanggal itu hanya boleh diundur satu kali, dengan keputusan tertulis beserta alasannya sebelum tanggal lama lewat; tanpa tanggal tertulis, RV7 tidak terpenuhi. Peralihan inti setelah satu inti berakhir mengikuti aturan default di atas.
+  - RV8 (hanya bila RV7(b) = C4): penilaian G1–G6 untuk C4 tanpa penulisan item (L085 dan L094 wajib terbaca pada teks penuh; *preempts* menggagalkan G1 untuk C4; G2–G4 tidak boleh bernilai gagal), perbaikan H4.1, dan protokol penulisan di atas kertas dengan aturan henti pilot penulisan yang dikunci sebelum G0b.
+  - Lulus G0b hanya mengizinkan pilot κ (inti C2, gerbang κ-pilot) atau pilot penulisan kecil (inti C4, RV8).
+  - Bila pilot gagal (gerbang κ-pilot untuk C2, KEP RV5; aturan henti pilot penulisan untuk C4, KEP RV8): inti itu berakhir. Peralihan ke inti lain hanya tersedia bila inti lain belum berakhir dan peralihan satu kali belum dipakai. Pilot tanpa hasil pada tanggal batas pilot (dihitung sejak G0b lulus) dihitung gagal, begitu pula penolakan pilot setelah G0b. Catatan pasca-pilot (beralih atau tidak, dengan lama tanggal batas baru; atau "peralihan tidak tersedia") dibuat sebelum G0b sebagai prasyarat G0b. Tanggal batas baru dihitung dari saat pilot gagal dan mengikuti aturan RV7(d) (diundur paling banyak satu kali); kriteria inti baru serta G0b untuknya wajib sebelum tanggal itu, dan bila tidak, NO-GO saat tanggal itu lewat. Bila tidak beralih, atau peralihan tidak tersedia, NO-GO berlaku saat pilot gagal, dan pivot B atau D dinilai. Bab replikasi C1 dan pivot D tetap diizinkan sebagai produk sampingan non-baru dalam semua kasus (KEP §3).
+  - Waktu, MANIFEST dan kasus yang tidak diatur (KEP §6): G0b diadakan pada tanggal putusan tertulis peninjau, sebelum tanggal batas yang berlaku; mengganti RV7(b) sebelum inti berakhir memakai peralihan satu kali; penarikan persetujuan RV7(c) sebelum G0b lulus adalah penolakan, dan setelahnya pilot gagal; bila inti baru berakhir sebelum tanggal batas baru, NO-GO saat itu; keluaran khusus inti (berkas `results/` dari kriteria milik satu inti, termasuk RV3(f)) yang tidak tercantum di MANIFEST atau hash-nya tidak cocok adalah kegagalan inti itu, bukan RV4; aturan yang bertentangan mengikuti butir KEP §6 yang khusus, dan selain itu, serta untuk situasi yang tidak diatur, berlaku tafsiran yang lebih cepat menuju NO-GO. Bila ringkasan ini berbeda dari KEP §6, KEP §6 yang berlaku.
+- **Setelah verifikasi adversarial independen** (§9.5; KEP §11): keputusan tetap REVISE dengan default NO-GO. Jalur C2 menjadi lebih berat: H2.2 butuh sekitar 1.000 teks sah atau turun menjadi deskriptif.
 
 ---
 
 ## 11. Keterbatasan
 
 - **Cakupan pencarian** (KEP §10; MPA §(d)): lihat §3.4. Verifikasi hakim sendiri terbatas pada abstrak P01 dan PDF P06. Karya ADD3 lain dipakai menurut tingkat baca yang tercatat.
+- **Cakupan verifikasi ulang independen** (§9.5): P01–P24, N33, N34 dan sampel sistematis 15 karya adendum bagian 1–2. Hasilnya 0 galat bibliografis berat pada 13 karya sampel non-GitHub yang dapat diperiksa. Repositori GitHub dalam sampel (N28h, N39) tidak dapat diverifikasi ulang karena HTTP 403. Karya lain di inventaris dan adendum tidak diperiksa ulang.
 - **Praspesifikasi tidak buta.**
   - Rencana R2 tidak buta (R4 §5).
   - Kriteria G0 ditetapkan setelah hasil Fase 0 diketahui (KEP §1).
@@ -498,29 +598,39 @@ Di titik-titik berikut, bukti di berkas lebih kuat atau berbeda dari klaim panel
   - Ada struktur angkatan `job_id` (RP35).
   - Label Naude tanpa lisensi dan tanpa kesepakatan (R5 §8).
   - Lisensi Mafindo hanya berupa tag dari pengunggah (KEP §2 G4).
-- **Ketergantungan layanan hidup.** RP49 bergantung pada `datasets-server` Hugging Face (R4 §7 butir 5). `r2_rerun_check.json` tidak diregenerasi oleh `run_all.sh` (R4 §7 butir 7).
+- **Ketergantungan layanan hidup.** RP49 bergantung pada `datasets-server` Hugging Face (R4 §7 butir 5). `r2_rerun_check.json` tidak diregenerasi oleh `run_all.sh` (R4 §7 butir 7); pengecualian itu didokumentasikan di komentar `run_all.sh`.
 - **Reproduksi parsial pada ulang ruang-bersih.** Hanya 233 dari 2.190 unit R2, 11 dari 139 unit R3, dan 3 dari 30 partisi R5 yang dihitung ulang dari nol. Sisanya diperiksa lewat agregat (R4 §7 butir 4).
-- **Hakim tunggal.** Kerangka dan kriteria disusun oleh orkestrator yang sama, sehingga tidak independen (KEP §10). Laporan lensa panel tidak tersimpan sebagai berkas repositori (§9.1).
-- **Sintesis ini** tidak menjalankan model, anotasi, atau panggilan LLM. Pemeriksaan tambahannya terbatas pada `git` baca saja, `sha256sum -c`, pembangunan ulang inventaris dan adendum di salinan terpisah, dan perbaikan minimal `build_addendum.py` (§4.4).
+- **Hakim tunggal.** Kerangka dan kriteria disusun oleh orkestrator yang sama, sehingga tidak independen (KEP §10). Verifikasi adversarial independen (§9.5) mengurangi risiko ini, tetapi tidak menggantikan G0b.
+- **Daya H2.2 dan H1.1 dari PA** memakai pendekatan normal bentuk tertutup dengan asumsi yang disebut di PA (ρ tidak diukur, lengan sah tanpa efek desain, galat label simetris, κ 0,45 interpolasi tanpa sumber). Simulasi RV3(e) belum dijalankan.
+- **Sintesis ini** tidak menjalankan model, anotasi, atau panggilan LLM. Pemeriksaan tambahannya terbatas pada `git` baca saja, `sha256sum -c`, pembangunan ulang inventaris dan adendum di salinan terpisah, dan perbaikan minimal `build_addendum.py` (§4.4). Pembaruan setelah verifikasi independen juga tidak melatih model; PA hanya membaca `power_sim.json`.
 
 ---
 
 ## 12. Langkah berikutnya
 
-Urutan mengikuti KEP §7. Butir yang memerlukan persetujuan eksplisit pengguna tercantum di KEP §8.
+Urutan mengikuti KEP §7: butir 1–11 sama dengan langkah 1–11 di sana, dan langkah 12 KEP (pilot) digabung ke butir 11. Butir yang memerlukan persetujuan eksplisit pengguna tercantum di KEP §8.
 
-1. **Orkestrator** meng-*commit* artefak G0 (KEP, REV, `power_sim.*`, `src/40_power_sim.py`, adendum bagian 1–3 dan keluarannya, `tools/build_addendum.py`, keempat dokumen v2 ini) dan meregenerasi MANIFEST agar mencakup `power_sim.*` (RV4).
-2. **RV2:** tulis ulang klaim. Pemeriksaan `grep` atas kalimat klaim harus menemukan 0 kemunculan "pertama", "first", "protokol baru", "interaksi orisinal" atau "text-decidability" (kecuali kutipan v1). **RV3(a):** perbaiki label galat tipe I di `40_power_sim.py` dan REV.
-3. **RV1:** penutupan kebaruan untuk badan jurnal Jobu, Lee & Cho, Wang POM, artikel Sun, teks penuh P01, naskah Xiao, dan repositori N67. Teks berbayar dibaca pengguna lewat akses perpustakaan, tanpa membeli.
-4. **RV3(b)–(d):**
-   - bekukan prediksi L1 dengan sha256, lalu jalankan L1/L2 di CPU;
+1. **Selesai.** Orkestrator meng-*commit* artefak G0: `power_sim.*`, `src/40_power_sim.py` dan MANIFEST 35 entri di `c9b9087`; KEP, REV, adendum bagian 1–3 dan keluarannya, `tools/build_addendum.py` dan dokumen v2 ini di `e6a2666`. Setelah verifikasi independen: VER di `83ec170`, koreksi data di `d0fa42b`, PA dan MANIFEST 37 entri di `055af3f` (RV4, kecuali L1/L2).
+2. **RV7(b) dan RV7(d), lebih dulu:** pengguna memilih inti Fase 1, C2 atau C4 (memilih C4 memerlukan persetujuan eksplisit, KEP §8), dan menetapkan tanggal batas G0b secara tertulis, sebelum RV1. RV1, RV3(e), RV5, RV7(e) dan RV8 bergantung pada inti yang dipilih, dan tanggal batas membatasi semua langkah berikut. Kriteria keluar RV1, RV3(d), (e) dan (i), RV7(e) dan RV5 (butir 4, 6 dan 7, serta RV3(d), (e) dan (i) di butir 5) hanya dinilai untuk inti C2; RV8 (butir 10) hanya untuk inti C4. Kegagalannya hanya mengakhiri inti itu (aturan default KEP §6). RV3(b), (c), (g), (h) dan RV6 (butir 5 dan 8) bukan syarat G0b untuk inti mana pun (C2 atau C4).
+3. **RV2:** draf klaim ditulis di butir ini, lalu diperbarui setelah butir 4 (batas cakupan pencarian dan putusan *partially* RV1), setelah butir 7 (untuk inti C2, status H2.2, ko-primer atau deskriptif, mengikuti jalur yang tercatat, termasuk peralihan ke (ii) di RV5 atau oleh kriteria keluar RV3) dan, untuk inti C4, setelah butir 10 (putusan RV8). Klaim dibekukan (sha256 di-*commit*) sebelum G0b (KEP §7 langkah 3). Untuk inti C4, klaim juga mengutip L065, L205, L085 dan L094 (KEP RV2); bila inti beralih, klaim diperbarui dan dibekukan lagi untuk inti baru sebelum G0b ulangnya. Pemeriksaan `grep` atas kalimat klaim harus menemukan 0 kemunculan "pertama", "first", "protokol baru", "interaksi orisinal" atau "text-decidability" (kecuali kutipan v1). **RV3(a):** selesai; label galat tipe I diperbaiki di `40_power_sim.py` dan PS (`c9b9087`) dan dikutip benar di REV §3.3.
+4. **RV1:** penutupan kebaruan untuk badan jurnal Jobu, Lee & Cho, Wang POM, artikel Sun, teks penuh P01, naskah Xiao, dan repositori N67. Jobu dan Sun wajib pada teks penuh. Teks berbayar dibaca pengguna lewat akses perpustakaan; bila tidak ada akses, lewat salinan dari penulis atau pembelian, keduanya hanya dengan persetujuan pengguna (KEP §8). Bila RV1 mengakhiri inti C2, berlaku aturan default KEP §6 (peralihan inti satu kali, sebelum tanggal batas).
+5. **RV3(b)–(i):**
+   - bekukan prediksi L1 dengan sha256 dan *commit* margin TOST H1.3 dari (h) sebelum L1 dijalankan, lalu jalankan L1/L2 di CPU; bila hasil L1 ada sebelum hash prediksi L1 dan margin (h) di-*commit*, H1.3 deskriptif;
    - simpan skor NEXT-NEAREST per item dan hitung SE klaster langsung;
    - simulasikan ulang H3.1 dengan E berkorelasi dengan s;
-   - hitung π0 untuk sekurang-kurangnya dua lebar *codebook*.
-5. **RV5:** protokol pilot G1 dan *codebook* di atas kertas (150 teks fraud, satu per klaster, plus 50 teks sah; dua anotator eksternal), aturan NO-GO terkunci, dan rencana lisensi. Belum ada pelabelan.
-6. **RV6:** penilaian meja pivot B. **RV7:** keputusan pengguna tentang kebaruan metodologis, pusat C2 atau C4, dan persetujuan pilot G1.
-7. **G0b:** tinjauan adversarial independen. Bila lulus dan disetujui pengguna, langkah berikutnya hanya pilot G1.
-8. **Tambahan dari sintesis ini:**
-   - jelaskan angka "32/32" atau perbaiki catatannya;
-   - putuskan apakah id P tetap dipakai (perluasan skrip) atau dipetakan ke X sesuai teks RV4;
-   - bangun ulang `matriks-prior-art.md` agar sitasinya sama dengan CSV yang sudah dikoreksi.
+   - (d) braket proksi regex/LLM untuk π0 pada dua lebar *codebook*, dengan dan tanpa bukti-karena-ketiadaan (π0 manusia baru dapat dihitung setelah anotasi);
+   - (e) simulasikan daya H2.2 (sensus berbobot teks dengan ρ_E, dan desain berbobot klaster) sebagai dasar pilihan jalur pengguna di RV7(e) (butir 6);
+   - (f) tetapkan tingkat IK atau aturan nilai p untuk setiap keluarga Holm;
+   - (g) daya H1.1 di bawah SE gabungan sudah dihitung di PA dan dicantumkan di REV §3.1;
+   - (h) batasi H1.3 konfirmatori pada kondisi yang belum dijalankan dan hitung margin TOST yang dapat dicapai;
+   - (i) simulasikan H2.1 dengan galat asimetris dalam kerangka PS §C.
+6. **RV7(e)**, bila RV7(b) = C2: pengguna memilih jalur H2.2, (i) sekitar 1.000 teks sah atau (ii) H2.2 deskriptif, setelah simulasi RV3(e) dan sebelum RV5.
+7. **RV5:** protokol pilot κ (gerbang κ-pilot) dan *codebook* di atas kertas (150 teks fraud, satu per klaster, plus 50 teks sah; dua anotator eksternal; κ dihitung pada 150 teks fraud), karakteristik operasi untuk prevalensi bukti 0,2, aturan NO-GO terkunci, anggaran menurut jalur H2.2 yang dipilih di RV7(e), dan rencana lisensi. Belum ada pelabelan.
+8. **RV6:** penilaian meja pivot B; boleh menghitung ulang macro-F1 dari keluaran R2 dengan skrip yang di-*commit*.
+9. **RV7(a) dan RV7(c):** keputusan pengguna tentang tuntutan kebaruan metodologis (bila ya, NO-GO) dan persetujuan pilot untuk inti yang dipilih (pilot κ untuk C2, pilot penulisan kecil untuk C4) beserta tanggal batas pilot (dihitung sejak G0b lulus); bila pilot ditolak sebelum G0b, inti itu berakhir. Keduanya, dan catatan pasca-pilot, dicatat sebelum G0b sebagai prasyarat G0b.
+10. **RV8**, hanya bila RV7(b) = C4.
+11. **G0b:** tinjauan adversarial independen, dengan putusan tertulis yang tercatat sebelum tanggal batas yang berlaku (RV7(d), atau tanggal batas baru setelah pilot gagal). Bila satu inti berakhir (di butir mana pun) dan pengguna beralih ke inti lain menurut aturan default KEP §6: kriteria khusus inti itu (C2: RV1, RV3(d), (e) dan (i), RV7(e) dan RV5 di butir 4–7; C4: RV8 di butir 10), pembaruan klaim (butir 3), RV7(c) dan catatan pasca-pilot untuk inti itu (butir 9), lalu G0b (ulang) untuk inti itu, semuanya sebelum tanggal batas yang berlaku. Bila lulus, dengan persetujuan RV7(c) yang sudah tercatat, langkah berikutnya hanya pilot κ (inti C2) atau pilot penulisan kecil (inti C4). Penolakan atau penarikan pilot setelah G0b, atau pilot tanpa hasil pada tanggal batas pilot, dihitung sebagai pilot gagal. Bila pilot gagal (gerbang κ-pilot untuk C2; aturan henti pilot penulisan untuk C4): inti itu berakhir; peralihan ke inti lain hanya bila inti lain itu belum berakhir dan peralihan satu kali belum dipakai, di bawah tanggal batas baru menurut catatan pasca-pilot, dihitung dari saat pilot gagal; bila tidak, NO-GO saat pilot gagal, dan pivot B atau D dinilai. Bab replikasi C1 dan pivot D tetap diizinkan sebagai produk sampingan non-baru (KEP §6, §3).
+12. **Tambahan dari sintesis ini:**
+   - angka "32/32": **selesai**; salah hitung, jumlah sebenarnya saat itu 33 (§2.2);
+   - id P: **selesai**; tetap dipakai, dan `build_addendum.py` menerima id P dan M (§4.4; KEP RV4);
+   - `matriks-prior-art.md`: beberapa paragraf disunting di `d0fa42b`, tetapi penyeragaman sitasi pendek di tabel MD dengan CSV masih terbuka (§4.4).
