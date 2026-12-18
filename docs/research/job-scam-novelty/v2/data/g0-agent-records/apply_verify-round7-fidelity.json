@@ -1,0 +1,121 @@
+{
+ "summary": "I diffed all five files across both rounds (bak_r6 → bak_r7 → current). Most mirrors now state the KEP §6 rules faithfully: laporan §10 and §12 (items 2, 9 and 11), daftar-perubahan E4 and G1, and REV §0, §3.2 and the §5 C4 row. The checked rules are the single switch for the whole direction, allowed only to a core not yet ended; the \"Setelah pilot gagal\" rule for both cores (pilot deadline, new deadline counted from the pilot failure under the RV7(d) one-postponement rule, NO-GO at pilot failure or when the new deadline passes); the G0b prerequisites, where only a written refusal of the pilot ends a core; and the classification.\n\nRemaining problems:\n(1) must_fix, a regression. The current round replaced \"lama tanggal batas baru\" with \"tanggal batas pilot\" in README \"Keputusan\" (line 114) and laporan §1 (line 40). Neither summary now mentions any post-pilot deadline. Both still tie the switch to an unqualified \"tanggal batas\", and the only deadline they name is RV7(d). daftar-perubahan H3 (line 494) still says §1 mirrors the \"prasyarat G0b\" decision.\n(2) should_fix. The round-7 change-log entries \"setelah pilot gagal\" (KEP:366, DP:455) still state \"NO-GO saat hasil pilot dicatat\" and \"bila tidak disetujui, inti itu berakhir\" as the \"Baru\" rule. Their only pointer covers the RV7(a)/(c) clause.\n(3) should_fix. The new C1/C3 timing condition (RV3 criteria committed before the results exist) is missing from the H3.1 labels in KEP §3, REV §0, §3.3, §3.6 and §4, and laporan §10. Even so, KEP §11.7 says the rule is aligned (\"selaras\") with KEP §3 H3.1.\n(4) should_fix, inside KEP itself. The RV7 row says \"tanggal batas (d) tetap berjalan\", but the G0b paragraph says \"tanggal batas yang berlaku\".\nNits: the REV §4 H1.3 label; an unqualified \"tanggal batas\" in laporan §10; the \"kegagalan per inti\" change-log pointer covers only the criteria lists; daftar-perubahan H5 does not log the README \"Keputusan\" rewrite.\n\nNumbers: no number was changed in either round. The only new numeric tokens are step, item, round and section references (langkah 5/8/9/11/12, putaran 5/6, butir 2/5/8/9/11, §-refs) and the existing commit e6a2666.\n\nMarkdown: every changed table row keeps its pipe count (KEP RV5/RV7/RV8 rows have 5; the new REV §5 C4 \"Aturan henti pilot\" row has 3, matching its table). Bold markers are balanced. The one odd single asterisk is inside `read_*.json` in backticks and was already there. List nesting is consistent.",
+ "findings": [
+  {
+   "severity": "must_fix",
+   "file": "README.md",
+   "location": "## Keputusan, line 114 (also laporan-revisi-g0.md §1, line 40)",
+   "problem": "The current round removed the only mention of the post-pilot new deadline from both top-level summaries. They now say the switch must happen 'sebelum tanggal batas' (unqualified) and that 'Aturan yang sama berlaku setelah pilot gagal'. The only deadline either paragraph names is RV7(d), with NO-GO if G0b is not held by it. KEP says a switch after a failed pilot runs under a new deadline counted from the pilot failure, and that a G0b re-held after a pilot failure is bound by that new deadline, not RV7(d). Scenario: G0b is held before RV7(d), the C2 pilot fails after RV7(d), and the post-pilot note says switch to C4. Read literally, README and laporan §1 give no switch and NO-GO; KEP allows the C4 switch and the re-held G0b until the new deadline. daftar-perubahan H3 still says §1 mirrors this decision.",
+   "evidence": "README.md:114 \"bila kriteria keluar G0b di §6 tidak terpenuhi, atau G0b belum diadakan pada tanggal batas RV7(d), putusannya otomatis menjadi NO-GO ... pengguna lalu boleh beralih ke inti lain satu kali untuk seluruh arah, secara tertulis, sebelum tanggal batas, bila inti lain itu belum berakhir. Aturan yang sama berlaku setelah pilot gagal (pilot κ untuk C2, pilot penulisan untuk C4), dengan catatan pasca-pilot dan tanggal batas pilot dicatat sebelum G0b sebagai prasyarat G0b.\" Round-7 text (bak_r7 README.md) was \"dengan pilihan pasca-pilot dan lama tanggal batas baru dicatat sebelum G0b\". laporan-revisi-g0.md:40 \"Aturan yang sama berlaku setelah pilot gagal, dengan catatan pasca-pilot dan tanggal batas pilot dicatat sebelum G0b sebagai prasyarat G0b. ... Bila G0b belum diadakan pada tanggal batas yang ditetapkan pengguna (RV7(d)), NO-GO juga berlaku\". KEP:146 \"sebelum tanggal batas yang berlaku (RV7(d), atau tanggal batas baru setelah pilot gagal)\"; KEP:147 \"Tanggal batas baru dihitung dari saat pilot gagal\"; KEP:369 \"G0b ulang setelah pilot gagal tunduk pada tanggal batas baru, bukan RV7(d)\". daftar-perubahan.md:494 \"§1, §9.5, §10 dan §12 butir 2, 9 dan 11: keputusan orkestrator \\\"prasyarat G0b, tanggal batas pilot dan label C1/C3\\\" (KEP §11.7) dicerminkan\".",
+   "fix": "In both paragraphs, change 'sebelum tanggal batas' to 'sebelum tanggal batas yang berlaku (RV7(d), atau tanggal batas baru setelah pilot gagal)'. Restore the new deadline in the post-pilot sentence, e.g. 'dengan catatan pasca-pilot (termasuk lama tanggal batas baru, dihitung dari saat pilot gagal) dan tanggal batas pilot dicatat sebelum G0b sebagai prasyarat G0b'. Qualify the final NO-GO sentence the same way: 'pada tanggal batas yang berlaku (RV7(d), atau tanggal batas baru setelah pilot gagal)'."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§11.7, entry \"Keputusan orkestrator: setelah pilot gagal\", line 366 (mirrored in daftar-perubahan.md H1, line 455)",
+   "problem": "The round-7 change-log entry still gives two superseded rules as current. (a) 'NO-GO berlaku saat hasil pilot dicatat': KEP §6 now sets NO-GO at the moment the pilot fails, and a pilot with no result by its deadline counts as failed. (b) 'bila tidak disetujui, inti itu berakhir': KEP now says only a written refusal ends a core, and a missing prerequisite is not a core failure. The only pointer, '(keputusan \"prasyarat G0b\" di bawah)', is attached to the final RV7(a)/(c) clause. Unlike the \"setelah pilot κ gagal\" entry, this one has no 'Dipersempit oleh' pointer. Scenarios: if a pilot reaches its deadline with no result, the entry's NO-GO time never arrives, while KEP §6 gives NO-GO on the pilot deadline. If RV7(c) is unrecorded when G0b is due, the entry ends the core and opens a switch, while KEP keeps the core, does not hold G0b, and lets the deadline run.",
+   "evidence": "keputusan-g0.md:366 \"Tanpa peralihan yang tersedia dan tercatat, NO-GO berlaku saat hasil pilot dicatat. ... RV7(c) kini berarti persetujuan pilot untuk inti yang dipilih; bila tidak disetujui, inti itu berakhir. RV7(a) dan (c) dicatat sebelum G0b dan menjadi prasyarat G0b (keputusan \\\"prasyarat G0b\\\" di bawah).\" daftar-perubahan.md:455 \"Baru: ... tanpa peralihan yang tersedia dan tercatat, NO-GO saat hasil pilot dicatat; ... RV7(c) berarti persetujuan pilot untuk inti yang dipilih, dan bila tidak disetujui inti itu berakhir; RV7(a) dan (c) dicatat sebelum G0b dan menjadi prasyarat G0b (keputusan \\\"prasyarat G0b\\\" di bawah).\" Current rule: KEP:147 \"Pilot yang belum memberi hasil tercatat pada tanggal batas pilot (RV7(c)) dihitung gagal pada tanggal itu ... NO-GO berlaku saat pilot gagal\"; KEP:162 \"Prasyarat yang belum ada bukan kegagalan inti. Yang mengakhiri inti hanya penolakan pilot di RV7(c)\".",
+   "fix": "Add a full-entry pointer to both entries, matching the 'setelah pilot κ gagal' entry: 'Dipersempit oleh keputusan \"prasyarat G0b, tanggal batas pilot dan label C1/C3\" di bawah (NO-GO saat pilot gagal; hanya penolakan pilot mengakhiri inti).' Alternatively, mark the superseded clauses as 'Lama:'."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§3, row \"C3 sebagai H3.1\", line 81; REV §0 lines 78 and 82, §3.3 line 547, §3.6 line 698, §4 line 741; laporan-revisi-g0.md §10 line 566",
+   "problem": "The new C1/C3 rule in KEP §6, first bullet, makes a C1/C3 row confirmatory only if its RV3 exit criterion is met AND committed before the results exist. Otherwise the row is descriptive. The H3.1 label in KEP §3, and every copy of it, still treats 'RV3 menunjukkan MDE80 ≤ SESOI' as enough to restore H3.1, with no timing condition. RV3(c) is now explicitly not a G0b condition, so it can be run late. Scenario: the RV3(c) re-simulation runs after main annotation has produced H3.1 results and shows MDE80 ≤ 0,10. KEP §3, REV and laporan §10 make H3.1 confirmatory; KEP §6 makes it descriptive. KEP §11.7 says the new rule is aligned ('selaras') with KEP §3 H3.1, which is only true for REV §3.1 H1.3.",
+   "evidence": "keputusan-g0.md:144 \"Baris C1/C3 hanya boleh konfirmatori bila kriteria keluar RV3-nya (hash prediksi L1, RV3(c) dan (h)) terpenuhi dan di-*commit* sebelum hasil yang bersangkutan ada; bila tidak, baris itu deskriptif, terlepas dari G0b.\" keputusan-g0.md:81 \"**Turun menjadi deskriptif** kecuali RV3 menunjukkan MDE80 ≤ SESOI 0,10 (daya ≥ 0,8 pada SESOI; kriteria keluar RV3)\". revisi-konstruk-dan-statistik.md:547 \"[deskriptif menurut KEP §3/RV3 kecuali RV3 menunjukkan MDE80 ≤ SESOI]\" (same label at :698 and :741); revisi-konstruk-dan-statistik.md:82 \"Hanya H3.1 yang dapat dipulihkan bila RV3 menunjukkan MDE80 ≤ SESOI (KEP §3).\" laporan-revisi-g0.md:566 \"H3.1: deskriptif kecuali RV3 menunjukkan MDE80 ≤ SESOI 0,10\". keputusan-g0.md:369 \"(selaras dengan REV §3.1 H1.3 dan §3 H3.1 di berkas ini)\".",
+   "fix": "Add the timing condition to the KEP §3 H3.1 row, e.g. '... kecuali RV3(c) menunjukkan MDE80 ≤ SESOI 0,10 dan hasil itu di-commit sebelum hasil H3.1 ada (§6 aturan default)'. Carry the same wording into REV §0, §3.3, §3.6 and §4, and laporan §10. Alternatively, drop the 'selaras ... §3 H3.1' claim at KEP:369."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§6, RV7 row, exit-criteria column, line 159",
+   "problem": "The RV7 row says that without (a) and (c) G0b is not held and 'tanggal batas (d) tetap berjalan'. The G0b prerequisite paragraph and the fifth default bullet say the deadline that keeps running is the applicable one, which after a pilot failure is the new deadline. After a switch, RV7(c) must be recorded again for the new core before the re-held G0b. Scenario: the C2 pilot fails after RV7(d) and the user switches to C4. While RV7(c) for the C4 pilot is not yet recorded, the RV7 row points at the RV7(d) date, which has already passed. The G0b paragraph points at the new deadline.",
+   "evidence": "keputusan-g0.md:159 \"(a) dan (c), termasuk tanggal batas pilot, dicatat sebelum G0b; tanpa keduanya G0b tidak diadakan (prasyarat G0b), dan tanggal batas (d) tetap berjalan.\" keputusan-g0.md:162 \"**Prasyarat** (tanpa ini G0b tidak diadakan, dan tanggal batas yang berlaku tetap berjalan)\". keputusan-g0.md:148 \"termasuk G0b yang belum diadakan pada tanggal batas yang berlaku, yaitu RV7(d) atau, setelah pilot gagal, tanggal batas baru\".",
+   "fix": "In the RV7 row, replace 'dan tanggal batas (d) tetap berjalan' with 'dan tanggal batas yang berlaku (RV7(d), atau tanggal batas baru setelah pilot gagal) tetap berjalan'."
+  },
+  {
+   "severity": "nit",
+   "file": "revisi-konstruk-dan-statistik.md",
+   "location": "§4 tabel konsistensi, row RQ1 H1.3, line 737",
+   "problem": "The table label 'konf. bila L1 didaftarkan' reads as a sufficient condition and drops both the timing ('sebelum dijalankan') and the RV3(h)/MDE80 requirement. KEP §6 bullet 1 requires the L1 hash and RV3(h) to be met and committed before the results exist. REV §3.1 (line 416, 'konfirmatori hanya bila ... didaftarkan sebelum dijalankan') states this correctly. Scenario: the L1 hash is committed, but the achievable TOST margin from RV3(h) exceeds ±0,02. KEP's RV3 exit rule labels H1.3 descriptive; the §4 label suggests it is confirmatory.",
+   "evidence": "revisi-konstruk-dan-statistik.md:737 \"| RQ1 | H1.3 (konf. bila L1 didaftarkan; hanya kondisi yang belum ada di R2) |\" vs revisi-konstruk-dan-statistik.md:416 \"**H1.3 (prediksi invariansi; konfirmatori hanya bila eksperimen L1 di §3.7 didaftarkan sebelum dijalankan).**\" and keputusan-g0.md:155 \"Setiap hipotesis konfirmatori yang dipertahankan punya MDE80 ≤ SESOI-nya; bila tidak, diberi label deskriptif.\"",
+   "fix": "Change the label to 'konf. hanya bila prediksi L1 dan RV3(h) di-commit sebelum hasil L1 ada; selain itu deskriptif (KEP §6)'."
+  },
+  {
+   "severity": "nit",
+   "file": "laporan-revisi-g0.md",
+   "location": "§10, first 'Aturan default' bullet, line 570",
+   "problem": "The whole-direction list still ends with an unqualified 'pada tanggal batas'. KEP §6 bullet 5 and daftar-perubahan G1 were both updated to 'tanggal batas yang berlaku'. Item 578 of the same section covers the new-deadline NO-GO, so the outcome is still recoverable.",
+   "evidence": "laporan-revisi-g0.md:570 \"(RV2, RV3(a), RV4, RV7(a), RV7(b) dan RV7(d), termasuk G0b yang belum diadakan pada tanggal batas) memberi NO-GO untuk seluruh arah\" vs keputusan-g0.md:148 \"termasuk G0b yang belum diadakan pada tanggal batas yang berlaku, yaitu RV7(d) atau, setelah pilot gagal, tanggal batas baru\" and daftar-perubahan.md:394 \"termasuk G0b yang belum diadakan pada tanggal batas yang berlaku\".",
+   "fix": "Change it to 'pada tanggal batas yang berlaku (RV7(d), atau tanggal batas baru setelah pilot gagal)'."
+  },
+  {
+   "severity": "nit",
+   "file": "keputusan-g0.md",
+   "location": "§11.7, entry \"Keputusan orkestrator: kegagalan per inti\", line 362 (mirrored in daftar-perubahan.md:451)",
+   "problem": "The entry's pointer says only that the criteria lists were widened. It does not cover the switch deadline, which this round changed from RV7(d) to 'tanggal batas yang berlaku'. The entry still gives 'sebelum tanggal batas RV7(d)' as the switch deadline.",
+   "evidence": "keputusan-g0.md:362 \"pengguna boleh mengganti RV7(b) ke inti lain satu kali, secara tertulis, sebelum tanggal batas RV7(d); ... Daftar kriteria per inti dan kriteria seluruh arah diperluas oleh keputusan \\\"setelah pilot gagal\\\" dan \\\"klasifikasi kriteria sisa\\\" di bawah.\"",
+   "fix": "Extend the pointer, e.g. '...; tanggal batas peralihan dipersempit oleh keputusan \"prasyarat G0b, tanggal batas pilot dan label C1/C3\" (tanggal batas yang berlaku).' Make the same change at daftar-perubahan.md:451."
+  },
+  {
+   "severity": "nit",
+   "file": "daftar-perubahan.md",
+   "location": "H5, README bullet, line 505",
+   "problem": "The change log for README v2 does not record that the 'Keputusan' paragraph was rewritten. At e6a2666 it was a single sentence; it now contains the RV7(d) NO-GO, the per-core default rule, the single switch, the post-pilot rule, the G0b prerequisites, the whole-direction list and the non-G0b criteria. It was edited in both rounds.",
+   "evidence": "daftar-perubahan.md:505 \"README v2: paragraf verifikasi; indeks (...); baris durasi R6b; sha256 inventaris/adendum kini; MANIFEST 37 entri; status R-b, R-e1 dan R-f.\" At e6a2666, README 'Keputusan' read only \"bila kriteria keluar G0b di §6 tidak terpenuhi, putusannya otomatis menjadi NO-GO.\"",
+   "fix": "Add 'paragraf Keputusan (aturan default per inti, peralihan satu kali, aturan pasca-pilot, prasyarat G0b, kriteria yang bukan syarat G0b)' to the README v2 bullet."
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "G0b is held before RV7(d); the C2 pilot fails after RV7(d); the post-pilot note says switch to C4",
+   "outcome_per_documents": "KEP §6 bullets 3–5, the G0b list, §7 step 11, laporan §10/§12 item 11, daftar-perubahan E4/G1 and REV §3.2: switch allowed, new deadline counted from the pilot failure, RV8 and the C4 re-held G0b before that deadline. README:114 and laporan §1:40 name only RV7(d) and say the switch is 'sebelum tanggal batas', so read literally there is no switch and NO-GO.",
+   "coherent": false
+  },
+  {
+   "scenario": "The pilot has no recorded result on its pilot deadline (RV7(c))",
+   "outcome_per_documents": "KEP §6 bullet 4, laporan §10, daftar-perubahan G1 and REV §3.2: the pilot counts as failed on that date, and NO-GO follows then if no switch is available or chosen. KEP §11.7:366 and daftar-perubahan:455: NO-GO 'saat hasil pilot dicatat', which never happens.",
+   "coherent": false
+  },
+  {
+   "scenario": "RV7(c) (pilot approval) is not yet recorded when G0b is due",
+   "outcome_per_documents": "KEP G0b prerequisites, laporan §10:574 and daftar-perubahan G1:393: G0b is not held, the core does not end, and the deadline keeps running (NO-GO when it passes). KEP §11.7:366 and daftar-perubahan:455: 'bila tidak disetujui, inti itu berakhir', so the core ends and a switch opens.",
+   "coherent": false
+  },
+  {
+   "scenario": "The user refuses the pilot in writing",
+   "outcome_per_documents": "Every document: only that core ends; a switch is allowed if the other core has not ended and the single switch is unused.",
+   "coherent": true
+  },
+  {
+   "scenario": "RV7(a) = ya",
+   "outcome_per_documents": "KEP RV7 and G0b, laporan §1/§10/§12 item 9, daftar-perubahan G1 and README: NO-GO for the whole direction.",
+   "coherent": true
+  },
+  {
+   "scenario": "C2 ends at RV1, the user switches to C4, then C4 fails RV8",
+   "outcome_per_documents": "Every document: the single switch is used for the whole direction, so no core is left and the direction is NO-GO; pivot B or D is assessed.",
+   "coherent": true
+  },
+  {
+   "scenario": "RV3(d) fails, or RV6 is missing at G0b",
+   "outcome_per_documents": "KEP §6, laporan §10/§12 item 2 and daftar-perubahan G1: an RV3(d) failure ends only C2. RV6 is not a G0b condition but is required before pivot B is assessed.",
+   "coherent": true
+  },
+  {
+   "scenario": "The RV3(c) H3.1 simulation is run after the H3.1 results exist and shows MDE80 ≤ 0,10",
+   "outcome_per_documents": "KEP §6 bullet 1: H3.1 is descriptive because the criterion was not committed before the results. KEP §3:81, REV §0/§3.3/§3.6/§4 and laporan §10:566: H3.1 is restored as confirmatory.",
+   "coherent": false
+  },
+  {
+   "scenario": "The L1 prediction hash is committed, but the achievable TOST margin from RV3(h) exceeds ±0,02",
+   "outcome_per_documents": "KEP RV3 exit criterion and §6 bullet 1, plus REV §3.1: H1.3 is descriptive. The REV §4 label 'konf. bila L1 didaftarkan' suggests it is confirmatory.",
+   "coherent": false
+  },
+  {
+   "scenario": "G0b is re-held for C4 after a C2 pilot failure, and RV7(c) for the C4 pilot is still unrecorded",
+   "outcome_per_documents": "KEP G0b paragraph: the applicable (new) deadline keeps running. KEP RV7 row: 'tanggal batas (d) tetap berjalan', but (d) has already passed.",
+   "coherent": false
+  }
+ ]
+}

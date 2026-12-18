@@ -1,0 +1,115 @@
+{
+ "fixes": [
+  {
+   "finding": "1. laporan §9.5: says PA's H2.2 result is 'lebih berat' than the meta-judge estimate",
+   "action": "fixed",
+   "detail": "Checked the sources. verify_meta-judge.json criteria G5 gives 0.104-0.123 at α 0.025 before attenuation, and the summary item 4 gives 'realistic' about 0.10-0.15. PA at α 0.025 with 300 legit texts gives 0,112/0,121/0,110 without label error and 0,129-0,141 at κ 0,45. The 'lebih berat' claim compared unlike quantities. laporan line 529 now says the two agree: 0,110-0,121 against 0,104-0,123, and 0,129-0,141 falls inside 0,10-0,15. The critic's derived band 0,112-0,150 is not in any source, so I did not insert it."
+  },
+  {
+   "finding": "2. KEP §11.5 RC27: lists only N34 and P22 as GitHub repos the verifier reached",
+   "action": "fixed",
+   "detail": "verify_new-prior-art.json works[].sources shows git ls-remote for P21, P22, P23, P24 and N34. Shallow clones exist for P21-P23 and N34 only; P24 was reached by ls-remote plus its github.io pages. New text: 'menjangkau P21–P24 dan N34 lewat `git ls-remote` (P21–P23 dan N34 juga lewat *clone* dangkal)'."
+  },
+  {
+   "finding": "3. README v2 and records README: the count '36 rekaman agen' would be wrong if the 4 untracked apply_*.json files are committed",
+   "action": "rejected",
+   "detail": "Confirmed: there are 4 untracked apply_*.json files (git status). Whether they are committed is an orchestrator staging decision. I may not run git, and I may not edit the records JSON, so I cannot remove the scratchpad path from apply_editor-reports.json. Scratchpad paths already appear in most committed records and are covered by the existing records-README note on /tmp/claude-0 paths. Later rounds will add more apply_* files, so any count written now would go stale. As is, '36' is correct for the tracked set. If the orchestrator commits the folder: change README v2 line 40 to 'N rekaman agen ... serta 6 `verify_*` dan K `apply_*` dari penerapan perubahan wajib', add an `apply_*.json` row to the records README table, and update the H5 wording in daftar."
+  },
+  {
+   "finding": "4. KEP RV3 exit: H2.2 criterion uses an unmeasurable 'κ yang realistis' and 'sensus dengan ρ yang terukur'",
+   "action": "fixed",
+   "detail": "Confirmed. ρ_E cannot be measured before G0b: the pilot has one text per cluster (RV5), and REV §3.3 checks ρ_E on 50 clusters with two annotated members. PA census ρ 0.5, κ 0.45, α 0.025, 1000 legit gives 0.100 with band 0.099-0.101; census ρ 0.9 at κ 0.45 gives 0.107 at 2000 legit, floor 0.099. Changes: the KEP RV3 exit is now fixed at κ 0,45 (the PA scenario), α Holm 0,025 and, for census, ρ 0,9. In RV3(e), path (i) is now 'sensus berbobot teks yang lolos pada ρ 0,9', the 0,100 boundary and its PA rounding band are noted, and one sentence says path (i) is in practice the cluster-weighted design (from PA numbers already cited). The same wording is applied in KEP §11.5, REV §0, REV §3.2(i) and laporan §8/§10."
+  },
+  {
+   "finding": "5. Documents disagree on who chooses the H2.2 path (i)/(ii) and when",
+   "action": "fixed",
+   "detail": "Confirmed by the quoted lines. The choice now has one owner: new RV7(e), 'bila (b) = C2', chosen after the RV3(e) simulation and before RV5 budget confirmation. Updated places:\n- KEP: RV3(e) consequence, G5 gap cell, §2 G5 bullet, RV5 revision and exit cells, G0b bullet, §7 steps 4/5/7 (choice made in step 4, before RV5), §8 new bullet, §11.5, §11.7.\n- REV: §0, §3.2 heading, 'Pilihan desain', §3.6 table, §4 H2.2 row, §5.\n- laporan: lines 57, 423, §9.5 list, §10, §12 steps 4-6.\n- daftar: B2, H1, H2."
+  },
+  {
+   "finding": "6. RV1: an unread Jobu/Sun text kills the whole direction, while a proven preempts kills only C2",
+   "action": "fixed",
+   "detail": "Confirmed by the RV1 text and the §6 default rule. In RV1, unmet full-text requirements now mean 'G0b gagal untuk inti C2, dengan akibat yang sama seperti putusan `preempts`'. The G0b G1 bullet now judges 'celah kecil' per chosen core (RV1 for C2, RV8 for C4). The same consequence is added to KEP §2 Penerapan aturan, laporan §10 and daftar G1."
+  },
+  {
+   "finding": "7. RV8 has no G1 full-text closing rule for C4; 'G1–G5' vs 'G1–G6'",
+   "action": "fixed",
+   "detail": "Confirmed. Added the mandatory rule to the RV8 exit cell: L085 and L094 at full text, each with a read_*.json record and a C4 verdict; N06 may stay unread if named; unmet or preempts means G1 for C4 fails. 'G1–G5' becomes 'G1–G6' in RV8 and in laporan lines 58 and 573. Also noted in the KEP §2 G1 gap cell and in §11.3, which now cites the RV1/RV8 full-text rules as the equalised G1 standard."
+  },
+  {
+   "finding": "8. G0b requires an H2.1 asymmetric-error sensitivity analysis that no RV item produces",
+   "action": "fixed",
+   "detail": "Confirmed: grep finds 'asimetris' only in KEP G0b and REV line 464. verify_adversary-NO-GO.json asked for this. Added RV3(i), a CPU simulation in the PS §C framework, with an RV3 exit requirement that it is saved in results and listed in MANIFEST. G0b now cites RV3(i). REV line 464 now says it is simulated in RV3(i) before G0b and checked again in the pilot. KEP §7, laporan §9.5/§10/§12 and daftar H1 now say (e)–(i) / (c)–(i)."
+  },
+  {
+   "finding": "9. REV labels let H1.1 and H5.1 regain confirmatory status on power alone",
+   "action": "fixed",
+   "detail": "Confirmed. KEP RV3(b) demotes H1.1 unconditionally because it is non-diagnostic (§2 G5). KEP §3 sets C5 NO-GO as a confirmatory test. Only H3.1 carries a power condition. RC19's blanket label is overridden by KEP, the governing document. New labels: H1.1 '[estimasi/deskriptif menurut KEP RV3(b) dan §2 G5]', with the critic's rewording of the next paragraph; H5.1 '[deskriptif; KEP §3 menetapkan C5 NO-GO sebagai uji konfirmatori]'. Applied in REV §0, §3.1, §3.5, §3.6 and §4, laporan lines 402 and 420, and daftar E1 and H2. The H3.1 label is unchanged."
+  },
+  {
+   "finding": "10. RV2 makes H2.2 co-primary unconditionally",
+   "action": "fixed",
+   "detail": "Confirmed against KEP §3 C2 and RV3(e)(ii). RV2 now reads 'dengan H2.2 sebagai ko-primer bila jalur RV3(e)(i) dipilih dan deskriptif bila jalur (ii)'. REV line 78 and daftar B2 are updated, and daftar B2 also names RV7(e) as where the path is chosen."
+  },
+  {
+   "finding": "11. KEP §11.3 states that Sun's coding was done by an LLM, which is unproven",
+   "action": "fixed",
+   "detail": "residual_B.json: 'ATTRIBUTION (inference, strong) ... Not proven: the repo names no authors' and 'a single blind human reviewer checked 50 postings'. Replaced with the critic's sentence: the attribution is strong inference, coding by GPT-4o, one human validator on 50 postings, no human-human agreement, and the Sun article itself is unread (RV1(d))."
+  },
+  {
+   "finding": "12. daftar B1 'Alasan' over-claims (implies C2 passes G1 as a method contribution)",
+   "action": "fixed",
+   "detail": "Confirmed against KEP §2 G1. Replaced with the critic's text: G1 fails for C1 and C3; C2, C4 and C5 do not pass as method contributions; only C2 and C4 may pass as job-domain contributions; C5 falls on validity and significance."
+  },
+  {
+   "finding": "13. daftar B5 C4 bullet keeps 'hampir pasti'",
+   "action": "fixed",
+   "detail": "KEP §3 C4 says 'prior kuat, bukan kepastian ... satu model, satu seed'. Replaced with the critic's wording, including that the linear arm stays a mandatory baseline."
+  },
+  {
+   "finding": "14. laporan §12 step 4 keeps the pre-verification RV3(d) wording",
+   "action": "fixed",
+   "detail": "KEP RV3(d) is now a regex/LLM proxy bracket, and verify_adversary-NO-GO says the old (d) cannot run without annotation. The bullet is replaced with the proxy-bracket wording, noting that human π0 needs annotation."
+  },
+  {
+   "finding": "15. RV7 timebox can be bypassed; no rule if no date is set",
+   "action": "partially_fixed",
+   "detail": "Added to RV7: the date may be postponed only once, by a written decision with reasons recorded before the old date passes. Added to the exit cell: without a written date the RV7 exit criterion is not met. Mirrored in laporan §9.5, §10 and §12 and in daftar H1. Not fixed: a cap on how distant the date may be. No source gives such a number, and adding one would introduce an unsourced number."
+  },
+  {
+   "finding": "16. KEP §11.2 'Aturan REVISE' says the loopholes are 'kini ditutup'",
+   "action": "fixed",
+   "detail": "Replaced with 'kini dipersempit di §6, tetapi risiko penundaan belum hilang (§11.6 butir 5)', consistent with §11.6 item 5 and laporan line 547."
+  },
+  {
+   "finding": "17. RV3(e) calls total annotation hours 'tambahan'",
+   "action": "partially_fixed",
+   "detail": "Confirmed: 101–228 and 68–135 are total main-annotation hours. Reworded to 'biaya anotasinya ... (§2 G4: total anotasi utama sekitar 101–228 jam, lawan 68–135 jam pada rencana 713 + 300, ditambah adjudikasi)'. The critic's 'tambahan sekitar 34–93 jam' is left out: it is a derived number not present in any source file, and the task forbids new numbers."
+  },
+  {
+   "finding": "18. RV1 access route unclear (library only, no purchase) while §8 allows purchase or contacting authors",
+   "action": "fixed",
+   "detail": "Confirmed by RV1 ('tanpa membeli'), §8 ('pembelian artikel', 'penulis karya yang belum terbaca') and laporan line 174 (ScienceDirect 403). Took the critic's main option. The RV1 executor now reads: library access; otherwise an author copy or a purchase, both only with §8 approval; if no approved route exists, the RV1 full-text requirement is not met. Updated for consistency: the KEP header line 7 and §6 intro (the only cost exception is an approved article purchase for RV1/RV8), §7 step 3, the §8 spending bullet, §11.7, laporan §1, §10 and §12 step 3 (removed 'tanpa membeli'), and daftar H1."
+  },
+  {
+   "finding": "19. REV H2.2 'Keputusan' row says 'tidak ada' when the 90% CI ⊂ ±0,10, contradicting the m_capai bullet and the §4 row",
+   "action": "fixed",
+   "detail": "Adapted the critic's text. The critic's 'IK 90% ⊂ ±0,10 hanya bila jalur (i)' is not quite right: in PA, path-(i) TOST margins at α 0.025 still exceed 0.10 for census. The new row reads: 'tidak ada' only as 'tidak ada efek ≥ m_capai' (0,124–0,151 at 300 legit, κ 0,45; §3.0); the ±0,10 rule may be used only if path (i) is chosen and the RV3(e) simulation shows an attainable margin ≤ 0,10 at the CI level set by RV3(f). No new numbers."
+  },
+  {
+   "finding": "20. KEP §10 and laporan §9.5: bare 'corrected' reads as self-contradictory for P13",
+   "action": "fixed",
+   "detail": "Both files now say P13 exists as a work, its author-name forms were corrected, and so its ADD3/adendum status is `corrected`. This matches daftar H6 (P13 confirmed → corrected) and the verifier's 'author-name forms differ from Crossref'."
+  },
+  {
+   "finding": "21. REV §1.1 R-a/R-b rows are stale",
+   "action": "fixed",
+   "detail": "R-a now lists 'badan jurnal Jobu dkk.' among the unread texts, matching the four texts in the KEP opening. R-b gets an update: N01–N68 are now in the inventory addendum (131 works with P01–P24, X01, X02, M01–M14; --strict exit 0 at d0fa42b; KEP §5.2 R-b), and the main inventory stays at 301 works."
+  },
+  {
+   "finding": "22. README v2 and records README: untracked apply_*.json records and a scratchpad path in apply_editor-reports.json",
+   "action": "rejected",
+   "detail": "Same issue as finding 3. Commit scope belongs to the orchestrator, I may not run git, and I may not edit g0-agent-records/*.json, so I cannot remove the path. The records README note already says /tmp/claude-0/... paths are temporary and unreachable, and committed records such as verify_meta-judge.json already contain such paths. The documents stay correct for the tracked set of 36 records. If the apply_* files are committed, the orchestrator should apply the text given under finding 3 at commit time, with the final count."
+  }
+ ],
+ "summary": "I checked all 22 findings against their cited sources. 18 are fixed, 2 partly fixed and 2 rejected. Edited files: keputusan-g0.md, revisi-konstruk-dan-statistik.md, laporan-revisi-g0.md, daftar-perubahan.md and README.md; hasil-reproduksi.md and the records README were not changed. The decision stays REVISE with default NO-GO, and nothing is upgraded.\n\nThe main structural changes:\n- **H2.2 path choice:** the user now chooses it at the new RV7(e), after the RV3(e) simulation and before the RV5 budget confirmation. G0b only checks that the choice was made.\n- **H2.2 exit criterion:** it is now measurable: κ 0,45 (the PA scenario), α Holm 0,025 and, for census, ρ 0,9, because ρ_E cannot be measured before annotation. Under PA, path (i) therefore means the cluster-weighted design in practice.\n- **New RV3(i):** an H2.1 simulation under asymmetric label error, which the G0b criterion already required.\n- **RV1:** unread Jobu or Sun now ends only the C2 core, with the same consequence as a `preempts` verdict. Paywalled texts may be read through library access, or through an author copy or a purchase approved under §8. The §6 cost rule now names this as its only exception.\n- **RV8:** adds a matching G1 full-text rule for C4 (L085 and L094), and \"G1–G5\" is corrected to \"G1–G6\".\n- **RV7(d):** the deadline may be postponed only once, in writing; without a written date, RV7 is not met.\n- **Labels:** H1.1 and H5.1 are now unconditionally estimation/descriptive. Only H3.1 keeps the power condition.\n\nSmaller wording and accuracy fixes cover laporan §9.5 (PA agrees with the meta-judge's estimate rather than being \"lebih berat\"), RC27 (P21–P24 and N34), the Sun attribution, daftar B1/B5, laporan §12(d), §11.2, the \"total\" annotation hours, the REV H2.2 decision row, P13 \"corrected\", and REV R-a/R-b.\n\nI added no new numbers. The critic's derived figures (34–93 extra hours, the 0,112–0,150 band) were left out. Every number I added already exists in power_addendum.md, verify_meta-judge.json or the documents: 0,099–0,101, 0,107, 0,110–0,121, 0,104–0,123, 0,10–0,15, 0,124–0,151 and 131 works.\n\nFindings 3 and 22 (the untracked apply_*.json records) are left to the orchestrator, because commit scope, git operations and the record JSON files are outside what I may change. The exact README text to use if those files are committed is given under finding 3."
+}

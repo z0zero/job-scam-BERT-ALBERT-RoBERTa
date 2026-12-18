@@ -1,0 +1,240 @@
+{
+ "findings": [
+  {
+   "severity": "must_fix",
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§1 Ringkasan eksekutif, butir 2, sub-butir 4 (line 55)",
+   "problem": "This sentence claims the LLM proxy for the C2 premise was reproduced. It was not. Only the regex proxies were reproduced (R3 RP72, RP74, RP77; RP98 SENSITIVE). The LLM proxy comes from Sun's replication package via the agent record `residual_B.json` items[1] (0 flags on 15 of 556 fraud postings). Nothing in R3 or `results/` re-runs it, and laporan §11 itself says the synthesis made no LLM calls. KEP's header adapted RC00 deliberately to avoid this overclaim; the laporan repeats RC00's unadapted wording.",
+   "evidence": "laporan line 55 reads 'Premis C2 baru didukung proksi regex dan LLM yang tereproduksi.' KEP line 3 reads 'Premis C2 baru didukung proksi regex yang tereproduksi (R3) dan proksi LLM dari paket replikasi Sun, dan belum diuji dengan label manusia.' KEP line 278 cites only 'proksi tereproduksi (RP72, RP74, RP77)'. A grep of reviewer_probes.md finds no Sun or GPT-4o probe; the only 'LLM' mentions (RP06/RP07) say the detector was NOT an LLM. laporan line 600: 'Sintesis ini tidak menjalankan model, anotasi, atau panggilan LLM'.",
+   "fix": "Old: 'Premis C2 baru didukung proksi regex dan LLM yang tereproduksi. G3 lulus untuk C2 hanya pada tingkat proksi (KEP §2 G3).' New: 'Premis C2 baru didukung proksi regex yang tereproduksi (R3: RP72, RP74, RP77) dan proksi LLM dari paket replikasi Sun (`residual_B.json`), dan belum diuji dengan label manusia. G3 lulus untuk C2 hanya pada tingkat proksi (KEP §2 G3).'"
+  },
+  {
+   "severity": "should_fix",
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§9.2 table, row 'F3 \"text-decidability\" sebagai konstruk pusat; Modul A/B', column 'Dasar ringkas' (line 474)",
+   "problem": "This cell still has the pre-verification claim that the construct already exists in P06. RC25 and the verifier say P06 and P13 publish the method, and the construct is only analogous. KEP §5.1 F3 (line 118), laporan §1 (line 53) and daftar-perubahan D1 (line 222) were all corrected. D1 even quotes this exact old wording as superseded. The laporan §9.2 summary of the same F3 row was missed, so the laporan now contradicts KEP and itself.",
+   "evidence": "laporan line 474 reads '| **Terbantah** (konstruk); **melemah** (modul) | Konstruk sudah ada sejak P06; P10. ...'. KEP line 118 F3 reads 'Metode koding kehadiran bukti/isyarat sudah terbit (P06, P13). Konstruknya analog: abuse implisit di P06 masih dapat disimpulkan dari teks, dan P13 mengode prinsip persuasi. P10 menunjukkan ...'. daftar line 222 reads 'Versi `e6a2666` menulis \"Konstruk 'bukti permukaan' sudah ada sejak P06\"'.",
+   "fix": "Old: 'Konstruk sudah ada sejak P06; P10. Aturan H2 v1 hampir tidak dapat lulus:' New: 'Metode koding kehadiran bukti/isyarat sudah terbit (P06, P13); konstruknya analog, bukan identik (VER `verify_new-prior-art.json` P06, P13). P10: yang tak teramati manusia masih dapat dideteksi mesin. Aturan H2 v1 hampir tidak dapat lulus:'"
+  },
+  {
+   "severity": "should_fix",
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§9.4 Catatan sintesis, bullet 'R-b.' (line 497)",
+   "problem": "This bullet attributes a stale statement to current KEP. The updated KEP §5.2 R-b row no longer says ADD3 cannot be built. It says the early version's statement was already stale at e6a2666, because the script in that commit already accepted P ids. The bullet also says ADD3 became buildable 'after the script fix', which contradicts KEP §5.2 and laporan §4.4 (the e6a2666 script already accepted P; d0fa42b only added M ids).",
+   "evidence": "laporan line 497 reads '**R-b.** KEP §5.2 menyatakan ADD3 belum dapat dibangun. Setelah perbaikan skrip, ADD3 kini dapat dibangun (§4.4).' KEP line 128 reads 'Pernyataan versi awal keputusan ini, bahwa ADD3 (P01–P24) belum dapat dibangun ... sudah usang pada e6a2666: skrip di commit itu sudah menerima id P ... Sekarang (commit d0fa42b): ... 131 karya masuk'.",
+   "fix": "Old: '**R-b.** KEP §5.2 menyatakan ADD3 belum dapat dibangun. Setelah perbaikan skrip, ADD3 kini dapat dibangun (§4.4).' New: '**R-b.** Versi awal KEP §5.2 menyatakan ADD3 belum dapat dibangun; KEP §5.2 kini mencatat pernyataan itu sudah usang pada `e6a2666`, karena skrip di commit itu sudah menerima id P. Sejak `d0fa42b` adendum (ADD3 dan ADD4) dibangun ulang dengan `--strict` keluar 0: 131 karya, 1 ditolak (§4.4).'"
+  },
+  {
+   "severity": "nit",
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§8 'Koreksi setelah verifikasi adversarial independen' butir 2 (line 421); also REV §0 (line 83) and §3.2 (line 519), daftar-perubahan H2 (line 447) versus KEP §2 G5 (line 60) and §11 (line 292)",
+   "problem": "The documents quote the superseded PS §F H2.2 figure with two different ranges. KEP gives 0,077–0,102. REV, the laporan and daftar-perubahan give 0,088–0,102. Both are true subsets of PS `F.two_proportion_mde80` (519/713 fraud, 300 legitimate): 0,077 is at 713 fraud and p 0,2, 0,088 at 713 and p 0,3, and 0,102 at 519 and p 0,5. The e6a2666 REV said 'pada p = 0,3–0,5'. Without the p qualifier the documents look inconsistent.",
+   "evidence": "KEP line 60: 'MDE80 0,077–0,102 di PS §F'. KEP line 292: '(0,077–0,102; 519–713 fraud, 300 sah)'. REV line 83: 'Angka lama 0,088–0,102 (PS §F)'. laporan line 421: 'Angka PS §F 0,088–0,102 terlalu optimistis.' PS §F table: 519/300 gives 0,081/0,093/0,102 and 713/300 gives 0,077/0,088/0,096. The e6a2666 REV line 489 reads '0,088–0,102 pada p = 0,3–0,5'.",
+   "fix": "laporan line 421. Old: 'Angka PS §F 0,088–0,102 terlalu optimistis.' New: 'Angka PS §F (0,088–0,102 pada p 0,3–0,5; KEP mengutip 0,077–0,102 untuk p 0,2–0,5) terlalu optimistis.' REV line 83. Old: 'Angka lama 0,088–0,102 (PS §F) terlalu optimistis.' New: 'Angka lama 0,088–0,102 (PS §F, p 0,3–0,5; 0,077–0,102 bila p 0,2 ikut) terlalu optimistis.'"
+  },
+  {
+   "severity": "nit",
+   "file": "docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§6 'Rujukan metode', last bullet (line 876)",
+   "problem": "This bullet says M10 and M14 are both used in keputusan-g0.md and laporan-revisi-g0.md. Jaccard (M14) does not occur in keputusan-g0.md; it appears only in laporan §7 (R5 mapping). Fleiss 1971 (M10) is in KEP §4 butir 2 (P06) and laporan §3.2 (P10).",
+   "evidence": "`grep -n Jaccard keputusan-g0.md` returns nothing. laporan line 371 (§7): 'Jaccard ≥ 0,5'. KEP line 96: 'Kappa Fleiss 0,61'. laporan line 150 (§3.2, P10): 'Fleiss kappa antarjuri 0,11'. part4 M10 note: 'appears in keputusan-g0.md ... (P06) and laporan ... (P10)'.",
+   "fix": "Old: 'Keduanya dipakai di [keputusan-g0.md](keputusan-g0.md) dan [laporan-revisi-g0.md](laporan-revisi-g0.md).' New: 'M10 dipakai di [keputusan-g0.md](keputusan-g0.md) §4 butir 2 (P06) dan [laporan-revisi-g0.md](laporan-revisi-g0.md) §3.2 (P10); M14 dipakai di [laporan-revisi-g0.md](laporan-revisi-g0.md) §7 (pemetaan R5).'"
+  },
+  {
+   "severity": "nit",
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§9.5 table, row `verify_new-prior-art.json` (line 505); same count in KEP §10 (line 213)",
+   "problem": "The counts look inconsistent across documents. §9.5 and KEP §10 give VER's count of '3 dikoreksi (P09, P22, P24)'. laporan §4.4 (line 225) and daftar-perubahan H6 say four P entries (P09, P13, P22, P24) moved from confirmed to corrected in the addendum. Both are true: VER rated P13 'confirmed' with minor name-form discrepancies, and the data commit d0fa42b still set it to corrected. Without a note, a reader comparing these with the addendum's 22 corrected entries sees a mismatch.",
+   "evidence": "verify_new-prior-art.json: exists counts confirmed 23 / corrected 3. P13 is 'confirmed' with bibliographic_discrepancies 'Minor name forms...'. The part3 JSON now has P13 status 'corrected'. laporan line 225: 'P09, P13, P22 dan P24 pindah dari confirmed ke corrected'.",
+   "fix": "laporan line 505. Old: 'Untuk P: 21 terkonfirmasi, 3 dikoreksi (P09, P22, P24).' New: 'Untuk P: 21 terkonfirmasi, 3 dikoreksi (P09, P22, P24); P13 terkonfirmasi dengan selisih bentuk nama penulis, dan di adendum ikut dipindah ke corrected (§4.4).'"
+  },
+  {
+   "severity": "nit",
+   "file": "docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§3.3 table, row C1 (line 162)",
+   "problem": "N39 is listed without qualification among the bases for C1 NO-GO. §3.2 (line 154), §9.5 rejected finding 8 and KEP §11 (line 284) say N39 could not be re-verified (GitHub 403) and that C1 NO-GO rests on P01, N33 and L084, not on N39.",
+   "evidence": "line 162: 'NO-GO sebagai kontribusi orisinal (P01, P05, N33, N34, L084, L209, L253, N39).' line 154: 'N39 tidak dapat diverifikasi ulang ... NO-GO C1 tidak bergantung padanya (§9.5)'.",
+   "fix": "Old: '(P01, P05, N33, N34, L084, L209, L253, N39)' New: '(P01, P05, N33, N34, L084, L209, L253; N39 tidak diverifikasi ulang, §3.2)'"
+  }
+ ],
+ "rc_coverage": [
+  {
+   "id": "RC00",
+   "verified_status": "adapted_correctly_in_KEP; propagation defect in laporan",
+   "comment": "KEP line 3 replaces 'regex/LLM yang tereproduksi' with 'proksi regex yang tereproduksi (R3) dan proksi LLM dari paket replikasi Sun'. This is correct; C4 alternative and H2.2 power were added. laporan §1 line 55 still says the LLM proxy was reproduced (must_fix finding)."
+  },
+  {
+   "id": "RC01",
+   "verified_status": "adapted",
+   "comment": "The G1 verdict says it fails for C1 and C3; C2, C4 and C5 do not pass as method contributions; C5 is narrow-but-original but falls on validity and significance. The adaptation is justified by panel_prior-art-killer and panel_steelman claim_verdicts and documented in KEP §11. N34 test-side control and the P06/P13 method-versus-construct wording are present."
+  },
+  {
+   "id": "RC02",
+   "verified_status": "applied",
+   "comment": "§3 C2 reason and the §9 'Calon inti' row now say C2 and C5 were both not rated incremental, with the verbatim prior-art-killer qualifier. C2 is chosen because of the significance panel. 'Metodenya sudah terbit ...; konstruknya analog' is present."
+  },
+  {
+   "id": "RC03",
+   "verified_status": "applied",
+   "comment": "The KEP §9 'Putusan keseluruhan' row cites P06 AbuseEval v1.0 (LREC 2020) over OLID/OffensEval, treats P13 as a weak analogy, and says reviewer acceptance cannot yet be judged. laporan §9.3 is consistent."
+  },
+  {
+   "id": "RC04",
+   "verified_status": "applied",
+   "comment": "The G2 row has the Vidros 2017 quote, N29 'encodes provenance, not text', the significance limited to quantification and specificity, and the gap cell tied to RV3(e) and the κ-pilot gate. laporan §1 matches."
+  },
+  {
+   "id": "RC05",
+   "verified_status": "applied",
+   "comment": "The G3 verdict and the C2 proxy evidence are there: RP74 6,8%/11,3%, RP72 78,8%, RP77 68,0%, RP98 SENSITIVE, residual_B 15/556. Verified against reviewer_probes.md and residual_B.json."
+  },
+  {
+   "id": "RC06",
+   "verified_status": "applied",
+   "comment": "RV1 makes (a) Jobu and (d) Sun mandatory at full text and allows at most one of (b)/(c) unread. Written risk acceptance does not substitute. A preempts verdict ends C2, with the C4/RV8 exception. laporan §10 and §12 match."
+  },
+  {
+   "id": "RC07",
+   "verified_status": "applied",
+   "comment": "G4 stays sebagian, and G0b cannot declare it passed. RV5 states the κ set (150 fraud texts, n=150 per PS §D) and adds prevalence 0,2."
+  },
+  {
+   "id": "RC08",
+   "verified_status": "adapted",
+   "comment": "RV3(e)–(h) were added. The meta-judge's rough H2.2 numbers (0,104–0,123, factor 0,82–0,93) were replaced by the committed PA numbers (D1) and the substitution is documented in KEP §11 and laporan §9.5. RV3(g) uses PA 0,155/0,166. The G0b G5 clause is per chosen core."
+  },
+  {
+   "id": "RC09",
+   "verified_status": "applied",
+   "comment": "'rata-rata' was added. Corrected type I rates 0,032–0,078/0,054, 0,078/0,108, 0,092/0,148 and 0,054/0,076 were verified against E.type1_error_alpha05_main_grid. The H2.2, H4.1 and Holm text is present and uses PA numbers. 'Yang sudah baik' no longer cites H2.2."
+  },
+  {
+   "id": "RC10",
+   "verified_status": "applied",
+   "comment": "The C4 row has RFC-Bench L094 and payload flips 0/0/0/1/1 (verified in pilot_models.json). The RV8 row was added, and the MPA §(c) C4 bullets for L065, L205 and L094 were verified. In §8, C4 is now an alternative core."
+  },
+  {
+   "id": "RC11",
+   "verified_status": "adapted",
+   "comment": "The update goes past 35 entries to the current 37 (D3), with history 33/35/37. The MANIFEST sha b7ce4daf… and 37 OK were verified with sha256sum -c and git show. The §4 item 3 note on 0,0915 was verified by recomputing the E.main mean."
+  },
+  {
+   "id": "RC12",
+   "verified_status": "applied",
+   "comment": "The KEP §3 C1 row reads 'N33 (desain lengkap); N34 sebagian (...kontrol seukurannya pada test set)'."
+  },
+  {
+   "id": "RC13",
+   "verified_status": "applied",
+   "comment": "The Pivot B row has the 'with selected regularization' and 'depends on learner settings' quotes (verified in verify_new-prior-art P01) and notes the metric mismatch. RV6 allows a macro-F1 recomputation with a committed script."
+  },
+  {
+   "id": "RC14",
+   "verified_status": "applied",
+   "comment": "KEP §3 C3 now says 'degeneratif di plafon 0,991 ...: praktis sama dengan H3.1'. laporan §3.3 and daftar B4 are consistent."
+  },
+  {
+   "id": "RC15",
+   "verified_status": "applied",
+   "comment": "RV7(d) has the G0b deadline with default NO-GO and a written deadline in the exit criteria. It is reflected in the README, laporan §10/§12 and daftar G1."
+  },
+  {
+   "id": "RC16",
+   "verified_status": "applied",
+   "comment": "'gerbang κ-pilot' is used throughout KEP, REV, laporan and daftar. Remaining 'G1' strings mean the originality criterion or appear in 'dahulu' notes."
+  },
+  {
+   "id": "RC17",
+   "verified_status": "adapted",
+   "comment": "REV §3.2 and §4 use PA numbers instead of the meta-judge's estimate: n_eff 474/329/519; MDE80 0,131/0,141/0,129 at κ0,45 and 0,120/0,130/0,118 at κ0,6; 0,112/0,121/0,110 without label error; TOST 0,124–0,136 / 0,137–0,151; ~1.000 legitimate texts gives 0,097/0,100, and 2000 at ρ0,9 gives 0,107 (all verified in power_addendum.md). The old-range quote differs from KEP (nit finding)."
+  },
+  {
+   "id": "RC18",
+   "verified_status": "applied",
+   "comment": "REV §3.3 quotes two-sided 0,032–0,078 (mean 0,054) and one-sided 0,014–0,046 with the correct JSON keys. The stale note is removed."
+  },
+  {
+   "id": "RC19",
+   "verified_status": "applied",
+   "comment": "Descriptive labels are on H1.1, H3.1 and H5.1 in the headers, the §3.6 table and §4. H1.1 power is 0,155/0,166, IUT ≤ 0,155. H5.1 MDE80 0,118/0,136 recomputed as 2,802×0,5/√n. The H1.3 restriction is in §3.1 and §3.7."
+  },
+  {
+   "id": "RC20",
+   "verified_status": "applied",
+   "comment": "H4.1 is co-primary with a joint rule, H4.3 was added, and both are conditional on RV7(b)=C4 and RV8 (REV §3.4, §4 RQ4)."
+  },
+  {
+   "id": "RC21",
+   "verified_status": "applied",
+   "comment": "0,0675, 0,0705 and 0,0195 were verified in PS B.decomposition_next_nearest. laporan §6.7 and daftar E1 were updated too."
+  },
+  {
+   "id": "RC22",
+   "verified_status": "applied",
+   "comment": "laporan §9.1 says panel reports are stored in `panel_*.json` (verified committed in e6a2666). The §11 'Hakim tunggal' bullet no longer has the 'tidak tersimpan' sentence."
+  },
+  {
+   "id": "RC23",
+   "verified_status": "applied",
+   "comment": "P16 is removed as support in laporan §3.2 (P04 row) and §9.1. BowDist-1 0,765 vs BERT 0,881 was verified in verify_new-prior-art P16 and the part3 note."
+  },
+  {
+   "id": "RC24",
+   "verified_status": "adapted",
+   "comment": "The laporan, README and hasil-reproduksi now state 37 entries with sha b7ce4daf…, history 33 (d21fd43e…) / 35 (3ed79e49…) / 37, and power_sim 4213ddfe…/21ba2f6e…. Old shas are kept only as labelled stale values. All verified against MANIFEST and git show."
+  },
+  {
+   "id": "RC25",
+   "verified_status": "partially_applied",
+   "comment": "Applied in KEP §5.1 F3, laporan §1 (line 53) and daftar B2/D1. laporan §9.2 F3 row (line 474) still says 'Konstruk sudah ada sejak P06; P10.' (should_fix finding)."
+  },
+  {
+   "id": "RC26",
+   "verified_status": "applied",
+   "comment": "(1)(2) Data corrections were committed in d0fa42b. A rebuild in a scratch copy with build_inventory.py and build_addendum.py --strict (both exit 0) reproduced the CSV/MD shas 0f92fd5e/66e70ad0/c952a46d/8aef7bc9 byte for byte. N28 is counted as 9 entries / 8 projects; N28h and N39 are marked. (3) REV §6 'Rujukan metode' lists M01–M09 and M11–M13 with citations from part4. There is a minor nit on the M14 usage note."
+  },
+  {
+   "id": "RC27",
+   "verified_status": "applied",
+   "comment": "KEP §10 appends the independent re-verification scope: 0 hard errors in 13, CP 20,6% (recomputed as 1−0,05^(1/13)=0,206). It is narrowed correctly: only N28h and N39 were unreachable, and N34 and P22 were reached via git ls-remote."
+  },
+  {
+   "id": "D1",
+   "verified_status": "applied",
+   "comment": "PA H2.2 facts in KEP G5/§6/§11, REV §0/§3.2/§4/§5/§6 and laporan §1/§8/§9.5 all match power_addendum.md exactly. The path (i)/(ii) choice is stated as making C2 harder. PA reran byte-identical in scratch (json 0855927b…, md 7919fed2…)."
+  },
+  {
+   "id": "D2",
+   "verified_status": "applied",
+   "comment": "H1.1 0,155/0,166, IUT ≤ 0,155, MDE80 0,0892/0,1416 and NB-only 0,57/0,621 are consistent in KEP, REV, laporan and daftar."
+  },
+  {
+   "id": "D3",
+   "verified_status": "applied",
+   "comment": "MANIFEST 37 / b7ce4daf…73e1, history 33/35/37 and '32/32' as a miscount are consistent across KEP H4/§4/§11, laporan §2.2/§9.4/§12, README and hasil-reproduksi."
+  },
+  {
+   "id": "D4",
+   "verified_status": "applied",
+   "comment": "Inventory 301 and addendum 131 (117 at e6a2666), current and old shas, and the L029 override are consistent. The addendum recount in laporan §4.4 was verified."
+  },
+  {
+   "id": "D5",
+   "verified_status": "applied (described, not redone)",
+   "comment": "daftar H6–H8 match git show d0fa42b and 055af3f content. The part1/2/3 notes were verified, as were builder shas 8bd1fa89/3c6c7f8e and run_all.sh R6b placed before the MANIFEST step."
+  },
+  {
+   "id": "D6",
+   "verified_status": "applied",
+   "comment": "No remaining use of 'G1' for the pilot gate in KEP, REV, laporan, README or daftar."
+  },
+  {
+   "id": "D7",
+   "verified_status": "applied",
+   "comment": "Nothing is upgraded to GO. C2, C3, C4 and C5 verdicts are unchanged, and the PA evidence is explicitly stated as making C2 harder."
+  }
+ ],
+ "numbers_checked": 172,
+ "decision_consistency": "The decision is the same in every document: REVISE (the direction may not enter Phase 1 yet) with default NO-GO. It appears in KEP header, §6 and §11; REV §0; laporan §1, §9.5 and §10; README lines 3, 5 and 114; and daftar A, G1 and H9. No component is upgraded: C1 NO-GO as novelty, C2 REVISE conditional and recommended core, C3 NO-GO, C4 deferred as user-selectable alternative via RV8, C5 NO-GO as a confirmatory test.\n\nCriterion verdicts match in KEP §2, laporan §9.5 and laporan §10:\n- G1 partial;\n- G2 partial;\n- G3 passes for C1, and for C2 only at proxy level;\n- G4 partial and cannot be declared passed at G0b;\n- G5 fails as specified but is fixable;\n- G6 passes.\n\nThe RV list is consistent in KEP §6/§7, laporan §10/§12, README and daftar: RV1 full-text rule, RV3(e)–(h), RV7(d) deadline, RV8, and G0b limited to the κ pilot or a small writing pilot. 'Gerbang κ-pilot' naming, MANIFEST 37 / b7ce4daf…, addendum 131 with its shas, and inventory 301 are consistent everywhere and match disk.\n\nResidual inconsistencies:\n- the old PS §F H2.2 range (0,077–0,102 in KEP vs 0,088–0,102 elsewhere);\n- laporan §9.2 F3 and §9.4 R-b still carry pre-verification wording;\n- laporan §1 overstates the LLM proxy as reproduced, unlike KEP.",
+ "summary": "All RC00–RC27 and D1–D7 are present: 22 applied, 5 adapted with documented justification, 1 partially applied (RC25). None was dropped silently.\n\nScope and integrity checks:\n- git status shows only the 7 expected v2 files modified.\n- Since 22e6c82, v1 files, app.py, src/, tests/, the notebooks and research/phase0 are unchanged.\n- All Markdown tables have consistent column counts, and every relative link and anchor resolves.\n\nIndependent re-runs in scratch copies:\n- 41_power_addendum.py reproduced power_addendum.json/.md byte-identical to the MANIFEST shas.\n- build_inventory.py and build_addendum.py --strict reproduced the 4 inventory/addendum shas.\n- sha256sum -c on the MANIFEST gives 37 OK.\n\nSpot-checks: 172 numbers, shas and counts against PA, PS (§C/D/E/F and the E.main recomputation, including the 0,0915 mean), reviewer_probes, residual_B, the verify_* records (errors_found 13/11, 185 numbers, 0,104–0,123 and 0,82–0,93, 28/8/6), the part1–4 JSON, MANIFEST history and commit contents. All matched.\n\nFindings:\n- 1 must_fix: laporan §1 says the LLM proxy for the C2 premise was reproduced; it comes from Sun's package and was never re-run.\n- 2 should_fix: laporan §9.2 F3 still says the construct already exists in P06, contradicting KEP F3, RC25 and daftar D1; laporan §9.4 R-b attributes a stale 'ADD3 cannot be built' statement to current KEP §5.2.\n- 4 nits: the old PS §F H2.2 range is quoted differently in KEP and REV; REV §6 says Jaccard is used in KEP; '3 dikoreksi' versus four P entries moved to corrected; N39 unlabelled in the laporan §3.3 C1 row.\n\nNone of these changes the decision. Not-found works L063 and L258 appear only as 'do not cite'. P16 is no longer cited as support for the 1-NN claim."
+}

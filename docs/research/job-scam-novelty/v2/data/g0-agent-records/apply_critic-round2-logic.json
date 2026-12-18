@@ -1,0 +1,158 @@
+{
+ "findings": [
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV3, revision cell (e) and exit-criteria cell (line 146); also KEP §11.5 line 296, laporan-revisi-g0.md line 423, revisi-konstruk-dan-statistik.md line 525",
+   "problem": "The H2.2 exit criterion cannot be measured and leaves a loophole. First, κ is left as \"κ yang realistis\". RC08 of the meta-judge had κ 0,4–0,6, and κ 0,45 is called an unsourced interpolation. Second, option (i) allows \"sensus dengan ρ yang terukur\". ρ_E cannot be measured before G0b: no annotation happens before G0b, and the κ-pilot is one text per cluster (RV5). REV §3.3 line 588 defers the ρ_E check to \"50 klaster dengan dua anggota yang dianotasi\" in the main annotation. A G0b simulation could therefore assume ρ 0,5 and pass at exactly 0,100. PA gives that value a rounding band of 0,099–0,101, and ρ 0,9 does not reach 0,10 even with 2.000 legit texts.",
+   "evidence": "KEP line 146 exit: \"H2.2 punya MDE80 ≤ 0,10 pada skala benar menurut simulasi (e) (setelah atenuasi pada κ yang realistis dan α Holm)\". RV3(e): \"atau sensus dengan ρ yang terukur\". RV3(e): \"baru tercapai dengan sekitar 1.000 teks sah untuk sensus ρ 0,5 (0,100)\". PA row: census 0.5 0.45 0.025 1000 -> 0.100, band 0.099-0.101. REV line 588: ρ_E \"harus diperiksa pada 50 klaster dengan dua anggota yang dianotasi\".",
+   "fix": "In the KEP RV3 exit cell, replace \"(setelah atenuasi pada κ yang realistis dan α Holm)\" with \"(setelah atenuasi pada κ 0,45, skenario PA di atas, dan α Holm 0,025; untuk sensus berbobot teks pada ρ 0,9, karena ρ_E belum dapat diukur sebelum anotasi)\". In RV3(e), replace \"atau sensus dengan ρ yang terukur\" with \"atau sensus berbobot teks yang lolos pada ρ 0,9 (ρ_E baru dapat diukur pada anotasi utama; REV §3.3)\". Replace \"untuk sensus ρ 0,5 (0,100)\" with \"untuk sensus ρ 0,5 (0,100, tepat di batas; pita pembulatan PA 0,099–0,101)\". Apply the same ρ wording in KEP §11.5 (\"atau sensus dengan ρ terukur\"), laporan line 423 (\"(atau sensus dengan ρ terukur)\") and REV line 525 (\"atau sensus dengan ρ yang diukur\")."
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV3(e) \"Konsekuensi\", G0b third bullet (line 157), RV5 (line 148), RV7 (line 150), §7 step 4 (line 170), §11.5 (line 296); laporan-revisi-g0.md lines 57, 569 and 616; revisi-konstruk-dan-statistik.md lines 493, 523 and 772",
+   "problem": "The documents disagree on who chooses the H2.2 path (i)/(ii), and when. The versions are: G0b chooses; the path is chosen before G0b; RV3 (the agent's CPU step) chooses. RV5, which comes before G0b, already depends on the choice. Path (i) adds annotation hours and budget, which is a user decision, yet RV7 (the list of user decisions) does not include it. As written, the gate both makes the choice and checks that the choice was made.",
+   "evidence": "KEP RV3(e): \"**Konsekuensi:** G0b harus memilih (i) ...\". KEP G0b bullet: \"untuk inti C2: jalur H2.2 sudah dipilih menurut RV3(e)\". KEP RV5: \"Bila RV3(e) memilih opsi (i), anggaran dan tenaga untuk sekitar 1.000 teks sah ikut dikonfirmasi\". KEP §7 step 4: \"RV3(c)–(h): simulasi ulang, termasuk simulasi daya H2.2 dan pilihan jalur (i)/(ii)\". laporan line 569: \"jalur H2.2 dipilih sebelum G0b\". laporan line 616: \"(e) simulasikan daya H2.2 ..., lalu pilih jalur (i) ...\". REV line 523: \"**Pilihan desain H2.2** (diputuskan di G0b; KEP RV3(e))\".",
+   "fix": "Give the choice one owner. In RV7, add \"(e) jalur H2.2 menurut RV3(e): (i) atau (ii), dipilih setelah simulasi RV3(e) dan sebelum konfirmasi anggaran RV5\". In RV3(e), replace \"**Konsekuensi:** G0b harus memilih\" with \"**Konsekuensi:** pengguna memilih di RV7(e), sebelum G0b,\". Change the G0b bullet to \"jalur H2.2 sudah dipilih di RV7(e), (i) atau (ii)\". In KEP §7 step 4, replace \"dan pilihan jalur (i)/(ii)\" with \"sebagai dasar pilihan jalur RV7(e)\". In KEP §11.5, replace \"G0b harus memilih\" with \"pengguna memilih di RV7(e)\". In laporan line 57, replace \"G0b harus memilih\" with \"Pengguna harus memilih (RV7(e))\". In laporan line 616, replace \"lalu pilih jalur (i) ... atau (ii) H2.2 deskriptif\" with \"sebagai dasar pilihan jalur pengguna di RV7(e)\". In REV lines 493, 523 and 772, replace \"diputuskan di G0b\" with \"dipilih pengguna di RV7(e), sebelum G0b\". Add the choice to the KEP §8 list."
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV1 exit-criteria cell (line 144) and G0b first bullet (line 155)",
+   "problem": "The RV1 rule punishes the milder outcome more than the worse one. If Jobu or Sun simply stays unread, \"G0b gagal untuk G1\", and the §6 default rule then makes the whole direction NO-GO, even when the user chose C4. If a text is read and proven to pre-empt C2, only the C2 core ends, and C4 survives through RV8. RV1 is titled \"Penutupan kebaruan untuk C2 dan C1\", so an unread C2 text should not end C4 when a proven pre-emption does not.",
+   "evidence": "RV1: \"Bila syarat ini tidak terpenuhi, celah G1 tidak dianggap kecil dan G0b gagal untuk G1 ... Putusan `preempts` mengakhiri inti C2 (NO-GO untuk C2). Arah keseluruhan lalu menjadi NO-GO, kecuali pengguna memilih C4 di RV7(b) dan RV8 terpenuhi.\" §6 intro: \"bila satu kriteria keluar wajib tidak terpenuhi saat G0b, putusan G0b adalah **NO-GO** untuk arah ini\".",
+   "fix": "In RV1, replace \"Bila syarat ini tidak terpenuhi, celah G1 tidak dianggap kecil dan G0b gagal untuk G1;\" with \"Bila syarat ini tidak terpenuhi, celah G1 untuk C2 tidak dianggap kecil dan G0b gagal untuk inti C2, dengan akibat yang sama seperti putusan `preempts`;\". In the G0b bullet, replace \"G1 lulus atau sebagian dengan celah kecil yang disebut (\\\"celah kecil\\\" sebagaimana dibatasi di RV1), setelah RV1;\" with \"G1 lulus atau sebagian dengan celah kecil yang disebut untuk inti yang dipilih (\\\"celah kecil\\\" sebagaimana dibatasi di RV1 untuk C2 dan di RV8 untuk C4);\"."
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV8 row (line 151); §11.3 C4 bullet (line 269); laporan-revisi-g0.md line 58",
+   "problem": "RV8 has no G1 closing rule for C4 like RV1 has for C2. It requires reading L085, N06 and L094 but sets no mandatory full-text level, no definition of a small gap, and no consequence for `preempts`. The G0b G1 bullet refers only to RV1's definition. §11.3 nevertheless claims the G1 standard for C2 and C4 was equalized. Separately, RV8 says \"Penilaian G1–G5\" while its exit criterion says \"Tabel G1–G6\", and laporan line 58 repeats \"G1–G5\".",
+   "evidence": "RV8 revision: \"Penilaian G1–G5 untuk C4 tanpa penulisan item. (a) Baca PDF Bharat-Scam-X (L085), teks penuh Gupta (N06) dan RFC-Bench (L094)...\". RV8 exit: \"Tabel G1–G6 C4 dengan label verifikasi per sel. Setiap hipotesis konfirmatori H4.x ...\". §11.3: \"Karena itu RV8 ditambahkan, standar G1 untuk C2 dan C4 disamakan\".",
+   "fix": "In the RV8 exit cell, after \"Tabel G1–G6 C4 dengan label verifikasi per sel.\", insert: \"**Wajib:** L085 dan L094 terbaca pada tingkat teks penuh, masing-masing dengan rekaman `read_*.json` dan putusan C4 ∈ {no, partially, preempts}; N06 boleh tetap tak terbaca bila disebut sebagai celah. Bila syarat ini tidak terpenuhi atau ada putusan `preempts`, G1 untuk C4 gagal.\" Replace \"Penilaian G1–G5 untuk C4\" with \"Penilaian G1–G6 untuk C4\" in RV8, and \"penilaian G1–G5 untuk C4\" with \"penilaian G1–G6 untuk C4\" in laporan line 58."
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "G0b second bullet (line 156) vs RV3 (line 146); revisi-konstruk-dan-statistik.md line 464",
+   "problem": "G0b requires an H2.1 sensitivity analysis for asymmetric error, but no RV item produces it. RV3 (a)–(h) never mention asymmetric error, and REV defers the check to the pilot, which comes after G0b. The G0b condition is therefore one that no planned revision can meet.",
+   "evidence": "KEP line 156: \"G5 lulus setelah RV3 untuk hipotesis inti yang dipilih (C2: H2.1 dengan analisis sensitivitas galat asimetris, ...\". REV line 464: \"Kesalahan asimetris dapat melanggarnya; itu harus diperiksa di pilot.\" A grep finds \"asimetris\" only in these two places.",
+   "fix": "Add to RV3: \"(i) Simulasikan H2.1 dengan galat asimetris (sensitivitas ≠ spesifisitas, pada kisi yang dicatat) dalam kerangka PS §C, dan laporkan bias π0 terhadap ambang 0,5 serta peluang 'didukung' palsu.\" Add to the RV3 exit: \"Analisis sensitivitas galat asimetris H2.1 (RV3(i)) tersimpan di `research/phase0/results` dan tercantum di MANIFEST.\" In REV line 464, replace \"itu harus diperiksa di pilot.\" with \"analisis sensitivitasnya disimulasikan di RV3(i) sebelum G0b, lalu diperiksa lagi di pilot.\""
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§3.1 H1.1 label (line 367) and line 369; §3.5 H5.1 label (line 665); §4 rows (lines 696, 700, 735, 748); §0 line 82; also laporan-revisi-g0.md lines 402 and 420, daftar-perubahan.md lines 261 and 445",
+   "problem": "The label \"[deskriptif menurut KEP §3/RV3 kecuali RV3 menunjukkan MDE80 ≤ SESOI]\" lets H1.1 and H5.1 return to confirmatory status on power alone. KEP does not contain that condition for either hypothesis. KEP RV3(b) demotes H1.1 unconditionally because the contrast is not diagnostic (§2 G5), which power cannot cure. KEP §3 sets C5 as NO-GO for a confirmatory test because the sampling frame was chosen by outcome. REV contradicts itself in the very next sentence after the H5.1 label. Only H3.1 has a power condition in KEP §3.",
+   "evidence": "KEP RV3(b): \"Turunkan H1.1 menjadi estimasi.\" KEP §2 G5: \"H1.1 (NEXT-NEAREST − PURGED) tidak diagnostik.\" KEP §3 C5: \"**NO-GO** sebagai uji konfirmatori ... H5.1 hampir benar menurut konstruksi\". REV line 369: \"Spesifikasi di bawah dipertahankan agar uji dapat dipulihkan bila RV3 menunjukkan daya yang cukup.\" REV lines 665–667: \"[deskriptif menurut KEP §3/RV3 kecuali RV3 menunjukkan MDE80 ≤ SESOI]. KEP §3 menetapkan C5 NO-GO sebagai uji konfirmatori.\"",
+   "fix": "For H1.1, replace the label with \"[estimasi/deskriptif menurut KEP RV3(b) dan §2 G5]\". Replace line 369's last sentence with \"Spesifikasi di bawah dipertahankan sebagai catatan desain; pemulihan menjadi uji memerlukan kontras yang diagnostik (L1/L2, §3.7) dan daya yang cukup, dan diputuskan di G0b.\" For H5.1, replace the label with \"[deskriptif; KEP §3 menetapkan C5 NO-GO sebagai uji konfirmatori]\". Keep the conditional label only for H3.1. Make the same change in §0 line 82, the §4 rows, laporan lines 402 and 420, and daftar lines 261 and 445."
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV2 (line 145); revisi-konstruk-dan-statistik.md line 78; daftar-perubahan.md line 82",
+   "problem": "RV2 orders the claim rewrite to make H2.2 co-primary unconditionally. RV3(e)(ii) allows H2.2 to be descriptive, and KEP §3 C2 says \"ko-primer yang berdaya cukup atau diberi label deskriptif\". If path (ii) is chosen, the RV2 claim document would contradict it.",
+   "evidence": "RV2: \"C2 menjadi pengukuran sempit dengan H2.2 sebagai ko-primer;\". KEP §3 C2: \"H2.2 menjadi ko-primer yang berdaya cukup atau diberi label deskriptif (RV3(e))\". REV line 78: \"(RV1, H2.2 ko-primer, gerbang κ-pilot)\". daftar line 82: \"H2.2 (spesifisitas, yaitu koding posting sah) menjadi ko-primer.\"",
+   "fix": "In RV2, replace \"C2 menjadi pengukuran sempit dengan H2.2 sebagai ko-primer;\" with \"C2 menjadi pengukuran sempit, dengan H2.2 sebagai ko-primer bila jalur RV3(e)(i) dipilih dan deskriptif bila jalur (ii);\". In REV line 78, replace \"H2.2 ko-primer\" with \"H2.2 ko-primer berdaya atau deskriptif menurut RV3(e)\". In daftar line 82, replace \"menjadi ko-primer.\" with \"menjadi ko-primer bila berdaya cukup (RV3(e)(i)); bila tidak, deskriptif (RV3(e)(ii)).\""
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§11.3, third bullet (line 266)",
+   "problem": "This sentence states something unproven as fact. The coding procedure is taken from an anonymous replication repository that is attributed to Sun et al. only by inference. The Sun article itself is unread (RV1(d)) and is a mandatory full-text item precisely because of this uncertainty.",
+   "evidence": "KEP line 266: \"Koding Sun dilakukan LLM dengan satu penilai manusia, tanpa kesepakatan manusia-manusia (`residual_B.json`).\" residual_B.json: \"ATTRIBUTION (inference, strong) ... Not proven: the repo names no authors.\" and \"a single blind human reviewer checked 50 postings\".",
+   "fix": "Replace it with: \"Menurut paket replikasi publik yang atribusinya ke Sun dkk. baru berupa inferensi kuat (repositori tidak menyebut penulis; `residual_B.json`), koding dilakukan GPT-4o dan divalidasi satu penilai manusia pada 50 posting, tanpa kesepakatan manusia-manusia. Artikel Sun sendiri belum terbaca (RV1(d)).\""
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/daftar-perubahan.md",
+   "location": "B1 \"Alasan\" (line 74)",
+   "problem": "This is an outdated G1 summary that over-claims. It leaves C2 out of the components that fail as method contributions, which implies that C2 passes G1 as a method contribution. The revised KEP §2 G1 says C2, C4 and C5 all fail as method contributions, and that only C2 and C4 can pass as job-domain contributions.",
+   "evidence": "daftar line 74: \"G1 gagal untuk C1, C3, C4 dan C5 sebagai kontribusi metode; G5 gagal dalam spesifikasi saat ini.\" KEP §2 G1: \"Gagal untuk C1 dan C3. C2, C4 dan C5 tidak lolos sebagai kontribusi metode. C2 dan C4 hanya mungkin lolos sebagai kontribusi ranah lowongan ... C5 ... gugur karena validitas dan signifikansi (§3), bukan karena G1.\"",
+   "fix": "Replace with: \"**Alasan.** G1 gagal untuk C1 dan C3; C2, C4 dan C5 tidak lolos sebagai kontribusi metode, dan hanya C2 serta C4 yang mungkin lolos sebagai kontribusi ranah lowongan; C5 gugur karena validitas dan signifikansi. G5 gagal dalam spesifikasi saat ini.\""
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/daftar-perubahan.md",
+   "location": "B5 \"Alasan\", C4 bullet (line 116)",
+   "problem": "This sentence keeps the certainty that the verification removed. KEP §3 C4 now calls the TF-IDF result a strong prior, not a certainty (one model, one seed). The meta-judge required that change, and B5 cites KEP §3 as its evidence.",
+   "evidence": "daftar line 116: \"C4: lengan informatifnya memerlukan encoder atau LLM, karena hasil TF-IDF hampir pasti (0–1 *flip* dari 200).\" KEP §3 C4: \"Hasil TF-IDF untuk 4 kalimat *payload* adalah prior kuat, bukan kepastian: 0–1 *flip* dari 200 posting (PM, kunci `payload`; R1; satu model, satu *seed*).\"",
+   "fix": "Replace with: \"C4: lengan informatifnya membutuhkan encoder atau LLM, karena hasil TF-IDF untuk *payload* adalah prior kuat, bukan kepastian (0–1 *flip* dari 200; satu model, satu *seed*); lengan linear tetap baseline wajib.\""
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/laporan-revisi-g0.md",
+   "location": "§12 step 4, fourth sub-bullet (line 615)",
+   "problem": "This keeps the RV3(d) wording from before the verification. The NO-GO adversary flagged it as impossible to run without annotation, and KEP RV3(d) was replaced with a proxy bracket. The next-step list contradicts KEP §7, which it says it follows.",
+   "evidence": "laporan line 615: \"   - hitung π0 untuk sekurang-kurangnya dua lebar *codebook*;\". KEP RV3(d): \"Braket proksi regex/LLM untuk π0 pada dua lebar *codebook*, dengan dan tanpa bukti-karena-ketiadaan. π0 manusia hanya dapat dihitung setelah anotasi.\" verify_adversary-NO-GO.json: \"**RV3(d)** cannot be executed without annotation.\"",
+   "fix": "Replace with: \"   - (d) braket proksi regex/LLM untuk π0 pada dua lebar *codebook*, dengan dan tanpa bukti-karena-ketiadaan (π0 manusia baru dapat dihitung setelah anotasi);\""
+  },
+  {
+   "severity": "should_fix",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV7 (line 150)",
+   "problem": "The timebox added for the NO-GO adversary can be bypassed. Nothing prevents the user from setting a distant date or moving the date when it approaches. Also, no rule says what happens if no date is set, because the default NO-GO applies only \"saat G0b\".",
+   "evidence": "RV7: \"(d) tanggal batas G0b. Bila G0b belum diadakan pada tanggal itu, putusan default NO-GO berlaku.\" Exit: \"Jawaban tertulis, termasuk tanggal batas tertulis.\" Meta-judge reason: \"A REVISE without a timebox can drift into an indefinite deferral (NO-GO adversary).\"",
+   "fix": "After \"putusan default NO-GO berlaku.\" in the RV7 revision cell, add: \"Tanggal itu hanya boleh diundur satu kali, dengan keputusan tertulis beserta alasannya yang dicatat sebelum tanggal lama lewat.\" In the exit cell, add: \"Tanpa tanggal batas tertulis, kriteria keluar RV7 tidak terpenuhi.\""
+  },
+  {
+   "severity": "nit",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§11.2 table, row \"Aturan REVISE\" (line 258)",
+   "problem": "This row over-claims, and it contradicts §11.6 item 5 of the same file and laporan line 547, which say the tightening reduces the deferral risk but does not remove it. Several exit loopholes also remain (see the findings above).",
+   "evidence": "Line 258: \"Kriteria keluar punya celah (RV1, G4, daya H2.2, C4 tanpa jalur, tanpa batas waktu); kini ditutup di §6.\" §11.6 item 5: \"mengurangi risiko itu, tetapi tidak menghapusnya.\"",
+   "fix": "Replace \"kini ditutup di §6.\" with \"kini dipersempit di §6, tetapi risiko penundaan belum hilang (§11.6 butir 5).\""
+  },
+  {
+   "severity": "nit",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV3(e) \"Konsekuensi\" (line 146)",
+   "problem": "The text calls the figures \"tambahan\" (additional) cost, but the hour ranges cited are total main-annotation hours, not the extra hours.",
+   "evidence": "\"biaya anotasi tambahannya dikonfirmasi di RV5 (§2 G4: sekitar 101–228 jam, lawan 68–135 jam)\". The extra is 1.713 − 1.013 = 700 texts, which is ≈ 47–93 hours, or 1.519 − 1.013 = 506 texts, which is ≈ 34–68 hours.",
+   "fix": "Replace with \"biaya anotasinya dikonfirmasi di RV5 (§2 G4: total anotasi utama sekitar 101–228 jam, lawan 68–135 jam pada rencana 713 + 300; tambahan sekitar 34–93 jam, belum termasuk adjudikasi)\"."
+  },
+  {
+   "severity": "nit",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV1, executor cell (line 144); §6 intro (line 140); §8 (line 185)",
+   "problem": "The access route for a hard NO-GO trigger is unclear. RV1 requires Jobu and Sun in full text, and ScienceDirect returned 403 for Jobu. RV1 allows only library access \"(tanpa membeli)\". Meanwhile §8 lists article purchase and contacting unread authors as actions that can be approved. Nothing says whether those routes count for RV1, so a NO-GO could follow from a missing library subscription rather than from the content.",
+   "evidence": "RV1: \"Pengguna, untuk teks berbayar lewat akses perpustakaan (tanpa membeli).\" §8: \"pembelian artikel\" and \"penulis karya yang belum terbaca\". laporan line 174: \"ScienceDirect: 403 untuk badan jurnal Jobu.\"",
+   "fix": "Replace the RV1 executor text with \"Pengguna, untuk teks berbayar lewat akses perpustakaan; bila tidak ada akses, lewat salinan dari penulis atau pembelian, keduanya hanya dengan persetujuan §8. Bila tidak ada jalur yang disetujui, syarat teks penuh RV1 tidak terpenuhi.\" If purchase is meant to stay forbidden, say so explicitly instead."
+  },
+  {
+   "severity": "nit",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§3.2 H2.2 table, row \"Keputusan\" (line 503)",
+   "problem": "This decision rule conflicts with the bullet below it and with the §4 RQ2 row. Both say that with 300 legit texts \"tidak ada\" can only be stated as \"tidak ada efek ≥ m_capai\" (0,124–0,151 > 0,10).",
+   "evidence": "Line 503: \"| Keputusan | empat hasil; \\\"tidak ada\\\" bila IK 90% ⊂ ±0,10 |\". §4 line 740: \"\\\"tidak ada\\\" hanya ≥ m_capai (0,124–0,151 pada 300 sah, κ 0,45)\".",
+   "fix": "Replace with \"| Keputusan | empat hasil; \\\"tidak ada\\\" hanya sebagai \\\"tidak ada efek ≥ m_capai\\\" (0,124–0,151 pada 300 sah, κ 0,45; §3.0); IK 90% ⊂ ±0,10 hanya bila jalur RV3(e)(i) dipilih |\"."
+  },
+  {
+   "severity": "nit",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§10 (line 213); laporan-revisi-g0.md §9.5 table (line 505)",
+   "problem": "The bare English status \"corrected\" makes the sentence read as self-contradictory (\"terkonfirmasi ... dipindah ke corrected\").",
+   "evidence": "\"P13 terkonfirmasi dengan selisih bentuk nama penulis, dan di ADD3 ikut dipindah ke corrected\"",
+   "fix": "Replace with \"P13 ada sebagai karya, tetapi bentuk nama penulisnya dikoreksi, sehingga statusnya di ADD3 menjadi `corrected`\" (in both files; laporan says \"di adendum\")."
+  },
+  {
+   "severity": "nit",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/revisi-konstruk-dan-statistik.md",
+   "location": "§1.1 table, rows R-a and R-b (lines 98–99)",
+   "problem": "Two rows are stale against the other files. R-a lists the unread texts without the Jobu journal body, while KEP's opening refers to four unread texts. R-b still says the inventory cannot be called complete, with no mention that the 131-work addendum now covers N01–N68.",
+   "evidence": "R-a: \"daftar sisa yang belum terbaca tetap menjadi risiko (Lee & Cho, artikel Sun dkk., Wang dkk. POM; ...)\". R-b: \"68 karya di matriks belum masuk `inventaris-literatur-v2.csv` ... Inventaris belum dapat disebut lengkap.\" README v2 line 104: \"`--strict` keluar dengan kode 0 (131 karya, commit `d0fa42b`)\".",
+   "fix": "In R-a, replace \"(Lee & Cho, artikel Sun dkk., Wang dkk. POM;\" with \"(badan jurnal Jobu dkk., Lee & Cho, artikel Sun dkk., Wang dkk. POM;\". In R-b, append: \"Pembaruan: karya N01–N68 kini masuk adendum inventaris (131 karya; `--strict` keluar 0 di commit `d0fa42b`; KEP §5.2).\""
+  },
+  {
+   "severity": "nit",
+   "file": "/home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/README.md",
+   "location": "Row data/g0-agent-records/ (line 40); data/g0-agent-records/README.md file table",
+   "problem": "Four untracked records exist in the records folder: apply_critic-round1, apply_editor-KEP, apply_editor-reports and apply_fixer-round1. If they are committed, the count of 36 records and the records README table will be wrong. apply_editor-reports.json also contains a local scratchpad path.",
+   "evidence": "`git status`: \"?? .../g0-agent-records/apply_critic-round1.json\" (and three others); `ls *.json | wc -l` = 40; README line 40: \"36 rekaman agen dan README\".",
+   "fix": "Either keep the apply_*.json files out of the commit, or update line 40 to \"40 rekaman agen dan README: ... serta 6 `verify_*` dan 4 `apply_*`\", add four rows to the records README, and remove the scratchpad path from apply_editor-reports.json."
+  }
+ ],
+ "checked": "I read all seven files in full: keputusan-g0.md, revisi-konstruk-dan-statistik.md, laporan-revisi-g0.md, hasil-reproduksi.md, daftar-perubahan.md, the v2 README.md, and data/g0-agent-records/README.md. I compared them with verify_meta-judge.json (required_changes, rejected_findings, residual_disagreements), verify_adversary-NO-GO.json, verify_new-prior-art.json, verify_eponyms-sample.json, verify_statistics-code.json, residual_B.json, research/phase0/results/power_addendum.md, power_sim.md §F, and matriks-prior-art.md §(a), §(c) and §(d). Checks that passed:\n- The MANIFEST has 37 entries, sha256 b7ce4daf…; `sha256sum -c` gives all OK. Its history of 33 → 35 → 37 entries across dbe8397, c9b9087/e6a2666 and 055af3f matches the documents.\n- The commit file lists of c9b9087, e6a2666, 83ec170, d0fa42b and 055af3f match the documents.\n- These figures were reproduced: the PA H2.2 values (n_eff 474/329/519; MDE80 0,131/0,141/0,129; 0,100 with band 0,099–0,101; 0,097; 0,107); H1.1 power 0,155/0,166; H5.1 MDE80 0,118/0,136; annotation hours 114–228, 101–203 and 68–135; addendum 108 + 22 + 1 = 131; meta-judge counts (28 RC, 8 rejected, 6 residual); prior-art 21/3; eponyms 13/15 with CP 20,6%; adversary error counts 13 and 11.\n- Markdown table column counts and relative links in all seven files are valid.\n- No leftover \\\"Pilot G1\\\", \\\"G1 (gerbang)\\\" or active \\\"mendekati SESOI\\\" wording.\n- The decision is stated the same way everywhere: REVISE with default NO-GO, per-component verdicts, and the κ-pilot rename.\n- Mandate: no training, annotation, spending or new LLM calls are claimed, and the actions needing user approval are listed in KEP §8.",
+ "summary": "I found no must_fix problem. The decision (REVISE with default NO-GO, C2 as the conditional core, C4 as an alternative through RV8, C5 and C3 NO-GO) is stated the same way in all seven files and is not over-claimed. The history of commits and MANIFEST counts is accurate, and the mandate was respected. The first critic missed problems that sit mostly in how the exit criteria fit together:\n- **H2.2 exit criterion:** κ is left undefined, and \\\"sensus dengan ρ terukur\\\" cannot be met before G0b. A census assumed at ρ 0,5 could pass at exactly the 0,100 boundary.\n- **H2.2 path choice:** the documents disagree on who chooses path (i)/(ii) — G0b, RV3 or before G0b — and the choice is missing from RV7.\n- **RV1 asymmetry:** an unread Jobu or Sun text ends the whole direction, even under C4, while a proven pre-emption leaves C4 alive.\n- **RV8:** it has no full-text or pre-emption rule for C4, despite the claim that the G1 standard was equalized.\n- **G0b demands an analysis no RV item produces:** the asymmetric-error sensitivity check for H2.1.\n- **RV2:** it makes H2.2 co-primary unconditionally, which conflicts with path (ii).\n- **H1.1 and H5.1 labels:** they allow a return to confirmatory status on power alone, against KEP RV3(b) and §3.\n- **Sun coding claim (KEP §11.3):** stated as fact, though the repository's attribution to Sun is only an inference.\n- **Stale sentences:** in daftar-perubahan B1 (C2 left out of the G1 failures) and B5 (\\\"hampir pasti\\\"), and the old RV3(d) wording in laporan §12.\n- **RV7(d) deadline:** it can be moved with no limit.\n\nThe remaining items are nits: wording, hours described as \\\"tambahan\\\" (additional), the access route for paywalled texts, stale R-a/R-b rows, and the record count if the untracked apply_*.json files are committed."
+}

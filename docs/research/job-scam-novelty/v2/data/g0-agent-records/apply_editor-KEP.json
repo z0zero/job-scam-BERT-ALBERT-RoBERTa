@@ -1,0 +1,391 @@
+{
+ "items": [
+  {
+   "id": "RC00",
+   "status": "adapted",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "header paragraph (line 3)",
+   "evidence": "Applied the C1/C2 premise split and C4 as the RV7(b) alternative. Adapted: the LLM proxy is now described as coming from the Sun replication package (residual_B.json items[1] is a read of that package, not a Phase 0 reproduction). Only the regex proxies are REPRODUCED (R3 RP72/RP74/RP77). Also added '(dengan 300 teks sah, MDE80 di atas SESOI; §6 RV3(e))', per D1/PA."
+  },
+  {
+   "id": "RC01",
+   "status": "adapted",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§2 G1 row: verdict, C1 evidence, C2 evidence, new C4 evidence, gap cell",
+   "evidence": "The verdict does not say 'Gagal untuk ... C5'. C5 was rated narrow-but-original by panel_prior-art-killer.json (claim_verdicts: 'narrow-but-original (low significance)') and by panel_steelman-pivots.json, and it falls on validity and significance. That is consistent with RC02. The N34 test-side control (E10) was verified in verify_new-prior-art.json N34. The P06/P13 method-versus-construct wording was verified in verify_new-prior-art.json P06/P13. The C4 evidence (L065, L205, L085, L094) is in MPA §(c) C4, lines 304-316. The gap cell now notes that Jobu and Sun must be read in full and that the C4 evidence of absence is weak (MPA line 327; §(d) row 12)."
+  },
+  {
+   "id": "RC02",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§3 C2 row (decision and reason cells), §9 'Calon inti'",
+   "evidence": "Verified in panel_prior-art-killer.json claim_verdicts. C2: 'narrow-but-original (only as a job-posting/EMSCAD measurement resource; the annotation method is pre-empted)'. C5: 'narrow-but-original (low significance)'. Steelman rated both C5 forms 'narrow-but-original'. The decision cell now says 'kandidat inti yang direkomendasikan hakim' with C4 as the alternative, because 'satu-satunya' contradicts RV8."
+  },
+  {
+   "id": "RC03",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§9 'Putusan keseluruhan'",
+   "evidence": "The P06 'OLID/OffensEval ... newly created resource, AbuseEval v1.0' quote is in verify_meta-judge.json (criteria G1, rejected_findings[0]). The P13 data-paper type is in verify_new-prior-art.json P13 (OpenAlex type data-paper)."
+  },
+  {
+   "id": "RC04",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§2 G2 row evidence and gap cell",
+   "evidence": "Vidros quote verified in hunt_human-evidence.json finds[7]. N29 quote verified in MPA line 249. RP73/RP74 verified in reviewer_probes.md lines 85-86. Added D1 wording to the gap cell: with 300 legit texts H2.2 is underpowered; if it becomes descriptive, G2 for C2 is reassessed at G0b."
+  },
+  {
+   "id": "RC05",
+   "status": "adapted",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§2 G3 row verdict and evidence",
+   "evidence": "RP74 6.8%/11.3%, RP72 78.8%, RP77 68.0% (REPRODUCED) and RP98 SENSITIVE are verified in reviewer_probes.md. Adapted the Sun clause to source values only: per-flag relative risks 0.86-3.69 and 15 of 556 fraud without a flag (residual_B.json items[1]; PS Assumptions). The meta-judge's derived 2.7%/5.5% shares are not used (meta-judge G6 note). 'itulah yang diukur pilot' became 'pilot κ dan anotasi utama yang akan mengukurnya', because the pilot measures agreement."
+  },
+  {
+   "id": "RC06",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§6 RV1 exit criteria, G0b G1 bullet; consistent wording in §2 'Penerapan aturan' NO-GO paragraph",
+   "evidence": "MPA §(d) rows 1-4 verified as Jobu, Lee & Cho, Wang POM and Sun, i.e. RV1 (a)-(d)."
+  },
+  {
+   "id": "RC07",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§6 G0b G4 bullet, RV5 row, §2 'Penerapan aturan' G4 bullet, §2 G4 gap cell, §9 'Kelayakan C2'",
+   "evidence": "PS §D table verified: only n = 150 and prevalences 0.35/0.5 exist (power_sim.md lines 235-312). RV5 states κ is computed on the 150 fraud texts and adds prevalence 0.2 as a requirement."
+  },
+  {
+   "id": "RC08",
+   "status": "adapted",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§6 RV3 (a) status, (d) replaced, (e)-(h) new, exit criteria; G0b G5 bullet plus a new C2 H2.2-path bullet",
+   "evidence": "Following D1, (e) uses the committed PA (power_addendum.md/json, 41_power_addendum.py, step R6b, commit 055af3f) instead of the meta-judge's scratch estimates 0.104-0.123 and factor 0.82-0.93 at κ 0.4 (κ 0.4 is not on the PS grid). It states the concrete consequence: (i) about 1,000 legit texts with the cluster-weighted estimand or census with measured ρ, cost confirmed in RV5; or (ii) H2.2 descriptive with G2 for C2 reassessed. Following D2, (g) uses PA H1_1. (h) verified against REV §3.7 ('Kondisi τ ≥ 0,6 untuk PURGED/CONTROL sudah ada di R2')."
+  },
+  {
+   "id": "RC09",
+   "status": "adapted",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§2 G5 row",
+   "evidence": "'rata-rata' verified in replication_report.md line 127. Two-sided type I values verified in power_sim.json E.type1_error_alpha05_main_grid (h31 0.032-0.078 mean 0.054; h3p 0.078/0.108; h32 0.092/0.148; int 0.054/0.076). The H2.2 sentence uses PA numbers instead of the meta-judge's 329-474 and 0.10-0.15. Added H1.1 power (D2) and merged the H1.3 τ≥0.6 point into the existing H1.3 item. Dropped the claim that every MDE is computed at α 0.05, because PS §E main grid also reports power at 0.025 (power_sim.md line 324)."
+  },
+  {
+   "id": "RC10",
+   "status": "adapted",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§3 C4 row, §6 new RV8 row, §8 C4 bullet, §5.1 F2",
+   "evidence": "PM payload verified as 0/0/0/1/1 flips of 200 in pilot_models.json. One kept model, one sample: 03_pilot_models.py payload_probe. L094 is now only a bullet in MPA §(c) C4 (D5), so RV8(a) says 'jadikan L065, L205 dan L094 baris matriks dengan putusan C4' instead of 'masukkan ke matriks'. RP21 (666 pairs, 269 employers) verified in reviewer_probes.md line 33."
+  },
+  {
+   "id": "RC11",
+   "status": "adapted",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "H4, H3, §2 G6 row, §4 items 3 and 4",
+   "evidence": "D3 replaces RC11's '35 entri'. Verified with sha256sum -c: 37/37 OK; manifest sha b7ce4daf...; git show gives 33 lines at dbe8397 (d21fd43e...) and 35 at c9b9087/e6a2666 (3ed79e49...). Kept the history honest: the judge saw 33 entries; that was already stale at e6a2666; it is 37 now."
+  },
+  {
+   "id": "RC12",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§3 C1 'klaim kebaruan' row",
+   "evidence": "verify_new-prior-art.json N34: the E10 control is built over y_test (e9_controls.py; FINDINGS.md §26)."
+  },
+  {
+   "id": "RC13",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§3 Pivot B row, §6 RV6 row",
+   "evidence": "Quotes 'with selected regularization' and 'depends on learner settings' verified in verify_new-prior-art.json P01 evidence. RV6 now allows a macro-F1 recomputation from existing R2 outputs with a committed script and no training."
+  },
+  {
+   "id": "RC14",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§3 C3 row; also §5.1 F5 for consistency",
+   "evidence": "REV §1.3(1) wording verified: the interaction is 'praktis sama dengan selisih bukti di strata rendah'. F5 said 'tidak teridentifikasi' too and was aligned."
+  },
+  {
+   "id": "RC15",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§6 RV7 row, G0b bullet, §2 NO-GO paragraph, §7 steps 7 and 9",
+   "evidence": "Added (d) the G0b deadline with default NO-GO, and 'tanggal batas tertulis' to the exit criteria."
+  },
+  {
+   "id": "RC16",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§2 G2/G4/G5 rows, §2 'Penerapan aturan', §3 C2, §6 RV3/RV5/RV7/G0b, §7, §8, §9",
+   "evidence": "Following D6, the gate is now 'gerbang κ-pilot' and the pilot 'pilot κ'. A regex scan confirms every remaining 'G1' means the originality criterion."
+  },
+  {
+   "id": "RC25",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§5.1 F3 (KEP part); also §5.2 R-e1 for consistency",
+   "evidence": "F3 keeps the verdict 'Terbantah' for text-decidability as a novel construct. It now says the method is published (P06, P13) and the construct is analogous. Verified in verify_new-prior-art.json P06/P13."
+  },
+  {
+   "id": "RC27",
+   "status": "adapted",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§10 'Cakupan pencarian' third sub-bullet",
+   "evidence": "verify_eponyms-sample.json confirms: sample of 15 (94 ids, k = 6), 13 non-GitHub works confirmed, 0 hard bibliographic errors. verify_new-prior-art.json confirms all 24 P works exist (21 confirmed, 3 corrected: P09, P22, P24). Narrowed 'GitHub repositories could not be re-verified': N34 and P22 were reached via git ls-remote and a shallow clone; only N28h and N39 returned 403. The P16 correction is located in the ADD3 note and the N10 correction in the matrix, not in §2-§3."
+  },
+  {
+   "id": "RC17-RC24, RC26",
+   "status": "not_applicable",
+   "files": [],
+   "sections": "",
+   "evidence": "These RCs target REV, laporan, README, hasil-reproduksi and the data files, which are not assigned to this agent. The RC26 data corrections already applied by the orchestrator (D5, commit d0fa42b) are only described in KEP §11.5 and §5.2 R-b."
+  },
+  {
+   "id": "D1",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "header, §2 G2/G4/G5 rows, §2 'Penerapan aturan' G5 bullet, §6 RV3(e) and exit criteria, RV5, G0b C2 bullet, §8, §11.5",
+   "evidence": "All values checked against research/phase0/results/power_addendum.md (n_eff table; MDE80/TOST/floor table) and power_addendum.json. Cost arithmetic: 1,713×2×(2-4) min ≈ 114-228 h; 1,519×2×(2-4) min ≈ 101-203 h; 1,013×2×(2-4) min ≈ 68-135 h (REV §5). Stated plainly that both H2.2 paths make C2 harder and that the RV3(e) simulation is still required."
+  },
+  {
+   "id": "D2",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§2 G5 row, §6 RV3(g), §11.5",
+   "evidence": "PA H1_1 table: power at SESOI combined 0.155 (AP) and 0.166 (recall); IUT ≤ 0.155; MDE80 combined 0.0892/0.1416; NB-only 0.57/0.621."
+  },
+  {
+   "id": "D3",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "H4, §2 G6, §4 item 4, RV4 status, §7 step 1, §11.5",
+   "evidence": "Verified with sha256sum -c and git show (see RC11). Recorded that the '32/32' orchestrator note was a miscount and the true count was 33."
+  },
+  {
+   "id": "D4",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§5.2 R-b, RV4 status, §2 G6",
+   "evidence": "All four sha256 values recomputed. The e6a2666 shas match the old prefixes. Row counts: addendum 131 (N 91, P 24, M 14, X 2), 117 at e6a2666; inventory 301. N28e = L234 is in the addendum MD line 209. The L029 override is in the inventory-overrides.json diff. The e6a2666 build_addendum.py already accepted [XP] ids, so the old R-b statement was already stale at e6a2666; the row now says so."
+  },
+  {
+   "id": "D5",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§11.5 (described only), §10",
+   "evidence": "Described, not redone. The corrected P16 note in part3 and the N10 wording in MPA line 306 were checked."
+  },
+  {
+   "id": "D6",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "throughout",
+   "evidence": "See RC16."
+  },
+  {
+   "id": "D7",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "header, §11.3",
+   "evidence": "The decision stays REVISE with default NO-GO. No component was upgraded. §11.3 states that the new H2.2 evidence makes the C2 path harder."
+  },
+  {
+   "id": "TASK2-version-line",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "line 5, under the header paragraph",
+   "evidence": "'**Versi:** revisi 2026-12-18, setelah verifikasi adversarial independen atas keputusan di commit e6a2666 ... §11.'"
+  },
+  {
+   "id": "TASK3-section11",
+   "status": "applied",
+   "files": [
+    "docs/research/job-scam-novelty/v2/keputusan-g0.md"
+   ],
+   "sections": "§11.1-§11.7",
+   "evidence": "(a) 6 agents with their records; record commit 83ec170 verified by git show --stat. (b) G1-G6 plus REVISE-rule table from the meta-judge criteria. (c) Overall result and why the NO-GO and C4-as-core proposals were not adopted. (d) All 8 rejected_findings. (e) Orchestrator adaptations: PA, H1.1, MANIFEST, inventory, RC27/RC01 adaptations, gate rename. (f) All 6 residual_disagreements, stated neutrally; item 2 is updated with PA. (g) Section-by-section change list. §1-§10 numbering kept; all Markdown tables validated for column counts."
+  }
+ ],
+ "numbers": [
+  {
+   "value": "n fraud efektif 474 (ρ 0,5) / 329 (ρ 0,9); pita 323–485; wakil klaster 519",
+   "file": "keputusan-g0.md §2 G5, §6 RV3(e), §11.5",
+   "source": "research/phase0/results/power_addendum.md, H2.2 n_eff table (pi0 0.5)"
+  },
+  {
+   "value": "atenuasi 2a−1: 0,748 / 0,856 / 0,93 / 1,0",
+   "file": "keputusan-g0.md §11.5",
+   "source": "power_addendum.md MDE table, column 2a-1"
+  },
+  {
+   "value": "MDE80 300 sah α 0,025: 0,131/0,141/0,129 (κ 0,45); 0,120/0,130/0,118 (κ 0,6); 0,112/0,121/0,110 (tanpa galat); α 0,05 tanpa galat 0,102/0,110/0,100",
+   "file": "keputusan-g0.md §2 G5, §6 RV3(e), §11.5",
+   "source": "power_addendum.md MDE80 table rows (census rho 0.5 / census rho 0.9 / cluster_reps)"
+  },
+  {
+   "value": "1.000 sah: 0,100 / 0,097 (κ 0,45); 0,092/0,105/0,089 (κ 0,6); 2.000 sah sensus ρ 0,9 κ 0,45: 0,107; lantai 0,099; lantai κ 0,31 ρ 0,9: 0,114",
+   "file": "keputusan-g0.md §6 RV3(e), §11.5",
+   "source": "power_addendum.md MDE80 and floor columns"
+  },
+  {
+   "value": "TOST 0,124–0,136 (IK 90%) dan 0,137–0,151 (IK 95%)",
+   "file": "keputusan-g0.md §6 RV3(e), §11.5",
+   "source": "power_addendum.md TOST margin column, kappa 0.45, n_legit 300; interval 1-2α per 41_power_addendum.py tost_margin docstring"
+  },
+  {
+   "value": "jam anotasi 114–228 (1.713 teks), 101–203 (1.519 teks), 68–135 (1.013 teks)",
+   "file": "keputusan-g0.md §2 G4, §6 RV3(e), §11.5",
+   "source": "arithmetic n×2×(2–4) min using the REV §5 rate assumption (revisi-konstruk-dan-statistik.md §5 table)"
+  },
+  {
+   "value": "H1.1: 0,155 (AP), 0,166 (recall), IUT ≤ 0,155; MDE80 gabungan 0,0892/0,1416; NB saja 0,57/0,621",
+   "file": "keputusan-g0.md §2 G5, §6 RV3(g), §11.5",
+   "source": "power_addendum.md H1.1 table (power_addendum.json H1_1)"
+  },
+  {
+   "value": "PS §F MDE80 0,077–0,102 (519–713 fraud, 300 sah)",
+   "file": "keputusan-g0.md §2 G5, §11.5",
+   "source": "research/phase0/results/power_sim.md §F two-proportion table (and original KEP text)"
+  },
+  {
+   "value": "galat tipe I dua sisi H3.1 0,032–0,078 (0,054); H3.P 0,078/0,108; H3.2 0,092/0,148; interaksi 0,054/0,076",
+   "file": "keputusan-g0.md §2 G5, §4 item 3",
+   "source": "power_sim.json E.type1_error_alpha05_main_grid; power_sim.md line 322"
+  },
+  {
+   "value": "MANIFEST 33 (dbe8397, d21fd43e…), 35 (c9b9087/e6a2666, 3ed79e49…), 37 sekarang, sha b7ce4daf6a1933f324f9ff05083a63387dc5101371fc7adb7357edeae40173e1",
+   "file": "keputusan-g0.md H4, §2 G6, §4 item 4, RV4, §11.5",
+   "source": "research/phase0/results/MANIFEST.sha256 (wc -l, sha256sum, sha256sum -c 37 OK); git show <commit>:research/phase0/results/MANIFEST.sha256"
+  },
+  {
+   "value": "power_sim.json 4213ddfe…, power_sim.md 21ba2f6e…, power_addendum.json 0855927b…, power_addendum.md 7919fed2… (full 64-hex in H4)",
+   "file": "keputusan-g0.md H4",
+   "source": "research/phase0/results/MANIFEST.sha256 lines"
+  },
+  {
+   "value": "addendum 117 → 131 karya (M01–M14), 1 ditolak (N28e = L234); CSV c952a46d…, MD 8aef7bc9…; inventaris 301, CSV 0f92fd5e…, MD 66e70ad0…; sha lama 0375a391…/a166b66b…/297dd5bb…/fb9b1a5b…",
+   "file": "keputusan-g0.md §5.2 R-b",
+   "source": "sha256sum of inventaris-literatur-v2*.csv/.md (working tree and git show e6a2666:...); CSV row counts; inventaris-literatur-v2-addendum.md line 40 (e6a2666) and line 209; commit d0fa42b message"
+  },
+  {
+   "value": "L029: Production and Operations Management 36(1), 143–163",
+   "file": "keputusan-g0.md §5.2 R-b",
+   "source": "data/inventory-overrides.json (diff vs e6a2666); verify_eponyms-sample.json L029"
+  },
+  {
+   "value": "RP74 6,8% / 11,3%; RP72 78,8%; RP77 68,0%; RP98 SENSITIVE",
+   "file": "keputusan-g0.md §2 G3",
+   "source": "research/phase0/results/reviewer_probes.md lines 84, 86, 89, 110"
+  },
+  {
+   "value": "Sun: risiko relatif per flag 0,86–3,69; 15 dari 556 fraud tanpa flag",
+   "file": "keputusan-g0.md §2 G3",
+   "source": "data/g0-agent-records/residual_B.json items[1]; power_sim.md Assumptions"
+  },
+  {
+   "value": "kosinus rata-rata 0,50 (sah) / 0,24 (fraud)",
+   "file": "keputusan-g0.md §2 G5",
+   "source": "research/phase0/results/replication_report.md line 127"
+  },
+  {
+   "value": "payload 0–1 flip dari 200, 4 kalimat payload",
+   "file": "keputusan-g0.md §3 C4",
+   "source": "research/phase0/results/pilot_models.json key payload; src/03_pilot_models.py payload_probe"
+  },
+  {
+   "value": "RP21 666 pasangan / 269 pemberi kerja (referenced as RP21 only)",
+   "file": "keputusan-g0.md §6 RV8",
+   "source": "reviewer_probes.md line 33"
+  },
+  {
+   "value": "P: 21 terkonfirmasi, 3 dikoreksi (P09, P22, P24); sampel 15 (94 id, k = 6), 13 non-GitHub terkonfirmasi, 0 galat berat",
+   "file": "keputusan-g0.md §10, §11.1",
+   "source": "verify_new-prior-art.json summary; verify_eponyms-sample.json summary"
+  },
+  {
+   "value": "sekitar 185 angka diperiksa; kontras R2 +0,0757 [+0,0547; +0,0967]",
+   "file": "keputusan-g0.md §11.1",
+   "source": "verify_statistics-code.json summary; R2 §1"
+  },
+  {
+   "value": "28 RC, 8 temuan ditolak, 6 perbedaan pendapat",
+   "file": "keputusan-g0.md §11.1",
+   "source": "verify_meta-judge.json required_changes / rejected_findings / residual_disagreements"
+  },
+  {
+   "value": "perkiraan meta-hakim yang diganti: MDE80 0,104–0,123, faktor 0,82–0,93, 'realistis' 0,10–0,15",
+   "file": "keputusan-g0.md §11.5",
+   "source": "verify_meta-judge.json criteria G5 and summary (cited as replaced, not used as evidence)"
+  },
+  {
+   "value": "macro-F1 turunan sekitar +0,058; 0,033–0,092 atas 30 partisi (explicitly NOT used)",
+   "file": "keputusan-g0.md §11.4",
+   "source": "verify_meta-judge.json rejected_findings[4]"
+  },
+  {
+   "value": "gerbang κ-pilot 0,41–0,42 (κ 0,5); prior Moyo 0,27 lalu 0,03",
+   "file": "keputusan-g0.md §11.6",
+   "source": "power_sim.md §D (n=150) and §C kappa sources; verify_meta-judge.json residual_disagreements[5]"
+  },
+  {
+   "value": "prevalensi bukti 0,2 (RV5 requirement); ICC 0,1–0,5 (RV8 simulation range)",
+   "file": "keputusan-g0.md §6 RV5, RV8",
+   "source": "required_changes RC07, RC10 (design parameters, not evidence); PS §D prevalences 0.35/0.5 verified"
+  }
+ ],
+ "notes": "I edited only docs/research/job-scam-novelty/v2/keputusan-g0.md. The decision is unchanged: REVISE with default NO-GO. HEAD moved while I worked (83ec170 verification records, d0fa42b data corrections, 055af3f PA plus MANIFEST at 37 entries), so 'now' in KEP refers to 055af3f. revisi-konstruk-dan-statistik.md is also modified in the working tree; that is another agent's edit, not mine.\n\nNotable deviations from the RC text:\n1. RC01: the verdict no longer says C5 fails G1, because panels rated it narrow-but-original and RC02 drops it on validity.\n2. RC27: the GitHub limitation is narrowed. N34 and P22 were reached via git; only N28h and N39 returned 403.\n3. RC05: only source counts are used for the Sun proxy, not derived shares.\n4. RC09: dropped 'MDE computed at α 0,05', because PS §E also reports α 0,025.\n5. RC11/RC24: '35 entri' is replaced by the D3 history (33, then 35, then 37).\n6. RC10: L094 is now an MPA bullet, so RV8 asks for matrix rows.\n\nThe R-b row now says honestly that the e6a2666 build_addendum.py already accepted P ids, so that statement was already stale at e6a2666. Section 11 is added; §1-§10 numbering is kept; tables are validated."
+}

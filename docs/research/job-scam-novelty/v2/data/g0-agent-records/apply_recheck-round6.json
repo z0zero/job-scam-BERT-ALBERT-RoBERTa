@@ -1,0 +1,154 @@
+{
+ "findings": [
+  {
+   "severity": "should_fix",
+   "file": "daftar-perubahan.md",
+   "location": "H2, line 463 (Gerbang κ-pilot bullet)",
+   "problem": "This mirror still describes the REV rule after a failed κ-pilot as an unconditional switch to C4. It conflicts with KEP §6 (switch only if C4 has not ended and the single switch is unused). Line 471 records the narrowing, but line 463 has no 'Dipersempit' marker. KEP §11.7 line 364 and daftar line 451 both got that marker.",
+   "evidence": "daftar-perubahan.md:463: \"baru, menurut aturan yang dikunci di KEP RV5, arah BTDM (C2, C3, dan κ pengode C5) NO-GO, dan inti C2 berakhir, dengan satu peralihan ke C4 di bawah tanggal batas baru tertulis (keputusan orkestrator; REV §0, §3.2).\" vs keputusan-g0.md:147: \"Peralihan ke inti lain hanya tersedia bila inti lain belum berakhir dan peralihan satu kali belum dipakai.\" In scenario 1, line 463 gives 'switch to C4' and KEP gives NO-GO.",
+   "fix": "Append \"Dipersempit oleh keputusan 'setelah pilot gagal' (baris di bawah).\" to line 463, or reword it to \"...dengan peralihan ke C4 hanya bila C4 belum berakhir dan peralihan satu kali belum dipakai\"."
+  },
+  {
+   "severity": "should_fix",
+   "file": "laporan-revisi-g0.md",
+   "location": "§9.5 'Yang berubah', line 520; also daftar-perubahan.md H1 'Kriteria keluar', line 440",
+   "problem": "Two mirrors still give the old whole-direction list (RV2, RV4, RV7(a), RV7(d)) without RV3(a) and RV7(b). Daftar line 440 also still lists the C2-owned criteria without RV3(d), RV7(c) and the pilot. Daftar H3 line 491 says §9.5 was updated, but line 520 was not.",
+   "evidence": "laporan-revisi-g0.md:520: \"kegagalan RV2, RV4, RV7(a) atau RV7(d) memberi NO-GO untuk seluruh arah\"; daftar-perubahan.md:440: \"kriteria khusus inti (RV1, RV3(e) dan (i), RV5, RV7(e) untuk C2; RV8 untuk C4) ... kegagalan RV2, RV4, RV7(a) atau RV7(d) memberi NO-GO untuk seluruh arah\" vs keputusan-g0.md:148: \"(RV2, RV3(a), RV4, RV7(a), RV7(b) dan RV7(d), ...)\" and :145 \"RV1, RV3(d), (e) dan (i), RV5, RV7(c) untuk pilot κ, RV7(e), pilot κ\".",
+   "fix": "Replace both lists with the current KEP §6 lists: whole-direction = RV2, RV3(a), RV4, RV7(a), (b), (d). C2-owned = RV1, RV3(d), (e), (i), RV5, RV7(c) for the κ-pilot, RV7(e) and the κ-pilot. C4-owned = RV7(c) for the writing pilot, RV8 and the writing pilot."
+  },
+  {
+   "severity": "should_fix",
+   "file": "laporan-revisi-g0.md",
+   "location": "§12 butir 2, line 613",
+   "problem": "This mirror of the KEP §7 introduction was not updated. It leaves RV3(d) out of the C2-only criteria. It names only L1/L2 as non-G0b criteria, omitting RV3(c), (g), (h) and RV6. Daftar H3 line 491 says only butir 9 and 11 were updated.",
+   "evidence": "laporan-revisi-g0.md:613: \"Kriteria keluar RV1, RV3(e) dan (i), RV7(e) dan RV5 (butir 4, 6 dan 7, serta RV3(e) dan (i) di butir 5) hanya dinilai untuk inti C2 ... L1/L2 (RV3(b)) bukan syarat G0b untuk inti mana pun\" vs keputusan-g0.md:178: \"Kriteria keluar RV1, RV3(d), (e) dan (i), ... (... serta RV3(d), (e) dan (i) di langkah 5) hanya dinilai untuk inti C2 ... RV3(b), (c), (g), (h) dan RV6 (langkah 5 dan 8) bukan syarat G0b untuk inti mana pun.\"",
+   "fix": "Copy the KEP §7 introduction wording into butir 2: add RV3(d) twice, and add the sentence about RV3(b), (c), (g), (h) and RV6."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§11.7, lines 358 and 363; mirrored in daftar-perubahan.md H1 line 450",
+   "problem": "Two earlier changelog bullets still state the earlier classification as if it were current. Line 358 says that from step 5 only RV3(e) and (i) are C2-specific, which line 368 and §7 contradict. Line 363 gives the old C2 list and the old whole-direction list. Neither line carries the 'superseded' marker that round 6 added to line 364. Read alone, they put RV3(d) under 'Kriteria lain berlaku untuk inti mana pun' in scenario 8.",
+   "evidence": "keputusan-g0.md:358: \"dari langkah 5, hanya RV3(e) dan (i) yang khusus inti C2.\"; :363: \"Untuk C2: RV1, RV3(e) dan (i), RV5, RV7(e) ... (RV2, RV4, RV7(a), RV7(d), ...)\" vs :368: \"RV3(d) milik inti C2 ... RV3(a) (selesai) dan RV7(b) termasuk kriteria yang bukan milik satu inti.\" and :364: \"Dipersempit oleh keputusan \\\"setelah pilot gagal\\\" di bawah.\"",
+   "fix": "Add \"Diperluas oleh keputusan 'klasifikasi kriteria sisa' di bawah\" to lines 358 and 363 and to daftar line 450. Alternatively, change 'hanya RV3(e) dan (i)' to 'RV3(d), (e) dan (i)'."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§6 RV7 row exit criteria (line 159) vs 'Syarat lulus G0b' (lines 162, 169) and default rules (lines 145, 148)",
+   "problem": "KEP does not say what happens when RV7(a) or RV7(c) is unrecorded at a scheduled G0b. The RV7 row makes them preconditions: G0b cannot be held, so C2 stays alive and only the deadline matters. Line 169 lists them as pass conditions. Line 145 makes an RV7(c) failure end the core (allowing an immediate switch), and line 148 makes an RV7(a) failure an immediate whole-direction NO-GO. The post-pilot record in the same line 169 is an RV5/RV8 exit criterion, so leaving it out ends the core. Line 169 groups three records that the rules treat differently.",
+   "evidence": "keputusan-g0.md:159: \"(a) dan (c) dicatat sebelum G0b, dan tanpa keduanya G0b tidak dapat diadakan.\"; :162 \"Syarat lulus G0b:\"; :169 \"- RV7(a) dan (c) sudah dicatat tertulis, dan pilihan pasca-pilot serta lama tanggal batas baru sudah dicatat (RV5 untuk C2, RV8 untuk C4);\"; :145 \"Untuk inti C2, ini mencakup ... RV7(c) untuk pilot κ\".",
+   "fix": "In line 169, say that missing RV7(a)/(c) records mean G0b is not held (the RV7 row rule) and the RV7(d) deadline still applies. Say that RV7(c) counts as a core failure only when the pilot is refused. State explicitly whether a missing post-pilot record blocks G0b or ends the core."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§6 RV5 exit criteria (line 157), RV8 exit criteria (line 160), G0b condition (line 169)",
+   "problem": "RV5 and RV8 require a post-pilot choice and a new-deadline length even when no switch is possible: in scenarios 1 and 10, and after any earlier switch, the other core has ended or the switch is used. These are core-owned exit criteria ('Bila tidak terpenuhi, inti C4 berakhir'). A missing moot record could therefore end the last core at G0b, giving NO-GO there instead of after the pilot. The documents do not exempt this case.",
+   "evidence": "keputusan-g0.md:160: \"Pengguna mencatat secara tertulis pilihan pasca-pilot (beralih ke C2 atau tidak) dan lama tanggal batas baru (aturan default). Bila tidak terpenuhi, inti C4 berakhir menurut aturan default di atas.\"; :157: \"Pengguna juga mencatat secara tertulis pilihan pasca-pilot (beralih ke C4 atau tidak) dan lama tanggal batas baru\"; :147 \"Peralihan ke inti lain hanya tersedia bila inti lain belum berakhir dan peralihan satu kali belum dipakai.\"",
+   "fix": "Qualify the requirement: the deadline length is needed only when the recorded choice is to switch. When no switch is available, the record is 'peralihan tidak tersedia'."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§6 default rules, bullet 'Setelah pilot gagal' (line 147); RV5/RV8 rows (lines 157, 160)",
+   "problem": "Only the length of the new deadline is recorded before G0b. No start point is defined (G0b, pilot start, or the recorded pilot result). In scenarios 2, 3 and 7, whether the new core's RV8/RV1 work and G0b are on time depends on this undefined anchor.",
+   "evidence": "keputusan-g0.md:147: \"Pilihan pasca-pilot (beralih atau tidak) dan lama tanggal batas baru dicatat tertulis sebelum G0b ... Kriteria khusus inti baru, pembaruan dan pembekuan klaim RV2, dan G0b untuk inti itu wajib sebelum tanggal batas baru.\" No other passage in KEP or the mirrors anchors it.",
+   "fix": "Add an anchor, for example \"dihitung dari tanggal hasil pilot dicatat\", in KEP §6 and in the mirror sentences (laporan §10/§12 butir 11, daftar E4/G1, REV §3.2)."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "G0b condition line 170 and whole-direction bullet line 148 vs 'Setelah pilot gagal' bullet line 147 (also bullet 3, line 146)",
+   "problem": "After a failed pilot, the re-held G0b for the new core necessarily falls after the original RV7(d) date. Read literally, line 170 and line 148 then give a whole-direction NO-GO, while line 147 allows the G0b up to the new deadline. KEP likely intends the specific rule to prevail, but neither G0b-deadline sentence mentions the new deadline.",
+   "evidence": "keputusan-g0.md:170: \"- G0b diadakan sebelum tanggal batas RV7(d); bila tidak, NO-GO untuk seluruh arah\"; :148: \"RV7(d), termasuk G0b yang belum diadakan pada tanggal batas\"; :147: \"G0b untuk inti itu wajib sebelum tanggal batas baru\".",
+   "fix": "Line 170: \"sebelum tanggal batas RV7(d) (setelah pilot gagal: sebelum tanggal batas baru, aturan default)\". Add the same parenthetical in line 148."
+  },
+  {
+   "severity": "should_fix",
+   "file": "laporan-revisi-g0.md",
+   "location": "§12 butir 11, line 631",
+   "problem": "'inti itu' refers to the failed core in the first clause and is reused for the other core in the condition. Read literally, the switch requires the failed core not to have ended, so it is never available. That contradicts KEP in scenario 3.",
+   "evidence": "laporan-revisi-g0.md:631: \"Bila pilot gagal (...): inti itu berakhir; peralihan ke inti lain hanya bila inti itu belum berakhir dan peralihan satu kali belum dipakai\" vs keputusan-g0.md:147: \"hanya tersedia bila inti lain belum berakhir\".",
+   "fix": "Change \"hanya bila inti itu belum berakhir\" to \"hanya bila inti lain itu belum berakhir\"."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§6 default rules bullet 1 (line 144) vs §3 H3.1 row (line 81) and REV §3.1 line 416, §4 H1.3 row line 737",
+   "problem": "Round 6 added a rule that C1/C3 rows not meeting RV3 at G0b get a descriptive label. RV3(c), (h) and L1 are explicitly not G0b conditions, so they may be completed after G0b. REV still makes H1.3 confirmatory once L1 is preregistered, and KEP §3 lets H3.1 be restored whenever RV3 shows MDE80 ≤ SESOI. Neither has a G0b cutoff. If the H1.3 margin, the L1 hash or the RV3(c) simulation comes after G0b, KEP says 'descriptive' and REV/KEP §3 say 'confirmatory/restorable'.",
+   "evidence": "keputusan-g0.md:144: \"Baris C1/C3 yang pada G0b belum memenuhi kriteria keluar RV3 diberi label deskriptif.\"; revisi-konstruk-dan-statistik.md:416: \"H1.3 (prediksi invariansi; konfirmatori hanya bila eksperimen L1 di §3.7 didaftarkan sebelum dijalankan)\"; keputusan-g0.md:81: \"Turun menjadi deskriptif kecuali RV3 menunjukkan MDE80 ≤ SESOI 0,10\".",
+   "fix": "State whether the G0b-time descriptive label is final. If it is not, say that it can be lifted when RV3(c)/(h) and the L1 hash are completed before the corresponding results exist, and align the REV §3.1/§4 labels with that."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§6 G0b permission (line 172), RV7(d) (line 159), 'Setelah pilot gagal' (line 147)",
+   "problem": "This gap predates round 6, but round 6 made it more visible. After G0b passes, nothing limits when the pilot must be run or finish. RV7(d) bounds only G0b. The new post-pilot rules start from 'saat hasil pilot dicatat'. If the pilot is delayed indefinitely (for example, no annotators or no writing time), no rule ever triggers NO-GO.",
+   "evidence": "keputusan-g0.md:159: \"(d) tanggal batas G0b\"; :172: \"Keduanya menunggu hasil pilot dan persetujuan pengguna.\"; :147: \"NO-GO berlaku saat hasil pilot dicatat\". No pilot date appears anywhere in KEP.",
+   "fix": "Require a pilot completion date set by the user and recorded with RV7(c) before G0b. Make it postponable once, like RV7(d), and have missing it end the core under the 'Setelah pilot gagal' rule. This needs no new numeric threshold."
+  },
+  {
+   "severity": "nit",
+   "file": "revisi-konstruk-dan-statistik.md",
+   "location": "§3.2, line 438; also daftar-perubahan.md E4, line 296",
+   "problem": "In these mirror sentences, 'Bila tidak' directly follows 'RV8 serta G0b untuk inti C4 wajib sebelum tanggal itu'. It therefore reads as if missing the new deadline gives NO-GO backdated to when the pilot result was recorded, which is impossible in time. In KEP the 'bila tidak' clause refers to an unavailable or unchosen switch.",
+   "evidence": "revisi-konstruk-dan-statistik.md:438: \"...dan RV8 serta G0b untuk inti C4 wajib sebelum tanggal itu (§3.4). Bila tidak, arah ini NO-GO saat hasil pilot dicatat\"; daftar-perubahan.md:296: \"...lalu RV8 dan G0b untuk inti C4 sebelum tanggal itu; bila tidak, arah ini NO-GO saat hasil pilot dicatat\".",
+   "fix": "Reword to: \"Bila peralihan tidak tersedia atau tidak dipilih, NO-GO saat hasil pilot dicatat; bila RV8 atau G0b inti C4 tidak selesai sebelum tanggal batas baru, NO-GO saat tanggal itu lewat.\""
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "1. C4 first, fails RV8, switch to C2, C2 passes G0b, κ-pilot fails",
+   "outcome_per_documents": "C4 ends at RV8 and the single switch is used to go to C2. When the κ-pilot fails, C2 ends. A post-pilot switch is unavailable because C4 has ended and the switch is used (KEP:146-147, RV5 :157). The whole direction becomes NO-GO when the pilot result is recorded; pivot B (after the RV6 table) or D is assessed, and C1 replication and pivot D stay allowed. The operative KEP rules, laporan §10/§12.11, daftar E4/G1, README and REV §3.2 agree. Daftar H2 line 463 still says 'satu peralihan ke C4' (stale). RV5 also still demands a post-pilot record that is moot here, and missing it could end C2 at G0b.",
+   "coherent": false
+  },
+  {
+   "scenario": "2. C2 passes G0b, κ-pilot fails, recorded choice 'switch to C4', C4 fails RV8 before the new deadline",
+   "outcome_per_documents": "When the pilot fails, C2 ends and the switch to C4 is available and recorded, so C4 runs under the new deadline. When C4 fails RV8, C4 ends. No core remains and the switch is used, so the whole direction is NO-GO at the RV8 failure (KEP:147, :149). The outcome is defined, but the new deadline's start point is not. REV §3.2 and daftar E4 word the NO-GO timing as 'saat hasil pilot dicatat'.",
+   "coherent": true
+  },
+  {
+   "scenario": "3. C4 passes G0b, writing pilot fails its stop rule, C2 never started, recorded choice 'switch'",
+   "outcome_per_documents": "C4 ends (RV8(c) stop rule; KEP:147, :160). C2 has not ended and the switch is unused, so the switch to C2 is available under the new deadline whose length was recorded in RV8. Before that deadline the following are required: RV1, RV3(d), (e) and (i), RV7(e), RV5, RV7(c) for the κ-pilot, an RV2 update and freeze, and the C2 G0b. The κ-pilot then follows, and if it fails, NO-GO. Literally, however, KEP:170 and :148 tie G0b to the RV7(d) date, which has necessarily passed. Laporan §12 butir 11's 'inti itu belum berakhir' reads as making the switch impossible.",
+   "coherent": false
+  },
+  {
+   "scenario": "4. C2 chosen; at G0b RV7(c) unrecorded, or κ-pilot declined",
+   "outcome_per_documents": "If the κ-pilot is declined, C2 ends (RV7(c), KEP:159, :145). The user may switch to C4 if it is available, before the RV7(d) deadline, with RV8, RV7(c) for the writing pilot and the C4 G0b before that deadline; otherwise NO-GO. If RV7(c) is unrecorded, the RV7 row says G0b cannot be held, so NO-GO follows only if the deadline passes. Line 169 instead lists it as a G0b pass condition, and line 145 makes an RV7(c) failure end C2 now, which would allow an immediate switch. The outcome for the unrecorded case is ambiguous.",
+   "coherent": false
+  },
+  {
+   "scenario": "5. C2 at G0b with no RV6 table and the H1.3 TOST margin still [BELUM]",
+   "outcome_per_documents": "Neither is a G0b condition (KEP:144, :178), so G0b proceeds on the C2 criteria. H1.3, a C1 confirmatory row, gets a descriptive label. The RV6 table is needed only before pivot B is assessed as a replacement on NO-GO. Caveat: REV §3.1/§4 still let H1.3 become confirmatory if L1 is registered after G0b.",
+   "coherent": true
+  },
+  {
+   "scenario": "6. C2 at G0b, post-pilot choice not recorded",
+   "outcome_per_documents": "The record is an RV5 exit criterion (KEP:157), and RV5 is C2-owned (:145). C2 therefore ends at G0b, with a switch to C4 possible if it is available and before the RV7(d) deadline. This treatment differs from RV7(a)/(c), which block G0b rather than fail it, although line 169 groups all three. KEP bullet :147 does not cover a pilot failure with no recorded choice (§11.7 :367 does), but compliant G0b makes that case unreachable.",
+   "coherent": true
+  },
+  {
+   "scenario": "7. After a failed κ-pilot with a recorded switch to C4, the user wants to postpone the new deadline twice",
+   "outcome_per_documents": "Only one postponement is allowed, by a written decision with reasons made before the date passes (KEP:147, following RV7(d)). A second postponement is invalid. If RV8, the RV2 freeze and the C4 G0b are not done by the once-postponed new deadline, NO-GO follows (RV7(d) rule; no core is left and the switch is used). Laporan §10 and daftar G1 agree. Caveat: the new deadline has no start point.",
+   "coherent": true
+  },
+  {
+   "scenario": "8. C4 chosen; RV3(d) not done at G0b",
+   "outcome_per_documents": "Under the current rules RV3(d) is C2-owned and assessed only for C2 (KEP:145, :178, :368), so it has no effect on C4. However, KEP §11.7:358 ('hanya RV3(e) dan (i) yang khusus inti C2'), laporan §12 butir 2 and daftar H1:440 omit RV3(d) from the C2-only criteria. That reading would make it a criterion for any core.",
+   "coherent": false
+  },
+  {
+   "scenario": "9. RV7(a) never answered by the original RV7(d) deadline",
+   "outcome_per_documents": "G0b cannot be held without (a) (KEP:159), and G0b not held by the deadline is a whole-direction failure (:148, :170). RV7(a) itself is also a whole-direction criterion. Result: NO-GO for the whole direction at the deadline, and pivot B (after RV6) or D is assessed. All mirrors agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "10. C2 ends at RV1, switch to C4, C4 passes G0b, writing pilot fails",
+   "outcome_per_documents": "C4 ends under the RV8(c) stop rule. C2 has ended and the switch is used, so no switch is available. The whole direction is NO-GO when the pilot result is recorded; pivot B (after RV6) or D is assessed, and C1 replication and pivot D stay allowed (KEP:147). Laporan §10, daftar G1, README and REV §5 agree. Caveat: RV8 still requires a post-pilot record that is moot here.",
+   "coherent": true
+  }
+ ],
+ "numbers_check": "I compared numeric tokens in the removed and added diff lines of all five files with a script. No numeric token was removed from any file. In laporan, README and REV, the added numbers exactly match the removed ones. In KEP and daftar, the only extra numbers are section, step and round references and a commit id: §6, §7 langkah 5/8/9/12, §11.3, §11.7, putaran 5, e6a2666, and §1/§9.5/§10/§12 butir 9 dan 11. Every value in the rewritten RV5, RV7 and RV8 rows is carried over verbatim: 150, 50, 0,40, 0,2, 0,35, 0,5, ≥ 2, about 1.000, ICC 0,1–0,5. The new REV §5 row has no numbers. The round-6 edits add no new numeric value and change no existing number.",
+ "summary": "Round 6 closes items (1)–(6) in KEP's rule text: the §6 default rules (the new 'Setelah pilot gagal' bullet, the single switch for the whole direction, the classification), the RV5, RV7 and RV8 rows, the G0b list and §7 steps 9 and 12. It also closes them in the main mirror passages: laporan §1, §10 and §12 butir 9/11, daftar E4 and G1, the README decision paragraph, and REV §0, §3.2 and §5. Numbers are unchanged, and the changed table rows and lists are well-formed.\n\nThere are no must_fix findings, but 11 should_fix items and 1 nit remain.\n- **Stale wording (4):** daftar H2 line 463 still gives an unconditional switch to C4 after the κ-pilot fails. Laporan §9.5 line 520 and daftar H1 line 440 keep the old 'RV2, RV4, RV7(a), RV7(d)' list. Laporan §12 butir 2 leaves RV3(d) out of the C2-only list. KEP §11.7 lines 358 and 363 have no 'superseded' marker; line 358 says only RV3(e) and (i) are C2-specific.\n- **Unclear outcomes (6):** whether unrecorded RV7(a)/(c) block G0b or fail it; the post-pilot record being required even when no switch is possible; no start point for the new deadline; the G0b deadline lines (170/148) not mentioning the new deadline; whether the C1/C3 descriptive label at G0b is final (REV H1.3); and no deadline for the pilot itself (this gap predates round 6).\n- **Wording (2):** in laporan §12 butir 11, 'inti itu' read literally makes the switch impossible. In REV §3.2 and daftar E4, 'bila tidak' reads as a NO-GO backdated to the pilot result (nit).\n\nFiles: /home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/{keputusan-g0.md, laporan-revisi-g0.md, daftar-perubahan.md, README.md, revisi-konstruk-dan-statistik.md}"
+}

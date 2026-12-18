@@ -1,0 +1,55 @@
+{
+ "fixes": [
+  {
+   "finding": "1. Path (i) budget not confirmed at RV5",
+   "action": "fixed",
+   "detail": "KEP RV7 row (e): added 'Bila anggaran dan tenaga untuk jalur (i) tidak dapat dikonfirmasi di RV5, pengguna mengganti (e) menjadi (ii) secara tertulis sebelum RV5 ditutup; RV5 lalu dinilai menurut jalur (ii).' KEP RV3 exit criterion now reads 'Bila tidak, H2.2 diberi label deskriptif, jalur RV7(e) dicatat sebagai (ii), dan G2 untuk C2 dinilai ulang di G0b menurut syarat G0b untuk jalur (ii).' Mirrored in: REV §3.2 option (i) (the written switch, plus the RV3 power-criterion fallback); REV §0 H2.2 bullet and the REV §5 sentence on confirming the cost in RV5 (both restate the same choice); laporan §10 RV3(e)/RV7(e) bullet; laporan §9.5 KEP-change list; daftar H1 and H2. Added a bullet to KEP §11.7."
+  },
+  {
+   "finding": "2. Switch to C4 after G0b ends C2 on path (ii)",
+   "action": "fixed",
+   "detail": "KEP G0b path bullet now reads '...kecuali pengguna beralih ke C4 di RV7(b) (lihat RV7), RV8 dijalankan, dan G0b diadakan ulang untuk inti C4 dan lulus, semuanya sebelum tanggal batas;'. Appended the proposed sentence to KEP §7 step 11. For coherence, I also changed the KEP RV7 row switch sentence: C2 can now end at G0b in more than one way (see finding 5), and that row now says G0b is held again for C4 in that case. Mirrored in: laporan §12 item 11; laporan §10 RV7(b)/(d) bullet; daftar H1; laporan §9.5 list. Added a bullet to KEP §11.7."
+  },
+  {
+   "finding": "3. L1/L2 scope",
+   "action": "fixed",
+   "detail": "KEP §6 default rule now says 'bukan syarat G0b untuk inti mana pun (C2 atau C4)'. G0b bullet 2 now says '...bukan syarat G0b untuk inti C2 maupun C4;'. KEP §7 lead-in and laporan §12 item 2 now read '(langkah/butir 4, 6 dan 7, serta RV3(e) dan (i) di langkah/butir 5)'. laporan §12 item 2 also states the L1/L2 rule. KEP §11.4 and laporan §9.5 rejected item 3 are adapted for fidelity. verify_meta-judge.json rejected_findings accepts the exemption only 'for the C2 core', so both now say the meta-judge accepted it for C2 and that KEP §6 applies the same to C4. Added a bullet to KEP §11.7, daftar H1 and H3."
+  },
+  {
+   "finding": "4. Consistency-table criterion scoped by core",
+   "action": "fixed",
+   "detail": "KEP RV3 exit criterion now reads 'Tabel konsistensi tidak lagi memuat [BELUM] pada baris konfirmatori C1/C3 dan baris inti yang dipilih (H2.x dan gerbang κ-pilot untuk C2; H4.x untuk C4, lewat RV8), kecuali sel ...'. REV §4 H4.2 row label is now '(konf.; hanya bila RV7(b) = C4; status menurut RV8)'. Mirrored in daftar H2 (§4 bullet lists H4.2). Added a bullet to KEP §11.7 and daftar H1."
+  },
+  {
+   "finding": "5. G0b pass conditions for G2/G3/G6; RV8 pass level",
+   "action": "fixed",
+   "detail": "Added a G0b bullet after the G5 bullet: 'G2, G3 dan G6 tidak dinilai gagal untuk inti yang dipilih; untuk inti C4, G2–G4 di tabel RV8 paling rendah sebagian. Bila salah satunya gagal, inti itu berakhir, dengan akibat yang sama seperti di RV1 (C2; bila pengguna lalu beralih ke C4, G0b diadakan ulang untuk inti C4 seperti pada butir berikut) atau RV8 (C4);'. The parenthetical keeps this consistent with finding 2. RV8 exit now reads '...dengan label verifikasi per sel; G2–G4 tidak boleh bernilai gagal.' Mirrored in: laporan §10 (G4 bullet and RV8 bullet); laporan §9.5 list; daftar H1 and H3. Added a bullet to KEP §11.7."
+  },
+  {
+   "finding": "6. RV3(a) and (g) REV part already done",
+   "action": "fixed",
+   "detail": "I first checked that REV §3.3 (lines ~574/594) quotes both the two-sided and one-sided keys, and that REV §3.1 lists 0,155/0,166 next to the NB-only 0,57/0,621. KEP §7 step 3 now reads 'RV3(a): selesai; skrip dan PS di c9b9087, dan REV §3.3 kini mengutip laju dua sisi dan satu sisi.' RV3 row (a): 'REV §3.3 kini mengutip laju dua sisi.' RV3 row (g): 'REV §3.1 kini mencantumkannya ...'. laporan §12 item 3/5 already said this, so no mirror was needed. This is a status change, not a rule change, so I added no §11.7 bullet."
+  },
+  {
+   "finding": "7. REV softens locked κ-pilot NO-GO",
+   "action": "fixed",
+   "detail": "In REV §3.2 I replaced 'Itu sinyal NO-GO untuk arah berbasis BTDM.' with 'Menurut aturan yang dikunci di KEP RV5, arah BTDM (C2, C3, dan κ pengode C5) lalu NO-GO.' The wording matches the KEP RV5 row. Noted in the REV §0 'Gerbang κ-pilot' update bullet and in the daftar H2 'Gerbang κ-pilot' bullet (old/new). The KEP rule itself did not change, so I added no §11.7 bullet."
+  },
+  {
+   "finding": "8. Two rules for restoring H3.1",
+   "action": "fixed",
+   "detail": "KEP §3 'C3 sebagai H3.1' now reads 'kecuali RV3 menunjukkan MDE80 ≤ SESOI 0,10 (daya ≥ 0,8 pada SESOI; kriteria keluar RV3)'. The same wording is now in: REV §0 Catatan; laporan §10; laporan §8 item 3 (line ~414, which restated the old rule); daftar B3 (line 92). REV §3.3 still said 'menunjukkan daya yang cukup', so I aligned it to 'MDE80 ≤ SESOI 0,10 (KEP §3; kriteria keluar RV3)'. SESOI 0,10 for H3.1 already exists in REV §3.3/§4. Added a bullet to KEP §11.7, daftar H1 (old/new) and daftar H2."
+  },
+  {
+   "finding": "9. laporan §10 / daftar G1 mirrors",
+   "action": "fixed",
+   "detail": "laporan §10 G4 bullet now reads 'Untuk inti C2: G4 tetap sebagian setelah RV5 (untuk inti C4, G4 dinilai di RV8), ...' and also carries the G2/G3/G6 condition from finding 5. The RV3(e)/RV7(e) bullet adds '; bila G2 lalu gagal, inti C2 berakhir (...)'. daftar G1 'Pemicu NO-GO' adds '; G2 untuk C2 gagal di G0b pada jalur H2.2 (ii) (...)'. I adapted the proposed parenthetical from '(kecuali beralih ke C4 dan RV8 terpenuhi)' to '(kecuali pengguna beralih ke C4, RV8 terpenuhi, dan G0b ulang untuk inti C4 lulus sebelum tanggal batas)'. Without that, it would contradict the accepted finding 2, which requires a repeat G0b after C2 ends at G0b."
+  },
+  {
+   "finding": "10. RV2 order and C4 citations",
+   "action": "fixed",
+   "detail": "KEP §7 step 3 adds 'Batas cakupan pencarian dan putusan `partially` dari RV1 dimasukkan setelah langkah 4; bila inti beralih ke C4, klaim ditulis ulang sebelum G0b.' The RV2 row now reads '...L165, L209, dan, bila RV7(b) = C4, L065, L205, L085 dan L094; nyatakan juga batas cakupan pencarian.' I changed the trailing 'dan nyatakan' to '; nyatakan juga' so there is no double 'dan'. The IDs match RV8 and MPA §(c) C4 (L065 Gardner, L205 HateCheck, lines 311/394). Mirrored in laporan §12 item 3, laporan §9.5 list and daftar H1/H3. Added a bullet to KEP §11.7."
+  }
+ ],
+ "summary": "All ten findings are applied in /home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/. Before each edit I checked that the old text still existed verbatim.\n\nFiles edited: keputusan-g0.md, revisi-konstruk-dan-statistik.md, laporan-revisi-g0.md and daftar-perubahan.md. README.md is unchanged: its \"Keputusan\" line states only the general default rule and deadline, and none of the ten changes contradicts it.\n\nRule-altering changes (findings 1, 2, 3, 4, 5, 8, 10) each got one bullet:\n- in a new block \"Pemeriksaan ulang kriteria keluar\" at the end of KEP §11.7;\n- in a matching block in daftar-perubahan H1 (in section H, the last change section; its final subsection H9 is \"Yang tidak diubah\", so new bullets do not belong there);\n- in one summary bullet each in daftar H3 and laporan §9.5.\nREV-only changes are recorded in daftar H2.\n\nAdaptations made for coherence:\n- **Findings 9 and 5 vs finding 2.** The NO-GO exceptions in findings 9 and 5 now include the repeat G0b for C4 that finding 2 requires. The KEP RV7 row and the laporan §10 RV7 bullet say the same.\n- **Finding 3, §11.4 and laporan §9.5.** These sections report the meta-judge's rejection, and verify_meta-judge.json accepts the L1/L2 exemption only \"for the C2 core\". So both now say the meta-judge accepted it for C2 and that KEP §6 applies the same to C4.\n- **Extra mirrors.** These places restated the same rules, so I aligned them too: laporan §8 item 3 and REV §3.3 (H3.1 restoration), and REV §0 and REV §5 (switching path (i) to (ii)).\n\nNo new numbers were added; the only figure involved is SESOI 0,10, already in REV §3.3/§4. All Markdown tables keep consistent column counts. No git operations were run."
+}

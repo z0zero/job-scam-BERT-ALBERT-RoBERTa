@@ -1,0 +1,119 @@
+{
+ "findings": [
+  {
+   "severity": "should_fix",
+   "file": "laporan-revisi-g0.md",
+   "location": "§12 butir 11 (line 631)",
+   "problem": "This item merges KEP §7 step 12 into the report, but it still uses the approval wording that KEP replaced this round. It also leaves out KEP's new step-12 rule that refusing or withdrawing the pilot after G0b counts as a failed pilot. Read on its own, the item suggests a new user approval is needed after G0b, and it does not say what happens if the pilot is refused after G0b. DP H3 says these rules are already mirrored in §12 butir 9 and 11.",
+   "evidence": "laporan-revisi-g0.md:631 \"Bila lulus dan disetujui pengguna, langkah berikutnya hanya pilot κ (inti C2) atau pilot penulisan kecil (inti C4).\" vs keputusan-g0.md:190 \"Bila G0b lulus, dengan persetujuan RV7(c) yang sudah tercatat: ... Penolakan atau penarikan pilot setelah G0b dihitung sebagai pilot gagal.\" and keputusan-g0.md:370 \"Persetujuan di §7 langkah 12 adalah persetujuan RV7(c) yang sudah tercatat.\"; daftar-perubahan.md:496 claims \"§1, §8, §10 dan §12 butir 9 dan 11: ... penolakan pilot setelah G0b sebagai pilot gagal\".",
+   "fix": "Change to \"Bila lulus, dengan persetujuan RV7(c) yang sudah tercatat, langkah berikutnya hanya pilot κ (inti C2) atau pilot penulisan kecil (inti C4).\" Then add \"Penolakan atau penarikan pilot setelah G0b dihitung sebagai pilot gagal.\" before \"Bila pilot gagal\"."
+  },
+  {
+   "severity": "should_fix",
+   "file": "revisi-konstruk-dan-statistik.md",
+   "location": "§3.1 H1.3 heading (line 416)",
+   "problem": "The REV §3.1 heading for H1.3 still uses the old condition: L1 registered before it is run. KEP §6 bullet 1 and REV §4 now require more: the L1 prediction hash and RV3(h) must both be met and committed before the L1 results exist, and otherwise the row is descriptive. REV §3.1 never says what happens if RV3(h) is computed or committed only after L1 has run. KEP §11.7 says REV §3.1 already carries the same timing condition, so that change-log claim is also wrong.",
+   "evidence": "revisi-konstruk-dan-statistik.md:416 \"**H1.3 (prediksi invariansi; konfirmatori hanya bila eksperimen L1 di §3.7 didaftarkan sebelum dijalankan).**\" vs revisi-konstruk-dan-statistik.md:737 \"H1.3 (konf. hanya bila prediksi L1 dan RV3(h) di-*commit* sebelum hasil L1 ada, selain itu deskriptif (KEP §6); hanya kondisi yang belum ada di R2)\" and keputusan-g0.md:144 \"Baris C1/C3 hanya boleh konfirmatori bila kriteria keluar RV3-nya (hash prediksi L1, RV3(c) dan (h)) terpenuhi dan di-*commit* sebelum hasil yang bersangkutan ada; bila tidak, baris itu deskriptif, terlepas dari G0b.\"; keputusan-g0.md:369 \"(KEP §3 H3.1, REV §0, §3.1, §3.3, §3.6 dan §4, serta laporan §10 kini memuat syarat waktu yang sama)\".",
+   "fix": "Change the heading to the §4 wording: \"konfirmatori hanya bila prediksi L1 dan RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada; selain itu deskriptif (KEP §6)\"."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§7 langkah 5 (line 183); mirrored in laporan-revisi-g0.md §12 butir 5 (lines 617, 624)",
+   "problem": "Step 5 says to freeze the L1 hash and run L1/L2 first, and only then do RV3(c)–(i). Under bullet 1, H1.3 can be confirmatory only if RV3(h) is met and committed before the L1 results exist. RV3(h) also says to limit H1.3 to conditions that have not been run yet and to compute the attainable TOST margin before ±0,02 is frozen. If the step order is followed literally, H1.3 can only be descriptive. Nothing in §7 or RV3 says RV3(h) must come before the L1 run, yet REV §3.1/§4 still present H1.3 as possibly confirmatory.",
+   "evidence": "keputusan-g0.md:183 \"RV3(b): bekukan prediksi L1 dengan hash, lalu jalankan L1 dan L2 di CPU. RV3(c)–(i): simulasi ulang\"; keputusan-g0.md:155 \"(h) Batasi H1.3 konfirmatori pada kondisi yang belum dijalankan (NEXT-NEAREST(τ) untuk semua τ; PURGED/CONTROL-R untuk τ ∈ {0,3; 0,4; 0,5}), dan hitung margin TOST yang dapat dicapai sebelum membekukan ±0,02.\"; keputusan-g0.md:144 \"(hash prediksi L1, RV3(c) dan (h)) terpenuhi dan di-*commit* sebelum hasil yang bersangkutan ada\"; laporan-revisi-g0.md:617 \"bekukan prediksi L1 dengan sha256, lalu jalankan L1/L2 di CPU;\" then :624 \"(h) batasi H1.3 konfirmatori pada kondisi yang belum dijalankan dan hitung margin TOST yang dapat dicapai;\".",
+   "fix": "In KEP §7 langkah 5 and laporan §12 butir 5, say that RV3(h) is done and committed together with the L1 prediction hash, before L1 runs. Alternatively, state explicitly that H1.3 is descriptive if L1 runs first. No threshold change."
+  },
+  {
+   "severity": "should_fix",
+   "file": "revisi-konstruk-dan-statistik.md",
+   "location": "§0 line 78, §3.3 line 547, §3.6 line 698, §4 line 741; also laporan-revisi-g0.md §8 lines 406, 414, 420",
+   "problem": "These H3.1 labels say the hypothesis is descriptive unless RV3 shows MDE80 ≤ SESOI before the H3.1 results exist. KEP §3 and bullet 1 require that result to be committed before the H3.1 results exist. Case where they differ: the RV3(c) simulation shows MDE80 ≤ 0,10 before the H3.1 results but is committed only afterwards. KEP makes H3.1 descriptive; these labels make it confirmatory. Inside REV, line 82 includes the commit requirement and line 78 does not. Laporan §8 lines 406 and 420 carry no timing condition at all, even though DP H3 says laporan §8 mirrors the H3.1 timing condition.",
+   "evidence": "keputusan-g0.md:81 \"kecuali RV3 menunjukkan MDE80 ≤ SESOI 0,10 (...) dan hasil itu di-*commit* sebelum hasil H3.1 ada (§6 aturan default)\"; revisi-konstruk-dan-statistik.md:547 \"[deskriptif menurut KEP §3/RV3 kecuali RV3 menunjukkan MDE80 ≤ SESOI sebelum hasil H3.1 ada]\" (same text at :698 and :741); revisi-konstruk-dan-statistik.md:78 \"H3.1 turun menjadi deskriptif kecuali RV3 menunjukkan MDE80 ≤ SESOI 0,10 sebelum hasil H3.1 ada\" vs :82 \"bila RV3 menunjukkan MDE80 ≤ SESOI dan hasil itu di-*commit* sebelum hasil H3.1 ada (KEP §3, §6)\"; laporan-revisi-g0.md:414 \"kecuali RV3 menunjukkan MDE80 ≤ SESOI 0,10 sebelum hasil H3.1 ada\"; :406 \"kini berlabel deskriptif kecuali RV3(c) memulihkan dayanya\"; :420 \"Hanya H3.1 yang dapat dipulihkan bila RV3 menunjukkan MDE80 ≤ SESOI.\"",
+   "fix": "In each label, change \"menunjukkan MDE80 ≤ SESOI sebelum hasil H3.1 ada\" to \"menunjukkan MDE80 ≤ SESOI dan hasil itu di-*commit* sebelum hasil H3.1 ada\". Add the same clause to laporan §8 lines 406 and 420."
+  },
+  {
+   "severity": "nit",
+   "file": "laporan-revisi-g0.md",
+   "location": "§10 line 570, §9.5 line 525; daftar-perubahan.md G1 line 395",
+   "problem": "These restatements of the C1/C3 rule drop KEP's word \"terpenuhi\". KEP requires the RV3 criteria to be both met and committed; the restatements require only that they be committed. Because \"hanya bila\" is a necessary condition only, and the RV3 exit column still makes rows with MDE80 > SESOI descriptive, the outcome is the same. The wording still differs from KEP.",
+   "evidence": "laporan-revisi-g0.md:570 \"(konfirmatori hanya bila kriteria keluar RV3-nya di-*commit* sebelum hasilnya ada; selain itu deskriptif, terlepas dari G0b)\"; daftar-perubahan.md:395 same text; laporan-revisi-g0.md:525 \"baris C1/C3 hanya konfirmatori bila kriteria keluar RV3-nya di-*commit* sebelum hasilnya ada\" vs keputusan-g0.md:144 \"kriteria keluar RV3-nya (hash prediksi L1, RV3(c) dan (h)) terpenuhi dan di-*commit* sebelum hasil yang bersangkutan ada\".",
+   "fix": "Change to \"bila kriteria keluar RV3-nya terpenuhi dan di-*commit* sebelum hasilnya ada\"."
+  },
+  {
+   "severity": "nit",
+   "file": "daftar-perubahan.md",
+   "location": "H2, entry \"H3.1 dan H5.1\" (line 471)",
+   "problem": "This entry quotes the H3.1 label as it was before this round, without the timing clause. It has no \"Lama:\" marker and no \"Dipersempit oleh\" pointer. The update is recorded only later, in line 474.",
+   "evidence": "daftar-perubahan.md:471 \"H3.1: label \\\"[deskriptif menurut KEP §3/RV3 kecuali RV3 menunjukkan MDE80 ≤ SESOI]\\\"\" vs daftar-perubahan.md:474 \"label H3.1 (§0, §3.3, §3.6, §4) dan pernyataan pemulihan di §0 kini memuat syarat waktu \\\"sebelum hasil H3.1 ada\\\"\".",
+   "fix": "Add a pointer such as \"Dipersempit oleh keputusan \\\"catatan setelah peralihan\\\" (butir §0, §3.2 dan §5 C4 di bawah)\", or quote the current label."
+  },
+  {
+   "severity": "nit",
+   "file": "keputusan-g0.md",
+   "location": "Gerbang G0b, Prasyarat (line 162); mirrored in daftar-perubahan.md G1 line 393 and H1 line 458",
+   "problem": "The two \"hanya\" sentences are meant to cover prerequisites only, but nothing in the text limits them that way. Read on their own, they contradict bullet 2 (RV1, RV5, RV8 and pilot failure also end a core) and bullet 5 (failures of RV2, RV4 and RV7(b) also give NO-GO).",
+   "evidence": "keputusan-g0.md:162 \"Yang mengakhiri inti hanya penolakan pilot di RV7(c) sebelum G0b; yang memberi NO-GO untuk seluruh arah hanya (a) = ya atau tanggal batas yang lewat.\"; daftar-perubahan.md:393 \"Yang mengakhiri inti hanya penolakan pilot di RV7(c) sebelum G0b\"; daftar-perubahan.md:458 \"dengan penolakan pilot sebagai satu-satunya akibat yang mengakhiri inti\".",
+   "fix": "Limit the scope explicitly, for example: \"Di antara prasyarat, yang mengakhiri inti hanya ...; yang memberi NO-GO untuk seluruh arah hanya ...\"."
+  },
+  {
+   "severity": "nit",
+   "file": "keputusan-g0.md",
+   "location": "RV7 row, exit-criteria column (line 159)",
+   "problem": "\"tanpa keduanya\" (\"without both of them\") can be read as \"G0b is not held only when both are missing\". The Prasyarat paragraph requires each of RV7(a) and RV7(c) separately.",
+   "evidence": "keputusan-g0.md:159 \"(a) dan (c), termasuk tanggal batas pilot, dicatat sebelum G0b; tanpa keduanya G0b tidak diadakan (prasyarat G0b)\" vs keputusan-g0.md:162 \"RV7(a) dan (c) dicatat tertulis, termasuk tanggal batas pilot; catatan pasca-pilot dibuat\".",
+   "fix": "Change to \"tanpa salah satunya G0b tidak diadakan\"."
+  },
+  {
+   "severity": "nit",
+   "file": "revisi-konstruk-dan-statistik.md",
+   "location": "§3.6 family table, C1 row (line 696)",
+   "problem": "The C1 Holm family lists only H1.1, which is descriptive. REV §4 puts H1.3 in family C1 as possibly confirmatory. KEP bullet 1 ties RV3(f) Holm levels for the C1/C3 families to the confirmatory-or-descriptive rule, so if H1.3 qualifies, this table gives no Holm/IK level for it. This predates this round.",
+   "evidence": "revisi-konstruk-dan-statistik.md:696 \"| C1 | H1.1 per model baru, IUT atas dua metrik | [estimasi/deskriptif menurut KEP RV3(b) dan §2 G5] |\" vs revisi-konstruk-dan-statistik.md:737 \"H1.3 (konf. hanya bila prediksi L1 dan RV3(h) di-*commit* sebelum hasil L1 ada ...) | ... | C1 |\"; keputusan-g0.md:144 \"untuk keluarga C1/C3 berlaku aturan konfirmatori-atau-deskriptif tadi\".",
+   "fix": "Add H1.3 to the C1 row with the same conditional status as REV §4."
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "C2 chosen; RV1 finds `preempts` before RV7(d); user switches to C4 in writing; C4 not yet ended.",
+   "outcome_per_documents": "KEP §6 bullets 2–3, LAP §1/§10, README and DP G1 all agree: C2 ends; one switch for the whole direction; C4 criteria (RV8), RV2 update, a new RV7(c) and catatan pasca-pilot for C4, then C4 G0b, all before RV7(d); otherwise NO-GO.",
+   "coherent": true
+  },
+  {
+   "scenario": "C2 G0b passes; pilot κ fails (one-sided lower bound < 0,40); pre-G0b catatan pasca-pilot says 'beralih, N months'; C4 not ended; switch not yet used.",
+   "outcome_per_documents": "KEP bullet 4/RV5, LAP §10 l.578, LAP §12 butir 11, DP E4/G1 and REV §3.2 all agree: C2 ends; new deadline counted from the pilot failure, postponable once (RV7(d) rule); RV8 and C4 G0b must be before it, otherwise NO-GO when it passes.",
+   "coherent": true
+  },
+  {
+   "scenario": "Same as above, but the catatan says 'tidak beralih' or 'peralihan tidak tersedia'.",
+   "outcome_per_documents": "All mirrors give NO-GO at the moment the pilot fails, and pivot B or D is then assessed.",
+   "coherent": true
+  },
+  {
+   "scenario": "G0b passes with RV7(c) approval recorded; after G0b the user gives no fresh approval or withdraws the pilot.",
+   "outcome_per_documents": "KEP l.190/l.370: the recorded RV7(c) approval suffices; a withdrawal counts as pilot failure on the date of withdrawal. LAP §10 l.578 agrees. LAP §12 butir 11 ('Bila lulus dan disetujui pengguna') implies a fresh approval and says nothing about post-G0b refusal.",
+   "coherent": false
+  },
+  {
+   "scenario": "RV7(a) or the catatan pasca-pilot is missing when the RV7(d) date arrives.",
+   "outcome_per_documents": "KEP Prasyarat, LAP §1/§10, README and DP G1 agree: G0b is not held, this is not a core failure, and NO-GO applies when the deadline passes.",
+   "coherent": true
+  },
+  {
+   "scenario": "Steps followed in KEP §7 step-5 order: L1 hash committed, L1 run, then RV3(h) TOST margin computed.",
+   "outcome_per_documents": "KEP bullet 1 and REV §4 l.737: H1.3 descriptive. REV §3.1 l.416 condition (L1 registered before running) is met, so H1.3 reads as confirmatory.",
+   "coherent": false
+  },
+  {
+   "scenario": "RV3(c) simulation shows H3.1 MDE80 ≤ 0,10 before H3.1 results exist but is committed afterwards.",
+   "outcome_per_documents": "KEP §3/bullet 1: descriptive. REV labels (l.78, 547, 698, 741) and LAP §8 l.414/406/420: confirmatory.",
+   "coherent": false
+  },
+  {
+   "scenario": "RV7(a) = ya.",
+   "outcome_per_documents": "KEP, LAP §1/§10, README and DP G1 all agree: NO-GO for the whole direction.",
+   "coherent": true
+  }
+ ],
+ "summary": "I found no must_fix issues: no mirror gives a different outcome from KEP on the core rules, and no number changed. There are 4 should_fix and 5 nits.\n\n**(a) Fidelity.** I diffed all five files against both backups (bak_r6 → bak_r7 → current). The core rules are mirrored correctly in LAP §1/§9.5/§10, README \"Keputusan\", DP E4/G1/H1 and REV §0/§3.2/§5 C4:\n- one switch for the whole direction, only to a core not yet ended, before the deadline that applies;\n- \"Setelah pilot gagal\" for both cores: pilot deadline counted from G0b passing; new deadline counted from the pilot failure and postponable once; NO-GO at pilot failure if there is no switch, or when the new deadline passes;\n- the G0b prerequisites; only a pilot refusal before G0b ends a core; (a) = ya gives NO-GO for the whole direction;\n- the classification of RV3(a), (b)–(i), RV6 and RV7(b);\n- a G0b re-held after a pilot failure is bound by the new deadline.\n\nThe should_fix issues:\n- LAP §12 butir 11 still says \"Bila lulus dan disetujui pengguna\". KEP step 12 now says the approval is the RV7(c) approval already recorded, and that refusing the pilot after G0b counts as a failed pilot; butir 11 has neither.\n- REV §3.1 H1.3 heading keeps the old \"didaftarkan sebelum dijalankan\" condition. KEP bullet 1 and REV §4 require the L1 hash and RV3(h) to be committed first. KEP §11.7 says REV §3.1 was already updated.\n- KEP §7 step 5 (and LAP §12 butir 5) runs L1 before RV3(h). Followed in that order, H1.3 can only be descriptive.\n- The H3.1 labels in REV §0/§3.3/§3.6/§4 and LAP §8 say \"menunjukkan … sebelum hasil H3.1 ada\" without \"di-commit\". KEP §3 requires the commit.\n\nThe nits:\n- \"terpenuhi\" is missing where LAP and DP restate the C1/C3 rule.\n- DP H2 line 471 quotes the old H3.1 label without a pointer.\n- The \"hanya\" sentences in the KEP prerequisite paragraph are not limited to prerequisites.\n- \"tanpa keduanya\" in the RV7 row is ambiguous.\n- REV §3.6 leaves H1.3 out of the C1 Holm family (this predates the round).\n\n**(b) Numbers.** Across both rounds and all five files, every numeric token in removed or added text is a section, step, butir, round or RV/G reference, the commit id e6a2666, or the IDs L065/L205/L094. No value was changed and no new numeric value was added.\n\n**(c) Markdown.** Every table row in all five files has the same pipe count as its header. List nesting in KEP §6/§11.7, DP G1/H1 and LAP §10 is consistent. Bold/italic markers are balanced in every changed line.\n\n**(d) C1/C3 rule checks.** KEP §3 H3.1 matches bullet 1. REV §4 H1.3 matches bullet 1. REV §3.1 H1.3 and the REV/LAP §8 H3.1 labels do not; these are the should_fix items above.\n\nAll quotes are from /home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/{keputusan-g0.md, laporan-revisi-g0.md, daftar-perubahan.md, README.md, revisi-konstruk-dan-statistik.md}."
+}

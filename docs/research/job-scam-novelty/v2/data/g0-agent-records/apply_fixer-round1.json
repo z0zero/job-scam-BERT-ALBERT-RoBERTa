@@ -1,0 +1,40 @@
+{
+ "fixes": [
+  {
+   "finding": "must_fix: laporan §1 butir 2 (line 55) says the C2 LLM proxy was reproduced",
+   "action": "fixed",
+   "detail": "Checked against the sources. R3 reviewer_probes.md has RP72, RP74 and RP77 as REPRODUCED and RP98 as SENSITIVE, with no Sun or GPT-4o probe; RP06 and RP07 say the detector was not an LLM. residual_B.json items[1] records 469 postings with 0 flags, 15 of them fraudulent, in an 8,781-posting set with 556 fraud. 40_power_sim.py only quotes 15 of 556 as a bracketing assumption. Laporan §11 says the synthesis made no LLM calls. New text in laporan-revisi-g0.md §1: 'Premis C2 baru didukung proksi regex yang tereproduksi (R3: RP72, RP74, RP77) dan proksi LLM dari paket replikasi Sun (X02; REC `residual_B.json`: 0 *flag* pada 15 dari 556 posting fraud), dan belum diuji dengan label manusia. Proksi LLM itu dikutip, tidak dijalankan ulang: R3 tidak memuatnya, dan sintesis ini tidak memanggil LLM (§11).' The G3 sentence after it is unchanged."
+  },
+  {
+   "finding": "should_fix: laporan §9.2 F3 row (line 474) still says the construct has existed since P06",
+   "action": "fixed",
+   "detail": "verify_new-prior-art.json supports the critic. P06: 'analogous but not the same construct'. P13: 'the method is published, but this construct is not'. KEP §5.1 F3 and daftar-perubahan D1 already use this wording. Replaced the cell text with: 'Metode koding kehadiran bukti/isyarat sudah terbit (P06, P13); konstruknya analog, bukan identik (VER `verify_new-prior-art.json` P06, P13). P10: yang tak teramati manusia masih dapat dideteksi mesin.' The rest of the cell is unchanged and the table row stays valid."
+  },
+  {
+   "finding": "should_fix: laporan §9.4 R-b bullet (line 497) quotes a stale KEP §5.2 statement",
+   "action": "fixed",
+   "detail": "Adapted the wording. git show e6a2666 confirms build_addendum.py already had is_extra with pattern [XP]; d0fa42b added M ids. KEP §5.2 R-b now calls the early statement stale at e6a2666. The critic's text left out one fact: the P-id fix came from this synthesis (laporan §4.4) and was part of commit e6a2666. New text: 'Versi awal KEP §5.2 menyatakan ADD3 belum dapat dibangun. KEP §5.2 kini mencatat bahwa pernyataan itu sudah usang pada `e6a2666`: perbaikan skrip sintesis ini (id P diterima; §4.4) sudah ikut di commit itu. Sejak `d0fa42b` adendum (ADD3 dan ADD4) dibangun ulang dengan `--strict` dan keluar dengan kode 0: 131 karya masuk, 1 ditolak (§4.4).' The RV4 sentences after it are unchanged. Laporan §4.4 (line 229) had the same present-tense stale statement, so 'KEP mencatat' became 'Versi awal KEP mencatat' there too."
+  },
+  {
+   "finding": "nit: PS §F H2.2 range quoted as 0,077–0,102 in KEP and 0,088–0,102 in REV, laporan and daftar-perubahan, with no p qualifier",
+   "action": "fixed",
+   "detail": "Checked the PS §F two_proportion_mde80 table. 519/300 gives 0,081 / 0,093 / 0,102 and 713/300 gives 0,077 / 0,088 / 0,096 at p 0,2 / 0,3 / 0,5. So p 0,2–0,5 gives 0,077–0,102 and p 0,3–0,5 gives 0,088–0,102. At e6a2666, KEP line 56 quoted 0,077–0,102 and REV line 489 quoted 0,088–0,102 'pada p = 0,3–0,5'. Added the p qualifier in all six places. laporan §8 butir 2: 'Angka PS §F untuk 519–713 fraud dan 300 sah terlalu optimistis: 0,077–0,102 pada p 0,2–0,5 (dikutip versi awal KEP) atau 0,088–0,102 pada p 0,3–0,5 (dikutip versi awal REV).' REV §0 line 83: '(PS §F, p 0,3–0,5; 0,077–0,102 bila p 0,2 ikut)'. REV §3.2 line 519: 'pada p 0,3–0,5 (PS `F.two_proportion_mde80`; 0,077–0,102 bila p 0,2 ikut)'. daftar-perubahan H2.2: '(n fraud 519–713, 300 sah, p 0,3–0,5; KEP versi awal mengutip 0,077–0,102 untuk p 0,2–0,5; ...)'. KEP §2 G5: 'MDE80 0,077–0,102 di PS §F (p 0,2–0,5)'. KEP §11.5: '(0,077–0,102; 519–713 fraud, 300 sah, p 0,2–0,5; REV versi awal mengutip 0,088–0,102 untuk p 0,3–0,5)'. No new numbers: all six values are PS §F table cells."
+  },
+  {
+   "finding": "nit: REV §6 last bullet (line 876) says M10 and M14 are both used in KEP and in the laporan",
+   "action": "fixed",
+   "detail": "Running grep for 'Jaccard' on keputusan-g0.md finds nothing. Jaccard appears only in laporan §7 (line 371, R5 mapping). Fleiss kappa appears in KEP §4 butir 2 (line 96, P06) and in laporan §3.2 (line 150, P10). The part4 notes for M10 and M14 agree. Replaced the sentence with: 'M10 dipakai di [keputusan-g0.md](keputusan-g0.md) §4 butir 2 (P06) dan [laporan-revisi-g0.md](laporan-revisi-g0.md) §3.2 (P10); M14 dipakai di [laporan-revisi-g0.md](laporan-revisi-g0.md) §7 (pemetaan R5).'"
+  },
+  {
+   "finding": "nit: VER count of 3 corrected P entries (laporan §9.5, KEP §10) versus 4 entries moved to corrected in the addendum (P09, P13, P22, P24)",
+   "action": "fixed",
+   "detail": "Checked verify_new-prior-art.json. Across all works: confirmed 23, corrected 3. Among P works: 21 and 3, with P09, P22 and P24 corrected. P13 is 'confirmed' with bibliographic_discrepancies 'Minor name forms...'. The current part3 JSON has P09, P13, P22 and P24 as corrected; at e6a2666 all P entries were confirmed. Added this note to laporan §9.5: 'P13 terkonfirmasi dengan selisih bentuk nama penulis, dan di adendum ikut dipindah ke corrected (§4.4).' Added the same note to KEP §10 (line 213), with 'ADD3' in place of 'adendum'."
+  },
+  {
+   "finding": "nit: laporan §3.3 C1 row (line 162) lists N39 without qualification among the bases for C1 NO-GO",
+   "action": "fixed",
+   "detail": "Laporan §3.2 (line 154) and KEP §11.4 say N39 could not be re-verified (GitHub 403) and that C1 NO-GO rests on P01, N33 and L084. Replaced '(P01, P05, N33, N34, L084, L209, L253, N39)' with '(P01, P05, N33, N34, L084, L209, L253; N39 tidak diverifikasi ulang, §3.2)'. §3.2 is the laporan's own section that contains the N39 note."
+  }
+ ],
+ "summary": "I checked all 7 findings against the cited sources and fixed all 7: the must_fix, both should_fixes and the four nits. Every edit is an exact single-occurrence string replacement. Three files changed: laporan-revisi-g0.md (§1, §3.3, §4.4, §8, §9.2, §9.4, §9.5), keputusan-g0.md (§2 G5, §10, §11.5) and revisi-konstruk-dan-statistik.md (§0, §3.2, §6), plus the H2 entry in daftar-perubahan.md. All are under /home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/. I added no new numbers. Every inserted value already exists in a source file: PS §F cells, residual_B.json (15 of 556), verify_new-prior-art.json counts, and the addendum counts in KEP §5.2. I made no git operations and edited only files on the allowed list. I changed two wordings from the critic's text. In finding 1, I added that the LLM proxy was quoted, not re-run. In finding 3, I added that the P-id script fix came from this synthesis and was in e6a2666. I also corrected the same stale 'KEP mencatat' statement in laporan §4.4. The helper script is /tmp/claude-0/s/256286909263/scratchpad/critic_fix/apply.py."
+}

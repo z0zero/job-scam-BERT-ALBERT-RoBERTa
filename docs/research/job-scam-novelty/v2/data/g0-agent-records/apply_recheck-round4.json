@@ -1,0 +1,89 @@
+{
+ "findings": [
+  {
+   "severity": "should_fix",
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§7 step 3 (line 179); mirrored in laporan-revisi-g0.md §12 item 3 (line 613)",
+   "problem": "The content of the RV2 claim is fixed before two of its inputs are final. (1) For C2, step 3 sets H2.2's status in the claim right after step 6. The path can still change to (ii) later: by the written switch during RV5 (step 7), or through the RV3 exit criterion, which depends on the RV5 budget. No step says the claim is updated afterwards. G0b reviews G1–G6 against the RV2 claim, so it may review a claim with H2.2 as co-primary while the recorded path is (ii). (2) When C4 is chosen at step 2, RV8's full-text verdicts on L085/L094 arrive at step 10, after RV2 at step 3. Step 3 folds verdicts back into the claim only for RV1 ('dimasukkan setelah langkah 4') and for a switch to C4 ('bila inti beralih ke C4'). Neither covers C4 chosen from the start.",
+   "evidence": "KEP §7 step 3: 'status H2.2 dalam klaim (ko-primer atau deskriptif) baru ditetapkan setelah jalurnya dipilih di langkah 6 ... bila inti beralih ke C4, klaim ditulis ulang sebelum G0b.' KEP RV7(e): 'pengguna mengganti (e) menjadi (ii) secara tertulis sebelum RV5 ditutup'. KEP RV3 exit criterion: 'dengan n sah yang muat dalam anggaran yang dikonfirmasi di RV5. Bila tidak, H2.2 diberi label deskriptif, jalur RV7(e) dicatat sebagai (ii)'. G0b: 'menilai ulang G1–G6 terhadap klaim RV2'. RV8 is step 10.",
+   "fix": "In KEP §7 step 3 and laporan §12 item 3, say: H2.2's status in the claim is set after step 7 and follows the recorded path, including a switch to (ii) at RV5 or under the RV3 exit criterion. For the C4 core, RV8's verdicts on L085/L094 are added after step 10. The final claim is frozen before G0b."
+  },
+  {
+   "severity": "should_fix",
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 default rule bullet 2 (line 145); G0b bullets 1, 2, 5 (lines 162, 163, 166); RV5 row (line 155); RV7 row (line 157)",
+   "problem": "The scope of a failure for the C2 core depends on which criterion fails, and the RV7 switch rule does not match. Some failures have a stated narrower consequence: RV1, and G2/G3/G6 at G0b. These end only C2, and the user may then switch to C4. Others have none: G1 failing at G0b for a reason outside RV1's listed works, G4 or G5 failing for C2, and the C2-specific RV5, RV3(i) and RV7(e). By the letter of bullet 2, these end the whole direction, with no C4 switch. Yet RV7 describes C2 ending at G0b with 'misalnya', which suggests any G0b failure for C2 allows the switch. Examples: if the G0b reviewer finds a new pre-empting paper (G1 gagal for C2), the direction ends, but the same paper found in RV1 ends only C2. If C2 has no available annotators (RV5 unmet), C4 is barred even though C4 needs no annotators.",
+   "evidence": "Default rule: 'Bila satu kriteria keluar wajib tidak terpenuhi saat G0b, putusan G0b adalah NO-GO untuk arah ini. Pengecualiannya: bila baris kriteria itu atau syarat G0b menetapkan akibat yang lebih sempit ...'. G0b bullet 3 lists only 'G2, G3 dan G6 ... Bila salah satunya gagal, inti itu berakhir'. The G1 and G5 bullets and the RV5 row state no consequence. RV7: 'Bila inti C2 berakhir (RV1, atau di G0b, misalnya G2 gagal pada jalur (ii)), pengguna boleh mengganti (b) menjadi C4'.",
+   "fix": "Decide which outcome is intended and state it in one place. Either (a) extend G0b bullet 3 and the default rule: failure of any G0b condition (G1–G6), or of any criterion assessed only for C2 (RV5, RV3(i), RV7(e)), ends only the C2 core, with the RV1 consequence (C4 switch, RV8, then a repeat G0b before the deadline). Or (b) say explicitly that G1/G4/G5 and RV5/RV3(i)/RV7(e) failures for C2 end the whole direction, and drop 'misalnya' from RV7. Mirror the choice in laporan §10 and daftar G1/H1."
+  },
+  {
+   "severity": "should_fix",
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "RV5 row (line 155), RV7 row (line 157), §7 step 12 (line 188); revisi-konstruk-dan-statistik.md §3.2 (line 438)",
+   "problem": "Scenario 5: the κ-pilot fails after one codebook revision. All documents agree the BTDM direction becomes NO-GO. They do not say what happens to the rest of the direction. The κ-pilot runs after G0b (step 12), usually after deadline (d). RV7 allows the C4 switch only when C2 ends at RV1 or at G0b, and only before deadline (d). The repeat-G0b rule covers only C2 ending 'di G0b'. The §6 rule 'Pada NO-GO, pivot B atau D dinilai' refers to a NO-GO at G0b. So the documents do not say whether C4 is still open (and under what gate and deadline), whether the whole direction becomes NO-GO with pivots B/D assessed, or whether only C1-replication/pivot D work continues.",
+   "evidence": "KEP RV5: 'bila batas bawah satu sisi κ < 0,40 setelah satu revisi codebook, arah BTDM (C2, C3, dan κ pengode C5) adalah NO-GO'. REV §3.2: 'Menurut aturan yang dikunci di KEP RV5, arah BTDM (C2, C3, dan κ pengode C5) lalu NO-GO.' KEP RV7: switch only 'Bila inti C2 berakhir (RV1, atau di G0b ...) ... sebelum tanggal batas (d)'.",
+   "fix": "Add one sentence to KEP RV5, mirrored in REV §3.2, laporan §10/§12 and daftar E4/G1. It should state either that after a failed κ-pilot the user may switch to C4 by written decision (RV8 plus a G0b for C4 under a new written deadline), or that the overall direction is NO-GO and pivots B/D are assessed. Either way, say whether the C1 replication chapter and pivot D remain allowed."
+  },
+  {
+   "severity": "nit",
+   "file": "docs/research/job-scam-novelty/v2/daftar-perubahan.md",
+   "location": "G1 'Pemicu NO-GO' (line 390); laporan-revisi-g0.md §1 paragraph 1 (line 40)",
+   "problem": "Scenario 10 (G3 gagal for C2): these two summaries, read literally, give plain NO-GO without the C4 exception. Their paraphrase of the default rule ('akibat yang lebih sempit di baris kriteria berlaku') drops 'atau syarat G0b', and the G2/G3/G6 core-only ending lives in a G0b condition. daftar G1 also lists only 'G2 untuk C2 gagal di G0b pada jalur H2.2 (ii)' as a core-ending trigger with the C4 exception. KEP G0b bullet 3, laporan §10 and daftar H1 all state the correct rule.",
+   "evidence": "daftar G1: '... G2 untuk C2 gagal di G0b pada jalur H2.2 (ii) (kecuali ...); kriteria keluar wajib tidak terpenuhi, menurut aturan default KEP §6 (...; akibat yang lebih sempit di baris kriteria berlaku; ...)'. KEP §6: 'bila baris kriteria itu atau syarat G0b menetapkan akibat yang lebih sempit'. KEP G0b: 'G2, G3 dan G6 ... Bila salah satunya gagal, inti itu berakhir'.",
+   "fix": "In both places write 'akibat yang lebih sempit di baris kriteria atau syarat G0b berlaku'. In daftar G1, replace the G2-(ii) trigger with 'G2, G3 atau G6 untuk inti C2 gagal di G0b (termasuk G2 pada jalur H2.2 (ii))', keeping the same C4 exception."
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "(1) User chooses C2; Jobu full text unobtainable",
+   "outcome_per_documents": "If no approved access route exists, the RV1 full-text requirement is unmet, and a written risk acceptance does not replace the reading. C2's G1 gap is then not small, and C2 ends with the same consequence as 'preempts'. The direction is NO-GO unless the user switches (b) to C4 in writing before the deadline (with §8 approval), RV8 is met, RV2 is rewritten with the C4 citations, and the G0b for C4 passes. That is a repeat G0b if C2 was ended at G0b rather than at step 4. On NO-GO, pivots B/D are assessed. KEP RV1, §2, §6, RV7 and §7 step 4, laporan §10/§12 item 4, and daftar G1/H1 agree. The RV1-row wording 'kecuali ... RV8 terpenuhi' leaves the G0b for C4 implicit, but does not contradict it.",
+   "coherent": true
+  },
+  {
+   "scenario": "(2) C2; RV1 'preempts'; user switches to C4",
+   "outcome_per_documents": "C2 ends at RV1. The user records the switch to C4 in writing (with §8 approval) before the deadline. C2-specific criteria (RV3(e)/(i), RV5, RV7(e)) are no longer assessed. RV8 becomes mandatory: L085/L094 read in full text, the H4.1 fix, a hashed protocol, and G2–G4 no worse than sebagian. The RV2 claim is rewritten with L065/L205/L085/L094 before G0b. L1/L2 are not required. A single G0b for C4 is held before the deadline. Passing permits only a small writing pilot. All mirrors agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(3) C2; path (i) chosen but budget not confirmed at RV5",
+   "outcome_per_documents": "The user switches (e) to (ii) in writing before RV5 closes, and RV5 is judged against path (ii) (713 + 300). Separately, the RV3 exit criterion records (ii) because the needed number of legitimate texts does not fit the confirmed budget. H2.2 becomes descriptive and G2 for C2 is reassessed at G0b. If G2 fails, C2 ends, and C4 needs a switch, RV8 and a repeat G0b before the deadline. Otherwise G0b can pass and permits only the κ-pilot. If even the (ii) budget or annotators cannot be confirmed, RV5 is unmet, which under the default rule is NO-GO for the whole direction (see finding 2). KEP RV7(e)/RV3, REV §0/§3.2/§5, laporan §10 and daftar H1/H2 agree on these rules. However, KEP §7 step 3 and laporan §12 item 3 set H2.2's status in the claim after step 6, before this switch can happen (finding 1).",
+   "coherent": false
+  },
+  {
+   "scenario": "(4) C2; path (ii); G0b finds G2 fails",
+   "outcome_per_documents": "C2 ends. The direction is NO-GO unless the user switches to C4, RV8 is run, and a repeat G0b for C4 is held and passes, all before the deadline. The deadline can be postponed once, by a written decision made before it passes. KEP G0b bullets 3–4, RV7 and §7 step 11, laporan §10/§12 item 11, and daftar G1/H1 all agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(5) C2; all pass; κ-pilot lower bound 0,35 after one codebook revision",
+   "outcome_per_documents": "0,35 is below the 0,40 threshold, so the locked rule applies: the BTDM direction (C2, C3, and C5 coder κ) is NO-GO, and there is no main annotation and no confirmatory C2/C3 test. KEP RV5, REV §3.2 and daftar E4/H2 agree verbatim. Undefined: whether C4 can still be adopted (the RV7 switch window and the repeat-G0b rule cover only endings at RV1 or G0b before deadline (d)), or whether the overall direction becomes NO-GO with pivots B/D assessed (finding 3).",
+   "coherent": false
+  },
+  {
+   "scenario": "(6) C4 chosen; L085 full text unread",
+   "outcome_per_documents": "RV8's mandatory full-text reading is unmet, so G1 for C4 fails and C4 is NO-GO; an unmet RV8 ends only C4. No selected core remains, since only a C2→C4 switch is provided, so the direction is NO-GO and pivots B/D are assessed. KEP RV8, the §6 default rule and the G0b conditions, laporan §10 and daftar H1 agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(7) C4; L1/L2 not run",
+   "outcome_per_documents": "L1/L2 (RV3(b)) are not a G0b condition for any core (§6 default rule; G0b bullet 2), though they remain required for the C1 replication chapter. RV4's exit criterion needs only --strict and sha256 OK. H1.3 stays non-confirmatory if L1 is not registered, so the [BELUM] requirement does not bite. G0b can pass for C4 if RV8 and the other conditions are met. KEP §6/§7/§11.4, laporan §9.5/§12 item 2 and daftar H1/H3 agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(8) No G0b by the deadline",
+   "outcome_per_documents": "Default NO-GO (RV7(d), the G0b deadline bullet, the §2 paragraph). The deadline may be postponed once, only by a written decision with reasons recorded before the old date. A repeat G0b for C4 must also fall before the deadline. Pivots B/D are assessed. KEP, laporan §1/§10, README 'Keputusan' and daftar G1 agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(9) User answers RV7(a) = yes",
+   "outcome_per_documents": "The G0b verdict is NO-GO for the direction whatever the core, because no claim passes as methodological novelty; C2 and C4 are domain-only contributions. (a) may be decided at any time before G0b. KEP RV7 exit criterion, §2, §7 step 9 and §9, laporan §1/§10/§12 item 9, and daftar G1 agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(10) G0b judges G3 'gagal' for C2",
+   "outcome_per_documents": "Under G0b bullet 3, C2 ends with the RV1 consequence: a C4 switch, RV8 and a repeat G0b for C4 before the deadline, otherwise the direction is NO-GO. KEP G0b, RV7 ('misalnya') and §7 step 11, laporan §10 (the G4 and RV7 bullets) and §12 item 11, and daftar H1 agree. The summaries in daftar G1 and laporan §1 paraphrase the default rule without 'atau syarat G0b' and list only the G2-(ii) case, so read literally they give plain NO-GO (finding 4, nit).",
+   "coherent": false
+  }
+ ],
+ "summary": "I read KEP §6 (default rule, RV1–RV8, G0b), §7 and §8, then the mirrors: laporan §1, §9.5, §10 and §12; daftar G1, H1–H3 and H9; README 'Keputusan'; REV §0, §3.2 (κ-pilot gate, H2.2, the path (i)/(ii) choice), §3.3, §3.4, §4 and §5. After the last fixer's changes, the rules for the ten scenarios agree across documents in 7 of 10 cases: 1, 2, 4, 6, 7, 8 and 9.\n\nFour problems remain:\n- **Finding 1, should_fix (ordering).** RV2's claim content is fixed too early. H2.2's status is set after step 6, but the path can still change to (ii) at RV5 or under the RV3 exit criterion. With C4 chosen from the start, RV8's verdicts arrive at step 10, after RV2 at step 3.\n- **Finding 2, should_fix (inconsistent scope).** For C2, only RV1 and G2/G3/G6 failures are core-scoped. Failures of G1 (from a cause outside RV1), G4 or G5 at G0b, or of RV5, RV3(i) or RV7(e), default to a whole-direction NO-GO that bars the C4 switch. This conflicts with RV7's 'misalnya' wording and gives arbitrary results; for example, the same pre-empting paper ends only C2 if found in RV1, but ends the whole direction if found by the G0b reviewer.\n- **Finding 3, should_fix (undefined outcome).** After a κ-pilot failure, only 'arah BTDM NO-GO' is defined. Whether C4 or pivots B/D follow is not stated.\n- **Finding 4, nit (mirror).** daftar G1 and laporan §1 paraphrase the default rule without 'atau syarat G0b', so for scenario 10 they read as plain NO-GO.\n\nI found no other contradictions or conditions evaluated before their input exists. No files were edited."
+}

@@ -1,0 +1,130 @@
+{
+ "summary": "Exit-rule walk against current KEP (round 9). Scenarios 1–11 each resolve to one outcome under KEP §6, using the specific rule or the catch-all, and no mirror contradicts those outcomes. Round 9 changed no numbers. There are four problems. (1) Round 9 left the H1.3 label in REV §3.6 (newly added row) and §4 without \"terpenuhi\". KEP §6 and REV §3.1 both have it, so H1.3 gets a different label when the RV3(h) margin is committed in time but exceeds SESOI. (2) The catch-all gives no tie-break when one reading ends only the core and the other gives whole-direction NO-GO at the same moment. MANIFEST problems with core outputs outside the §6 list (RV3(e), RV8(b), or stale hashes) hit this tie, and RV4 then pulls the other way. (3) \"catatan yang dibuat untuk inti lama tidak berlaku\" can be read under the catch-all to void the new deadline that only the old note defines. Read that way, the post-pilot switch is dead whenever RV7(d) has passed. (4) Nits: laporan §10 keeps unqualified \"RV7(a)\"; \"tinjauan ... sebelum tanggal batas\" and \"pada tanggal itu\" wording is resolved by KEP:150; the catch-all recorder is undefined after the last G0b. Files: /home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/keputusan-g0.md, revisi-konstruk-dan-statistik.md, laporan-revisi-g0.md, daftar-perubahan.md.",
+ "findings": [
+  {
+   "severity": "must_fix",
+   "file": "revisi-konstruk-dan-statistik.md",
+   "location": "§3.6 line 696 (row added in round 9); §4 line 737; cf. daftar-perubahan.md:476",
+   "problem": "The H1.3 confirmatory condition drops \"terpenuhi\" and requires only that the L1 prediction and RV3(h) are committed. KEP §6 and REV §3.1 (round-9 heading) require the RV3(h) criterion to be met as well. Scenario: L1 hash and the RV3(h) margin are committed before L1, but the achievable TOST margin is above SESOI 0,02. KEP RV3 then requires a descriptive label; REV §3.6/§4 keep H1.3 confirmatory. The catch-all cannot settle this because a C1 label is not a NO-GO outcome. daftar H2 also wrongly says the two headings were aligned.",
+   "evidence": "KEP:144 \"kriteria keluar RV3-nya (H1.3: hash prediksi L1 dan RV3(h); H3.1: RV3(c)) terpenuhi dan di-*commit*\"; KEP:158 RV3 exit \"Setiap hipotesis konfirmatori yang dipertahankan punya MDE80 ≤ SESOI-nya; bila tidak, diberi label deskriptif\"; REV:416 \"margin RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada\"; REV:696 \"H1.3: konfirmatori hanya bila prediksi L1 dan RV3(h) di-*commit* sebelum hasil L1 ada\"; REV:737 \"konf. hanya bila prediksi L1 dan RV3(h) di-*commit* sebelum hasil L1 ada\"; daftar:476 \"judul H1.3 §3.1 disamakan dengan §4\"",
+   "fix": "In REV §3.6 (line 696) and §4 (line 737), change the wording to \"bila prediksi L1 dan RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada\" so it matches KEP:144 and REV:416. Correct the daftar:476 statement."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§6 line 151 (MANIFEST bullet) vs RV4 exit line 159 and catch-all line 152",
+   "problem": "Line 151 lists only RV3(d), RV3(i) and RV8(d) as core outputs whose missing MANIFEST entry is a core failure \"bukan RV4\". RV4 requires every file in results/ to check OK. Two cases fall between them: an unlisted core-only output outside the list (the RV3(e) H2.2 simulation, the RV8(b) ICC simulation), and a listed core output whose hash is stale. One reading ends only the core, with a switch still possible. The other is an RV4 failure and whole-direction NO-GO at the same moment. The catch-all parenthetical \"lebih dulu untuk inti ..., lalu untuk seluruh arah\" does not say which wins when both readings end the core at the same time. The §11.7 entry phrases it generically (\"Keluaran khusus inti yang tidak tercantum di MANIFEST adalah kegagalan inti itu\"), which suggests the list is only examples.",
+   "evidence": "KEP:151 \"Berkas keluaran khusus inti (RV3(d), RV3(i), RV8(d)) yang tidak tercantum di MANIFEST dinilai sebagai kegagalan kriteria inti itu, bukan RV4.\"; KEP:159 \"`sha256sum -c MANIFEST.sha256` OK untuk semua berkas di `results/`\"; KEP:145 C2 owns \"RV3(d), (e) dan (i)\"; KEP:163 RV8(b) \"simulasikan daya untuk ICC 0,1–0,5\"; KEP:152 \"berlaku tafsiran yang lebih cepat menuju NO-GO (lebih dulu untuk inti yang bersangkutan, lalu untuk seluruh arah)\"",
+   "fix": "State in line 151 whether the parenthetical is complete or only examples, i.e. whether every core-only output (including RV3(e) and RV8(b)) is covered. State whether a stale hash on a core output counts the same as a missing entry. Optionally say in line 152 which reading wins when a core-only ending and a whole-direction NO-GO fall at the same time."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "§6 line 146 last sentence; Gerbang G0b line 165; vs line 147",
+   "problem": "The length of the new deadline after pilot failure exists only in the old core's catatan pasca-pilot. After the switch, KEP says the old core's catatan \"tidak berlaku\". Two readings result. (A) The new deadline set at pilot failure still applies. (B) The old catatan, deadline included, lapses at the switch, so the applicable deadline falls back to RV7(d), usually already passed, or none exists, which is an RV7 failure. Either way B means NO-GO at the moment of switching. B reaches NO-GO sooner, so the catch-all selects it. That makes line 147's post-pilot switch dead whenever RV7(d) has passed, and it moves scenario 2's NO-GO from the C4 failure back to the switch.",
+   "evidence": "KEP:146 \"Setelah peralihan mana pun, RV7(c) untuk pilot inti baru ... dan catatan pasca-pilot baru dicatat sebelum G0b inti baru; catatan yang dibuat untuk inti lama tidak berlaku.\"; KEP:165 \"catatan untuk inti lama tidak berlaku\"; KEP:147 \"catatan pasca-pilot tertulis: beralih atau tidak, beserta lama tanggal batas baru bila beralih ... Kriteria khusus inti baru ... dan G0b untuk inti itu wajib sebelum tanggal batas baru\"; KEP:162 \"Tanpa tanggal batas tertulis, kriteria keluar RV7 tidak terpenuhi.\"",
+   "fix": "Change the line 146 and 165 sentences to say that only the old note's switch choice and the old RV7(c) lapse, and that the new deadline fixed at pilot failure stays the applicable deadline for the new core."
+  },
+  {
+   "severity": "nit",
+   "file": "laporan-revisi-g0.md",
+   "location": "§10 line 570 (aturan default bullet)",
+   "problem": "The whole-direction failure list still says unqualified \"RV7(a)\". Round 9 qualified it in KEP:148, README:114 and laporan §1 (line 40). This does not change the outcome, because a \"tidak\" answer is not a failure and a missing answer is only a G0b prerequisite.",
+   "evidence": "laporan:570 \"Kegagalan kriteria yang bukan milik satu inti (RV2, RV3(a), RV4, RV7(a), RV7(b) dan RV7(d), ...\"; KEP:148 \"RV7(a) bila jawabannya ya\"",
+   "fix": "Change to \"RV7(a) bila jawabannya ya\"."
+  },
+  {
+   "severity": "nit",
+   "file": "keputusan-g0.md",
+   "location": "§7 step 11 line 192; RV7(d) line 162; laporan:632",
+   "problem": "Two wordings can be read differently from line 150's verdict-date rule. \"tinjauan ... sebelum tanggal batas\" can be read as the review starting before the deadline (scenario 6). \"belum diadakan pada tanggal itu\" can let a verdict dated on the deadline day count as on time. In both cases line 150 plus the catch-all give NO-GO, so the outcome is unchanged.",
+   "evidence": "KEP:192 \"G0b: tinjauan adversarial independen terhadap kriteria keluar §6, sebelum tanggal batas yang berlaku\"; KEP:162 \"Bila G0b belum diadakan pada tanggal itu, putusan default NO-GO berlaku\"; KEP:150 \"G0b dianggap diadakan pada tanggal putusan tertulis peninjau, dan putusan itu harus tercatat sebelum tanggal batas yang berlaku\"",
+   "fix": "In step 11 and laporan §12 item 11, say \"putusan G0b tercatat sebelum tanggal batas yang berlaku\"."
+  },
+  {
+   "severity": "nit",
+   "file": "keputusan-g0.md",
+   "location": "§6 line 152",
+   "problem": "The catch-all says the G0b reviewer records the chosen reading. Some disputes arise after the last G0b, for example scenario 1 (a switch request after a 'tidak beralih' note) or a voluntary RV7(b) change during the pilot. No G0b reviewer is defined for these. The outcome is still defined; only who records it is missing.",
+   "evidence": "KEP:152 \"... dan peninjau G0b mencatat tafsiran itu secara tertulis\"",
+   "fix": "Name who records the reading when no G0b follows, for example the reviewer of the last G0b."
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "1. C2 passes G0b; catatan = tidak beralih; κ-pilot fails; user then asks to switch to C4",
+   "outcome_per_documents": "NO-GO on the pilot-failure date; the later switch request has no effect (KEP:147 \"Bila catatan pasca-pilot berbunyi tidak beralih ..., NO-GO berlaku saat pilot gagal\"). KEP:146's general permission (\"sebelum tanggal batas yang berlaku (RV7(d) ...)\") could be argued while RV7(d) is still open, but 147 is the specific rule and the catch-all picks NO-GO. README:114, laporan:40, daftar G1 and REV:438 agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "2. C2 passes G0b; κ-pilot fails; catatan = switch to C4; C4 fails RV8 (preempts) two weeks into the new deadline",
+   "outcome_per_documents": "C2 ends at pilot failure, then a one-time switch under the new deadline. C4 ends at the preempts verdict (KEP:163: preempts means G1 for C4 fails, and the core ends; the catch-all puts this at the earliest moment). NO-GO at that moment (KEP:150 \"Bila inti baru berakhir sebelum tanggal batas baru, NO-GO berlaku saat itu\"). daftar:296, REV:438 and laporan:579 agree. Caveat: the reading of 'catatan lama tidak berlaku' in finding 3.",
+   "coherent": true
+  },
+  {
+   "scenario": "3. C4 passes G0b; writing pilot fails; C2 never started; catatan = switch",
+   "outcome_per_documents": "C4 ends. C2 has not ended and the switch is unused, so the switch to C2 proceeds under a new deadline counted from the failure (KEP:147). Before that deadline C2 needs RV1, RV3(d)/(e)/(i), RV7(e), RV5, a refrozen RV2, RV7(c) plus a new catatan (\"peralihan tidak tersedia\"), and G0b (KEP:146, §7 step 11). Otherwise NO-GO when the deadline passes.",
+   "coherent": true
+  },
+  {
+   "scenario": "4. C2; user withdraws recorded RV7(c) approval during G0b review",
+   "outcome_per_documents": "This counts as an RV7(c) rejection, not a pilot failure (KEP:150 \"termasuk selama tinjauan G0b, adalah penolakan RV7(c)\"). C2 ends on the withdrawal date. A switch to C4 is possible before RV7(d) if unused; the old catatan and new-deadline path do not apply. daftar:393 and laporan:579 agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "5. C2 alive after RV1 partial verdicts; user changes RV7(b) to C4 in writing",
+   "outcome_per_documents": "C2 counts as ended and the one-time switch is used (KEP:150). C4 needs RV8, RV2, RV7(c), a catatan (\"peralihan tidak tersedia\") and G0b before RV7(d). If C4 later ends, the result is NO-GO, because C2 cannot return. The change also needs §8 approval for choosing C4. laporan:579 and daftar G1 agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "6. G0b review starts 2 days before RV7(d); written verdict dated 3 days after",
+   "outcome_per_documents": "G0b counts as held on the verdict date, which is after the deadline. Result: whole-direction NO-GO at RV7(d), unless RV7(d) was postponed once in writing before it lapsed (KEP:150, 148, 172). The loose wording in §7 step 11 is overridden (nit).",
+   "coherent": true
+  },
+  {
+   "scenario": "7. C2; RV3(d) π0 bracket exists but is not in MANIFEST at G0b",
+   "outcome_per_documents": "Counts as a failure of a C2 criterion, not RV4 (KEP:151; RV3 exit; G0b G5 bullet KEP:168). C2 ends at G0b; a switch to C4 is possible before RV7(d) if unused. A stale (listed) hash, or an unlisted RV3(e) output, hits the tie described in finding 2.",
+   "coherent": true
+  },
+  {
+   "scenario": "8. C1/H1.3: L1 hash committed; RV3(h) margin committed after L1 results exist",
+   "outcome_per_documents": "H1.3 is descriptive (KEP:144; KEP:186 \"Bila L1 dijalankan lebih dulu, H1.3 deskriptif\"; REV:416/696/737 all agree on the timing). This is not a G0b condition and has no effect on the core.",
+   "coherent": true
+  },
+  {
+   "scenario": "9. C2 passes G0b; κ-pilot has no result by pilot deadline (postponement already used)",
+   "outcome_per_documents": "The pilot fails on that date (KEP:147; RV7(c) allows only one postponement). C2 ends, and the catatan governs: either a switch to C4 under a new deadline counted from that date, or NO-GO on that date.",
+   "coherent": true
+  },
+  {
+   "scenario": "10. RV7(a)=tidak; C4; RV8, G0b and writing pilot pass — what next",
+   "outcome_per_documents": "Only C4's main work: full contrast-item writing plus the encoder and LLM arms. It also needs a separate explicit user approval (KEP:174 \"Keduanya menunggu hasil pilot dan persetujuan pengguna\"; §8 lines 200–203). No further gate is defined for C4 (C2's κ-pilot gate in §7 step 12 has no C4 analogue), and nothing conflicts.",
+   "coherent": true
+  },
+  {
+   "scenario": "11. C2 ends at RV1; switch to C4; C4 G0b verdict after original RV7(d), no postponement",
+   "outcome_per_documents": "Whole-direction NO-GO at RV7(d). A pre-pilot switch does not reset the deadline (KEP:146, 148, 150, 172; KEP:69 \"... serta G0b sebelum tanggal batas\").",
+   "coherent": true
+  },
+  {
+   "scenario": "12a. H1.3 margin committed in time but achievable margin > SESOI 0,02",
+   "outcome_per_documents": "KEP:144 plus the RV3 exit gives descriptive; REV:696/737 give confirmatory. The catch-all does not apply to a C1 label.",
+   "coherent": false
+  },
+  {
+   "scenario": "12b. Unlisted RV3(e)/RV8(b) output, or stale hash of a RV3(d)/(i)/RV8(d) output, at G0b",
+   "outcome_per_documents": "Under KEP:151 the core ends and a switch stays possible; under the RV4 exit (KEP:159) it is whole-direction NO-GO. The catch-all parenthetical (KEP:152) does not break the tie.",
+   "coherent": false
+  },
+  {
+   "scenario": "12c. Post-pilot switch after RV7(d) has passed",
+   "outcome_per_documents": "Read as KEP:147 intends, the new core proceeds under the new deadline. Under the catch-all reading of KEP:146/165 (\"catatan ... inti lama tidak berlaku\"), the deadline is void and it is NO-GO at the switch.",
+   "coherent": false
+  },
+  {
+   "scenario": "12d. Voluntary RV7(b) change during the pilot (after G0b passed)",
+   "outcome_per_documents": "KEP:150 has two candidate rules: a voluntary switch under RV7(d), or an implicit withdrawal counted as pilot failure under the catatan and new deadline. The catch-all picks whichever deadline is earlier or the immediate NO-GO, so there is one outcome. Only the recorder is undefined (nit).",
+   "coherent": true
+  }
+ ]
+}

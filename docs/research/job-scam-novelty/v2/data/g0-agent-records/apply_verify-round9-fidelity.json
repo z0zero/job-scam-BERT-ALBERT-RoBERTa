@@ -1,0 +1,98 @@
+{
+ "summary": "Round 9 changed no numbers (lens d): every numeric token added in the five diffs is a section, RV, G or H reference. Markdown is intact (lens e): the C1 and C3 rows in REV §3.6 have 4 pipes like their neighbours, the RV7/RV8 rows in KEP and RQ1/RQ3 in REV keep their pipe counts, and list nesting and bold markers are balanced. Lens (b) passes: README and laporan §1 now say the switch after pilot failure happens only when the catatan pasca-pilot says beralih, and that a \"tidak beralih\" note means NO-GO at pilot failure. laporan §10 and §12 butir 11, daftar E4 and G1, and REV §3.2 agree, and the \"bila inti C4 berakhir lebih awal\" clause is mirrored. The new KEP bullets (timing, MANIFEST, catch-all) are mirrored correctly in laporan §10 and daftar G1. Problems found: (1) Round 9 added a new conflict inside KEP. §7 step 5 ties H1.3 to \"sebelum L1 dijalankan\", but §6 bullet 1 and REV tie it to \"sebelum hasil L1 ada\". (2) laporan §10:570 was edited in round 9 but still lists RV7(a) without the \"bila jawabannya ya\" qualifier KEP:148 gained. (3) Lens (c) gaps: H1.3 statements in laporan §8 and REV §0/§3.7 do not carry the commit-before-results condition. (4) Minor wording drift (nits).",
+ "findings": [
+  {
+   "severity": "must_fix",
+   "file": "keputusan-g0.md",
+   "location": "§7 step 5 (line 186) vs §6 bullet 1 (line 144); mirrored at laporan-revisi-g0.md:618",
+   "problem": "Round-9 regression. The new §7 step 5 decides H1.3's label by whether L1 has been *run*. KEP §6 bullet 1 and REV §3.1/§3.6/§4 decide it by whether L1 *results* exist. If the RV3(h) margin is committed after L1 starts but before its results exist, §6 allows a confirmatory label and §7 forces a descriptive one. The catch-all only resolves toward NO-GO, so it does not settle a label conflict.",
+   "evidence": "KEP:186 \"bekukan prediksi L1 dengan hash, dan hitung serta *commit* margin TOST H1.3 (RV3(h)), sebelum L1 dijalankan; ... Bila L1 dijalankan lebih dulu, H1.3 deskriptif.\" vs KEP:144 \"(H1.3: hash prediksi L1 dan RV3(h); H3.1: RV3(c)) terpenuhi dan di-*commit* sebelum hasil yang bersangkutan ada\"; REV:416 / REV:737 \"... di-*commit* sebelum hasil L1 ada\"; laporan:618 \"... sebelum L1 dijalankan ...; bila L1 dijalankan lebih dulu, H1.3 deskriptif\".",
+   "fix": "Change the consequence in KEP:186 and laporan:618 to match §6, e.g. \"Bila hasil L1 ada sebelum hash dan margin RV3(h) di-*commit*, H1.3 deskriptif\". The procedural instruction to commit before running can stay."
+  },
+  {
+   "severity": "must_fix",
+   "file": "laporan-revisi-g0.md",
+   "location": "§10, line 570",
+   "problem": "This line was edited in round 9 (\"terpenuhi\" added) but did not get the \"bila jawabannya ya\" qualifier that round 9 added to the same KEP sentence (KEP:148; §11.7: \"RV7(a) di daftar seluruh arah hanya bila jawabannya ya\"). Realistic scenario: the reviewer is ready and the deadline is still ahead, but the user has not recorded RV7(a). The unqualified list reads as NO-GO for the whole direction. KEP §6 and laporan:574 say G0b is not held and the deadline keeps running.",
+   "evidence": "laporan:570 \"Kegagalan kriteria yang bukan milik satu inti (RV2, RV3(a), RV4, RV7(a), RV7(b) dan RV7(d), ...) memberi NO-GO untuk seluruh arah.\" vs KEP:148 \"(RV2, RV3(a), RV4, RV7(a) bila jawabannya ya, RV7(b) dan RV7(d), ...)\" and laporan:574 \"Ketiganya prasyarat G0b: tanpa itu G0b tidak diadakan, dan tanggal batas yang berlaku tetap berjalan.\"",
+   "fix": "In laporan:570 change \"RV7(a)\" to \"RV7(a) bila jawabannya \\\"ya\\\"\", as README:114 and laporan:40 already do."
+  },
+  {
+   "severity": "should_fix",
+   "file": "laporan-revisi-g0.md",
+   "location": "§8 lines 402 and 424; also revisi-konstruk-dan-statistik.md §0 line 87 and §3.7 line 710",
+   "problem": "Lens (c): these H1.3 statements omit the commit-before-results condition from KEP §6 bullet 1. Round 9 added that condition to the H3.1 lines in the same laporan §8 list (406/414/420) and to the REV §3.1/§3.6/§4 labels, but not here. The \"hanya\"/\"dibatasi\" wording keeps them from strictly contradicting KEP. Still, read alone, they present H1.3 as confirmatory for the unrun conditions even when the RV3(h) margin was committed after L1 results, where KEP §6 makes H1.3 descriptive.",
+   "evidence": "laporan:402 \"H1.3 (prediksi invariansi, bersyarat eksperimen L1; konfirmatori hanya untuk kondisi yang belum ada di R2, RV3(h))\"; laporan:424 \"**H1.3 konfirmatori dibatasi** pada kondisi yang belum ada di R2\"; REV:87 \"**H1.3 konfirmatori** dibatasi pada kondisi yang belum ada di R2 (§3.1, §3.7).\"; REV:710 \"H1.3 konfirmatori hanya untuk kondisi yang belum ada di R2\".",
+   "fix": "Append the same condition used at REV:737 to each line, e.g. \"; konfirmatori hanya bila prediksi L1 dan RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada, selain itu deskriptif (KEP §6)\"."
+  },
+  {
+   "severity": "nit",
+   "file": "revisi-konstruk-dan-statistik.md",
+   "location": "§3.6 line 696 and §4 line 737; daftar-perubahan.md:476",
+   "problem": "The H1.3 labels in §3.6 and §4 leave out \"terpenuhi\", which KEP §6:144 and REV §3.1:416 include. daftar:476 says the §3.1 heading was \"disamakan dengan §4\", but the two still differ. Not outcome-changing because of the \"hanya bila\" wording.",
+   "evidence": "REV:696 \"H1.3: konfirmatori hanya bila prediksi L1 dan RV3(h) di-*commit* sebelum hasil L1 ada\"; REV:737 \"konf. hanya bila prediksi L1 dan RV3(h) di-*commit* sebelum hasil L1 ada\"; REV:416 \"... dan margin RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada\"; daftar:476 \"judul H1.3 §3.1 disamakan dengan §4\".",
+   "fix": "Insert \"terpenuhi dan\" before \"di-*commit*\" at REV:696 and REV:737."
+  },
+  {
+   "severity": "nit",
+   "file": "keputusan-g0.md",
+   "location": "§6 bullet 'Waktu dan tindakan pengguna' (line 150) vs RV7(d) (line 162) and line 148",
+   "problem": "If the reviewer's decision is recorded on the deadline date itself, the new bullet's \"sebelum\" (before) gives NO-GO. The older wording \"pada tanggal itu\" / \"belum diadakan pada tanggal batas\" could allow it. The catch-all resolves this toward NO-GO, so it is wording only.",
+   "evidence": "KEP:150 \"putusan itu harus tercatat sebelum tanggal batas yang berlaku\"; KEP:162 \"Bila G0b belum diadakan pada tanggal itu, putusan default NO-GO berlaku.\"; KEP:148 \"G0b yang belum diadakan pada tanggal batas yang berlaku\".",
+   "fix": "Optionally change \"pada tanggal itu\" / \"pada tanggal batas\" to \"sebelum tanggal ...\" so all three match."
+  },
+  {
+   "severity": "nit",
+   "file": "keputusan-g0.md",
+   "location": "§6 bullet 'Waktu dan tindakan pengguna' (line 150) vs 'Setelah pilot gagal' (line 147)",
+   "problem": "The new voluntary-switch sentence does not exclude the mandatory catatan pasca-pilot \"beralih\", which is a written, conditional choice of the other core made before G0b. Combined with the new catch-all, an adversarial reviewer could read a \"beralih\" note as \"mengganti RV7(b) ... sebelum inti yang dipilih berakhir\", ending the current core before G0b.",
+   "evidence": "KEP:150 \"Mengganti RV7(b) secara tertulis sebelum inti yang dipilih berakhir dihitung sebagai berakhirnya inti itu dan memakai peralihan satu kali.\"; KEP:147 \"Sebelum G0b, sebagai prasyarat G0b, pengguna membuat catatan pasca-pilot tertulis: beralih atau tidak ...\".",
+   "fix": "Add a clarifying clause to KEP:150, e.g. \"(catatan pasca-pilot bukan penggantian RV7(b))\"."
+  },
+  {
+   "severity": "nit",
+   "file": "revisi-konstruk-dan-statistik.md",
+   "location": "§0 line 84",
+   "problem": "Lens (b): this post-pilot switch sentence neither says the switch requires a \"beralih\" note nor points directly to KEP §6. It points to KEP RV5 and REV §3.2, and those do cover the case.",
+   "evidence": "REV:84 \"... termasuk peralihan ke C4 hanya bila C4 belum berakhir dan peralihan inti satu kali belum dipakai, dengan tanggal batas baru menurut catatan pasca-pilot, yang dibuat sebelum G0b sebagai prasyarat G0b (keputusan orkestrator; §3.2).\"",
+   "fix": "Append \"; bila catatan berbunyi tidak beralih, NO-GO saat pilot gagal (KEP §6)\" or add a \"KEP §6\" pointer."
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "κ pilot fails after G0b passes; catatan pasca-pilot says \"tidak beralih\"; C4 has not ended.",
+   "outcome_per_documents": "KEP:147, README:114, laporan:40/578, daftar:296/392, REV:438 all give NO-GO at the moment the pilot fails. laporan:632 reaches the same result through its KEP §6 pointer.",
+   "coherent": true
+  },
+  {
+   "scenario": "κ pilot fails; the note says beralih; C4 then fails RV8 before the new deadline.",
+   "outcome_per_documents": "KEP:150 gives NO-GO at that moment. REV:438, daftar:296 and laporan:579 say the same.",
+   "coherent": true
+  },
+  {
+   "scenario": "L1 is started; the RV3(h) margin is committed while L1 runs, before results exist.",
+   "outcome_per_documents": "KEP §6:144 and REV:416/696/737 allow a confirmatory label (if the criteria are met). KEP §7:186 and laporan:618 make H1.3 descriptive. The catch-all does not resolve a label question.",
+   "coherent": false
+  },
+  {
+   "scenario": "Reviewer is ready and the deadline is ahead, but RV7(a) has not been recorded.",
+   "outcome_per_documents": "KEP:148/165: G0b is not held and the deadline keeps running. laporan:570 can be read as NO-GO for the whole direction; laporan:574 matches KEP.",
+   "coherent": false
+  },
+  {
+   "scenario": "User withdraws RV7(c) approval during the G0b review.",
+   "outcome_per_documents": "KEP:150: counts as a rejection, so the core ends. daftar:393 and laporan:579 say the same.",
+   "coherent": true
+  },
+  {
+   "scenario": "RV3(d) output file missing from MANIFEST, with C2 as the core.",
+   "outcome_per_documents": "KEP:151: a C2 core failure, not RV4. laporan:579 and daftar:396 say the same.",
+   "coherent": true
+  },
+  {
+   "scenario": "G0b decision recorded on the deadline date itself.",
+   "outcome_per_documents": "KEP:150 says \"sebelum\", giving NO-GO; RV7(d)'s \"pada tanggal itu\" is ambiguous. The catch-all resolves it to NO-GO.",
+   "coherent": true
+  }
+ ]
+}

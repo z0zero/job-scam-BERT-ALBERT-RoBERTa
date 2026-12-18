@@ -1,0 +1,69 @@
+{
+ "findings": [
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "146, 165 (repeated in §11.7 bullet at 375)",
+   "problem": "The phrase \"tanggal batas baru yang ditetapkan saat pilot gagal\" can be read to mean the new deadline is set when the pilot fails. The unchanged §6 text says otherwise: its length is written in the post-pilot note before G0b and only counted from the pilot failure. Read the first way, the user could pick the deadline length after the failure, which changes when NO-GO lands. The phrase \"dari catatan inti lama\" is also unclear, because RV7(c) approval is not part of the post-pilot note.",
+   "evidence": "146: \"pilihan peralihan dan persetujuan RV7(c) dari catatan inti lama tidak berlaku lagi, tetapi tanggal batas baru yang ditetapkan saat pilot gagal tetap menjadi tanggal batas yang berlaku bagi inti baru.\" vs unchanged 147: \"Sebelum G0b ... pengguna membuat catatan pasca-pilot tertulis: beralih atau tidak, beserta lama tanggal batas baru bila beralih ... Tanggal batas baru dihitung dari saat pilot gagal\"",
+   "fix": "\"...pilihan peralihan dalam catatan pasca-pilot inti lama dan persetujuan RV7(c) inti lama tidak berlaku lagi, tetapi tanggal batas baru menurut catatan pasca-pilot inti lama (dihitung dari saat pilot gagal) tetap menjadi tanggal batas yang berlaku bagi inti baru.\" Apply the same wording at 165 and 375."
+  },
+  {
+   "severity": "should_fix",
+   "file": "keputusan-g0.md",
+   "location": "151 (MANIFEST bullet)",
+   "problem": "The list is now open (\"Setiap ... misalnya\"), and its examples include RV3(e) and RV8(b), whose RV-table rows never require a MANIFEST entry. That leaves it unclear which outputs count as core-specific. Example: RV3(f) output for the C2 Holm family is assessed under G5 of the core (line 144). Missing from MANIFEST, it could be read as C2 ending or as an RV4 failure, which is NO-GO for the whole direction. The outcome changes depending on the reading.",
+   "evidence": "151: \"Setiap berkas keluaran khusus inti (misalnya RV3(d), (e) dan (i) untuk C2; RV8(b) dan (d) untuk C4) yang tidak tercantum di MANIFEST, atau yang hash-nya tidak cocok, dinilai sebagai kegagalan kriteria inti itu, bukan RV4.\" The RV3 row requires MANIFEST only for RV3(d)/(i), and RV8 only for RV8(d).",
+   "fix": "Replace \"misalnya\" with a closed definition, e.g. \"Setiap berkas keluaran di `research/phase0/results` dari kriteria yang milik satu inti menurut butir kedua (C2: RV3(d), (e) dan (i); C4: RV8(b) dan (d))...\". Alternatively, add the MANIFEST requirement to the RV3(e) and RV8(b) exit criteria."
+  },
+  {
+   "severity": "nit",
+   "file": "keputusan-g0.md",
+   "location": "152 (Kasus yang tidak diatur)",
+   "problem": "The main clause says the faster-to-NO-GO reading applies. The parenthetical then gives specific bullets precedence even when they are slower: MANIFEST ending a core vs RV4 giving NO-GO for the whole direction. Only the example shows the intended order. \"G0b terakhir\" can also mean either the final G0b or the most recent one. The removed clause \"lebih dulu untuk inti yang bersangkutan\" is a change of substance, but neither §11.7 (375) nor daftar 462 records it.",
+   "evidence": "152: \"berlaku tafsiran yang lebih cepat menuju NO-GO (butir §6 yang khusus, seperti butir MANIFEST, didahulukan; bila dua tafsiran sama cepat, yang berlaku adalah yang lebih luas, yaitu NO-GO untuk seluruh arah), ...; setelah G0b terakhir, peninjau G0b terakhir yang mencatatnya.\"",
+   "fix": "Reorder: \"Bila dua aturan memberi hasil berbeda, butir §6 yang khusus (seperti butir MANIFEST) didahulukan; selain itu, dan bila suatu situasi tidak diatur, berlaku tafsiran yang lebih cepat menuju NO-GO; bila sama cepat, NO-GO untuk seluruh arah.\" Use \"G0b yang paling akhir diadakan\"."
+  },
+  {
+   "severity": "nit",
+   "file": "revisi-konstruk-dan-statistik.md",
+   "location": "87, 696, 710, 737; laporan-revisi-g0.md 402, 424",
+   "problem": "Adding \"terpenuhi\" directly after \"prediksi L1\" lets the phrase read as \"the L1 prediction comes true\". KEP §6 says \"hash prediksi L1 dan RV3(h)\". The time clause rules out that reading, so the outcome is unaffected. Related wording point: KEP 186 and laporan 618 say \"hash dan margin\" without saying what is hashed.",
+   "evidence": "REV 87: \"hanya bila prediksi L1 dan RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada\"; KEP 144: \"(H1.3: hash prediksi L1 dan RV3(h); ...) terpenuhi dan di-*commit*\"",
+   "fix": "\"hanya bila hash prediksi L1 dan margin RV3(h) terpenuhi dan di-*commit* sebelum hasil L1 ada\". At KEP 186 and laporan 618, write \"hash prediksi L1 dan margin RV3(h)\"."
+  },
+  {
+   "severity": "nit",
+   "file": "daftar-perubahan.md",
+   "location": "462",
+   "problem": "Three \"Lama\" (old-rule) descriptions in this bullet are inaccurate. (1) The old KEP 150 already gave a point in time (\"G0b dianggap diadakan pada tanggal putusan tertulis peninjau ... sebelum tanggal batas\"). (2) The old MANIFEST list was closed, not \"contoh\", and the count \"tiga\" is a new number word, though accurate. (3) The old closing rule did have an ordering (\"lebih dulu untuk inti yang bersangkutan, lalu untuk seluruh arah\"), which round 10 removed.",
+   "evidence": "462: \"\\\"G0b diadakan\\\" tanpa titik waktu; butir MANIFEST hanya tiga contoh; aturan penutup tanpa pemecah seri\"",
+   "fix": "\"rumusan 'G0b diadakan sebelum/pada tanggal batas' di tempat lain tanpa definisi; butir MANIFEST terbatas pada RV3(d), RV3(i) dan RV8(d); aturan penutup mendahulukan inti yang bersangkutan\""
+  },
+  {
+   "severity": "nit",
+   "file": "daftar-perubahan.md",
+   "location": "394",
+   "problem": "The gloss \"yaitu tuntutan kebaruan metodologis\" now follows \"ya\", so it reads as if it explains the answer rather than RV7(a).",
+   "evidence": "394: \"RV7(a) bila jawabannya ya, yaitu tuntutan kebaruan metodologis, RV7(b), dan RV7(d)\"",
+   "fix": "\"RV7(a) (tuntutan kebaruan metodologis) bila jawabannya ya, RV7(b), dan RV7(d)\""
+  },
+  {
+   "severity": "nit",
+   "file": "daftar-perubahan.md",
+   "location": "477",
+   "problem": "The round-10 parenthetical sits in the middle of the round-9 list, right after \"bersyarat\". As a result, the following \"§3.2 menambah ...\" (a round-9 change) reads as part of round 10.",
+   "evidence": "477: \"dengan status bersyarat (putaran 10: \\\"terpenuhi dan\\\" ditambahkan ... catatan \\\"tidak beralih\\\"); §3.2 menambah \\\"bila inti C4 berakhir lebih awal, NO-GO saat itu\\\".\"",
+   "fix": "Move the round-10 note into its own sentence at the end of the bullet: \"Putaran 10: ...\"."
+  },
+  {
+   "severity": "nit",
+   "file": "revisi-konstruk-dan-statistik.md",
+   "location": "84",
+   "problem": "The summary names only the \"tidak beralih\" trigger. KEP §6 lists two triggers, adding \"peralihan tidak tersedia\". The text earlier in the sentence partly covers availability, so there is no contradiction.",
+   "evidence": "84: \"bila catatan berbunyi tidak beralih, NO-GO saat pilot gagal\" vs KEP 147: \"Bila catatan pasca-pilot berbunyi tidak beralih atau peralihan tidak tersedia, NO-GO berlaku saat pilot gagal\"",
+   "fix": "\"bila catatan berbunyi tidak beralih atau peralihan tidak tersedia, NO-GO saat pilot gagal\""
+  }
+ ],
+ "summary": "I diffed all five files against the bak_r10 copies; README.md has no changes. No round-10 sentence contradicts the KEP §6 Aturan default bullets, the RV table or the Gerbang G0b section. The RV7(a) \"bila jawabannya ya\" wording, the time definition for \"G0b diadakan\" (with §7 steps 5 and 11 and laporan §12 items 5 and 11 matching it), the RV7(b) parenthetical and the identical text at KEP 146 and 165 all agree with the unchanged rules.\n\nNo figures changed. The only new number word is \"tiga\" in daftar 462; the count is correct, but the sentence describes the old list wrongly.\n\nMarkdown is well-formed. Brackets, bold/italic markers and quotes are balanced on every changed line, and the REV table rows at 696 and 737 have the same pipe counts as their headers (4 and 11).\n\nTwo should_fix findings:\n- KEP 146/165/375: \"tanggal batas baru yang ditetapkan saat pilot gagal\" can be read as setting the deadline after the fact. KEP 147 has its length fixed before G0b.\n- KEP 151: the MANIFEST bullet is now open-ended (\"misalnya\"). Whether an unlisted output ends one core or gives NO-GO for the whole direction depends on the reading.\n\nThe remaining findings are nits on wording and changelog accuracy."
+}

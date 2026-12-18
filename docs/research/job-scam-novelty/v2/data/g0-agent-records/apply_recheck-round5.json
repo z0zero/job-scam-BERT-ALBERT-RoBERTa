@@ -1,0 +1,115 @@
+{
+ "findings": [
+  {
+   "severity": "should_fix",
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV5 row, 'Setelah pilot κ gagal' (line 156); same text in §11.7 'Keputusan orkestrator: setelah pilot κ gagal' (line 362), laporan §10 (line 578) and §12 item 11 (line 631), REV §3.2 (line 438), daftar-perubahan E4 (line 296), G1 and H1 (line 450), README 'Keputusan' (line 114)",
+   "problem": "The rule for a failed κ-pilot lets the user switch to C4 without any condition. Under the default rule, C4 may already have ended, and the one core switch may already be used. A user who chose C4 first, lost it at RV8 or at G0b, switched to C2 (the switch allowed in either direction, §7 step 11), passed G0b and then failed the κ-pilot gets two answers. RV5 says the user may switch to C4 with a new deadline. The default rule says C4 has ended, so no core remains and the direction is NO-GO.",
+   "evidence": "RV5: 'Setelah pilot κ gagal: inti C2 berakhir. Pengguna boleh beralih ke C4 satu kali, dengan keputusan tertulis yang sekaligus menetapkan tanggal batas baru'. §6 default rule: 'kegagalan yang milik satu inti hanya mengakhiri inti itu ... Setelah satu inti berakhir, pengguna boleh mengganti RV7(b) ke inti lain satu kali ... Arah ini menjadi NO-GO bila tidak ada inti yang tersisa.' §7 step 11: 'Bila satu inti berakhir (di langkah mana pun) dan pengguna beralih ke inti lain'. This covers a C4→C2 switch. No mirror makes the post-pilot switch depend on C4 still being available.",
+   "fix": "In RV5 and every mirror, make the post-pilot switch conditional: only if C4 has not already ended and the core switch from the default rule has not been used, or else say explicitly whether this switch is in addition to that one. Otherwise the direction is NO-GO and pivot B or D is assessed."
+  },
+  {
+   "severity": "should_fix",
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 default rule bullets 1 and 4 (lines 144, 147); RV3 exit criterion (line 154); RV6 row (line 157); RV7 row (line 158); mirrored in laporan §1 (line 40), README 'Keputusan' (line 114), daftar-perubahan G1 (line 392)",
+   "problem": "Several exit conditions are not placed in either list, so what happens when one fails is disputed. They are the non-core RV3 conditions (C1/C3 confirmatory rows without [BELUM], e.g. the H1.3 TOST margin from RV3(h); RV3(c), (d), (f) and (g)), RV6 (the pivot-B table) and RV7(b)/(c). Read literally, KEP sends them to whole-direction NO-GO ('Kriteria lain berlaku untuk inti mana pun' plus the 'bukan milik satu inti' clause). That conflicts with the L1/L2 carve-out, which says C1-chapter-only work is not a G0b condition, and with the G0b list, which limits G5 to the chosen core's hypotheses. RV6 only feeds the fallback ('Pada NO-GO, pivot B atau D dinilai'), yet it would decide whether the direction itself survives. RV3(d) (the π0 bracket) is C2-specific in content but is not in the C2 list, so under the C4 core it is still a whole-direction gate. The mirrors name only RV2, RV4, RV7(a) and RV7(d), so their readers would see no consequence at all.",
+   "evidence": "Concrete case: C4 is chosen, RV8 and G1–G6 pass at G0b, but the RV6 pivot-B table was never produced, or the H1.3 margin is still [BELUM]. KEP bullet 4 ('Kegagalan kriteria yang bukan milik satu inti (RV2, RV4, RV7(a), RV7(d), ...) memberi NO-GO untuk seluruh arah') read with bullet 1 gives whole-direction NO-GO. The G0b list (G5 only 'untuk hipotesis inti yang dipilih') and the L1/L2 precedent give no consequence. The last fixer acknowledged this classification gap and left it open.",
+   "fix": "Classify each remaining condition explicitly in the §6 default rule. Either state, as for L1/L2, that the C1/C3 rows from RV3, RV3(c), (d), (f)–(h) and RV6 are not G0b conditions for any core, or list them as whole-direction triggers. Add RV3(d) to the C2 list if it is C2-only. Say whether RV7(b) and RV7(c) are whole-direction or core conditions, and mirror the result in laporan §1, §10, daftar G1 and README."
+  },
+  {
+   "severity": "should_fix",
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV8 exit criterion (line 159); G0b closing paragraph (line 170); §7 step 12 (line 189)",
+   "problem": "After G0b passes for C4, nothing defines what follows the small writing pilot. C2's κ-pilot has a stop rule locked before G0b (RV5) and a post-failure path (C2 ends, one switch, new deadline). RV8 only requires a hashed writing and plausibility protocol, with no locked stop rule. Neither §7 step 12 nor the mirrors say what pilot result allows C4 to continue, or what happens if it fails: whether C4 ends, whether a switch to C2 is allowed, or whether the direction is NO-GO. So a C4 run that passes G0b has an undefined continuation, and this is the 'REVISE as delay' gap that §11.6 item 5 is meant to close.",
+   "evidence": "RV8: 'Protokol ber-hash di-commit ... Lulus hanya mengizinkan pilot penulisan kecil, dengan persetujuan pengguna.' G0b: 'Keduanya menunggu hasil pilot dan persetujuan pengguna.' Step 12: 'Untuk C2, gerbang κ-pilot menjadi gerbang baru sebelum anotasi utama ... Bila gerbang κ-pilot gagal: RV5.' There is no C4 counterpart. REV §5 C4 lists only a reviewer for plausibility, with no decision rule.",
+   "fix": "Require the RV8(c) protocol to contain a stop rule for the writing pilot, locked and hashed before G0b. In RV8 and §7 step 12, say what happens on failure: C4 ends, then either a switch to C2 under the default rule if available, or NO-GO with pivot B or D assessed. Mirror this in laporan §10 and §12 item 11."
+  },
+  {
+   "severity": "nit",
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV5 row (line 156); §7 step 12 (line 189); laporan §12 item 11 (line 631)",
+   "problem": "After a failed κ-pilot, no rule says by when the user must decide on the switch, and the 'tanggal batas baru' has no limit. It is also unclear whether RV7(d)'s single postponement applies to the new date. The NO-GO in 'Tanpa peralihan itu, arah ini NO-GO' therefore has no point in time at which it takes effect, which reopens the delay risk the RV7(d) deadline was added to close.",
+   "evidence": "RV5: 'dengan keputusan tertulis yang sekaligus menetapkan tanggal batas baru; RV8 dan G0b untuk inti C4 lalu wajib sebelum tanggal itu. Tanpa peralihan itu, arah ini NO-GO'. RV7(d): 'Tanggal itu hanya boleh diundur satu kali' refers only to the original G0b date.",
+   "fix": "State that NO-GO takes effect when the κ-pilot fails unless a written switch is already recorded, or else name a point by which the switch must be decided. Also state that the new date follows the RV7(d) rules (postponed at most once, with written reasons)."
+  },
+  {
+   "severity": "nit",
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§6 RV7 row, exit-criterion cell (line 158); §7 step 9 (line 186)",
+   "problem": "RV7(a) is the whole-direction NO-GO trigger, and RV7(c) is the approval that G0b's only permitted next step needs. The order says both must be decided before G0b, but the RV7 exit criterion requires only (b), (d) and (e). G0b can therefore be held, and passed, before (a) exists, which makes '(a) = ya → putusan G0b adalah NO-GO' impossible to evaluate at G0b. A declined (c) under C2 leaves a G0b pass with no defined outcome.",
+   "evidence": "RV7: '(a) dan (c) boleh diputuskan kemudian, sebelum G0b.' Exit criterion: 'Jawaban tertulis: (b) dan tanggal batas (d) dicatat sebelum RV1 dimulai; untuk inti C2, jalur H2.2 (e) dicatat sebelum RV5. ... Bila (a) = ya, putusan G0b adalah NO-GO'.",
+   "fix": "Add to the RV7 exit criterion that (a), and for the C2 core (c), are recorded in writing before G0b. Say what a 'no' on (c) means, for example that C2 ends or that the direction pauses until the deadline."
+  },
+  {
+   "severity": "nit",
+   "file": "docs/research/job-scam-novelty/v2/keputusan-g0.md",
+   "location": "§11.3, bullet 'C4 sebagai inti ... tidak diadopsi' (line 283)",
+   "problem": "The sentence still says, in future tense, that pre-emption of C2 at RV1 'akan ikut mengakhirinya' (will also end C4). The list of remedies that follows names only RV8, the G1 alignment and L094, not the per-core principle that actually removed this effect. Read as it stands, it contradicts scenario 2 (C2 pre-empted at RV1, switch to C4) as §6 and §2 now decide it.",
+   "evidence": "§11.3: 'Yang diterima: C4 tidak punya jalur keluar, dan pre-emption C2 di RV1 akan ikut mengakhirinya. Karena itu RV8 ditambahkan, standar G1 untuk C2 dan C4 disamakan ...'. §2: 'inti C2 berakhir, dan arah keseluruhan menjadi NO-GO kecuali pengguna beralih ke C4 menurut aturan default §6'.",
+   "fix": "Mark the sentence as describing the e6a2666 rules, or add to the remedy list that the per-core principle in the §6 default rule now confines a C2 pre-emption to the C2 core."
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "(1) C2, Jobu full text unobtainable",
+   "outcome_per_documents": "RV1 mandatory (a) is unmet. Without an approved access path the full-text requirement is not met, and a written risk acceptance does not replace reading. The C2 core ends (KEP §6 default rule, RV1 row, §2, §7 step 4). The user may switch RV7(b) to C4 once, in writing and with §8 approval, before the RV7(d) deadline (which may be postponed once). Then RV8, a claim update and re-freeze (step 3), and G0b for C4 must all happen before the deadline. Without a switch no core remains, so the direction is NO-GO and pivot B or D is assessed. Laporan §1/§10/§12.4, daftar G1/H1 and README agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(2) C2, RV1 'preempts', user switches to C4",
+   "outcome_per_documents": "The C2 core ends, and only C2. After a written switch to C4 (§8 approval), C4 must pass RV8: L085 and L094 read in full text, no preempts verdict, G2–G4 at least partial, H4.x with MDE80 ≤ SESOI or a descriptive label, and a hashed protocol. The RV2 claim must cite L065/L205/L085/L094 and be re-frozen, and G0b for C4 must be held before the deadline. Passing allows only a small writing pilot. If C4 fails, no core remains and the direction is NO-GO. KEP §2, §6, §7 step 11 and all mirrors agree. Only the stale KEP §11.3 sentence ('akan ikut mengakhirinya') reads otherwise (nit).",
+   "coherent": true
+  },
+  {
+   "scenario": "(3) C2, path (i), budget not confirmed at RV5",
+   "outcome_per_documents": "The user switches RV7(e) to (ii) in writing before RV5 closes, and RV5 is then assessed under (ii). The RV3 exit criterion also records (ii), because n valid texts does not fit a confirmed budget. H2.2 becomes descriptive, the claim is updated after step 7, and G2 for C2 is reassessed at G0b. If G2 fails, C2 ends and one switch is allowed. If even a budget for (ii) cannot be confirmed, RV5 (a C2 criterion) fails and C2 ends. KEP RV3/RV7(e)/§7.3, REV §3.2 (i), laporan §10/§12.3 and daftar H1/H2 agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(4) C2, path (ii), G0b finds G2 fails",
+   "outcome_per_documents": "G0b bullet 4 points to bullet 3, so only the C2 core ends. The user may switch to C4 once, in writing, before the deadline; RV8, claim re-freeze and a re-held G0b for C4 follow, all before the deadline. Otherwise the direction is NO-GO and pivot B or D is assessed. Laporan §10, daftar G1 ('termasuk G2 pada jalur H2.2 (ii)') and README agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(5) C2 passes G0b; κ-pilot lower bound 0,35 after one codebook revision",
+   "outcome_per_documents": "0,35 < 0,40, so the locked rule makes the BTDM direction (C2, C3, coder κ for C5) NO-GO and the C2 core ends. The user may switch to C4 once by a written decision that also sets a new deadline; RV8 and G0b for C4 must come before that date. Without the switch the direction is NO-GO and pivot B or D is assessed. The C1 replication chapter and pivot D stay allowed. KEP RV5/§7.12, REV §3.2, laporan §10/§12.11, daftar E4/G1/H1/H2 and README agree for a run that started on C2. Edge cases are left open: C4 may already have ended after an earlier C4→C2 switch (finding 1), and the timing of the decision and new deadline is unbounded (nit).",
+   "coherent": true
+  },
+  {
+   "scenario": "(6) C4 chosen, L085 full text unread",
+   "outcome_per_documents": "The RV8 mandatory condition is unmet, so G1 for C4 fails and the C4 core ends. The user may switch to C2 once, in writing, before the deadline. Then RV1, RV3(e)/(i), RV7(e), RV5, the claim update and freeze, and G0b for C2 are all required before the deadline (§7 step 11). Otherwise the direction is NO-GO and pivot B or D is assessed. All mirrors agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(7) C4, L1/L2 not run",
+   "outcome_per_documents": "L1/L2 (RV3(b)) is not a G0b condition for any core (§6 bullet 1, G0b bullet 2, §11.4), so G0b for C4 is unaffected. The RV4 measurable criterion (strict build exits 0, sha256sum -c OK) is met without L1/L2 outputs. The only effect is that the C1 replication chapter lacks the L1/L2 it requires. Laporan §9.5/§12.2 and daftar H1 agree. The RV3 exit cell still lists the L1/L2 results, but the explicit carve-out overrides it.",
+   "coherent": true
+  },
+  {
+   "scenario": "(8) No G0b by the deadline",
+   "outcome_per_documents": "NO-GO for the whole direction (RV7(d) row, §6 bullet 4, last G0b bullet, §2), and pivot B or D is assessed. The deadline may be postponed only once, by a written decision recorded before the old date passes. Laporan §1/§10, daftar G1/H1 and README agree. Laporan §1's general phrase 'syarat G0b ... hanya mengakhiri inti itu' gives the same result, because a switch 'sebelum tanggal batas' is no longer possible.",
+   "coherent": true
+  },
+  {
+   "scenario": "(9) RV7(a) = yes",
+   "outcome_per_documents": "The G0b verdict is NO-GO for the whole direction (RV7 row; RV7(a) is in the non-core list in §6), with no core switch, and pivot B or D is assessed. All mirrors agree. Gap: (a) is not in the RV7 exit criterion, so G0b could be held before (a) is answered (nit).",
+   "coherent": true
+  },
+  {
+   "scenario": "(10) G0b judges G3 'gagal' for C2",
+   "outcome_per_documents": "Under G0b bullet 3 ('G2, G3 dan G6 tidak dinilai gagal ... hanya mengakhiri inti itu') only the C2 core ends. The user may switch to C4 once before the deadline; RV8, claim re-freeze and a re-held G0b for C4 follow. Otherwise the direction is NO-GO. Laporan §10 and daftar G1/H1 agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(11) C2 ends at RV1, user switches to C4, then C4 fails RV8",
+   "outcome_per_documents": "The C4 core ends. The single switch is used and C2 has already ended, so no core remains: NO-GO for the whole direction, with pivot B or D assessed. The C1 replication chapter and pivot D are allowed as non-novel by-products. All documents agree.",
+   "coherent": true
+  },
+  {
+   "scenario": "(12) G0b reviewer finds a new pre-empting paper for C2 not in RV1's list",
+   "outcome_per_documents": "RV1's 'no preempts' requirement covers only the works it lists, but the G0b G1 condition ('lulus atau sebagian dengan celah kecil') fails for C2. Under bullet 3 only the C2 core ends, and the user may switch to C4 once before the deadline (RV8, claim re-freeze, re-held G0b). Otherwise the direction is NO-GO. Laporan §10 ('setiap syarat G1–G6 yang dinilai untuk C2 di G0b') and daftar G1 agree.",
+   "coherent": true
+  }
+ ],
+ "summary": "I walked through all 12 scenarios against KEP §2, §6 (default rule, RV1–RV8, G0b), §7, §8 and §11.7, and against the mirrors (laporan §1/§9.5/§10/§12, daftar G1/E4/H1/H3, README 'Keputusan', REV §0/§3.2). For every scenario as posed, the operative rules give one outcome and the documents agree on it. Core-specific failures end only that core, one written switch is allowed before the RV7(d) deadline with a re-held G0b, and RV2, RV4, RV7(a) and RV7(d) failures, including no G0b by the deadline, give whole-direction NO-GO. Three should-fix gaps remain. (1) The post-κ-pilot switch in RV5 and all its mirrors is unconditional. It contradicts the default rule when C4 had already ended after an earlier C4→C2 switch. (2) RV3's non-core conditions (C1/C3 [BELUM] rows; RV3(c), (d), (f)–(h)), RV6 and RV7(b)/(c) are not classified. KEP's general clause makes them whole-direction NO-GO triggers, which clashes with the L1/L2 carve-out and the core-limited G5 condition, and the mirrors list only RV2/RV4/RV7(a)/RV7(d). The last fixer flagged this gap as open. (3) The C4 writing pilot has no locked stop rule or post-failure path, unlike the κ-pilot. Three nits: after a failed κ-pilot, the switch decision has no deadline and the new date has no limit; RV7(a) and (c) are not in the RV7 exit criterion although they must precede G0b; and a stale sentence in KEP §11.3 implies that pre-empting C2 at RV1 also ends C4. No files were edited. The files reviewed are in /home/user/job-scam-BERT-ALBERT-RoBERTa/docs/research/job-scam-novelty/v2/: keputusan-g0.md, laporan-revisi-g0.md, daftar-perubahan.md, README.md and revisi-konstruk-dan-statistik.md."
+}
