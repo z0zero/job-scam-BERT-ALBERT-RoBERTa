@@ -1,0 +1,203 @@
+{
+  "items": [
+    {
+      "work": "Jobu, Baral, Rahman & Probor (2026), Array 31:101191, read through its BRAC University BSc thesis precursor (same title; three of the same authors; the fourth journal author, Probor, was the thesis supervisor)",
+      "full_citation": "Journal: Jobu, R. A., Baral, A., Rahman, S. M. S., & Probor, M. N. (2026). An explainable, cost-aware hybrid framework for fraudulent online job posting detection. Array, 31, 101191 (gold OA, CC BY). Preprint: SSRN 10.2139/ssrn.7157981. NEW precursor, read in full: Jobu, R. A., Baral, A., Rahman, S. M. S., & Raj, M. E. H. (2025). An explainable, cost-aware hybrid framework for fraudulent online job posting detection [BSc thesis, Department of CSE, BRAC University; supervisor M. N. Probor; co-supervisor M. M. A. Moni]. 63 pages, dated April 2025, deposited 2026-11-28. Handle https://hdl.handle.net/10361/31836.",
+      "doi_or_url": "https://doi.org/10.1016/j.array.2026.101191 ; https://doi.org/10.2139/ssrn.7157981 ; thesis https://hdl.handle.net/10361/31836 (PDF bitstream https://dspace.bracu.ac.bd/server/api/core/bitstreams/1b75e414-c3e7-4164-b331-e83ec8e0c6dd/content)",
+      "access_level": "partial_full_text",
+      "sources_fetched": [
+        "BRAC University DSpace 7 REST search (dspace.bracu.ac.bd/server/api/discover/search/objects?query=fraudulent job posting). The top hit is item 63739e4d-89e3-498f-951f-f45b3733ca91. Its full metadata came from /server/api/core/items/<uuid>: abstract, authors, advisor, degree, 63 pages, issued 2025-04-01, accessioned 2026-11-28, rights statement.",
+        "Thesis PDF, 1,000,838 bytes. Its MD5 6d4f14e877fe04f24c26071030bab594 matches the DSpace checksum. Also the DSpace-extracted text (.pdf.txt, MD5 c193c0a82c2d8148dd883759d7b1eef2, matches). Saved to /tmp/claude-0/s/256286909263/scratchpad/g0b/taskA/jobu/dl/ and extracted with pdftotext -layout (thesis_layout.txt). Read in full where relevant: abstract; ch. 4.3 data collection, cleaning and split; ch. 5.1 Table 5.1; 5.5.3 DIFrauD; 5.5.5 attention gate; 5.6.2 false-negative review; ch. 6 findings, contributions and future work; Appendix B.3 reproducibility.",
+        "DSpace searches for 'Jobu' and 'EMSCAD': no other version (no later report and no journal copy).",
+        "Unpaywall oa_locations: only the ScienceDirect PDF and SSRN. OpenAlex W7169830759 locations: ScienceDirect, SSRN, DOAJ. Semantic Scholar openAccessPdf: points only to ScienceDirect.",
+        "CORE v3 title search (after following its redirect): works 344687357 and 417531676, fullText 'Not available for public API users', no downloadUrl.",
+        "Europe PMC REST: 0 hits (200, no 503 this time).",
+        "GitHub anonymous repository search with 5 queries, plus a user search for 'jobu': nothing attributable to the authors.",
+        "WebSearch (extended) on the exact title: no mirror of the journal body.",
+        "Own check on EMSCAD (research/phase0/data/mirrors/kaggle_shivamb_v1/fake_job_postings.csv, 17,880 rows, 866 fraud) to interpret the thesis's 'none found' duplicate statement."
+      ],
+      "access_attempts_failed": [
+        "WebFetch https://www.sciencedirect.com/science/article/pii/S259000562600514X/pdf -> HTTP 403. The journal body is still unread. I did not retry curl to ScienceDirect, Elsevier TDM or SSRN; earlier records list those as blocked by the permission classifier.",
+        "CORE: full text not exposed to public API users.",
+        "Semantic Scholar openAccessPdf: only the publisher URL.",
+        "GitHub: the thesis says 'The complete source code and Jupyter notebook are available in the project repository' but gives no URL, and no repository was found."
+      ],
+      "findings": "(i) READ (thesis full text). The thesis is the pre-correction version and matches the SSRN preprint headline (0.923, 83x GPU reduction).\n\nData and split (s.4.3, pp.21-22):\n- Kaggle EMSCAD, stratified 80/20 train_test_split (random_state=42), plus StratifiedKFold(5).\n- Table 4.2 reports train 14,304 (693 fraud) and test 3,576 (165 fraud). These sum to 858 fraud, not 866. A stratified 20% split would give about 173 test fraud. The discrepancy is unexplained in the thesis.\n- Deduplication: the only statement is 'Duplicate records are removed (none found in EMSCAD).' No text-level, exact or near-duplicate analysis appears anywhere.\n\nResults (Table 5.1, p.24; single random split, no deduplication):\n- A1 Text LR 0.871; A3 Text SVM 0.910; A4 Hybrid SVM 0.916; A5 DistilBERT text-only 0.850; A6 DistilBERT hybrid 0.859; A7 Two-Stage 0.923.\n- Arithmetic check: the 'F1' column is fraud-class F1 (e.g. A7 P 0.987, R 0.867 -> 0.923), but the text calls 0.923 'macro-F1'. So the preprint's 'macro-F1 0.923' is most likely fraud-class F1.\n\nFalse-negative review (s.5.6.2, p.37; Finding 6, p.40; Contribution 5, p.40):\n- The authors ('we conducted') did 'a manual qualitative review of all 33 false negative listings, coding each according to the primary camouflage strategy employed'.\n- The 33 are the false negatives of A6 DistilBERT hybrid: Table 5.7 has N=33 and Table 5.1 has A6 FN=33. They are not the false negatives of the pipeline (FN=23).\n- Six categories: professional language n=11 (31%); real company mimicry n=7 (22%); work-from-home n=6 (19%); MLM/pyramid n=5 (16%); vague minimal-content n=3 (9%); legitimate job category n=1 (3%). The printed percentages do not equal n/33.\n- No number of coders, no criteria or codebook, no blinding, no agreement statistic.\n- No 'no textual evidence' outcome. The closest category, 'professional language … with no explicit fraud vocabulary', is framed as a fraudster camouflage strategy.\n- The thesis claims 'the first qualitative characterisation of false negatives on the EMSCAD benchmark'.\n\nRouting claim:\n- The thesis says all 33 false negatives are routed to REVIEW.\n- The journal abstract says 61.9% of residual false negatives are auto-approved by Stage 1. So the journal's 'corrected mechanistic-interpretability finding' plausibly corrects this (inference).\n\nOther points:\n- No near-duplicate, cluster or training-similarity analysis. The PCA figure only says false negatives are 'embedded within the True Negative cluster'.\n- DIFrauD (s.5.5.3, p.32): EMSCAD-trained models were tested on the DIFrauD Job Scams subset (14,295 records; 599 fraud). It is described as 'an independently cleaned and label-corrected version of the recruitment fraud domain'. Possible train/test overlap with EMSCAD training items is not discussed. Results: Text SVM F1 0.910 -> 0.817; ROC-AUC 0.992 -> 0.978.\n- Adversarial or evasion postings appear only as future work (p.42).\n\n(ii) INFERENCE.\n- My own count on the Kaggle CSV:\n  - 0 full-row duplicates when job_id is included;\n  - 281 when job_id is excluded (10 of them fraud);\n  - 1,814 on the concatenated five text fields (148 of them fraud).\n- So 'none found' reflects an id-inclusive duplicate check. The thesis split was effectively not deduplicated.\n- The journal's 'corrected, deduplicated evaluation split' is therefore a post-thesis/post-preprint correction.\n- Fraud-F1 went from 0.923 (thesis/preprint A7) to 0.906 (journal). That is -0.017, but across different test sets and possibly changed models, thresholds and seeds. It is not a controlled exact-dedup effect.\n- If the journal reports that the original split leaked exact duplicates, the leakage effect it found is small for this pipeline. This is consistent with exact dedup being a weak lever on EMSCAD, which is useful context for the EXACT-DEDUP arm.\n\n(iii) NOT ACCESSIBLE (journal body). Unread:\n- the deduplication rule (exact or near; which fields), number removed, and whether dedup precedes the split;\n- any reported raw-vs-deduplicated delta;\n- the journal's version of the false-negative review (who coded, criteria, categories, the denominator of 61.9%);\n- DIFrauD numbers in the journal.",
+      "verbatim_quotes": [
+        {
+          "quote": "Duplicate records are removed (none found in EMSCAD).",
+          "location": "Thesis s.4.3.2 Data Cleaning, p.21"
+        },
+        {
+          "quote": "We use the EMSCAD dataset with an 80/20 stratified train/test split and 5-fold cross-",
+          "location": "Thesis ch.1 (scope), p.~3 (thesis_layout.txt line 594)"
+        },
+        {
+          "quote": "A7    Two-Stage              0.987   0.867     0.923     0.987     0.931      2    23",
+          "location": "Thesis Table 5.1 (columns Prec., Recall, F1, ROC-AUC, PR-AUC, FP, FN), p.24"
+        },
+        {
+          "quote": "we conducted a manual qualitative review of all 33 false negative listings, coding each according to the primary camouflage strategy employed.",
+          "location": "Thesis s.5.6.2 The False Negative Failure Mode, p.37"
+        },
+        {
+          "quote": "The most frequent strategy is professional language (n=11, 31%): listings written in formal corporate vocabulary indistinguishable from legitimate postings — staffing agency templates, HR role descriptions, and corporate sales briefs with no explicit fraud vocabulary.",
+          "location": "Thesis s.5.6.2, p.37"
+        },
+        {
+          "quote": "Critically, all 33 false negatives are routed to the REVIEW zone in the two-stage pipeline and assigned to human review rather than auto-approved",
+          "location": "Thesis s.5.6.2, p.38"
+        },
+        {
+          "quote": "This is the first qualitative characterisation of false negatives on the EMSCAD benchmark.",
+          "location": "Thesis s.6.2 Contribution 5, p.40"
+        },
+        {
+          "quote": "an independently cleaned and label-corrected version of the recruitment fraud domain produced by Boumber and Verma (LREC-COLING 2024). DIFrauD contains 14,295 records (599 fraud, 13,696 legit; 4.2% fraud rate)",
+          "location": "Thesis s.5.5.3 Cross-Processing Robustness: DIFrauD Validation, p.32"
+        },
+        {
+          "quote": "The complete source code and Jupyter notebook are available in the project repository.",
+          "location": "Thesis Appendix B.3 Reproducibility (no URL given)"
+        },
+        {
+          "quote": "Constructively creating job postings designed to evade the current system — for example, by avoiding the top fraud indicator terms while maintaining fraudulent intent — would quantify robustness and motivate targeted defences.",
+          "location": "Thesis s.6.3 Future Work, 'Adversarial robustness evaluation', p.42"
+        }
+      ],
+      "preemption": [
+        {
+          "claim": "C1",
+          "verdict": "cannot_tell",
+          "reason": "The thesis/preprint version does not pre-empt C1. It has no text-level dedup ('none found'), no near-duplicate or cluster analysis, no fixed-test removal, and no size-matched control. The journal adds 'a corrected, deduplicated evaluation split', and its body is still unread. The only C1 component it could pre-empt is the size of an exact-dedup correction on EMSCAD. The cross-version figure (fraud-F1 0.923 -> 0.906) is uncontrolled and comes from different test sets. Full pre-emption (near-duplicate removal from training, fixed test, size-matched control) is very unlikely given the thesis's toolkit and the earlier keyword-absence evidence."
+        },
+        {
+          "claim": "C2",
+          "verdict": "partially_preempts",
+          "reason": "There is a prior author-performed qualitative coding of model-missed EMSCAD frauds (33 DistilBERT-hybrid false negatives, six 'camouflage' categories, including 'professional language … no explicit fraud vocabulary' and 'vague minimal-content'), and it explicitly claims priority. It differs from C2: errors only (not all frauds or clusters); a single unblinded pass with unknown coders; no criteria; no agreement; categories presuppose fraud and code strategy, not presence or absence of human-observable evidence; no 'no textual evidence' outcome. C2 must cite it and cannot claim 'first qualitative/typological look at EMSCAD frauds the model misses'."
+        },
+        {
+          "claim": "C3",
+          "verdict": "does_not_preempt",
+          "reason": "False negatives are related to attention-gate text weight and to camouflage type (one factor, descriptive). Nothing is related to near-duplicate presence in training, and there is no recall breakdown on a human-evidence x training-similarity grid. The journal body is unread, but its abstract and the earlier keyword-absence results show no near-duplicate vocabulary."
+        },
+        {
+          "claim": "C4",
+          "verdict": "does_not_preempt",
+          "reason": "No contrast set or insertion of scam content. Evasive constructed postings are mentioned only as future work, and in the opposite direction (removing indicator terms from fraud). This future-work sentence should be cited as motivation."
+        },
+        {
+          "claim": "C5",
+          "verdict": "does_not_preempt",
+          "reason": "English EMSCAD plus DIFrauD only. Multilingual work is mentioned as future work (Arabic, Spanish, Hindi-English); nothing on Indonesian or fact-checked vacancies."
+        }
+      ],
+      "change_vs_earlier_record": "1) Access improved from abstract_only to partial_full_text. The full text of a same-title precursor thesis was found and read in BRAC DSpace (hdl 10361/31836, deposited 2026-11-28); the MD5 was verified. The journal body is still unread.\n2) The earlier inference that the deduplication is exact is now partly grounded. The pre-correction version did only an id-inclusive record-duplicate check ('none found'). My count shows 281 duplicates excluding job_id and 1,814 on concatenated text. So the corrected split postdates the thesis and preprint.\n3) The preprint's 'macro-F1 0.923' is, arithmetically, the fraud-class F1 in the thesis table. The journal reports fraud-F1 0.906. The uncontrolled cross-version change is -0.017 fraud-F1, not the +0.028 macro-F1 that a naive comparison of the two abstracts suggests.\n4) The C2 verdict changes from cannot_tell to partially_preempts. The false-negative review is now read:\n   - coded by the authors;\n   - covers only the 33 DistilBERT-hybrid false negatives;\n   - 6 camouflage categories;\n   - no agreement statistic and no 'no evidence' class;\n   - an explicit priority claim.\n5) The thesis claim that all false negatives are routed to REVIEW conflicts with the journal's 61.9% auto-approved figure. This explains the journal's 'corrected mechanistic-interpretability finding' (inference).\n6) The thesis shows that DIFrauD was treated as an independent test without addressing overlap with EMSCAD.\n7) The C1 verdict stays cannot_tell, with a narrower residual risk (exact-dedup magnitude only). C3, C4 and C5 stay does_not_preempt, now backed by full thesis text instead of keyword absence.\n8) Inventory: the thesis should be added as a new record linked to L028."
+    },
+    {
+      "work": "Lee & Cho (2025), Online job scams: overconfidence, digital literacy and algorithmic literacy, New Media & Society",
+      "full_citation": "Lee, J., & Cho, M.-J. (2025). Online job scams: Unveiling the impact of overconfidence, digital literacy, and algorithmic literacy on user susceptibility to false job advertisements. New Media & Society, 28(9), 4903-4924 (online 4 Oct 2025). Affiliations (OpenAlex): Jihye Lee, The University of Texas at Austin (ORCID 0000-0003-0245-7250); Mu-Jung Cho, Academia Sinica (ORCID 0000-0001-5500-6336).",
+      "doi_or_url": "https://doi.org/10.1177/14614448251377994",
+      "access_level": "abstract_only",
+      "sources_fetched": [
+        "OpenAlex work record: title, authorships with affiliations, abstract from the inverted index. open_access: is_oa false, oa_status closed, any_repository_has_fulltext false; has_content pdf/grobid false; one location (SAGE DOI).",
+        "Unpaywall: is_oa false, no oa_locations.",
+        "Semantic Scholar graph API: openAccessPdf empty; DBLP key journals/nms/LeeC26.",
+        "OpenAlex works by both authors' ORCIDs: no preprint, working paper, conference version or dataset for this article.",
+        "Harvard Dataverse search API: three 'Lee, Jihye' datasets, all for other papers; 0 for 'Cho, Mu-Jung'; no job-scam replication data.",
+        "WebSearch (extended) on authors + title terms, and on stimulus/EMSCAD terms; WebSearch (standard) for ICA/AoIR conference versions: only the SAGE, ResearchGate and metatoc landing pages, no full text."
+      ],
+      "access_attempts_failed": [
+        "UT Austin Texas ScholarWorks DSpace REST search -> HTTP 403 from CloudFront.",
+        "OSF preprints API title filter -> non-JSON response.",
+        "SAGE full text and ResearchGate were 403 in earlier records and were not retried.",
+        "No Korean university repository applies: neither author is at a Korean institution (the task's hint is not supported by the affiliation metadata). Academia Sinica's repository was not searched because no record of the paper surfaced in OpenAlex locations or web search."
+      ],
+      "findings": "(i) READ (abstract only). 17,879 ads, ML models of false vs legitimate ads, a representative US survey (N=635), and a Dunning-Kruger result. Visual cues (company logo) and linguistic cues ('team', 'we') predict veracity. Internet skills improve detection accuracy.\n\n(ii) INFERENCE (unchanged from the earlier record). The corpus is very likely EMSCAD: 17,879 is 17,880 minus 1, and the reference list cites Vidros 2017, Amaar 2022 and Naudé 2022. The survey presumably shows participants real ads from this corpus; the abstract does not say so.\n\n(iii) NOT ACCESSIBLE (decisive questions remain open):\n- corpus identity as stated in the body;\n- number of ads per participant and how stimuli were sampled;\n- mean human accuracy;\n- whether per-ad human judgement is related to model output or to the cue features.\n\nInventory gap: this work is not in inventaris-literatur-v2.csv. A grep for the DOI, the title and 'Lee.*Cho' finds no Lee & Cho record. The same holds for Nanath & Olney 2023 (0 hits), which hunt_human-evidence.json lists as read in full. Both should be added.",
+      "verbatim_quotes": [
+        {
+          "quote": "Leveraging a data set of 17,879 ads, we develop machine learning models to distinguish false from legitimate ads and survey a representative US sample (N = 635) to assess user susceptibility.",
+          "location": "Abstract (OpenAlex abstract_inverted_index, reconstructed)"
+        },
+        {
+          "quote": "Results show that ad veracity is predicted by visual (e.g. company logo) and linguistic cues (e.g. “team,” ‘we’) that signal credibility.",
+          "location": "Abstract (OpenAlex)"
+        },
+        {
+          "quote": "Literacy effects were complex: while general Internet skills improved detection accuracy, algorithmic literacy had more nuanced influences on ad perceptions.",
+          "location": "Abstract (OpenAlex)"
+        }
+      ],
+      "preemption": [
+        {
+          "claim": "C1",
+          "verdict": "does_not_preempt",
+          "reason": "Based on the abstract only. There is no sign of deduplication, leakage or a fixed-test near-duplicate design; the ML part models cues of veracity."
+        },
+        {
+          "claim": "C2",
+          "verdict": "partially_preempts",
+          "reason": "Unchanged. A lay-human detection study on (probably) EMSCAD ads exists, so 'no human study of whether people can tell these ads are fake' cannot be claimed. It measures individual susceptibility, not double-blind coding of whether each fraudulent posting or cluster contains observable textual evidence."
+        },
+        {
+          "claim": "C3",
+          "verdict": "cannot_tell",
+          "reason": "The paper has both model cues and human accuracy on the same corpus. Whether per-ad human detectability is related to model output is unknowable from the abstract. Nothing suggests a near-duplicate variable, so the full C3 cross is unlikely to be pre-empted."
+        },
+        {
+          "claim": "C4",
+          "verdict": "cannot_tell",
+          "reason": "The abstract does not describe the stimuli. Constructed or edited ads with benign look-alike controls are not mentioned and seem unlikely in a susceptibility survey, but this cannot be excluded without the methods section."
+        },
+        {
+          "claim": "C5",
+          "verdict": "does_not_preempt",
+          "reason": "US sample, English ads; nothing on Indonesian fact-checked vacancies or off-text verification."
+        }
+      ],
+      "change_vs_earlier_record": "1) Access level unchanged (abstract_only). New routes tried without success: Unpaywall, OpenAlex locations and content flags, Semantic Scholar openAccessPdf, both authors' OpenAlex work lists, Harvard Dataverse (Lee deposits replication data there for other papers, but none for this one), OSF, UT Austin repository (403), web searches for preprint or conference versions.\n2) New metadata: affiliations are UT Austin and Academia Sinica, so the 'Korean university repository' route does not apply. OpenAlex reports the paper as closed with no repository copy.\n3) New: the work and Nanath & Olney 2023 are missing from the v2 inventory although the hunt records rely on them.\n4) Verdicts unchanged for C2 (partially_preempts) and C3 (cannot_tell). Added explicit verdicts: C1 and C5 does_not_preempt, C4 cannot_tell (low risk).\n5) The full text is still the most important unread human-judgement item for C2 and C3. A human with SAGE access, or an interlibrary request, is the only remaining route."
+    },
+    {
+      "work": "Xiao, Zhang, Wang, Jiang, Wang & Ye, manuscript 'Fraudulent Job Advertisement Detection Using Domain Adapted BERT and TextCNN' (only its Zenodo code/data archive exists publicly)",
+      "full_citation": "Manuscript: not located. Archive: Xiao, W., Zhang, S., Wang, Y., Jiang, Y., Wang, J., & Ye, P. (2026). Source code and data for \"Fraudulent Job Advertisement Detection Using Domain Adapted BERT and TextCNN\" (Version 1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24492547 (version DOI 10.5281/zenodo.24492548), published 2026-11-24.",
+      "doi_or_url": "https://doi.org/10.5281/zenodo.24492547",
+      "access_level": "code_or_data_archive_only",
+      "sources_fetched": [
+        "DataCite API for 10.5281/zenodo.24492547: updated 2026-11-24T07:54:42Z, versionCount 1. relatedIdentifiers holds only HasVersion -> 10.5281/zenodo.24492548. There is no IsSupplementTo/IsCitedBy link to a paper, and no new version since the earlier read.",
+        "OpenAlex search for the phrase 'Fraudulent Job Advertisement Detection': 4 results. The only match is the Zenodo software record; the others are an ICSSIT 2026 paper, a Zenodo article and an IJSREM paper, all different works.",
+        "OpenAlex works of the corresponding author (ORCID 0000-0003-2149-8269) from 2026-06-01: only the Zenodo archive is job-related.",
+        "OpenAlex 2026 keyword searches ('TextCNN job fraud', 'TextCNN recruitment', 'BERT TextCNN fake job', 'domain adapted BERT job advertisement', 'near-duplicate job postings cluster split'): no matching manuscript.",
+        "Crossref query.bibliographic (via WebFetch) for the full title: 15 items, none matching. The nearest are an EECSI 2026 XGBoost/SHAP paper and the ICSSIT 2026 paper.",
+        "WebSearch (extended) for the exact title, and a domain-restricted WebSearch (researchsquare.com, ssrn.com, arxiv.org, preprints.org, techrxiv.org, nature.com): no manuscript, preprint or 'In Review' posting.",
+        "Earlier record read_xiao.json, used for the unchanged archive-based verdicts."
+      ],
+      "access_attempts_failed": [
+        "Crossref REST via curl: non-JSON response (rate-limited), answered through WebFetch instead.",
+        "DataCite title search (titles.title query): non-JSON response.",
+        "Manuscript not found by any route: Crossref, OpenAlex title, keyword and author searches, DataCite, Research Square / SSRN / arXiv / Preprints.org / TechRxiv / nature.com web search. The 'SR' path hint (possibly Scientific Reports) cannot be checked against unpublished in-review manuscripts."
+      ],
+      "findings": "(i) READ: nothing new beyond the earlier archive read. The Zenodo/DataCite record is unchanged: version 1.0 only, and no link to a published article as of 2026-12-18.\n\n(ii) INFERENCE: the manuscript is still under review (the archive's own report says 'fifth revision round') or was published under a different title not yet indexed. No Crossref DOI or preprint exists for the archive's title.\n\n(iii) NOT ACCESSIBLE: the manuscript text.\n\nThe C1/C3 verdicts therefore rest on the archive alone. What the archive contains:\n- a fixed-test design that removes only the 0.85-0.90 similarity band from an already cluster-disjoint training set (841 training ads, 22 of them EMSCAD fraud);\n- a random-vs-cluster comparison on different test sets;\n- no size-matched control;\n- no exact-vs-near decomposition;\n- headline numbers pooled with a label-confounded Chinese block;\n- no recall stratified by training-near-duplicate exposure.",
+      "verbatim_quotes": [
+        {
+          "quote": "Source code and data for \"Fraudulent Job Advertisement Detection Using Domain Adapted BERT and TextCNN\"",
+          "location": "DataCite titles[0] for 10.5281/zenodo.24492547 (re-fetched 2026-12-18; updated 2026-11-24T07:54:42Z, versionCount 1, relatedIdentifiers = HasVersion only)"
+        }
+      ],
+      "preemption": [
+        {
+          "claim": "C1",
+          "verdict": "partially_preempts",
+          "reason": "Unchanged, based on the archive. The fixed-test-set idea with train-side near-duplicate removal, the per-test-item nearest-training-neighbour audit, and the caution that the random-vs-cluster gap is not net leakage are already there and must be cited. Missing from the archive:\n- a size-matched random-removal control;\n- separation of exact from near duplicates;\n- removal starting from a leaky (random-split) training set;\n- EMSCAD-only fixed-test results;\n- multiple seeds or splits for the fixed-test arm.\nThe manuscript was not found, so prose claims beyond the archive are unknown."
+        },
+        {
+          "claim": "C3",
+          "verdict": "does_not_preempt",
+          "reason": "Unchanged. There is no human-evidence variable and no recall broken down by training near-duplicate exposure; only similarity distributions by label and source, and pooled recall under different splits. The manuscript was not found, so the archive remains the basis."
+        }
+      ],
+      "change_vs_earlier_record": "No substantive change. On 2026-12-18 the manuscript is still not located: Crossref, OpenAlex, DataCite and preprint-server web searches found no publication or preprint, and the Zenodo/DataCite record is unchanged (v1.0, no paper link). Verdicts stand: C1 partially_preempts, C3 does_not_preempt, and C2, C4, C5 does_not_preempt as in read_xiao.json. Recheck by title and by the corresponding author's ORCID before any 'first' wording in a final report."
+    }
+  ],
+  "new_work_sweep": "This sweep was incidental, a by-product of the three Task A searches; it was not a systematic hunt.\n\nNew and relevant:\n- BRAC University BSc thesis hdl 10361/31836 (Jobu, Baral, Rahman & Raj, 2025). This is the same-title precursor of Array 31:101191 and is read in full above. It is not in the v2 inventory and should be added, linked to L028.\n\nAlready in the inventory:\n- arXiv 2609.21599 Centroid-Guided Contrastive Loss (L031).\n- arXiv 2601.19342 Modeling Behavioral Signals in Job Scams (L119).\n- arXiv 2605.25416 The Traffickers' Pitch.\n- arXiv 2609.20336 Detecting Deceptive Recruitment: A Signal-theoretic ML.\n- Research Square rs-11679641 (DistilBERT three-class).\n- The GitHub repository 'Fake-Job-Detection-and-Duplicate-Aware-Evaluation' that read_xiao.json flagged (its GitHub API returned 'access not enabled for this session'; not opened).\n\nChecked and not relevant:\n- Research Square rs-9693806 (Rathi & Nair, 2026, 'Explainable Hybrid Machine Learning Framework for Detecting Fraudulent Job Listings Using SHAP-Based Interpretability'). Full text downloaded and grepped: TF-IDF + class-weighted LR on a stratified 80/20 EMSCAD split, no dedup, near-duplicate, cluster or human annotation. It pre-empts none of C1-C5 and is not in the inventory (low priority).\n- arXiv 2611.32303 (ArabFake, Arabic fake news): not job-related.\n\nInventory gaps found while checking:\n- Lee & Cho 2025 (10.1177/14614448251377994) and Nanath & Olney 2023 have 0 hits in inventaris-literatur-v2.csv, although hunt_human-evidence.json treats both as key C2 items.\n\nNo new work was found that does C1, C3 or C4 as specified.",
+  "conclusion": "Of the three high-risk items, Jobu et al. moved materially, Lee & Cho did not, and the Xiao manuscript is still unlocated.\n\n1) Jobu et al. (now partial_full_text):\n- The BRAC University thesis with the same title (hdl 10361/31836, MD5 verified) is the pre-correction version behind the SSRN preprint.\n- It did no text-level deduplication: it says 'Duplicate records are removed (none found in EMSCAD)'. On the Kaggle CSV, the true count is 0 with job_id included, 281 without it, and 1,814 on concatenated text.\n- It reports a single random stratified 80/20 split. Its '0.923 macro-F1' is arithmetically fraud-class F1.\n- The journal's fraud-F1 of 0.906 on a 'corrected, deduplicated' split therefore implies an uncontrolled cross-version change of only about -0.017, on a different test set. The journal's dedup rule and any reported delta remain unread (ScienceDirect 403).\n- The false-negative review is now read. The authors coded the 33 false negatives of the DistilBERT hybrid into six 'camouflage strategies' (professional language 11, company mimicry 7, work-from-home 6, MLM 5, vague 3, legit category 1). There are no stated coders, criteria, blinding, agreement statistic or 'no evidence' outcome, and the thesis claims 'first qualitative characterisation of false negatives on EMSCAD'.\n- Verdicts: C2 moves from cannot_tell to partially_preempts. C1 stays cannot_tell; only the size of the exact-dedup correction is at risk, not the near-duplicate, fixed-test, size-matched design. C3, C4 and C5 stay does_not_preempt, now on full-text grounds.\n\n2) Lee & Cho 2025: still abstract_only after Unpaywall, OpenAlex, Semantic Scholar, author ORCID work lists, Harvard Dataverse, OSF, the UT Austin repository and web searches.\n- The authors are at UT Austin and Academia Sinica, not a Korean university.\n- Verdicts unchanged: C2 partially_preempts, C3 cannot_tell.\n- It is the main remaining unread risk for C2/C3, and it is missing from the v2 inventory.\n\n3) Xiao et al.: the manuscript is still not located in Crossref, OpenAlex, DataCite or preprint servers, and the Zenodo record is unchanged (v1.0, no paper link). The archive-based verdicts stand: C1 partially_preempts, C3 does_not_preempt.\n\nImplications for the claims:\n- C1 must cite Xiao's fixed-test design. Its defensible novelty is the size-matched control, the exact/near decomposition, starting from a leaky split, and EMSCAD-only analysis.\n- C2 must cite Jobu's false-negative typology and the human-detection studies by Lee & Cho and Nanath & Olney. Its defensible novelty is double-blind, agreement-reported coding of evidence presence, including a 'no textual evidence' outcome, over all frauds or clusters rather than over model errors.\n- C3 remains unpre-empted as specified, with residual risk from the unread Lee & Cho full text.\n\nFiles: thesis PDF and text at /tmp/claude-0/s/256286909263/scratchpad/g0b/taskA/jobu/dl/thesis.pdf and /tmp/claude-0/s/256286909263/scratchpad/g0b/taskA/jobu/dl/thesis_layout.txt; DSpace metadata at /tmp/claude-0/s/256286909263/scratchpad/g0b/taskA/jobu/item.json. Nothing was written to the repository."
+}
